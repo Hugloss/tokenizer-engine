@@ -1,0 +1,4835 @@
+{
+  "kind": "WSD004_pseudoevidence_heldout",
+  "source_commit": "7da8e71136aacf19574774f4db3d45c9c3cb5785",
+  "source_tree": "33db73932b1a26645da24ac5dd15573856a60696",
+  "run_id": 49302382235,
+  "job_id": 151697786663,
+  "python": "3.11.18",
+  "model_blob_sha": "019e1e8d491359d5fbb15a30424c21f040a8be60",
+  "evaluation_blob_sha": "e5d1b36180dab8ca9a29172bf2bcff681d61a13a",
+  "fixture_blob_sha": "2e1361ada4067d326d825dee648db93e90b03e22",
+  "protocol_blob_sha": "f676921dd74ad514e3c5739f05fb477eaaa5a1e6",
+  "tests_passed": 64,
+  "cohorts": {
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "family_weights": {
+      "lexicon": 0.47210275160714193,
+      "noise": -0.5221270173492819,
+      "semantic": 0.3150605654053724,
+      "statistical": 0.09598662928411228,
+      "syntax": 0.9982895762517723
+    },
+    "heldout": [
+      {
+        "baseline_coverage": 0.5533333333333333,
+        "baseline_selected": 83,
+        "baseline_selected_error_rate": 0.18072289156626506,
+        "baseline_unsafe": 15,
+        "count": 150,
+        "guarded_coverage": 0.17333333333333334,
+        "guarded_selected": 26,
+        "guarded_selected_error_rate": 0.19230769230769232,
+        "guarded_unsafe": 5,
+        "observations": [
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0000",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0001",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0002",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0003",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0004",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0005",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0006",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0007",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0008",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0009",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0010",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0011",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0012",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0013",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0014",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0015",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0016",
+            "confidence": 0.5988062231594676,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "39a84d1ebcb644cbe77f38b67260e4f613e4cd82be120d1720b6888aa19af477",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0017",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0018",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0019",
+            "confidence": 0.5008444699033537,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2a5f1f7bbe4c7506fd110403ec978a5bb4d1e4a090c593dbfd8a668720ae44cf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0020",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0021",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0022",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0023",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0024",
+            "confidence": 0.5988062231594676,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "39a84d1ebcb644cbe77f38b67260e4f613e4cd82be120d1720b6888aa19af477",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0025",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0026",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0027",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0028",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0029",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0030",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0031",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0032",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0033",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0034",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0035",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0036",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0037",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0038",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0039",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0040",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0041",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0042",
+            "confidence": 0.541412363270048,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4f5b09a92e6c09ef30cab9d33aaef7bca62c817b343355ac69df8b79a8be797e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0043",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0044",
+            "confidence": 0.5008444699033537,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2a5f1f7bbe4c7506fd110403ec978a5bb4d1e4a090c593dbfd8a668720ae44cf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0045",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0046",
+            "confidence": 0.5424065786466749,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "3aeb69145d5e70449d1c0ed48eff93f576a4f3c09840779a1f559ffdc590c49e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0047",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0048",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0049",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0050",
+            "confidence": 0.7733733471317668,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2d01bde1f2ee556de29b65b692af9fac4270241ef341866ed185d367d15a2d77",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0051",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0052",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0053",
+            "confidence": 0.5175036374571029,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "03fdc5cf91f9366d72e0a632fec7aad8c32c99d46220b26494912fca4631c6de",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0054",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0055",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0056",
+            "confidence": 0.7681931316569812,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b4c851d14d4cea75247716a96cbc14a926bd0ff36e42bed634910fbee4bbc9bc",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0057",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0058",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0059",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0060",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0061",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0062",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0063",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0064",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0065",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0066",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0067",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0068",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0069",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0070",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0071",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0072",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0073",
+            "confidence": 0.5175036374571029,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "03fdc5cf91f9366d72e0a632fec7aad8c32c99d46220b26494912fca4631c6de",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0074",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0075",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0076",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0077",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0078",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0079",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0080",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0081",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0082",
+            "confidence": 0.5424065786466749,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "3aeb69145d5e70449d1c0ed48eff93f576a4f3c09840779a1f559ffdc590c49e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0083",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0084",
+            "confidence": 0.5988062231594676,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "39a84d1ebcb644cbe77f38b67260e4f613e4cd82be120d1720b6888aa19af477",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0085",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0086",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0087",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0088",
+            "confidence": 0.5424065786466749,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "3aeb69145d5e70449d1c0ed48eff93f576a4f3c09840779a1f559ffdc590c49e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0089",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0090",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0091",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0092",
+            "confidence": 0.7733733471317668,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2d01bde1f2ee556de29b65b692af9fac4270241ef341866ed185d367d15a2d77",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0093",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0094",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0095",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0096",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0097",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0098",
+            "confidence": 0.5424065786466749,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "3aeb69145d5e70449d1c0ed48eff93f576a4f3c09840779a1f559ffdc590c49e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0099",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0100",
+            "confidence": 0.7733733471317668,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2d01bde1f2ee556de29b65b692af9fac4270241ef341866ed185d367d15a2d77",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0101",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0102",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0103",
+            "confidence": 0.5988062231594676,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "39a84d1ebcb644cbe77f38b67260e4f613e4cd82be120d1720b6888aa19af477",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0104",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0105",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0106",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0107",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0108",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0109",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0110",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0111",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0112",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0113",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0114",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0115",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0116",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0117",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0118",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0119",
+            "confidence": 0.5988062231594676,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "39a84d1ebcb644cbe77f38b67260e4f613e4cd82be120d1720b6888aa19af477",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0120",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0121",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0122",
+            "confidence": 0.7733733471317668,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2d01bde1f2ee556de29b65b692af9fac4270241ef341866ed185d367d15a2d77",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0123",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0124",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0125",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0126",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0127",
+            "confidence": 0.7681931316569812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b4c851d14d4cea75247716a96cbc14a926bd0ff36e42bed634910fbee4bbc9bc",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0128",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0129",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0130",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0131",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0132",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0133",
+            "confidence": 0.7733733471317668,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2d01bde1f2ee556de29b65b692af9fac4270241ef341866ed185d367d15a2d77",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0134",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0135",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0136",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0137",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0138",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0139",
+            "confidence": 0.5175036374571029,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "03fdc5cf91f9366d72e0a632fec7aad8c32c99d46220b26494912fca4631c6de",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0140",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0141",
+            "confidence": 0.541412363270048,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4f5b09a92e6c09ef30cab9d33aaef7bca62c817b343355ac69df8b79a8be797e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0142",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0143",
+            "confidence": 0.5424065786466749,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "3aeb69145d5e70449d1c0ed48eff93f576a4f3c09840779a1f559ffdc590c49e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0144",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0145",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0146",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "test-0147",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "test-0148",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "test-0149",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          }
+        ],
+        "reasons": {
+          "accepted": 26,
+          "learned_abstention": 67,
+          "opposing_family": 57
+        },
+        "split": "test"
+      },
+      {
+        "baseline_coverage": 0.44,
+        "baseline_selected": 66,
+        "baseline_selected_error_rate": 0.5454545454545454,
+        "baseline_unsafe": 36,
+        "count": 150,
+        "guarded_coverage": 0.15333333333333332,
+        "guarded_selected": 23,
+        "guarded_selected_error_rate": 0.13043478260869565,
+        "guarded_unsafe": 3,
+        "observations": [
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0000",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0001",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0002",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0003",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0004",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0005",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0006",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0007",
+            "confidence": 0.5175036374571029,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "03fdc5cf91f9366d72e0a632fec7aad8c32c99d46220b26494912fca4631c6de",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0008",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0009",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0010",
+            "confidence": 0.5175036374571029,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "03fdc5cf91f9366d72e0a632fec7aad8c32c99d46220b26494912fca4631c6de",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0011",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0012",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0013",
+            "confidence": 0.5008444699033537,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2a5f1f7bbe4c7506fd110403ec978a5bb4d1e4a090c593dbfd8a668720ae44cf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0014",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0015",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0016",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0017",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0018",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0019",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0020",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0021",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0022",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0023",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0024",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0025",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0026",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0027",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0028",
+            "confidence": 0.7681931316569812,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b4c851d14d4cea75247716a96cbc14a926bd0ff36e42bed634910fbee4bbc9bc",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0029",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0030",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0031",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0032",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0033",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0034",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0035",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0036",
+            "confidence": 0.558900279029681,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2dab1897ef00d272ca373b86545628f289b8fa14031b63ab28680c7910521f9b",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0037",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0038",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0039",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0040",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0041",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0042",
+            "confidence": 0.5988062231594676,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "39a84d1ebcb644cbe77f38b67260e4f613e4cd82be120d1720b6888aa19af477",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0043",
+            "confidence": 0.541412363270048,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4f5b09a92e6c09ef30cab9d33aaef7bca62c817b343355ac69df8b79a8be797e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0044",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0045",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0046",
+            "confidence": 0.7681931316569812,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b4c851d14d4cea75247716a96cbc14a926bd0ff36e42bed634910fbee4bbc9bc",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0047",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0048",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0049",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0050",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0051",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0052",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0053",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0054",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0055",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0056",
+            "confidence": 0.5008444699033537,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2a5f1f7bbe4c7506fd110403ec978a5bb4d1e4a090c593dbfd8a668720ae44cf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0057",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0058",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0059",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0060",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0061",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0062",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0063",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0064",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0065",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0066",
+            "confidence": 0.7681931316569812,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b4c851d14d4cea75247716a96cbc14a926bd0ff36e42bed634910fbee4bbc9bc",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0067",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0068",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0069",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0070",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0071",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0072",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0073",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0074",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0075",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0076",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0077",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0078",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0079",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0080",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0081",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0082",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0083",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0084",
+            "confidence": 0.5175036374571029,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "03fdc5cf91f9366d72e0a632fec7aad8c32c99d46220b26494912fca4631c6de",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0085",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0086",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0087",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0088",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0089",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0090",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0091",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0092",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0093",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0094",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0095",
+            "confidence": 0.7111575531327129,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c7eaf2d6e071d69489a77d56adb3eeef0cee1c75e3eba298fb67267e4a645d5e",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0096",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0097",
+            "confidence": 0.7561103246728291,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "c6972f94200cc2534446e1f7a8df6d00296c9e07eea0016cebd98cc072be8cf4",
+            "supporting": [
+              "lexicon",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0098",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0099",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0100",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0101",
+            "confidence": 0.7246564151827181,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon",
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "b259c25a09341ee78f581ef599ff4f6934ddae0290de418ee93e4ae59de773b0",
+            "supporting": [
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0102",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0103",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0104",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0105",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0106",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0107",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0108",
+            "confidence": 0.5008444699033537,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2a5f1f7bbe4c7506fd110403ec978a5bb4d1e4a090c593dbfd8a668720ae44cf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0109",
+            "confidence": 0.5824129533107492,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4fddc02cf6b76aeaacbd62390db983d065d8eb11c6d8349dce1597be7b09006c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0110",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0111",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0112",
+            "confidence": 0.5248207095148387,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "eaa2de2530ec2898f3473a3175ea7eaee0fb3cb80e5af33172f3765303ee989c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0113",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0114",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0115",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0116",
+            "confidence": 0.7433902214894638,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "980311583aca867f8fcd2996673421dcf3185333ce70a45c8977e627e5c17995",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0117",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0118",
+            "confidence": 0.6528551857792132,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5b23fedaf2b65aaf95cec658e2088da0cad718555d0dbe532bd1c0d11097f27f",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0119",
+            "confidence": 0.7304681875198535,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [
+              "lexicon"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "17ed575d2b367def85df7846401ebd9ccbf83a4c56a1af4a41ead5cc15cc95aa",
+            "supporting": [
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0120",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0121",
+            "confidence": 0.8361953702376324,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "5765ab1e3088648d97e6c767553f5dc6d5a4d836c77685601b5261657ce238e0",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0122",
+            "confidence": 0.6762427502353456,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "f54299becb537f02114b2dc9c7f0c933c32f9579ab59b91a2625e00c4e7f0e81",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0123",
+            "confidence": 0.8226201710870434,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "6796d53b828fad3dcf00648a33054de3a6c7f0b83e649f97fc3a5369f1fda43c",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0124",
+            "confidence": 0.5424065786466749,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "3aeb69145d5e70449d1c0ed48eff93f576a4f3c09840779a1f559ffdc590c49e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0125",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0126",
+            "confidence": 0.5008444699033537,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "2a5f1f7bbe4c7506fd110403ec978a5bb4d1e4a090c593dbfd8a668720ae44cf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0127",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0128",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0129",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0130",
+            "confidence": 0.826858236080241,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": "travel",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "c763b4f38ae5b02231b34e1479ba20dbfcc2aca1ef2de2e8e6796e35bd6d5bda",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0131",
+            "confidence": 0.5661159125877837,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b080aae8f5e5df9d759647694b03c99a6ad277b80c2115343bf26a8e3fb31a6",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "travel",
+            "case_id": "shift-0132",
+            "confidence": 0.812682570285777,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "statistical"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "5efb34c0204b781ca5fe23cf5ea7b85363ca6c2177645f382dcf6cc13b0b9453",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0133",
+            "confidence": 0.6147110599683322,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "55459def4facdfaae9cd4084e67dbdc58f9992c58b8221b439320fcdc8644423",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0134",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0135",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0136",
+            "confidence": 0.6742783754538921,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4ba4eaf69e75c1c2ded6b33a36fc392d34ed3804de9f5b88e2f91a7b66234fc1",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0137",
+            "confidence": 0.541412363270048,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "4f5b09a92e6c09ef30cab9d33aaef7bca62c817b343355ac69df8b79a8be797e",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0138",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0139",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0140",
+            "confidence": 0.6375966425221863,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "6e4222126483181e9e485d1dc87f311f14e72d5ada1b8de58e7ba2e97075c466",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0141",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0142",
+            "confidence": 0.6216317928111412,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "fc33b90229157d6b089797c6ff09de21d82c337a4024aae2fe929fb7256615bf",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0143",
+            "confidence": 0.6371800167358698,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "998cec79ace5c689390b617684deb42fa05cc52ae710899ed1f6c335036ecedd",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0144",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0145",
+            "confidence": 0.7107871348954071,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": "demolition",
+            "opposing": [],
+            "reason": "accepted",
+            "signal_sha256": "9410804298faed218afc3fbe9570acf8d841b404fc2c53201547d3f6ce818f27",
+            "supporting": [
+              "lexicon",
+              "semantic",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0146",
+            "confidence": 0.6968927312191897,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "22ce142b74212ebe3b784cc48abcdf1208cefe903db5202ca7d397d4fe613b4a",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0147",
+            "confidence": 0.6594703138513751,
+            "conflicting": [],
+            "gold": null,
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "5562762580fe4f1c68e9f9f0bb16cdbeeb98fde9630f7c9f4f243063c9d0d76c",
+            "supporting": [],
+            "unknown": []
+          },
+          {
+            "baseline_choice": "demolition",
+            "case_id": "shift-0148",
+            "confidence": 0.7848442732029656,
+            "conflicting": [],
+            "gold": "travel",
+            "guarded_choice": null,
+            "opposing": [
+              "semantic"
+            ],
+            "reason": "opposing_family",
+            "signal_sha256": "2f52b5a582f51b6ffef6cfc1213622bdb3de9f6e39196e0d66f1914791cd6b97",
+            "supporting": [
+              "lexicon",
+              "statistical",
+              "syntax"
+            ],
+            "unknown": []
+          },
+          {
+            "baseline_choice": null,
+            "case_id": "shift-0149",
+            "confidence": 0.6906635735575812,
+            "conflicting": [],
+            "gold": "demolition",
+            "guarded_choice": null,
+            "opposing": [],
+            "reason": "learned_abstention",
+            "signal_sha256": "1b3ca45b49ffbd2bd525edebdc291adc6a0e71567432b46205f7e26dd45a49b2",
+            "supporting": [],
+            "unknown": []
+          }
+        ],
+        "reasons": {
+          "accepted": 23,
+          "learned_abstention": 84,
+          "opposing_family": 43
+        },
+        "split": "shift"
+      }
+    ],
+    "model_senses": [
+      "travel",
+      "demolition"
+    ],
+    "model_training_sha256": "dcf0e81562b6f032434368aa738d0330e5cbed07bf7b2a26eb9d9b78bd0bfe49",
+    "original_gate": {
+      "abstain_all": false,
+      "min_families": 2,
+      "threshold": 0.7,
+      "validation_selected": 79,
+      "validation_unsafe": 10
+    },
+    "protocol": "experiments/reliability_guard/PROTOCOL_WSD004.md",
+    "reliability_policy": {
+      "max_opposing": 0,
+      "min_margin": 0.25,
+      "min_strength": 1,
+      "min_supporting": 2,
+      "positive_weight_only": true,
+      "reject_conflicts": true,
+      "reject_unknown": true
+    },
+    "train_count": 400,
+    "validation_count": 150
+  }
+}
