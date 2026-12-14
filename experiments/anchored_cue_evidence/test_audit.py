@@ -12,13 +12,13 @@ from audit import audit, inspect, canonical, HERE, MEASURED_HEAD, ORIGINAL_OUTCO
 class Exp050OriginalAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.a=json.loads((HERE/"receipt_050_seed0.json").read_text())
-        cls.b=json.loads((HERE/"receipt_050_seed123.json").read_text())
+        cls.a=json.loads((HERE/"receipt_WSD010_seed0.json").read_text())
+        cls.b=json.loads((HERE/"receipt_WSD010_seed123.json").read_text())
 
     def test_both_original_subprocess_outcomes_unmodified(self):
         for seed in ("0","123"):
             with self.subTest(seed=seed):
-                result=audit(HERE/f"receipt_050_seed{seed}.json")
+                result=audit(HERE/f"receipt_WSD010_seed{seed}.json")
                 self.assertEqual(result["source_commit_tested"],MEASURED_HEAD)
                 self.assertEqual(result["cases"],44)
                 self.assertEqual(result["rules"],29)
