@@ -2,17 +2,16 @@
 
 import copy
 import json
-import lzma
 from pathlib import Path
 import tempfile
 import unittest
-from audit import ROOT, audit, verify_document
+from audit import ROOT, audit, verify_document, unpacked_receipt
 
 
 class EvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc=json.loads(lzma.decompress((ROOT/'receipt_008.json.xz').read_bytes()))
+        cls.doc=unpacked_receipt()
 
     def test_complete_reconciliation(self):
         s=audit()
@@ -22,8 +21,8 @@ class EvidenceTests(unittest.TestCase):
 
     def test_archive_byte_corruption_rejected(self):
         with tempfile.TemporaryDirectory() as dirname:
-            path=Path(dirname)/'receipt_008.json.xz'
-            raw=bytearray((ROOT/'receipt_008.json.xz').read_bytes())
+            path=Path(dirname)/'receipt_008.packed.json.xz'
+            raw=bytearray((ROOT/'receipt_008.packed.json.xz').read_bytes())
             raw[-1]^=1
             path.write_bytes(raw)
             with self.assertRaisesRegex(ValueError,'compressed evidence digest'):
