@@ -1,0 +1,151 @@
+"""EXP018: independently enumerated quantized integer compound scores."""
+
+from dataclasses import replace
+import sys
+import unittest
+from pathlib import Path
+
+from tokenizer_engine.compounds import CompoundTokenizer
+from tokenizer_engine.compound_integer_ranking import StableCompoundRanker
+from tokenizer_engine.compound_routing import route_decision
+
+
+def exhaustive(lattice, profile):
+    """Independent complete path enumeration, with terminal-score recomputation."""
+    routes = []
+    def visit(start, path):
+        if start == len(lattice.word):
+            gains = sum(e.integer_gain for e in path)
+            penalties = (len(path) - 1) * profile.split_penalty
+            penalties += sum(profile.linker_penalty for e in path if e.linker)
+            penalties += sum(profile.edit_penalty for e in path if e.edit)
+            score = gains - penalties + (profile.whole_bonus if len(path) == 1 else 0)
+            if score >= profile.unknown_score:
+                routes.append((score, path))
+            return
+        if len(path) >= profile.max_parts:
+            return
+        for edge in lattice.edges[start]:
+            visit(edge.end, path + (edge,))
+    if lattice.word:
+        visit(0,())
+    routes.sort(key=lambda item:(-item[0],len(item[1]),tuple(
+        (e.start,e.end,e.lexeme,e.linker,e.edit) for e in item[1])))
+    return routes
+
+
+class IntegerCompoundTests(unittest.TestCase):
+    def test_exact_oracle_ambiguous_repeated_character_word(self):
+        splitter = CompoundTokenizer({'aaaaa':15,'aaaaaa':16},max_parts=8)
+        ranker = StableCompoundRanker(splitter)
+        lattice = ranker.compile_word('a'*44)
+        oracle = exhaustive(lattice,ranker.profile)
+        self.assertGreater(len(oracle),16)
+        for k in (1,2,3,8,16):
+            answers = ranker.rank_compiled(lattice,top_k=k)
+            self.assertEqual(len(answers),k)
+            for answer,(score,path) in zip(answers,oracle[:k]):
+                self.assertEqual(answer.integer_score,score)
+                self.assertEqual(tuple((p.start,p.end,p.lexeme,p.linker,p.edit)
+                         for p in answer.analysis.pieces),
+                         tuple((e.start,e.end,e.lexeme,e.linker,e.edit) for e in path))
+                self.assertTrue(answer.analysis.verify_round_trip())
+        self.assertEqual(ranker.rank_compiled(lattice,top_k=16)[:2],
+                         ranker.rank_compiled(lattice,top_k=2))
+
+    def test_lexical_linkers_and_edit_score_formula(self):
+        for lexicon,word in (({'skog':20,'väg':20},'skogsväg'),
+                             ({'arbete':20,'plats':20},'arbetsplats'),
+                             ({'skog':20,'skogs':5,'väg':20},'skogsväg'),
+                             ({'aa':1,'bb':1},'somethingelse')):
+            ranker = StableCompoundRanker(CompoundTokenizer(lexicon))
+            lattice = ranker.compile_word(word)
+            oracle = exhaustive(lattice,ranker.profile)
+            ranked = ranker.rank_compiled(lattice,top_k=16)
+            self.assertEqual(tuple(v.integer_score for v in ranked[:len(oracle)]),
+                             tuple(s for s,_ in oracle[:16]))
+            self.assertTrue(all(v.analysis.verify_round_trip() for v in ranked))
+            self.assertEqual(lattice.byte_offsets[-1],len(word.encode('utf-8')))
+            if oracle:
+                self.assertEqual(ranked[0].integer_score,oracle[0][0])
+
+    def test_whole_vs_compound_collision_and_downstream_decoding(self):
+        ranker = StableCompoundRanker(CompoundTokenizer({'fo':500,'obar':500,'foobar':1}))
+        lattice = ranker.compile_word('foobar')
+        decision = ranker.decide_compiled(lattice,top_k=8)
+        self.assertTrue(decision.abstained)
+        self.assertFalse(decision.safe.is_compound)
+        self.assertTrue(decision.competing_compound.is_compound)
+        encode = lambda s: ([801] if s=='fo' else [802] if s=='obar' else [ord(c)+10000 for c in s])
+        decode = lambda ids: ''.join('fo' if i==801 else 'obar' if i==802 else chr(i-10000) for i in ids)
+        safe = route_decision(decision, encode, decode)
+        optional = route_decision(decision,encode,decode,protect_known_words=False)
+        self.assertEqual(safe.source,'whole')
+        self.assertEqual(optional.source,'compound')
+        self.assertEqual(decode(list(optional.ids)),'foobar')
+
+    def test_unicode_unknown_empty_nul(self):
+        t=StableCompoundRanker(CompoundTokenizer({'snö':20,'väg':20}))
+        for word in ('', '🐎', 'å\x00🐎','नमस्ते', 'snöväg'):
+            lattice=t.compile_word(word)
+            answers=t.rank_compiled(lattice,top_k=8)
+            self.assertTrue(all(a.analysis.verify_round_trip() for a in answers))
+            self.assertEqual(lattice.byte_offsets[-1],len(word.encode('utf-8')))
+            self.assertEqual(answers[0].analysis.word,word)
+
+    def test_frozen_fixture_prefix_independence_for_313_words(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'experiments'/'compound_lattice'))
+        try:
+            from fixture import make_fixture
+        finally:
+            sys.path.pop(0)
+        lexicon,splits=make_fixture()
+        ranker=StableCompoundRanker(CompoundTokenizer(lexicon))
+        count=0
+        for rows in splits.values():
+            for row in rows:
+                lattice=ranker.compile_word(row.word)
+                full=ranker.rank_compiled(lattice,top_k=16)
+                for k in (1,2,3,8,16):
+                    self.assertEqual(ranker.rank_compiled(lattice,top_k=k),full[:k])
+                self.assertTrue(all(v.analysis.verify_round_trip() for v in full))
+                count+=1
+        self.assertEqual(count,313)
+
+    def test_stale_and_forged_profiles_fail_closed(self):
+        a=StableCompoundRanker(CompoundTokenizer({'skog':20,'väg':20}))
+        b=StableCompoundRanker(CompoundTokenizer({'skog':20,'väg':21}))
+        lattice=a.compile_word('skogsväg')
+        with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):
+            b.rank_compiled(lattice)
+        with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):
+            a.rank_compiled(replace(lattice,profile_fingerprint='0'*64))
+        with self.assertRaisesRegex(ValueError,'word fingerprint mismatch'):
+            a.rank_compiled(replace(lattice,word_sha256='0'*64))
+        with self.assertRaises(ValueError):
+            a.rank_compiled(replace(lattice,edges=((),)))
+
+    def test_budgets_and_inputs(self):
+        t=StableCompoundRanker(CompoundTokenizer({'aa':20,'aaaa':10}))
+        for bad in (None, 42, b'aaa'):
+            with self.assertRaises(TypeError):t.compile_word(bad)
+        with self.assertRaises(ValueError):t.compile_word('\ud800')
+        with self.assertRaises(ValueError):t.compile_word('aaaaaa',max_edges=1)
+        with self.assertRaises(ValueError):t.rank_compiled(t.compile_word('a'*32),top_k=16,max_updates=1)
+        for bad in (0,-1,17,True,1.2):
+            with self.assertRaises(ValueError):t.rank_compiled(t.compile_word('aaaa'),top_k=bad)
+        with self.assertRaises(ValueError):StableCompoundRanker(CompoundTokenizer({}),digits=True)
+        with self.assertRaises(ValueError):StableCompoundRanker(CompoundTokenizer({}),digits=2)
+        with self.assertRaises(TypeError):StableCompoundRanker({})
+
+    def test_profile_weights_public_and_deterministic(self):
+        t=CompoundTokenizer({'skog':20,'väg':20})
+        a,b=StableCompoundRanker(t),StableCompoundRanker(t)
+        self.assertEqual(a.profile,b.profile)
+        self.assertEqual(len(a.profile.fingerprint),64)
+        self.assertEqual(a.profile.scale,10**12)
+        self.assertTrue(a.profile.compiled_entry_weights)
+        self.assertEqual(a.compile_word('skogsväg'),b.compile_word('skogsväg'))
+
+
+if __name__=='__main__':unittest.main()
