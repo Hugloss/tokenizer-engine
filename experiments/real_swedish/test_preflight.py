@@ -4,7 +4,8 @@ from dataclasses import replace
 import unittest
 
 from preflight import (ReviewedAlias, ReviewedWord, byte_offsets_for_gaps,
-                       certify, family_bucket, family_map, paired_bootstrap_delta, score)
+                       certify, certify_shared_text_exposure, certify_training_teacher_ids,
+                       family_bucket, family_map, paired_bootstrap_delta, score)
 
 
 def word(k, text, roots, cuts, form="compound"):
@@ -125,6 +126,29 @@ class FamilySplitTests(unittest.TestCase):
                 self.assertEqual(decode_utf8(encode_utf8(text).ids), text)
         with self.assertRaises(ValueError):
             byte_offsets_for_gaps("a\u0308b", (1,))
+
+    def test_exact_fair_training_text_inventory(self):
+        a, b = root_in("train"), root_in("test")
+        r = certify((word("train", "blåbär", (a,a), (3,)),
+                     word("test", "gulröd", (b,b), (3,))))
+        digest = certify_shared_text_exposure(r, ("blåbär",))
+        self.assertEqual(len(digest), 64)
+        for bad in (("gulröd",), ("blåbär", "gulröd"), ("blåbär", "blåbär"), ()):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                certify_shared_text_exposure(r, bad)
+
+    def test_training_teacher_rejects_test_ids_and_records_abstentions(self):
+        a, b = root_in("train"), root_in("test")
+        r = certify((word("train", "blåbär", (a,a), (3,)),
+                     word("train2", "blåbär", (a,a), (3,)),
+                     word("test", "gulröd", (b,b), (3,))))
+        self.assertEqual(certify_training_teacher_ids(r, ("train2",)),
+                         {"train_surfaces": 1, "teacher_observed_surfaces": 1,
+                          "teacher_abstained_surfaces": 0})
+        self.assertEqual(certify_training_teacher_ids(r, ())["teacher_abstained_surfaces"], 1)
+        for bad in (("test",), ("train", "train"), ("unknown",), ("train", "test")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                certify_training_teacher_ids(r, bad)
 
     def test_strict_min_support_gate_not_faked(self):
         a = root_in("test")
