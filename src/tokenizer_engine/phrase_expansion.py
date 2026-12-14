@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from types import MappingProxyType
+import unicodedata
 from typing import Iterable, Mapping
 
 from .sense_fusion import TextSpan
@@ -33,6 +34,8 @@ def _identifier(value: str) -> None:
         value.encode("utf-8", errors="strict")
     except UnicodeEncodeError as exc:
         raise ValueError("invalid Unicode identifier") from exc
+    if any(unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in value):
+        raise ValueError("sense and source identifiers may not contain controls")
 
 
 def _phrase(value: str) -> None:
@@ -146,7 +149,10 @@ def _same_line_gap(text: str, left_end: int, right_start: int) -> bool:
     local phrase must not silently match across a CR/LF boundary.
     """
     gap = text[left_end:right_start]
-    return bool(gap) and gap.isspace() and "\r" not in gap and "\n" not in gap
+    # Only horizontal spacing is admitted. Unicode NEL/LINE/PARAGRAPH
+    # separators (U+0085, U+2028, U+2029) are not treated as word joins.
+    return bool(gap) and all(c == "\t" or unicodedata.category(c) == "Zs"
+                             for c in gap)
 
 
 def _match(document: ContextDocument, index: int,
