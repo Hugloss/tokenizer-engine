@@ -5,7 +5,7 @@ for fitting IDF/vocabulary, coefficients, confidence or thresholds. No claims
 about individual SALDO/Wiktionary sense IDs or approved paraphrases.
 """
 
-from collections import Counter
+from collections import Counter, deque
 from dataclasses import dataclass
 import hashlib
 import json
@@ -92,12 +92,19 @@ class ContextFeatureCompiler:
         known = self._prepared.get(key)
         if known is not None:
             return known
-        before = tuple(w.surface.casefold() for w in focus.document.words
-                       if w.end <= focus.mention.start)
-        after = tuple(w.surface.casefold() for w in focus.document.words
-                      if w.start >= focus.mention.end)
-        left = before[-N_WINDOW:]
-        right = after[:N_WINDOW]
+        # Single bounded pass through original compiled words. Repeated
+        # sentence-window queries reuse this indexed prepared record.
+        before = deque(maxlen=N_WINDOW)
+        after = []
+        for word in focus.document.words:
+            if word.end <= focus.mention.start:
+                before.append(word.surface.casefold())
+            elif word.start >= focus.mention.end:
+                after.append(word.surface.casefold())
+                if len(after) == N_WINDOW:
+                    break
+        left = tuple(before)
+        right = tuple(after)
         prepared = PreparedContext(left, right, left+right, key[0], key[1], key[2])
         self._prepared[key] = prepared
         return prepared
@@ -111,7 +118,7 @@ class ContextFeatureCompiler:
             return count * self.idf.get(term, default_idf)
         w1 = {t: weight(t, n) for t, n in ca.items()}
         w2 = {t: weight(t, n) for t, n in cb.items()}
-        dot = sum(w1[t]*w2[t] for t in (ca.keys() & cb.keys()))
+        dot = sum(w1[t]*w2[t] for t in sorted(ca.keys() & cb.keys()))
         n1 = math.sqrt(sum(w*w for w in w1.values()))
         n2 = math.sqrt(sum(w*w for w in w2.values()))
         return max(0.0, min(1.0, dot/(n1*n2))) if n1 and n2 else 0.0
