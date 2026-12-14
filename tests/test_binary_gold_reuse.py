@@ -137,11 +137,8 @@ class BinaryCohortControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dimensions"):
             compile_binary_gold_cohort(bad_source)
         fake = replace(source, gold_sha256="wrong")
-        # A caller-forged gold digest is not authenticated by this source-only
-        # component, and the original source factory remains responsible for
-        # SHA provenance. It must not be elevated to a licensing guarantee.
-        compiled = compile_binary_gold_cohort(fake)
-        self.assertEqual(compiled.gold_sha256, "wrong")
+        with self.assertRaisesRegex(ValueError, "fingerprint"):
+            compile_binary_gold_cohort(fake)
 
     def test_no_model_training_or_language_metadata_needed(self):
         stream = (True, False, None, None)
