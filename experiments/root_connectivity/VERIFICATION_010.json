@@ -62,9 +62,10 @@
     "fictional_graph_scenarios": 4,
     "fictional_cluster_effect_conditions": 2,
     "paired_bootstrap_repetitions_each": 2000,
-    "assignment_seed": 1010,
+    "assignment_seed": null,
     "bootstrap_seed": 1011,
-    "n_model_fits": 0
+    "n_model_fits": 0,
+    "component_assignment": "fixed SHA-256 salt EXP010-connected-root-v1|, no numeric 1010 applied; see AMENDMENT_010_01.md"
   },
   "limitations": {
     "full_repository_suite_run": false,
@@ -74,5 +75,12 @@
     "independence_of_real_source_clusters_unverified": true,
     "operational_speedup_claimed": false
   },
-  "notes": "Synthetic graph retention, support and CI width comparisons are research diagnostics only. EXP008 primary root-hash protocol was not altered. Concurrent EXP009 PR#7 remains separate."
+  "notes": "Synthetic graph retention, support and CI width comparisons are research diagnostics only. EXP008 primary root-hash protocol was not altered. Concurrent EXP009 PR#7 remains separate.",
+  "protocol_deviation": {
+    "field": "numeric_component_assignment_seed",
+    "preregistered": 1010,
+    "executed": "fixed versioned hash salt, no numeric seed",
+    "impact": "hashed cohort counts are deterministic exploratory diagnostics, not the exact preregistered numeric-seed realization",
+    "original_receipt_preserved": true
+  }
 }
