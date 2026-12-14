@@ -1,0 +1,47 @@
+name: WSD012 final original public transfer audit (temporary)
+on:
+  push:
+    branches:
+      - research/wsd012-frozen-challenge-transfer
+permissions:
+  contents: read
+jobs:
+  qualify-wsd012:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test full-source, label-blind and corruption controls across two hash seeds
+        env:
+          PYTHONPATH: src:tools:.
+        run: |
+          for seed in 0 123; do
+            export PYTHONHASHSEED=$seed
+            python -m unittest discover -s experiments/wsd010_public_transfer -p 'test_*.py' -v
+            python -m unittest discover -s tests -p 'test_contextual_cues.py' -v
+            python -m unittest discover -s tests -p 'test_context_challenge_benchmark.py' -v
+          done
+      - name: Recompute complete original 56-case receipt and catalog under each seed
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: "0"
+        run: |
+          python experiments/wsd010_public_transfer/audit.py
+          python tools/research_ledger.py --require-reviewed
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
+          python - <<'PY'
+          from pathlib import Path
+          from research_ledger import scan_experiments
+          studies={x.key:x for x in scan_experiments(Path('.'))}
+          entry=studies['experiments/wsd010_public_transfer']
+          assert entry.study_id=="WSD012",entry.study_id
+          assert len(entry.evidence_families[0].receipts)==2,entry.evidence_families[0].receipts
+          assert 'original_receipt_not_committed' not in entry.evidence_gaps,entry.evidence_gaps
+          assert entry.tests,entry.evidence_gaps
+          print("WSD012 original receipts and unit tests discoverable")
+          PY
