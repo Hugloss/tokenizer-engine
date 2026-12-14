@@ -1,0 +1,35 @@
+{
+  "schema": "tokenizer-engine-exp005-verification/v1",
+  "source_commit": "4a3d0e2a52b99569554e0f87deb7e36f60f24fbb",
+  "tests_executed_local": {
+    "component_math_and_gradients": 5,
+    "fixture_separation": 3,
+    "consumer_params_and_byte_offsets": 2,
+    "receipt_audit_and_negative_controls": 5,
+    "total": 15,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "runtime_note": "Focused tests run locally with numerical-library worker limits set to 2; 32 preregistered fits used exactly 2 CPU-affinity cores and Torch threads=2; full repo suite was not run.",
+  "neural_fits": 30,
+  "reference_fits": 2,
+  "completed_fits": 32,
+  "epochs": 20,
+  "optimizer_steps_per_neural_fit": 180,
+  "neural_parameters": 23468,
+  "source_sha256": {
+    "benchmark.py": "1caaa91c6638678884ce78f857e1cc0bfae56c0bfa...",
+    "components.py": "8e0456a9329488d525b5c79978a50697fd0512b1a13b3f5c63bb4a7ba4d1d17c",
+    "fixture.py": "e733e49645ed437ca01bb8be6e0c85462ef947471ba015949159aad8d2b2fc7a"
+  },
+  "raw_receipts_archive_sha256": "40a4b1bd4af51848a944b8db940e11b64ad2a37e9e668fce18410320e21a4fbf",
+  "raw_receipts_committed_in_repo": false,
+  "receipt_index": "experiments/component_semantics/summary_005.json",
+  "test_limitations": [
+    "Raw 32-run archive was validated and exported separately; it is not included in this Git commit.",
+    "No full-repository qualification or hosted Actions.",
+    "Synthetic tasks with oracle boundaries, not real Swedish or generative performance.",
+    "CPU pairs vary across experiments; no controlled timing comparison."
+  ]
+}
