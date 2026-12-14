@@ -60,7 +60,8 @@ class Exp043AuditorTests(unittest.TestCase):
     def test_changed_single_original_nonmedian_timing_rejected(self):
         bad=copy.deepcopy(self.a)
         # An early nonmedian observation previously escaped weak audits.
-        bad["scenarios"][0]["raw_ns"]["baseline_ns"][0]+=1
+        samples=bad["scenarios"][0]["raw_ns"]["baseline_ns"]
+        samples[samples.index(max(samples))]+=1
         with self.assertRaisesRegex(ValueError,"timing SHA"):
             inspect(bad)
 
