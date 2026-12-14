@@ -89,6 +89,12 @@ assert analysis.verify_round_trip()
 
 [EXP012 results](experiments/hybrid_compounds/RESULTS_012.md) measure a frozen hybrid SentencePiece training corpus (half whole words, half independently segmented lexical constituents) with a deterministic **marker-free minimum-token inference route**. At a requested and realized 512-piece BPE vocabulary, the 93-word authored holdout used **191 instead of 198 tokens (−3.54%)**, with exact UTF-8 round trips; **BPE384 regressed (215→218)** and Unigram's tiny gains had **unequal realized vocabulary sizes**. This is a *small synthetic token-efficiency observation*, not evidence of improved causal language-model loss, real Swedish semantics or production performance. Adaptive inference also costs two encodings plus lexical segmentation; no speedup is claimed. Source, all negative controls and 4,584 original per-word observations are preserved. SentencePiece remains an optional experiment dependency.
 
+## Reusable compound analysis → reversible token IDs (EXP014–017)
+
+For multiple consumers of the same word, call `tokenizer_engine.compound_snapshot.prepare_compound(splitter, word)` **once**, then pass each `snapshot.decision_top_k(k)` to `tokenizer_engine.compound_routing.route_decision(decision, encode, decode)`. The original exact-codepoint/UTF-8 surface evidence, conservative known-word abstention and decoded-byte verified token streams remain inspectable. Neither module depends on classification-engine or imports SentencePiece/PyTorch on package import.
+
+See the [end-to-end consumer workflow](docs/COMPOUND_WORKFLOW.md), [EXP016 repeated-ranking evidence](experiments/compound_snapshots/RESULTS_016.md), [EXP017 integration controls](experiments/compound_workflow/RESULTS_017.md) and [resolved EXP012/EXP014 receipt correction](experiments/compound_multiroute/RECONCILIATION_014_02.md). EXP014 found **no incremental token savings from top-8 over top-1** on its small constructed cohort; repeated derived analyses should be reused only when multiple consumers need them. None of these synthetic findings establishes better Swedish semantics, causal LM loss or production speed.
+
 ## Verify
 
 ```bash
