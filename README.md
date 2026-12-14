@@ -327,3 +327,32 @@ incidental pre-renumber observations) are preserved and independently
 audited. [API guide](docs/COMPACT_CONTEXT_REUSE.md),
 [full results](experiments/compact_context/RESULTS_042.md) and
 [component benchmark entry](docs/COMPONENT_BENCHMARK_EXP042.md).
+
+## Explicit cross-document vocabulary reuse for repeated context pairs (EXP045)
+
+For **many pair comparisons involving the same two immutable EXP042
+document sources**, the new opt-in `tokenizer_engine.compact_source_pair`
+module compiles their common vocabulary once and exposes it publicly
+through `CompiledCompactSourcePair.common_vocabulary`. Its
+`.compare(left, right)` reuses that source-level evidence alongside
+the exact per-mention missing-type sets to produce **all nine original
+WSD006 features**, matching the unchanged public EXP042 comparator.
+The two original source **object identities** are checked; a matching
+SHA fingerprint alone is not used to authorize reuse.
+
+The frozen original two-core Python 3.11 experiment (two independent
+hash seeds, nine paired rounds each) demonstrated **5.10–5.42×**
+improvement on a synthetic 256-cross-document-pair × four-consumer
+workload, including pair compilation in the cold arms. Both required
+cold-batch acceptance gates passed and **512/512** exact full feature
+vectors matched per seed. **One-off comparisons regressed to
+0.959–0.964×** and therefore retain the direct default. All **108
+original raw timing observations**, source hashes, negative controls
+and independent mutation-audited receipts remain preserved.
+
+This is source-specific feature-component performance only. No
+trained tokenizer, real Swedish sense accuracy, language-model loss,
+peak-memory or production inference claim follows.
+[Public API guide](docs/COMPACT_SOURCE_PAIR_REUSE.md),
+[full EXP045 results](experiments/compact_source_pair/RESULTS_045.md),
+[component ledger](docs/COMPONENT_BENCHMARK_EXP045.md).
