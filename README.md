@@ -54,6 +54,8 @@ Unlike probabilistic `segment_pool`, this operation does **not** infer a boundar
 
 [Experiment 005 protocol](experiments/component_semantics/PROTOCOL_005.md) and [completed synthetic results](experiments/component_semantics/RESULTS_005.md) compare global, first/last and all-component representations plus positive/shuffled component supervision. All models saturate the easy cued both-unseen holdout; the opaque holdout does not show semantic generalization. The experiment is **negative evidence**, not a model release.
 
+[Experiment 006](experiments/interior_identifiability/RESULTS_006.md) tests a deliberately interior-dependent *synthetic* target: all-component slots retain the diagnostic cue while endpoint-only slots cannot; the char TF-IDF reference still reaches 100%, and one-codepoint boundary errors degrade the all-slot model. It does not demonstrate a better language-model tokenizer or real Swedish compound segmentation.
+
 ## Verify
 
 ```bash
