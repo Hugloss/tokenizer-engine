@@ -1,0 +1,178 @@
+{
+  "study": "EXP029",
+  "status": "source_bound_synthetic_component_opt_in_no_model_promotion",
+  "source_main_commit": "8049c45c86a4973daba6093472acc14eb50ddd88",
+  "preregistration_protocol_commit": "5e680d6937db4655f55980463bfb71cdb9424a47",
+  "frozen_implementation_before_timing_commit": "816e6300340ca434b141a98c0300f2d0e179d506",
+  "original_public_source_type": "tokenizer_engine.paired_binary_eval.BinaryEvaluationSnapshot",
+  "opt_in_compiled_api_module": "tokenizer_engine.binary_gold_reuse",
+  "original_source_unchanged": true,
+  "original_receipt_sha256": "1e75920e979b53896c5f3e408cff6b5375e1439c862d6ac0cee8ec6830ec55fb",
+  "original_benchmark_run": {
+    "run_id": 49325729684,
+    "job_id": 151780910114,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed": "0",
+    "original_rows": 999,
+    "original_model_widths": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "nine_alternating_pairs_per_width": true,
+    "public_api_tests_per_seed0_and_123": {
+      "passed": 8,
+      "failures": 0,
+      "skips": 0
+    },
+    "original_wsd007_compared_tests": {
+      "passed": 10,
+      "failures": 0,
+      "skips": 0
+    }
+  },
+  "independent_primary_audit": {
+    "run_id": 49326538579,
+    "job_id": 151783817143,
+    "conclusion": "success",
+    "source_blob_identity_checks": 5,
+    "model_snapshots_checked": 29,
+    "original_paired_timing_rounds_checked": 36,
+    "audit_tests_per_seed0_and_123": {
+      "passed": 7,
+      "failures": 0,
+      "skips": 0
+    },
+    "public_api_tests_per_seed0_and_123": {
+      "passed": 8,
+      "failures": 0,
+      "skips": 0
+    }
+  },
+  "complete_runs_retained_without_pooling": [
+    {
+      "run_id": 49325729684,
+      "primary": true,
+      "sha256": "1e75920e979b53896c5f3e408cff6b5375e1439c862d6ac0cee8ec6830ec55fb"
+    },
+    {
+      "run_id": 49325812193,
+      "primary": false,
+      "sha256": "be2e219dcea5a33aedb506f9abcfbefca70a554a7af595446ffaaa01ea215a44"
+    },
+    {
+      "run_id": 49326324475,
+      "primary": false,
+      "sha256": "836f4514df06999afd42b1ebeb642236882ed07d20bbe8140eaf3f63a21c88bd"
+    },
+    {
+      "run_id": 49326379830,
+      "primary": false,
+      "sha256": "5e45dccc17f98a7e8acfdbdeb2be868e88ae40f53236b40bf28840309716c9c8"
+    }
+  ],
+  "observed_primary_cold_speedups": {
+    "one_model": 0.5211812479553273,
+    "four_models": 1.1111813574944132,
+    "eight_models": 1.3872121026082445,
+    "sixteen_models": 1.5496496523514651
+  },
+  "primary_one_model_cold_regression": true,
+  "original_paired_rounds_across_completed_runs": 144,
+  "individual_wall_time_samples_across_completed_runs": 432,
+  "full_source_warm_benchmark_claim": false,
+  "independent_full_repeat_audit": {
+    "run_id": 49327684059,
+    "job_id": 151787913967,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "research_ledger_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_all_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "research_ledger_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_all_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "source_inventory": {
+      "reviewed_studies": 36,
+      "evidence_families": 38,
+      "unreviewed": 0,
+      "exp029_tradeoff": true,
+      "wsd007_original_unchanged": true,
+      "concurrent_exp027_negative_controls_preserved": true
+    },
+    "original_source_shas_checked": 5,
+    "original_model_snapshots_verified": 29,
+    "separate_complete_raw_receipts_verified": 4,
+    "original_paired_timing_rounds_verified": 144,
+    "individual_wall_time_samples_retained": 432,
+    "all_one_model_cold_regressions_preserved": true,
+    "no_training_or_model_quality_claim": true
+  },
+  "source_rights_or_swedish_data_used": false,
+  "model_fits": 0,
+  "full_optional_neural_suite_ran": false,
+  "negative_and_limits": [
+    "Never opt in for a one-shot request without profiling; cold regression in every completed run",
+    "Source preparation and gold SHA validation counted fully in cold path",
+    "Warm speedups exclude source compilation and are not first-use results",
+    "No pretrained tokenizer, Swedish model, generative inference, publisher dataset or source-disjoint semantic result"
+  ],
+  "temporary_ci_workflows_removed_after_verification": true,
+  "final_post_exp028_clean_checkout": {
+    "synced_upstream_main": "14397ab81ba98e593110d8667cfd52827dfc8ebe",
+    "run_id": 49328642536,
+    "job_id": 151791358017,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "catalog_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "catalog_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "inventory": {
+      "reviewed_studies": 37,
+      "evidence_families": 39,
+      "unreviewed": 0,
+      "exp028_source_and_negative_research_preserved": true,
+      "exp029_tradeoff": true,
+      "wsd007_original_unchanged": true
+    },
+    "all_four_original_receipts_source_and_raw_sha_pinned": true,
+    "all_144_original_paired_rounds_kept": true,
+    "one_model_cold_regressions_preserved": true,
+    "model_promotion": false,
+    "original_source_and_public_model_code_unchanged": true,
+    "temporary_ci_deleted_after_success": true
+  }
+}

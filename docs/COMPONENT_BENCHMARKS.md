@@ -234,3 +234,20 @@ one lexical scan, exposing immutable `AdaptiveAnalysisEvidence` to other
 consumers. Its **one-scan property is a correctness/operation-count test**,
 not a measured production latency or ML quality claim. Retain all negative
 comparisons; a separate per-bucket saturation experiment is warranted.
+
+## EXP029 — Reuse one immutable binary case-ID/gold cohort across multiple predictors
+
+**Component-only, synthetic source**. This opt-in index caches *caller-visible original gold labels and canonical case-ID ordering once*, then builds exact original WSD007 public evaluation snapshots from each model's prediction stream. Its purpose is avoiding repeat source parsing, ID sorting and gold SHA-256 construction—not training a Swedish model.
+
+| Fixed authored cohort: 999 cases | Original repeated preparation | Source compiled once **cold**, full cost | Cold speedup | Already compiled **warm** speedup |
+| --- | ---: | ---: | ---: | ---: |
+| **1 model** | 1.084906 ms | 2.081629 ms | **0.521× regression** | 1.852× |
+| 4 models | 4.299074 ms | 3.868922 ms | **1.111×** | 1.839× |
+| 8 models | 8.767125 ms | 6.319960 ms | **1.387×** | 1.863× |
+| 16 models | 17.166571 ms | 11.077711 ms | **1.550×** | 1.835× |
+
+Original run: Python 3.13.18, CPU affinity exactly [0,1], hash seed 0, **nine alternating timing pairs per width**, and complete source/ID/decision SHA and exact binary pairwise output parity before timing. Source preparation cost is fully charged to each **cold** batch. Two additional initial operations were timed as single observations, **not medians**. On this fictional fixture the predeclared cold ≥1.05× gate passed at 4/8/16 models but failed for one.
+
+**Three unplanned additional full runs** preserve every original regression: [49325812193](../experiments/binary_gold_reuse/receipt_029.replay_49325812193.json), [49326324475](../experiments/binary_gold_reuse/receipt_029.replay_49326324475.json) and [49326379830](../experiments/binary_gold_reuse/receipt_029.replay_49326379830.json). Along with the [primary original receipt](../experiments/binary_gold_reuse/receipt_029.json), they preserve **144 complete paired rounds and 432 wall-time timing samples** with **no selected-run pooling**. Their cold results span 0.450–0.521× at one model (**regression**) and 1.519–1.550× at 16 models (positive only for repeated use). The source/observation checksums are pinned in [RECEIPTS_029.json](../experiments/binary_gold_reuse/RECEIPTS_029.json).
+
+[Precommitted protocol](../experiments/binary_gold_reuse/PROTOCOL_029.md), [complete results and negative evidence](../experiments/binary_gold_reuse/RESULTS_029.md), [independent receipt and source auditor](../experiments/binary_gold_reuse/audit.py), [all-repeat corruption controls](../experiments/binary_gold_reuse/test_replays.py), [public API guide](BINARY_GOLD_COHORT_REUSE.md). The original WSD007 public preparation and paired comparison code remain unchanged; this extension has **no real Swedish accuracy, generative tokenizer, source-disjoint semantics, pretrained model, vLLM throughput or peak Python memory claim**. **Do not force compiled preparation onto one-shot requests.**
