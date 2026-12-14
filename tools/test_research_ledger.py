@@ -264,6 +264,7 @@ class LedgerTests(unittest.TestCase):
             ('mention_source_index','037','test_context_document_index.py'),
             ('anchored_cue_evidence','WSD010','test_contextual_cues.py'),
             ('contextual_frames','WSD008','test_contextual_frames.py'),
+            ('semantic_alignment','WSD011','test_semantic_alignment.py'),
         ):
             with self.subTest(study=name):
                 root=self.root
