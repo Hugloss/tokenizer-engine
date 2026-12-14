@@ -247,8 +247,11 @@ class StableCompoundRanker:
             unknown = CompoundAnalysis(word,(CompoundPiece(word,None,0,n,0,
                                 lattice.byte_offsets[-1]),),p.unknown_score/p.scale,'unknown')
             ranked.append(IntegerRankedCompound(unknown,p.unknown_score,p.scale))
-        ranked.sort(key=lambda r:(-r.integer_score,len(r.analysis.pieces),
-                    tuple((e.start,e.lexeme or '') for e in r.analysis.pieces)))
+        ranked.sort(key=lambda r:(-r.integer_score,
+                    r.analysis.status == 'unknown',  # do not displace equal-score recognized paths
+                    len(r.analysis.pieces),
+                    tuple((e.start,e.end,e.lexeme or '',e.linker,e.edit)
+                          for e in r.analysis.pieces)))
         return tuple(ranked[:top_k])
 
     def rank(self, word: str, *, top_k: int = 1) -> tuple[IntegerRankedCompound, ...]:
