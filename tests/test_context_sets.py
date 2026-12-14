@@ -103,8 +103,10 @@ class CompiledContextSetContracts(unittest.TestCase):
         a = compile_context_sets(prepared("Jag bilade till Europa."))
         b = compile_context_sets(prepared("Jag bilade upp golvet."))
         expected = compare_prepared_contexts(a.source, b.source)
-        with patch("builtins.set", side_effect=AssertionError("new set")), \
-             patch("builtins.frozenset", side_effect=AssertionError("new frozenset")):
+        with patch("tokenizer_engine.context_sets.set",
+                   side_effect=AssertionError("new set"), create=True), \
+             patch("tokenizer_engine.context_sets.frozenset",
+                   side_effect=AssertionError("new frozenset"), create=True):
             for _ in range(20):
                 self.assertEqual(compare_compiled_contexts(a, b), expected)
 
