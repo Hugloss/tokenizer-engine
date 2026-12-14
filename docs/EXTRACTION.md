@@ -14,7 +14,11 @@ The reusable tokenizer package was originally staged in `Hugloss/classification-
 
 Source and tests above were copied byte-for-byte, before any future algorithm changes. This manifest records code provenance, not validation of the original synthetic benchmark outcomes. Historical run scripts had their own frozen input hashes, class labels and training settings and must not be changed under an old experiment ID.
 
-The former experimental `benchmark.py`, `hybrid.py`, `robustness.py`, and `variable.py` files also contain task-owned classifiers, fixture-specific labels, or experiment runners. They are **not standalone tokenizer APIs**. Existing immutable experiment files in classification-engine remain historical evidence. Future reusable variants of legacy two-split routing and residual encoders should be maintained here as independent components; historical results must never be retroactively attributed to the extracted versions.
+The former experimental `benchmark.py`, `hybrid.py`, `robustness.py`, and `variable.py` files also contain task-owned classifiers, fixture-specific labels, or experiment runners. They are **not standalone tokenizer APIs**. Existing immutable experiment files in classification-engine remain historical evidence.
+
+The reusable function bodies of `segment_weights` in original `benchmark.py` (Git blob `ad1346b4abfa9fee32ea722506ed06730ac97474`) and `candidate_means`/`pool` in original `hybrid.py` (Git blob `40486a2826a3d956978180fd1c57810fbb4bbdb5`) are now extracted into `src/tokenizer_engine/legacy_pooling.py`. These mathematical routines match the frozen originals; their original architecture/task heads and fixtures were **not** moved. `src/tokenizer_engine/encoder.py` extracts the common embedding/residual-convolution pattern as a reusable new class, not a byte-for-byte compatible pretrained model implementation. No classifier performance claim or checkpoint compatibility is transferred by that refactor.
+
+The public repo's additional legacy/encoder tests were newly committed and have **not** been executed against the exact new repository checkout in this session. Keep the two separate evidence levels: 48/48 historical focused checks at the old exact source, and migrated/new public branch requiring its own execution before promotion.
 
 Do not import private company texts, official source workbooks, proprietary models, private receipts, or credentials into this public repository. All research claims need source, corpus, split, license, and reproducibility scope.
 
