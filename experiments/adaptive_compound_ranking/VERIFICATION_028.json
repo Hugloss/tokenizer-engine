@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "study": "EXP028",
+  "frozen_baseline_commit": "5df0f587ec788fb1938d765484b76a477e30e608",
+  "reconciled_latest_main_commit": "8049c45c86a4973daba6093472acc14eb50ddd88",
+  "exact_reconciled_git_merge_commit": "a8b2e9c086ca9604554e66f7fbdee37f6aebfc45",
+  "verified_source_commit": "3bff0d29fca10d23ff876b75592bf0e762e88d41",
+  "final_qualification_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49327510894",
+  "final_qualification_conclusion": "success",
+  "python": "3.11.18",
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "hash_seeds": [
+    "0",
+    "123"
+  ],
+  "focused_groups_per_seed": {
+    "adaptive_strategy": 9,
+    "prepared_reuse": 6,
+    "original_compound_and_routing": 38,
+    "exp027_bounded": 8,
+    "exp026_compatibility": 7,
+    "exp028_auditor_and_corruption": 12,
+    "total": 80
+  },
+  "total_test_executions": 160,
+  "failures": 0,
+  "skips": 0,
+  "full_original_timing_runs": [
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49324998740",
+      "candidate_commit": "88d2bff26f76ccd04d91307552aac16d7f0b61d9",
+      "variant": "initial",
+      "dense_speedup": 6.077877996137486,
+      "guard_pass": false
+    },
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49325465096",
+      "candidate_commit": "4dccf2cd913d458b7249f52081a7e61b6b83599b",
+      "variant": "unplanned_same_source_replication",
+      "dense_speedup": 5.929007406913974,
+      "guard_pass": false
+    },
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49325503767",
+      "candidate_commit": "4acaf91f05d76ae211198551139ffe86364fab0a",
+      "variant": "amended_source_count_and_empty_fallback",
+      "dense_speedup": 5.631512577058048,
+      "unknown_speedup": 1.3435908561982557,
+      "guard_pass": false
+    }
+  ],
+  "archived_raw_timing_samples": 405,
+  "archived_complete_public_output_checks": 6576,
+  "original_receipts_independently_accepted": 3,
+  "reviewed_studies_on_reconciled_tree": 36,
+  "evidence_families_on_reconciled_tree": 38,
+  "unreviewed_studies": 0,
+  "failures_preserved": [
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49326878234",
+      "cause": "Documentation merge conflict in docs/RESEARCH_ATLAS.md after concurrent WSD007 merged; all branch-side focused tests and receipts already passed."
+    },
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49327116665",
+      "cause": "Repeat combined-tree qualification hit the same Git documentation conflict; branch-side focused tests and receipts passed."
+    }
+  ],
+  "resolved_conflict": "Created full dual-parent Git merge tree, retaining latest main WSD007 and EXP028 exact sources, review and research atlas; final combined checkout passed.",
+  "model_promoted": false,
+  "default_tokenizer_changed": false,
+  "adaptive_default_promoted": false,
+  "temporary_workflows_removed": true,
+  "limitations": "Only CPU synthetic lexical component experiment, no real Swedish word gold, language-model quality, causal BPB, production inference, classifier accuracy, source rights or full optional PyTorch suite verification."
+}
