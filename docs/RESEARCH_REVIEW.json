@@ -134,6 +134,13 @@
       "model_promoted": false,
       "takeaway": "Source-neutral reviewed-root split and scoring infrastructure was verified offline."
     },
+    "experiments/reliability_guard": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/reliability_guard/RESULTS_WSD004.md",
+      "limitation": "Only authored numerical pseudo-providers and 150-case cohorts. Ordinary selected error worsens from 18.07% (15/83) to 19.23% (5/26), despite fewer wrong decisions; coverage collapses 55.33% to 17.33%. Shifted selected error falls 54.55% (36/66) to 13.04% (3/23), but coverage falls 44.00% to 15.33% and Wilson upper confidence bound is 32.13%, above the old 15% desired risk gate. No real Swedish data, source-disjoint semantic labels or statistical safety guarantee; independent named verification file absent.",
+      "model_promoted": false,
+      "takeaway": "WSD004's opt-in fixed provenance/family-conflict veto reuses derived evidence without refitting WSD002. The original source-identified 300-case receipt preserves both ordinary accuracy regressions and shifted selective-risk tradeoffs."
+    },
     "experiments/root_connectivity": {
       "assessment": "mathematical_control",
       "evidence": "experiments/root_connectivity/RESULTS_010.md",
