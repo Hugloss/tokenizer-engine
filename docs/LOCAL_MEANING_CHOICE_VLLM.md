@@ -40,7 +40,9 @@ created or required; run heavy GPU work locally or on your own cluster.
 
 ## Exact input and response contract
 
-The script is **hardwired to the checked-in public BENCH050 cases**. It calls
+The script is **hardwired to the checked-in public BENCH050 cases**. Even a
+direct programmatic call rejects cohorts that differ from that exact public
+fixture **before opening any HTTP connection**. It calls
 `model_inputs()` to remove `gold_choice`, `rationale`, `group` and
 `phenomenon` before making any request. There is NO `--private`,
 `--cases`, arbitrary dataset-input path, remote URL or upload command. A
