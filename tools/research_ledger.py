@@ -19,6 +19,8 @@ PACKAGE_TEST_FALLBACK = {
     'compound_workflow': 'tests/test_compound_workflow.py',
     'sense_lexicon': 'tests/test_sense_lexicon.py',
     'route_session': 'tests/test_route_session.py',
+    'context_reuse': 'tests/test_context_reuse.py',
+    'source_only_lexical': 'tests/test_lexical_source.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
@@ -30,6 +32,12 @@ RESULT_WSD_FIRST = re.compile(r'^(WSD\d{3})_RESULTS\.md$')
 COMPONENT_PROTOCOL = re.compile(r'^([A-Z][A-Z0-9_]*)_PROTOCOL_(\d{3}|WSD\d{3})\.md$')
 COMPONENT_RESULT = re.compile(r'^([A-Z][A-Z0-9_]*)_RESULTS_(\d{3}|WSD\d{3})\.md$')
 STUDY = re.compile(r'^experiments/[a-z][a-z0-9_]*$')
+# An already-merged study froze generic filenames instead of an EXP/WSD ID.
+# Scope the compatibility exception to its EXACT directory; do not generalize
+# arbitrary PROTOCOL.md files or invent a historical numeric experiment ID.
+UNNUMBERED_PRIMARY = {
+    'experiments/context_reuse': ('PROTOCOL.md', 'RESULTS.md', 'receipt.json'),
+}
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
@@ -83,10 +91,13 @@ def derive_evidence_families(primary_protocol: str,
     """
     if type(primary_protocol) is not str or type(files) is not tuple:
         raise TypeError('expected canonical primary protocol and immutable file paths')
+    directory = Path(primary_protocol).parent.as_posix()
+    unnumbered = UNNUMBERED_PRIMARY.get(directory)
     suffix = primary_identity(Path(primary_protocol).name, 'protocol')
+    if unnumbered and Path(primary_protocol).name == unnumbered[0]:
+        suffix = Path(directory).name  # original directory, NEVER a fabricated EXP number
     if suffix is None or primary_protocol not in files:
         raise ValueError('primary protocol must be present in discovered paths')
-    directory = Path(primary_protocol).parent.as_posix()
     if not STUDY.fullmatch(directory):
         raise ValueError('noncanonical evidence family directory')
     protocols: dict[str, list[str]] = defaultdict(list)
@@ -103,6 +114,11 @@ def derive_evidence_families(primary_protocol: str,
         name = Path(path).name
         p_id = primary_identity(name, 'protocol')
         r_id = primary_identity(name, 'result')
+        if unnumbered:
+            if name == unnumbered[0]:
+                p_id = suffix
+            if name == unnumbered[1]:
+                r_id = suffix
         if p_id is not None:
             protocols[p_id].append(path)
         if r_id is not None:
@@ -145,9 +161,13 @@ def derive_evidence_families(primary_protocol: str,
     for key in order:
         ident = f'EXP{key}' if key.isdigit() else key
         role = 'primary' if key == suffix else 'secondary_study'
+        receipt_stem = (Path(unnumbered[2]).stem if unnumbered and role == 'primary'
+                        else f'receipt_{key}')
+        verify_stem = ('verification' if unnumbered and role == 'primary'
+                       else f'verification_{key}')
         groups.append(make(
             ident, role, protocols[key][0], results[key][0] if results[key] else None,
-            f'receipt_{key}', f'verification_{key}',
+            receipt_stem, verify_stem,
             ('audit.py', 'summarize.py') if role == 'primary' else (),
         ))
     for (tag, id_suffix), paths in sorted(components.items()):
@@ -213,32 +233,48 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
             raise ValueError('noncanonical experiment directory name')
         files = _files_in(study_dir, base)
         top_level = tuple(p for p in files if Path(p).parent.as_posix() == key)
-        # Existing EXP012 contextual_senses also has the later WSD001 study's
-        # protocol/results in the same directory. Keep the historical primary
-        # identity instead of treating both source families as duplicate primaries.
+        # Preserve a single directory-scoped historical unnumbered source.
+        # All other studies must still have exactly one numbered EXP/WSD protocol.
+        unnumbered = UNNUMBERED_PRIMARY.get(key)
         classic_protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
         inverted_protocols = tuple(p for p in top_level if PROTOCOL_WSD_FIRST.fullmatch(Path(p).name))
-        protocols = classic_protocols or inverted_protocols
-        if (len(protocols) != 1 or
-                (classic_protocols and any(
-                    primary_identity(Path(p).name, 'protocol') ==
-                    primary_identity(Path(protocols[0]).name, 'protocol')
-                    for p in inverted_protocols))):
-            raise ValueError(f'{key}: expected one numbered frozen protocol')
-        suffix = primary_identity(Path(protocols[0]).name, 'protocol')
-        study_id = f'EXP{suffix}' if suffix.isdigit() else suffix
         classic_results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
         inverted_results = tuple(p for p in top_level if RESULT_WSD_FIRST.fullmatch(Path(p).name))
-        results = classic_results if classic_protocols else inverted_results
-        other_results = inverted_results if classic_protocols else classic_results
-        if (len(results) > 1 or
-                (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
-                any(primary_identity(Path(p).name, 'result') == suffix
-                    for p in other_results)):
-            raise ValueError(f'{key}: mismatched or multiple result identities')
+        if unnumbered:
+            if classic_protocols or inverted_protocols or classic_results or inverted_results:
+                raise ValueError(f'{key}: mixed numbered and unnumbered study evidence')
+            frozen_protocol = f'{key}/{unnumbered[0]}'
+            frozen_result = f'{key}/{unnumbered[1]}'
+            if frozen_protocol not in top_level:
+                raise ValueError(f'{key}: missing original unnumbered protocol')
+            protocols = (frozen_protocol,)
+            results = (frozen_result,) if frozen_result in top_level else ()
+            suffix = study_dir.name
+        else:
+            # EXP012 contextual_senses carries a later WSD001 family.
+            # Keep its original EXP012 primary; secondary identities still
+            # belong to derive_evidence_families.
+            protocols = classic_protocols or inverted_protocols
+            if (len(protocols) != 1 or
+                    (classic_protocols and any(
+                        primary_identity(Path(p).name, 'protocol') ==
+                        primary_identity(Path(protocols[0]).name, 'protocol')
+                        for p in inverted_protocols))):
+                raise ValueError(f'{key}: expected one numbered frozen protocol')
+            suffix = primary_identity(Path(protocols[0]).name, 'protocol')
+            results = classic_results if classic_protocols else inverted_results
+            other_results = inverted_results if classic_protocols else classic_results
+            if (len(results) > 1 or
+                    (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
+                    any(primary_identity(Path(p).name, 'result') == suffix
+                        for p in other_results)):
+                raise ValueError(f'{key}: mismatched or multiple result identities')
+        study_id = f'EXP{suffix}' if suffix.isdigit() else suffix
         verification = tuple(p for p in files if Path(p).name.lower().startswith('verification_')
                              and p.endswith('.json'))
-        receipts = tuple(p for p in files if Path(p).name.startswith('receipt_')
+        receipts = tuple(p for p in files
+                         if (Path(p).name.startswith('receipt_') or
+                             (unnumbered and Path(p).name == unnumbered[2]))
                          and (p.endswith('.xz') or p.endswith('.json')))
         tests = tuple(p for p in files if Path(p).name.startswith('test_') and p.endswith('.py'))
         package_suite = PACKAGE_TEST_FALLBACK.get(study_dir.name)
