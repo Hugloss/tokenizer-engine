@@ -116,3 +116,7 @@ The original source modules and tests are migrated **without modifications** fro
 The active public package source lives under `src/tokenizer_engine`. Python import name: `tokenizer_engine`; distribution name: `hugloss-tokenizer-engine` (current prerelease `0.1.0.dev0`). No PyPI release has been published by this migration.
 
 Licensed under Apache-2.0; see [LICENSE](LICENSE).
+
+## Exact compound policy reranking (EXP020)
+
+For several score policies on one lexical source, `tokenizer_engine.policy_lattice_rerank` reuses immutable EXP018 lexical edges and their exact binary64 score contributions instead of repeating source scans. The numerical policy is explicit and the original scorer remains unchanged. See the [API guide](docs/POLICY_LATTICE_RERANKING.md) and [component benchmark ledger](docs/COMPONENT_BENCHMARKS.md). The archived synthetic study reports 576/576 reference-equal rankings, 1.63–10.08× warm component improvements across its three artificial workloads and a **4.57% sparse first-use regression** when compilation is included. This does not demonstrate improved language-model quality or Swedish understanding.
