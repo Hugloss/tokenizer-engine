@@ -111,6 +111,8 @@ def _check_model(model: FamilyModel) -> None:
             not isinstance(model.families, tuple) or not model.families or
             len(set(model.families)) != len(model.families) or
             any(type(s) is not str or not s for s in model.families) or
+            not isinstance(model.weights, tuple) or
+            not isinstance(model.biases, tuple) or
             len(model.weights) != len(model.families) or
             len(model.biases) != len(model.senses) or
             any(type(w) not in (int, float) or not math.isfinite(w)
@@ -194,7 +196,12 @@ def guard_selection(selection: Selection, snapshot: FamilyEvidenceSnapshot,
         first, second = ranking[:2]
         strongest, runner = row[first], row[second]
         weight = snapshot.family_weights[family]
-        if policy.positive_weight_only and weight <= 0:
+        if selection.choice is None:
+            # There is no selected answer to support or oppose. Keep the
+            # family strengths visible without inventing a disagreement.
+            status = "not_evaluated"
+            ignored.append(family)
+        elif policy.positive_weight_only and weight <= 0:
             status = "ignored_nonpositive_weight"
             ignored.append(family)
         elif strongest < policy.min_strength:

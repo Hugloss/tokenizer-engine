@@ -103,6 +103,8 @@ class ReliabilityGuardTests(unittest.TestCase):
         self.assertEqual(result.audit.reason, "learned_abstention")
         self.assertIsNone(result.chosen_sense)
         self.assertEqual(result.baseline.learned.reason, "insufficient_families")
+        self.assertEqual(result.audit.opposing, ())
+        self.assertTrue(all(v.status == "not_evaluated" for v in result.audit.votes))
 
     def test_generator_read_once_and_source_snapshot_reused(self):
         observed = []
@@ -165,6 +167,9 @@ class ReliabilityGuardTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare_family_evidence(dataclasses.replace(
                 MODEL, weights=(float("nan"), 5.0, 4.0, -2.0)), signals())
+        with self.assertRaises(ValueError):
+            prepare_family_evidence(dataclasses.replace(
+                MODEL, weights=list(MODEL.weights)), signals())
         for fields in ({"min_supporting": 0}, {"max_opposing": -1},
                        {"min_strength": True}, {"min_margin": float("inf")},
                        {"reject_unknown": 1}):
