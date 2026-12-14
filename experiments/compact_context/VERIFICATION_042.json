@@ -1,0 +1,84 @@
+{
+  "study": "EXP042",
+  "disposition": "qualified opt-in; no default change",
+  "protocol": "experiments/compact_context/PROTOCOL_042.md",
+  "original_protocol_commit": "79813a2c3b0f1757cd49625f22361b16fa2f8758",
+  "identifier_correction": "Unrelated concurrent EXP039 PRs #56 and #57; reassigned to EXP042, protocol and thresholds unchanged.",
+  "original_benchmark_run": 49383070747,
+  "exact_benchmark_commit": "0ff4741d96853dd3ba2a61412601efc2c8af0be3",
+  "python": "3.11.18",
+  "pinned_cpus": [
+    0,
+    1
+  ],
+  "hash_seeds": [
+    "0",
+    "123"
+  ],
+  "authored_source": {
+    "word_occurrences": 2880,
+    "distinct_words": 776,
+    "mentions": 128,
+    "comparison_pairs": 256
+  },
+  "exact_full_nine_vectors_per_seed": 512,
+  "original_official_raw_timing_samples": 108,
+  "cold_many_speedup": {
+    "seed0": 2.9445845993073236,
+    "seed123": 2.8199603341885875
+  },
+  "cold_gate": {
+    "threshold": 1.05,
+    "passed_both": true
+  },
+  "warm_many_speedup": {
+    "seed0": 3.5109598652471505,
+    "seed123": 3.367513292544722
+  },
+  "cold_one_regression": {
+    "seed0": 0.921920704859682,
+    "seed123": 0.916492885330163
+  },
+  "original_incidental_run_ids": [
+    49382945174,
+    49383036945,
+    49383043378,
+    49383052733,
+    49383063173
+  ],
+  "incidental_separate_raw_timings": 540,
+  "all_original_receipts_independently_audited": true,
+  "final_validation": {
+    "run_id": 49383743427,
+    "source_commit": "ef3becca61f4f760b6e67248baec3aa1c27e3b5e",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "status": "success",
+    "tests_per_seed": {
+      "context": 34,
+      "compact_api": 8,
+      "exp042_original_receipt_audit": 9,
+      "exp032_historical": 11,
+      "exp036_historical": 9,
+      "exp037_historical": 9,
+      "exp038_historical": 9,
+      "research_infrastructure": 57
+    }
+  },
+  "unchanged_defaults": [
+    "ContextDocument",
+    "PreparedMentionContext",
+    "compare_prepared_contexts",
+    "compare_compiled_contexts"
+  ],
+  "caveats": [
+    "Cold single use regresses",
+    "Synthetic component latency only",
+    "No real Swedish accuracy evidence",
+    "No LM inference evidence",
+    "No measured peak-process memory"
+  ],
+  "temporary_workflow_removed_in_same_commit": true
+}
