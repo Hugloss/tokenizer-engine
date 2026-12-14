@@ -382,3 +382,19 @@ peak-memory or production inference claim follows.
 [Public API guide](docs/COMPACT_SOURCE_PAIR_REUSE.md),
 [full EXP045 results](experiments/compact_source_pair/RESULTS_045.md),
 [component ledger](docs/COMPONENT_BENCHMARK_EXP045.md).
+
+## Accuracy-first reviewed context frames (WSD008)
+
+The opt-in, standard-library-only `tokenizer_engine.contextual_frames` module
+provides caller-reviewed, source-auditable evidence for **ambiguous words,
+gapped idioms/metaphors, and optionally constrained compound interpretations**.
+It matches exact original mention spans with bounded before/after anchors,
+positive/negative nearby cues and safe reversible compound lexemes. Contradictory
+sense frames abstain; repeated frames from one source family count as one vote.
+
+This is **not** a pretrained semantic predictor, automatic synonym generator or
+reported improvement on real Swedish test accuracy. WSD001's conservative
+evidence-fusion defaults and WSD003's direct-only reviewed synonym forms remain
+unchanged. See [WSD008 usage and limitations](docs/CONTEXTUAL_FRAMES.md),
+[frozen protocol](experiments/contextual_frames/PROTOCOL_WSD008.md), and
+[authored regression tests](tests/test_contextual_frames.py).
