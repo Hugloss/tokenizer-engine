@@ -12,7 +12,7 @@ class LexemeLogWeightTests(unittest.TestCase):
         lexicon = {"skog": 20, "väg": 15, "arbete": 7, "plats": 100}
         tokenizer = CompoundTokenizer(lexicon)
         weights = tokenizer.lexeme_log_weights
-        self.assertIs(weights, tokenizer.lexeme_log_weights)
+        self.assertEqual(dict(weights), dict(tokenizer.lexeme_log_weights))
         self.assertEqual(set(weights), set(lexicon))
         for word, frequency in lexicon.items():
             self.assertEqual(weights[word], math.log1p(float(frequency)))
@@ -42,6 +42,19 @@ class LexemeLogWeightTests(unittest.TestCase):
                     decision = tokenizer.decide(word, top_k=top_k)
                     self.assertTrue(decision.safe.verify_round_trip())
             self.assertEqual(spy.call_count, 0)
+
+    def test_pickle_round_trip_retains_cached_scores(self):
+        import pickle
+
+        tokenizer = CompoundTokenizer({"skog": 20, "väg": 10, "arbete": 7})
+        before = tokenizer.decide("skogsväg", top_k=16)
+        # A stored MappingProxyType would raise TypeError when pickled.
+        restored = pickle.loads(pickle.dumps(tokenizer))
+        self.assertEqual(dict(tokenizer.lexeme_log_weights),
+                         dict(restored.lexeme_log_weights))
+        self.assertEqual(restored.decide("skogsväg", top_k=16), before)
+        with self.assertRaises(TypeError):
+            restored.lexeme_log_weights["skog"] = -1
 
     def test_surface_variants_share_the_original_weight(self):
         tokenizer = CompoundTokenizer(
