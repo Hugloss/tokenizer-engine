@@ -52,3 +52,30 @@ The independently merged EXP018 study introduces an **opt-in** compiled lexical 
 | Dense ambiguous | 1,848.248 ms | 1,807.005 ms | **1.023× modest gain** |
 
 Authoritative independent [protocol](../experiments/stable_compound_rank/PROTOCOL_018.md), [results](../experiments/stable_compound_rank/RESULTS_018.md), [frozen XZ receipt](../experiments/stable_compound_rank/receipt_018.json.xz), [auditor](../experiments/stable_compound_rank/audit.py), and [API guide](STABLE_COMPOUND_RANKING.md). Python 3.13.5, exactly two CPU cores, 9 paired rounds in each of 3 experimental arms. The numerical score semantics differ by design; no improvement in real Swedish morphology, semantic disambiguation, pretrained tokenization or LM inference is established. The legacy scorer remains the default. **Do not rank EXP018, EXP019 and WSD003-L together without identical work and input controls.**
+
+## EXP020 — One lexical source, multiple exact score policies
+
+This is a **separate source-frozen component study**, not a trained-tokenizer or production language-model speed benchmark. Its [frozen protocol](../experiments/policy_lattice_reuse/PROTOCOL_020.md), [full results](../experiments/policy_lattice_reuse/RESULTS_020.md), [original receipt](../experiments/policy_lattice_reuse/receipt_020.json.xz), [independent auditor](../experiments/policy_lattice_reuse/audit.py), [verification record](../experiments/policy_lattice_reuse/VERIFICATION_020.json) and [API guide](POLICY_LATTICE_RERANKING.md) are all preserved.
+
+| Frozen synthetic workload, 64 words × 3 policies | Fresh EXP018 exact compilation / 192 | Reused EXP020 reranking / 192 | Warm component speedup | First use **including** source compile |
+| --- | ---: | ---: | ---: | ---: |
+| Sparse Swedish-like | 5.954501 ms | 3.652367 ms | **1.6303×** | **0.9543× regression** |
+| Medium ambiguity | 101.658417 ms | 31.409185 ms | **3.2366×** | **1.4323×** |
+| Dense ambiguity | 5496.152788 ms | 545.277400 ms | **10.0796×** | **2.3060×** |
+
+The initial source build for 64 words costs **2.587290 ms**, **39.567890 ms** and **1838.136963 ms**, respectively. Medians use nine alternating pairs per arm with Python 3.13.5, exactly two CPU cores [0,1], hash seed 0. All **27 raw pairs** and first-use measurements are retained in the original XZ receipt and independently audited. **576/576** full ranking/score/order/source-edge/UTF-8-offset/DP-work comparisons match the frozen EXP018 exact source; 744 separate exhaustive Fraction cases exercise short fictional words. The frozen experiment reports **23/23 focused tests passing** for each of two hash seeds. A complete GitHub checkout was not tested in that run.
+
+**Interpretation:** Savings combine avoiding lexical rescans and different bounded insertion; the experiment did not separately attribute each effect. Sparse first use is **4.57% slower**. The scorer is deliberately opt-in, not a default model change, and no data rights, real Swedish quality, generative bits-per-byte, pretrained model, or vLLM performance claim follows. Do not mix these measurements with EXP018, EXP019 or WSD003-L in a single ranked leaderboard without matched workloads.
+
+## EXP021 — Genuine SentencePiece codec crossover (negative/mixed)
+
+This entry measures the existing optional route-cache component with real SentencePiece C++ BPE/Unigram encoders, **trained only on authored synthetic data**. Unlike EXP019, no artificial SHA-256 callback inflation is used. [Pre-registered protocol](../experiments/real_codec_routing/PROTOCOL_021.md), [results](../experiments/real_codec_routing/RESULTS_021.md), [all 36 paired raw observations](../experiments/real_codec_routing/receipt_021.json), and [independent receipt auditor](../experiments/real_codec_routing/audit.py).
+
+| Real codec; 313 synthetic words | Direct | Reuse | Ratio | Decision |
+| --- | ---: | ---: | ---: | --- |
+| BPE, four ranked depths | 18.906 ms | 18.690 ms | **1.012×** | Below 1.05× success gate |
+| Unigram, four ranked depths | 17.210 ms | 18.040 ms | **0.954×** | Regressed |
+| BPE, cold single route | 4.908 ms | 8.989 ms | **0.546×** | Regressed |
+| Unigram, cold single route | 4.368 ms | 8.416 ms | **0.519×** | Regressed |
+
+Two pinned CPU cores, Python 3.11.18, SentencePiece 0.2.1, nine alternating pairs per cell; the exact-checkout [GitHub run](https://github.com/Hugloss/tokenizer-engine/actions/runs/49300192246) passed 19/19 focused tests and independently audited the benchmark receipt. Physical codec calls fall 75% in repeated cases, yet there is **no qualified wall-time gain**. All lexical alternatives were dominated and no compound route was selected. No real Swedish segmentation, generative inference throughput, or LM accuracy was measured. **Keep the default router unchanged.**
