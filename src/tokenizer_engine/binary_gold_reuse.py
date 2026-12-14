@@ -61,10 +61,18 @@ def compile_binary_gold_cohort(
         ids.append(row.case_id)
         gold.append(row.gold_same)
         index[row.case_id] = position
+    # This one-time integrity check rejects forged/altered gold SHA values.
+    # It does NOT run on every model after the source has been compiled.
+    sorted_ids = tuple(sorted(index))
+    fingerprint = hashlib.sha256(json.dumps(tuple((
+        case_id, gold[index[case_id]],
+    ) for case_id in sorted_ids), ensure_ascii=False,
+        separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
+    if fingerprint != original.gold_sha256:
+        raise ValueError("source gold fingerprint mismatches original observations")
     return CompiledBinaryGoldCohort(
         original.scope, tuple(ids), tuple(gold),
-        tuple(sorted(index)), MappingProxyType(index),
-        original.gold_sha256,
+        sorted_ids, MappingProxyType(index), fingerprint,
     )
 
 
