@@ -36,6 +36,13 @@
       "model_promoted": false,
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
+    "experiments/compact_context": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/compact_context/RESULTS_042.md",
+      "takeaway": "EXP042 explicitly compiles a compact source-level frequency/vocabulary representation from the existing EXP037 index and reuses missing-type sets for exact nine-feature WSD006/EXP036 comparisons without reconstructing full source tokens per focus. The original source-qualified two-core Python3.11.18 128-mention/256-comparison workload improved cold multi-use 2.9446x and 2.8200x under seeds 0/123; all 512 nontrivial exact feature vectors per seed matched. The official 108 raw observations, five separately preserved complete pre-renumber runs with 540 further observations, independent corruption audit and original EXP039-label renumbering history are retained.",
+      "limitation": "The original from_text parsing is excluded equally from the two compared arms; source is a vocabulary-rich fictional 2,880-word/776-type document, not a real Swedish context dataset. Cold one-mention preparation regressed to 0.9219x and 0.9165x, so the compact source is opt-in and does not replace the original public PreparedMentionContext. No peak-memory/RSS, real WSD accuracy, compound boundaries, learned tokenization, generative inference or source-independent generalization was demonstrated.",
+      "model_promoted": false
+    },
     "experiments/competitive_codec_routes": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/competitive_codec_routes/RESULTS_024.md",
