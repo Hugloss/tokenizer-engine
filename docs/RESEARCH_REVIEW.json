@@ -140,6 +140,13 @@
       "limitation": "Synthetic inputs; marker overhead and unequal realized Unigram vocabulary sizes.",
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
+    },
+    "experiments/stable_compound_rank": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/stable_compound_rank/RESULTS_018.md",
+      "limitation": "Exact integer accumulation of already-rounded binary64 contributions is not exact logarithm optimization or real Swedish morphology. Small synthetic workloads regress at 0.688x sparse and 0.968x medium; dense-only 1.023x gain is modest. No full clean checkout, trained tokenizer or LM result.",
+      "model_promoted": false,
+      "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
     }
   }
 }
