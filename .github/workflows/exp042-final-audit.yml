@@ -1,0 +1,42 @@
+name: EXP042 compact context exact evidence qualification (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp039-compact-context-evidence
+
+permissions:
+  contents: read
+
+jobs:
+  final:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Current contextual-feature regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: EXP042 exact compact feature parity and source invariants
+        run: python -m unittest discover -s tests -p 'test_compact_context.py' -v
+      - name: EXP042 independently audited 12 historical seeded receipts
+        run: python -m unittest experiments.compact_context.audit -v
+      - name: EXP032 source-pinned historical receipts
+        run: python -m unittest experiments.context_set_reuse.audit -v
+      - name: EXP036 source-pinned historical receipts
+        run: python -m unittest experiments.context_intersection.audit -v
+      - name: EXP037 source-pinned historical receipts
+        run: python -m unittest experiments.mention_source_index.audit -v
+      - name: EXP038 negative default-admission evidence
+        run: python -m unittest experiments.utf8_offset_reuse.audit -v
+      - name: Repository research infrastructure
+        run: python -m unittest discover -s tools -p 'test*.py' -v
