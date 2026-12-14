@@ -77,6 +77,10 @@ assert analysis.verify_round_trip()
 
 [EXP009 ambiguity controls](experiments/compound_ambiguity/RESULTS_009.md) add opt-in `CompoundTokenizer.decide(word)`. If a known complete word also has a possible multi-component analysis, `decision.abstained` is true and `decision.safe` retains the unsplit reversible surface, while `decision.suggested`, `decision.alternatives`, `decision.whole_word`, and `decision.competing_compound` expose the unmodified competing analyses. On the constructed 104-word holdout this avoids forced false-simplex splits (24→0) **but also loses 24 legitimate known-compound splits**; overall exact segmentation stays 80/104. This is a conservative decision policy, not semantic disambiguation or improved generative-tokenizer accuracy.
 
+## BPE and Unigram compound-marker experiment (EXP010)
+
+[Experiment 010](experiments/sentencepiece_compounds/RESULTS_010.md) is a completed eight-fit comparison of SentencePiece BPE and Unigram with and without **predicted** lexical compound boundary markers on synthetic held-out compounds. The marker-aware variants consistently **increased token count** (by 64–86%) when markers were counted fairly, despite accurate UTF-8 round trips. Model vocabulary caps and actual sizes, archived negative controls, and independent receipt audit are preserved. SentencePiece is strictly an optional research dependency; the package root remains standard-library-only. This is **negative evidence**, not a generative tokenizer quality gain.
+
 ## Verify
 
 ```bash
