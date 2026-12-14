@@ -1,0 +1,17 @@
+{
+  "schema": "tokenizer-engine-exp007-verification/v1",
+  "protocol_commit": "9364185fedbc221c7696086e445e89b75aa7d735",
+  "source_commit": "104c8edd31dff146d3673fdc9b8237e677d61c9b",
+  "original_receipt_sha256": "f19d38cf1f22747c19d1565c985dd4e312f103e212ce4ffb0cfa252aec0583d4",
+  "archive_sha256": "e66b02b3c5124c64accd04a72df2b28eb730ab989618c5fbc66ab204ddbe2528",
+  "fits": 4,
+  "validation_rows": 144,
+  "test_rows": 144,
+  "cpu_affinity": [0,1],
+  "threads": 2,
+  "focused_tests": {"boundary_math_and_leakage": 5, "receipt_audit": 5, "passed": 10, "failures": 0, "errors": 0, "skips": 0},
+  "full_repo_tests_run": false,
+  "hosted_actions_run": false,
+  "synthetic_only": true,
+  "promotion": "not justified"
+}

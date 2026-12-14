@@ -56,6 +56,8 @@ Unlike probabilistic `segment_pool`, this operation does **not** infer a boundar
 
 [Experiment 006](experiments/interior_identifiability/RESULTS_006.md) tests a deliberately interior-dependent *synthetic* target: all-component slots retain the diagnostic cue while endpoint-only slots cannot; the char TF-IDF reference still reaches 100%, and one-codepoint boundary errors degrade the all-slot model. It does not demonstrate a better language-model tokenizer or real Swedish compound segmentation.
 
+[Experiment 007](experiments/learned_boundaries/RESULTS_007.md) replaces the synthetic fixture's test-time oracle boundaries with a training-only character-gap predictor. The fixed decoder reaches 95.77% held-out boundary F1 and 97.22% downstream classification (the no-boundary character TF-IDF reference still reaches 100%). These are noncausal, authored-pseudoword diagnostics, not evidence of real Swedish or generative-tokenizer improvement.
+
 ## Verify
 
 ```bash
