@@ -155,6 +155,13 @@
       "model_promoted": false,
       "takeaway": "EXP039's opt-in exact-dyadic ordered candidate beams cache original _rank_key comparisons with bisect_right and preserve all source/score/offset and work counters. Dense 64-word full compilation improved 4.7406x with 11,659->970 key calls on the representative dense word, but sparse and distinct negative controls regress. Complete 27-pair original receipt, source pins and corruption audit archived."
     },
+    "experiments/exact_prefix_keys": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/exact_prefix_keys/RESULTS_046.md",
+      "limitation": "The original Python 3.11.18 2-CPU 64-word-per-arm nine-pair synthetic study improved dense ordered-key reuse by 1.8880x, but sparse original full-compiler behavior regressed to 0.9636x (over 3% slower), precluding default admission. Distinct-frequency control was 1.0065x. The complete 27-pair timing receipt and exact source hashes are retained. The original source-identity controls and randomized equality establish numeric/component parity only, not real Swedish segmentation, learned tokenizer, LM inference, memory or causal quality.",
+      "model_promoted": false,
+      "takeaway": "EXP046 extends the accepted parent's immutable full structural rank-key prefix by one edge signature and allocates an original source-edge path only after full bounded-key admission. Full public evidence, exact integer scores, tie order, source scans and DP work counters remain equal. The preregistered dense >=1.05x component gate passed at 1.8880x, but a 3.64% sparse regression requires explicit opt-in beam_strategy=ordered_prefix_keys; reference default and ordered remain unchanged."
+    },
     "experiments/exact_score_floor": {
       "assessment": "negative_synthetic",
       "evidence": "experiments/exact_score_floor/RESULTS_044.md",

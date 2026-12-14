@@ -1,0 +1,89 @@
+{
+  "experiment": "EXP046",
+  "status": "original_dense_gate_passed_sparse_regression",
+  "pr": 64,
+  "preregistered_commit": "8dab405bf21c9620fd6c3966960970f7b2f43bfa",
+  "base_main": "ae8b14a843ef5b6af930e9bc1621c30eaf9163f3",
+  "measured_checkout": "0611e07c05d4080960e3904e02ab13b2ba4d7f4f",
+  "original_workflow_run": 49385960179,
+  "original_workflow_conclusion": "success",
+  "python": "3.11.18",
+  "hashseed": "0",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "original_test_counts": {
+    "exp046_seed0": "10/10 PASS",
+    "exp046_seed123": "10/10 PASS",
+    "exp039": "8/8 PASS",
+    "exp034": "7/7 PASS",
+    "exp018_math": "16/16 PASS"
+  },
+  "source_git_blobs": {
+    "src/tokenizer_engine/stable_compound_rank.py": "4fc1c6f7252adf46e1c6c59b2219f486cb598e66",
+    "src/tokenizer_engine/compounds.py": "e8cd302c06a05907dfda2910c6a80a129a260f49",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "tests/test_incremental_rank_keys.py": "52eefc08a1d64fc7bb84ccf66693cc15a071effd",
+    "experiments/exact_prefix_keys/benchmark.py": "0a5d2cf5f9cdc0e803053ff28531aac4c2631650",
+    "experiments/stable_score_reuse/benchmark.py": "d774970a1a8a320c50e4e8bf5f296ba575ef1381"
+  },
+  "original_receipt_sha256": "566444b43eee7af7a8fe340b05eb449f81c5f88f82508e8e2312ea4f571efc24",
+  "original_pairs": 27,
+  "original_receipt_mutated": false,
+  "dense_incremental_speedup": 1.888003398037311,
+  "sparse_incremental_speedup": 0.963622179240941,
+  "distinct_incremental_speedup": 1.006528751621858,
+  "gate_dense_minimum": 1.05,
+  "gate_passed": true,
+  "sparse_no_regression_gate_passed": false,
+  "default_changed": false,
+  "model_promoted": false,
+  "independent_audit_status": "PASS: original exact receipt 14/14 and incidental replay 8/8 source/pair/corruption controls; no new timings",
+  "full_optional_neural_suite": "not run",
+  "incidental_completed_runs": [
+    {
+      "source_commit": "caff42efde1bd73540d4a0d897df220f34acc1f5",
+      "run_id": 49386328053,
+      "status": "success",
+      "type": "unplanned_complete_replay_not_primary",
+      "original_receipt": "experiments/exact_prefix_keys/receipt_046_replay1.json",
+      "receipt_sha256": "0f6258fe95865e6818f5a7ec9e7cca33d012c75a4e611a00af3335919adf94f2",
+      "raw_pairs": 27,
+      "merged_or_pooled": false,
+      "ratios": {
+        "sparse_mixed": 0.9880017028643221,
+        "dense_repeated": 1.8337084283360547,
+        "distinct_negative": 1.0268019664821306
+      }
+    }
+  ],
+  "full_standard_library_suite_note": "First combined attempt failed only on preexisting EXP022 semantic-vs-work assertion and absent optional Torch; separate PR #69 corrected assertion and 290/290 stdlib tests passed.",
+  "independent_audit_run": 49387817819,
+  "integrated_main_parent": "a784ae7e000d3ab56d8290440d0f0dfa9d7ece9b",
+  "final_source_checkout_before_workflow_removal": "6df640ba5a2d93a225763c688374ad6eb6c1b16e",
+  "final_integrated_test_counts": {
+    "original_archive_and_mutation_tests": "14/14 PASS",
+    "incidental_replay_and_mutation_tests": "8/8 PASS",
+    "exp046_seed0": "10/10 PASS",
+    "exp046_seed123": "10/10 PASS",
+    "exp039": "8/8 PASS",
+    "exp034_atomic": "7/7 PASS",
+    "exp018_math": "16/16 PASS",
+    "research_ledger": "50/50 PASS",
+    "standard_library_package": "304/304 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "directories": 54,
+    "unreviewed": 0,
+    "run_id": 49387817819
+  },
+  "optional_torch_modules_not_run": [
+    "tests/test_neural.py",
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py"
+  ],
+  "temporary_workflow_deleted": true,
+  "original_and_replay_pairs": 54,
+  "original_and_replay_pooled": false
+}
