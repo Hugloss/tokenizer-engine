@@ -34,13 +34,40 @@ replacement for `compare_prepared_contexts()`.
 | Build 64 sets + four-consumer × 256 pairs | 5.613475 | 5.399427 | **1.0396×** | 2.894255 | 2.880114 | **1.0049×** |
 | One-off 256 independent pair comparisons | 1.416939 | 2.240784 | **0.6323× regression** | 0.724223 | 1.182613 | **0.6124× regression** |
 
-All **108 individual timing values** (9 × 2 arms × 3 scenarios ×
-2 complete runs) are retained. The complete raw timing digests are
+These first **108 individual timing values** (9 × 2 arms × 3 scenarios ×
+2 complete runs) are retained without pooling. The complete raw timing digests are
 `76340932d34b9e32d4adb8bb4d37e3c4596fa87e4c6c88aa879a53a8962a1da9`
 and
 `949d78b093894d4472326ae38d28ffbcc66db813522aa6d1ef6cc6edbb42ba3c`.
 Original source-byte identities remain in each receipt, not inferred from
 any later code or documentation modifications.
+
+## Five further complete, *unplanned* workflow replays
+
+Updating the experiment's evidence files briefly triggered five additional
+automatic executions of the original, still-enabled benchmark workflow.
+Rather than silently discarding them, all **270 more raw timing values**
+and exact checkout identities are archived together in
+[`REPLAYS_032.json`](REPLAYS_032.json). These are not new preregistered
+arms or an excuse to select the best run. Each complete receipt passed the
+same 512-pair parity control and has identical source/fixture digests.
+
+| Workflow run | Warm repeated ratio | Build-inclusive ratio | One-off ratio |
+| --- | ---: | ---: | ---: |
+| [#49369967612](https://github.com/Hugloss/tokenizer-engine/actions/runs/49369967612) | 1.0472× | 1.0478× | **0.6205× regression** |
+| [#49369981815](https://github.com/Hugloss/tokenizer-engine/actions/runs/49369981815) | 1.1026× | 1.0817× | **0.6539× regression** |
+| [#49370192011](https://github.com/Hugloss/tokenizer-engine/actions/runs/49370192011) | 1.1221× | 1.0975× | **0.6802× regression** |
+| [#49370201949](https://github.com/Hugloss/tokenizer-engine/actions/runs/49370201949) | 1.0741× | 1.0348× | **0.6195× regression** |
+| [#49370245688](https://github.com/Hugloss/tokenizer-engine/actions/runs/49370245688) | 1.0912× | 1.0783× | **0.6710× regression** |
+
+Across all **seven completed, unpooled executions** (378 raw observations),
+warm ratios exceeded 1.05× in **5/7** runs and build-inclusive ratios in
+**3/7**. The precommitted **primary build-inclusive** run failed that gate,
+and the first independent replication also failed. All **7/7 one-off**
+controls regressed. This does **not** justify default or automatic admission.
+These repeats were *incidental*, not a prespecified seven-run statistical
+design. The workflow was subsequently changed to audit archived evidence
+without executing additional timing trials.
 
 ## Interpretation and limitations
 
