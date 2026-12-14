@@ -55,6 +55,19 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(inv['records'][1]['derived_status'],'protocol_preflight_only')
         self.assertEqual(numeric_collisions(scan_experiments(self.root)),inv['numeric_collisions'])
 
+    def test_public_package_test_fallback_is_explicit_and_checked(self):
+        study(self.root,'compound_snapshots','016',results=True,receipt=False)
+        review(self.root,{'experiments/compound_snapshots':meta('compound_snapshots','016')})
+        first=inventory(self.root)['records'][0]
+        self.assertIn('test_fixture.py', first['tests'][0])
+        (self.root/'experiments'/'compound_snapshots'/'test_fixture.py').unlink()
+        p=self.root/'tests'/'test_compound_snapshot.py'
+        p.parent.mkdir(parents=True)
+        p.write_text('import unittest\n')
+        r=inventory(self.root)['records'][0]
+        self.assertEqual(r['tests'], ('tests/test_compound_snapshot.py',))
+        self.assertNotIn('no_experiment_tests_found',r['evidence_gaps'])
+
     def test_missing_original_receipt_is_visible_not_silently_complete(self):
         study(self.root,'alpha','005',receipt=False)
         review(self.root,{'experiments/alpha':meta('alpha','005')})
