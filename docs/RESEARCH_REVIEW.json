@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/anchored_cue_evidence": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/anchored_cue_evidence/RESULTS_050.md",
+      "limitation": "Only 44 first-party authored, rule-co-designed Swedish occurrence probes, not a blinded source-disjoint semantic holdout. The weak whole-document cue matcher is a deliberate leakage control, not a trained state-of-the-art baseline. Two answerable digital-file examples with discontinuous `laddade hon upp` abstain, eight underspecified controls abstain as intended. Source family independence and suffix segmentation are caller assertions; no real corpus accuracy, calibrated uncertainty, safe synonym expansion, compound gold, LM inference or production speed/memory result.",
+      "model_promoted": false,
+      "takeaway": "EXP050's opt-in CompiledCueRules/collect_cue_evidence produces reviewed per-occurrence directional phrase/suffix signals with exact source Unicode/UTF-8 offsets and punctuated or duplicate-focus boundaries, passed to original WSD001 family/margin abstention fusion without default or rewriting changes. On a fixed authored 44-case controlled study, anchored cues scored 42/44 exact vs deliberately weak document-global cues 28/44; 15/16 vs 1/16 multi-occurrence cases, 34/36 answerable choices and 8/8 required abstentions. Original seed 0/123 receipts matched, with two missed cases preserved."
+    },
     "experiments/batch_codec_routes": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/batch_codec_routes/RESULTS_043.md",
