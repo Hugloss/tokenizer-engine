@@ -15,6 +15,7 @@ import sys
 import tempfile
 
 import sentencepiece as spm
+from sentencepiece import sentencepiece_model_pb2 as pb2
 from tokenizer_engine.compounds import CompoundTokenizer
 from tokenizer_engine.compound_routing import route_decision
 
@@ -33,6 +34,21 @@ def options(family, cap, input_path, model_prefix):
             'normalization_rule_name':'identity', 'add_dummy_prefix':False,
             'remove_extra_whitespaces':False, 'split_by_whitespace':False,
             'bos_id':-1, 'eos_id':-1, 'pad_id':-1, 'unk_id':0}
+
+
+def model_identity(raw: bytes) -> dict[str, str]:
+    """Keep the raw file hash AND a path-insensitive comparison fingerprint.
+
+    This is not a replacement model. Only trainer_spec.input and model_prefix
+    metadata are erased before deterministic protobuf reserialization.
+    """
+    model = pb2.ModelProto()
+    model.ParseFromString(raw)
+    model.trainer_spec.ClearField('input')
+    model.trainer_spec.ClearField('model_prefix')
+    return {'model_sha256':hashlib.sha256(raw).hexdigest(),
+            'path_neutral_sha256':hashlib.sha256(
+                model.SerializeToString(deterministic=True)).hexdigest()}
 
 
 def paired(rows, left, right):
@@ -102,7 +118,7 @@ def run():
                     output['rows'].extend(r)
                 output['family_caps'].append({'family':family,'cap':cap,
                     'realized_vocab':model.vocab_size(),
-                    'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),
+                    **model_identity(model_path.read_bytes()),
                     'training_sha256':hashlib.sha256(corpus.encode()).hexdigest(),
                     'validation':{'top1_vs_whole':paired(split_rows['validation'],'whole','top1'),
                                   'top8_vs_whole':paired(split_rows['validation'],'whole','top8'),
