@@ -15,6 +15,7 @@ A single-word renderer cannot replace an idiom or some metaphors without leaving
 5. Distinct `bilade` occurrences in one sentence, one demolition and one European car journey; show no transfer of one occurrence's local phrase to the other.
 6. Left/right out-of-phrase guards, full-span consumption and conservative punctuation boundaries on `fick kalla fötter`.
 7. Contradictory matching rewrites, repeated anchors and overlapping consumed phrases: fail closed.
+8. Even when a sense is supplied by an outside provider, line-break-separated phrase words or guard boundaries may never be consumed as one idiom (align with WSD008 context-frame safety).
 8. Stale source hashes and missing independent sense evidence: block expansion.
 9. Immutable compiled template indexes and source fingerprint changes when guard declarations change.
 10. Malformed declarations, invalid Unicode scalars, excessive guard length and control characters: reject.
