@@ -64,6 +64,13 @@
       "model_promoted": false,
       "takeaway": "Finite-state forward dynamic programming reuses byte lattice edges and exact state transitions."
     },
+    "experiments/hybrid_compounds": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/hybrid_compounds/RESULTS_012.md",
+      "limitation": "Only 93 related Swedish-inspired synthetic words, unmatched training line counts and unmeasured LM loss/latency; no natural corpus validation.",
+      "model_promoted": false,
+      "takeaway": "Hybrid BPE512 plus adaptive route reduces token fertility 198 to 191 on authored held-out forms; BPE384 regresses and Unigram differs in realized vocabulary."
+    },
     "experiments/interior_identifiability": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/interior_identifiability/RESULTS_006.md",
@@ -77,6 +84,13 @@
       "limitation": "Strong character baseline still wins downstream; no real Swedish evaluation.",
       "model_promoted": false,
       "takeaway": "Train-only learned boundaries recover many authored synthetic gaps without oracle test boundaries."
+    },
+    "experiments/learned_sense_gate": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/learned_sense_gate/RESULTS_WSD002.md",
+      "limitation": "Numerically generated evidence, not real Swedish word senses; unsafe expansion rate rises under distribution shift and model is not promoted.",
+      "model_promoted": false,
+      "takeaway": "Learned source-family weights increase synthetic accepted coverage but fail the preregistered observed-error budget on IID and shifted tests."
     },
     "experiments/marker_free_compounds": {
       "assessment": "negative_synthetic",
