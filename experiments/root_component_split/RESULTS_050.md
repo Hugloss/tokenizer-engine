@@ -126,3 +126,24 @@ were added or pooled. The first combined archive-only CI failed on an
 unreviewed **separately merged EXP049** inventory entry after the
 EXP050 original auditors and focused tests passed. This failure is
 retained and the missing editorial review is addressed separately.
+
+## Final exact-checkout qualification and cleanup
+
+[Combined latest-main original audit #49400224087](https://github.com/Hugloss/tokenizer-engine/actions/runs/49400224087)
+**SUCCEEDED** after reconciling separately merged contextual framing,
+phrase expansion and public semantic benchmark work. Independent original
+receipt/corruption tests **13/13**, incidental complete-source replay
+tests **6/6**, new EXP050 tests **10/10 at each hash seed 0 and 123**,
+unchanged EXP008 historical tests **29/29**, research-ledger tests
+**54/54**, and the standard-library package suite **390/390** with
+**zero failures, errors or skips**. The research navigator identified
+**59/59 reviewed study directories**, including the negative,
+independent EXP049 and source-neutral WSD008/009 families.
+
+The three explicitly optional PyTorch-dependent test modules were
+**not executed**, not mislabeled as qualified. This final verification
+performed **no new structural experiment**, did not access original
+CoDeRooMor, edit the original receipts, or claim any new model accuracy.
+The temporary GitHub Actions workflow was **deleted after** this green
+audit; no recurring hosted job was added. Both EXP008 and EXP050
+source-neutral split policies remain available, separately selected.
