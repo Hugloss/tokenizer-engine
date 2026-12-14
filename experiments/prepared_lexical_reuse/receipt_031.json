@@ -1,0 +1,305 @@
+{
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "all_exact_cases": 440,
+  "all_original_timing_samples": 108,
+  "all_saved_callbacks": 456,
+  "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+  "candidate_commit": "80f6fa0bbc5d918367ca2ffabaf69417a494cefd",
+  "hash_seed": "0",
+  "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+  "passes_frozen_reuse_guard": true,
+  "python": "3.11.18",
+  "rounds": 9,
+  "scenarios": [
+    {
+      "checks": {
+        "full_decision_and_slice_equalities": 160,
+        "source_callback_counts": {
+          "one_pass": 161,
+          "snapshot_only": 161,
+          "two_pass": 322
+        },
+        "unique_words": 20
+      },
+      "lexemes": 13,
+      "max_parts": 4,
+      "name": "sparse_compound",
+      "one_pass_median_ns": 2030765,
+      "one_pass_vs_snapshot_only": 0.8832819159282339,
+      "repetitions": 3,
+      "snapshot_only_median_ns": 1793738,
+      "source_reuse_speedup": 1.603927091514774,
+      "timing_triplets_ns": [
+        {
+          "one_pass_ns": 2365840,
+          "snapshot_only_ns": 1959835,
+          "two_pass_ns": 3695374
+        },
+        {
+          "one_pass_ns": 2192862,
+          "snapshot_only_ns": 2012304,
+          "two_pass_ns": 3702036
+        },
+        {
+          "one_pass_ns": 2076810,
+          "snapshot_only_ns": 2165342,
+          "two_pass_ns": 3267254
+        },
+        {
+          "one_pass_ns": 2000278,
+          "snapshot_only_ns": 1747917,
+          "two_pass_ns": 3252275
+        },
+        {
+          "one_pass_ns": 1978224,
+          "snapshot_only_ns": 2315592,
+          "two_pass_ns": 3369794
+        },
+        {
+          "one_pass_ns": 2000378,
+          "snapshot_only_ns": 1751534,
+          "two_pass_ns": 3210341
+        },
+        {
+          "one_pass_ns": 2507523,
+          "snapshot_only_ns": 1793738,
+          "two_pass_ns": 3201415
+        },
+        {
+          "one_pass_ns": 1995967,
+          "snapshot_only_ns": 1772037,
+          "two_pass_ns": 3257199
+        },
+        {
+          "one_pass_ns": 2030765,
+          "snapshot_only_ns": 1791137,
+          "two_pass_ns": 3226023
+        }
+      ],
+      "two_pass_median_ns": 3257199,
+      "unique_words": 20,
+      "words": 20
+    },
+    {
+      "checks": {
+        "full_decision_and_slice_equalities": 24,
+        "source_callback_counts": {
+          "one_pass": 48,
+          "snapshot_only": 48,
+          "two_pass": 96
+        },
+        "unique_words": 3
+      },
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_compound",
+      "one_pass_median_ns": 16198462,
+      "one_pass_vs_snapshot_only": 1.0000747601840223,
+      "repetitions": 2,
+      "snapshot_only_median_ns": 16199673,
+      "source_reuse_speedup": 1.977255124591458,
+      "timing_triplets_ns": [
+        {
+          "one_pass_ns": 16362452,
+          "snapshot_only_ns": 16199673,
+          "two_pass_ns": 31799508
+        },
+        {
+          "one_pass_ns": 19370657,
+          "snapshot_only_ns": 16333404,
+          "two_pass_ns": 32028492
+        },
+        {
+          "one_pass_ns": 16169816,
+          "snapshot_only_ns": 16248793,
+          "two_pass_ns": 32077628
+        },
+        {
+          "one_pass_ns": 16141644,
+          "snapshot_only_ns": 16084464,
+          "two_pass_ns": 31714962
+        },
+        {
+          "one_pass_ns": 18899887,
+          "snapshot_only_ns": 16226444,
+          "two_pass_ns": 32003918
+        },
+        {
+          "one_pass_ns": 16198462,
+          "snapshot_only_ns": 15966514,
+          "two_pass_ns": 31513948
+        },
+        {
+          "one_pass_ns": 16098138,
+          "snapshot_only_ns": 15851234,
+          "two_pass_ns": 32612924
+        },
+        {
+          "one_pass_ns": 16178056,
+          "snapshot_only_ns": 18712370,
+          "two_pass_ns": 32298946
+        },
+        {
+          "one_pass_ns": 16230278,
+          "snapshot_only_ns": 15800338,
+          "two_pass_ns": 32577388
+        }
+      ],
+      "two_pass_median_ns": 32028492,
+      "unique_words": 3,
+      "words": 3
+    },
+    {
+      "checks": {
+        "full_decision_and_slice_equalities": 128,
+        "source_callback_counts": {
+          "one_pass": 119,
+          "snapshot_only": 119,
+          "two_pass": 238
+        },
+        "unique_words": 16
+      },
+      "lexemes": 11,
+      "max_parts": 4,
+      "name": "unicode_compound",
+      "one_pass_median_ns": 1554495,
+      "one_pass_vs_snapshot_only": 0.8839057057115012,
+      "repetitions": 3,
+      "snapshot_only_median_ns": 1374027,
+      "source_reuse_speedup": 1.6208357054863476,
+      "timing_triplets_ns": [
+        {
+          "one_pass_ns": 1556377,
+          "snapshot_only_ns": 1364907,
+          "two_pass_ns": 2459410
+        },
+        {
+          "one_pass_ns": 1548889,
+          "snapshot_only_ns": 1365147,
+          "two_pass_ns": 2519629
+        },
+        {
+          "one_pass_ns": 1551335,
+          "snapshot_only_ns": 1918089,
+          "two_pass_ns": 3026804
+        },
+        {
+          "one_pass_ns": 1550674,
+          "snapshot_only_ns": 1374027,
+          "two_pass_ns": 2488503
+        },
+        {
+          "one_pass_ns": 1551978,
+          "snapshot_only_ns": 1383890,
+          "two_pass_ns": 2477544
+        },
+        {
+          "one_pass_ns": 1554495,
+          "snapshot_only_ns": 1371823,
+          "two_pass_ns": 2525901
+        },
+        {
+          "one_pass_ns": 1574231,
+          "snapshot_only_ns": 1371859,
+          "two_pass_ns": 2516343
+        },
+        {
+          "one_pass_ns": 1563376,
+          "snapshot_only_ns": 1436477,
+          "two_pass_ns": 2540379
+        },
+        {
+          "one_pass_ns": 1577928,
+          "snapshot_only_ns": 1383337,
+          "two_pass_ns": 2519581
+        }
+      ],
+      "two_pass_median_ns": 2519581,
+      "unique_words": 16,
+      "words": 16
+    },
+    {
+      "checks": {
+        "full_decision_and_slice_equalities": 128,
+        "source_callback_counts": {
+          "one_pass": 128,
+          "snapshot_only": 128,
+          "two_pass": 256
+        },
+        "unique_words": 16
+      },
+      "lexemes": 2,
+      "max_parts": 4,
+      "name": "unknown_compound",
+      "one_pass_median_ns": 629478,
+      "one_pass_vs_snapshot_only": 0.8493195949659877,
+      "repetitions": 3,
+      "snapshot_only_median_ns": 534628,
+      "source_reuse_speedup": 1.3795891198739272,
+      "timing_triplets_ns": [
+        {
+          "one_pass_ns": 631341,
+          "snapshot_only_ns": 531048,
+          "two_pass_ns": 884923
+        },
+        {
+          "one_pass_ns": 629478,
+          "snapshot_only_ns": 534586,
+          "two_pass_ns": 860187
+        },
+        {
+          "one_pass_ns": 623300,
+          "snapshot_only_ns": 536455,
+          "two_pass_ns": 874901
+        },
+        {
+          "one_pass_ns": 632549,
+          "snapshot_only_ns": 530194,
+          "two_pass_ns": 878207
+        },
+        {
+          "one_pass_ns": 624632,
+          "snapshot_only_ns": 533685,
+          "two_pass_ns": 855760
+        },
+        {
+          "one_pass_ns": 631228,
+          "snapshot_only_ns": 538150,
+          "two_pass_ns": 870873
+        },
+        {
+          "one_pass_ns": 628301,
+          "snapshot_only_ns": 540257,
+          "two_pass_ns": 861012
+        },
+        {
+          "one_pass_ns": 621855,
+          "snapshot_only_ns": 536015,
+          "two_pass_ns": 868421
+        },
+        {
+          "one_pass_ns": 631122,
+          "snapshot_only_ns": 534628,
+          "two_pass_ns": 865901
+        }
+      ],
+      "two_pass_median_ns": 868421,
+      "unique_words": 16,
+      "words": 16
+    }
+  ],
+  "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+  "source_sha256": {
+    "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+    "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+    "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+    "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+    "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+    "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+  },
+  "study": "EXP031"
+}
