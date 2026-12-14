@@ -45,7 +45,7 @@ CASES = {
         "250b38d452aaf2aec7e5ebeb28fef0eeb97434a05418eeb54ce73544767096e1",
         "bbdef25e2cb2f2c7038c0a255955ffc6508366657e2e3af7db5e59d95fbeda9c"),
     "long_ascii": ("long", 14960, 10, 2860,
-        "b23cc038b7ece8528ac2c25b2eb12ffa206ad68e06523f7c6bd153392",
+        "b23cc038b7ece8528ac2c25b2eb12ed4cd12ffa206ad68e06523f7c6bd153392",
         "047ab3a7f840e15bc1df4d32665a31e3d79e21fa0f2a7e21f97f8a463378a1cc"),
     "long_mixed": ("long", 11700, 10, 1980,
         "9abbeeede95c48d0969f59e10e72f00ef66346514b641ead40765c16e33ad8bb",
