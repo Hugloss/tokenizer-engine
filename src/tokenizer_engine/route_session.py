@@ -49,6 +49,20 @@ class RouteReuseSession:
         "_skipped",
     )
 
+    _BOUND_FIELDS = frozenset({
+        "_word", "_original", "_encode", "_decode", "_max_token_ids",
+        "_max_cache_entries", "_max_cached_ids", "_max_cached_text_bytes",
+        "_encoded", "_decoded",
+    })
+
+    def __setattr__(self, name: str, value: object) -> None:
+        # Prevent accidental re-binding of the exact source word, codec or
+        # cache containers after setup. Counters and cache contents remain
+        # intentionally mutable within this explicitly scoped session.
+        if name in self._BOUND_FIELDS and hasattr(self, name):
+            raise AttributeError("session source, codec and cache binding are immutable")
+        object.__setattr__(self, name, value)
+
     def __init__(
         self,
         word: str,
