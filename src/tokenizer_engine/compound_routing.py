@@ -29,6 +29,7 @@ class CompoundTokenCandidate:
 class CompoundTokenRoute:
     """Chosen ID stream; the ordinary decoder needs no other fields."""
 
+    decision: CompoundDecision  # original complete lexical evidence for downstream reuse
     word: str
     ids: TokenIDs
     source: str                        # whole or compound
@@ -161,7 +162,7 @@ def route_decision(
     else:
         reason = "no_verified_savings"
     return CompoundTokenRoute(
-        word=word, ids=best, source=source, whole_ids=whole,
+        decision=decision, word=word, ids=best, source=source, whole_ids=whole,
         candidates=tuple(candidates), saved_tokens=len(whole) - len(best),
         protected_known_word=protected, lexical_collision=decision.abstained,
         reason=reason, encoder_calls=encoder_calls,
