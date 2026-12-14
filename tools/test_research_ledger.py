@@ -355,6 +355,12 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cross-study'):
             derive_evidence_families(scanned.protocol,
                                      all_paths + ('experiments/foreign/receipt_011.json',))
+        with self.assertRaisesRegex(ValueError, 'cross-study'):
+            derive_evidence_families(scanned.protocol,
+                                     all_paths + ('experiments/alpha/../foreign/receipt_011.json',))
+        with self.assertRaisesRegex(ValueError, 'cross-study'):
+            derive_evidence_families(scanned.protocol,
+                                     all_paths + ('experiments/alpha//receipt_011.json',))
 
 
 if __name__ == '__main__':
