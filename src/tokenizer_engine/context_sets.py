@@ -48,13 +48,14 @@ def compile_context_sets(source: PreparedMentionContext) -> CompiledContextSets:
 
 
 def _jaccard_sets(left: frozenset, right: frozenset) -> float:
-    # Reuse the precomputed hashed sets. Membership counting avoids creating
-    # another temporary intersection or union set on each pair comparison.
+    # EXP036: retain the four explicitly compiled source sets, but count the
+    # intersection via native set arithmetic instead of a Python generator.
+    # This allocates one short-lived intersection per Jaccard feature; tests
+    # preserve exact output parity. Compilation still regresses for one-off
+    # comparisons, so the public API must remain opt-in.
     if not left and not right:
         return 0.0
-    if len(left) > len(right):
-        left, right = right, left
-    intersection = sum(item in right for item in left)
+    intersection = len(left & right)
     return intersection / (len(left) + len(right) - intersection)
 
 
@@ -62,10 +63,13 @@ def compare_compiled_contexts(
     left: CompiledContextSets,
     right: CompiledContextSets,
 ) -> ContextPairFeatures:
-    """Return all nine original features with no text scan or new set objects.
+    """Return all nine original features without rescanning source text.
 
-    The result is symmetric and exactly equal to compare_prepared_contexts()
-    for the same source snapshots. No semantic prediction is made.
+    The four source-derived frozensets are reused. The native intersection
+    creates one short-lived temporary set per Jaccard feature, but never
+    rebuilds the expensive stored feature sets from their source tuples.
+    The vector matches compare_prepared_contexts() exactly. No semantic
+    prediction is made.
     """
     if type(left) is not CompiledContextSets or type(right) is not CompiledContextSets:
         raise TypeError("pair comparison requires compiled context sets")
