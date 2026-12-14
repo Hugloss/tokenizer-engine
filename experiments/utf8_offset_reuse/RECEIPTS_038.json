@@ -1,0 +1,468 @@
+{
+  "study": "EXP038",
+  "kind": "preregistered-exact-checkout",
+  "run_id": 49374561666,
+  "checkout": "bc485d6359d8bc235543b385e4a3eedec26d5a4d",
+  "receipts": [
+    {
+      "job_id": 151956190371,
+      "receipt": {
+        "cases": {
+          "ascii": {
+            "codepoints": 27040,
+            "document_digest": "f8cd730aeeab52895e60e190804436fa443ab60a3ff9fe2d9a2adb0130884243",
+            "text_sha256": "c584aa4a6121d7f1a150a9407ceb00c0ab6fdb6f7d482686971a9568e7163904",
+            "word_count": 4940
+          },
+          "mixed": {
+            "codepoints": 21390,
+            "document_digest": "763cd5a5a024673d6f9e7c3d42d96c10d2cda5588611ff028712dba45e042bd0",
+            "text_sha256": "3e520031b909e0444a1e2cdf2ad6d95141990d3c197435c2732a4d6adb99985c",
+            "word_count": 3220
+          },
+          "multibyte": {
+            "codepoints": 13860,
+            "document_digest": "dfd5cfe63a019489843f2eb72da5e9fafeaa76d8d913100c2fde8dccadee83d3",
+            "text_sha256": "c6850ce857ca69f04a2e1d0856b86a1c3557bdbea505035d11d7d6f3318b0eb7",
+            "word_count": 2420
+          },
+          "swedish": {
+            "codepoints": 22990,
+            "document_digest": "4d743b98045192db9b773a2ea646010f1fb9a5675dfd1c1fbd6a536e15c165c8",
+            "text_sha256": "cccefa1ccbafe45eb1d45dc6b7cfa10960ea75c7eb4b292c70ab89b101b0b546",
+            "word_count": 2470
+          }
+        },
+        "checkout": "bc485d6359d8bc235543b385e4a3eedec26d5a4d",
+        "cpus": [
+          0,
+          1
+        ],
+        "fixture_sha256": "19c2c24d9d22234eb2ae568ebef073c308165100cc38335f16049c62572c730e",
+        "hashseed": "0",
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "bb4d7fba055e3ffd6a3bc44848a1bb3e0aa3ee38a8ca40de4830d72f18098f5f",
+        "runs": {
+          "ascii": {
+            "lead_over_single": 1.0082311608091523,
+            "legacy_over_lead": 1.0758814811994046,
+            "legacy_over_single": 1.084737234682746,
+            "median_ns": {
+              "lead": 7247829,
+              "legacy": 7797805,
+              "single": 7188658
+            },
+            "raw_ns": {
+              "lead": [
+                7247829,
+                7316899,
+                7179059,
+                6981286,
+                7120549,
+                7551230,
+                7315797,
+                7328210,
+                7231097
+              ],
+              "legacy": [
+                7729296,
+                7797805,
+                7724427,
+                7654815,
+                7905609,
+                7703667,
+                8070299,
+                7878156,
+                7819426
+              ],
+              "single": [
+                7168840,
+                7091383,
+                7080733,
+                7039415,
+                7188658,
+                7542153,
+                7557211,
+                7239483,
+                7511776
+              ]
+            }
+          },
+          "mixed": {
+            "lead_over_single": 1.0070401524673402,
+            "legacy_over_lead": 1.0871873211699616,
+            "legacy_over_single": 1.0948412856715573,
+            "median_ns": {
+              "lead": 5376963,
+              "legacy": 5845766,
+              "single": 5339373
+            },
+            "raw_ns": {
+              "lead": [
+                5345985,
+                5371672,
+                5398013,
+                5427458,
+                5392622,
+                5473625,
+                5376301,
+                5376963,
+                5349141
+              ],
+              "legacy": [
+                5825327,
+                5840446,
+                5896753,
+                5845766,
+                5930887,
+                5857879,
+                5855244,
+                5826320,
+                5806783
+              ],
+              "single": [
+                5313182,
+                5278146,
+                5339373,
+                5375871,
+                5414944,
+                5326959,
+                5353910,
+                5314024,
+                5432958
+              ]
+            }
+          },
+          "multibyte": {
+            "lead_over_single": 1.0076403518023245,
+            "legacy_over_lead": 1.033816284668144,
+            "legacy_over_single": 1.0417150047819805,
+            "median_ns": {
+              "lead": 4471396,
+              "legacy": 4622602,
+              "single": 4437492
+            },
+            "raw_ns": {
+              "lead": [
+                4492927,
+                4489090,
+                4457069,
+                4460276,
+                4455476,
+                4471396,
+                4471798,
+                4461668,
+                4486856
+              ],
+              "legacy": [
+                4623623,
+                4628763,
+                4631468,
+                4596592,
+                4614556,
+                4609366,
+                4609256,
+                4632991,
+                4622602
+              ],
+              "single": [
+                4430700,
+                4425170,
+                4429657,
+                4437492,
+                4525518,
+                4422624,
+                4444515,
+                4457239,
+                4452681
+              ]
+            }
+          },
+          "swedish": {
+            "lead_over_single": 0.9979341840871514,
+            "legacy_over_lead": 1.1070707781427462,
+            "legacy_over_single": 1.1047837737126092,
+            "median_ns": {
+              "lead": 4491104,
+              "legacy": 4971970,
+              "single": 4500401
+            },
+            "raw_ns": {
+              "lead": [
+                4491104,
+                4505682,
+                4531891,
+                4460125,
+                4481916,
+                4568419,
+                4484081,
+                4486826,
+                4560635
+              ],
+              "legacy": [
+                5094240,
+                4971970,
+                4971569,
+                4999141,
+                5096224,
+                4963454,
+                5055247,
+                4962952,
+                4925001
+              ],
+              "single": [
+                4531910,
+                4476907,
+                4457050,
+                4479232,
+                4500401,
+                4591523,
+                4551587,
+                4517443,
+                4427754
+              ]
+            }
+          }
+        },
+        "sources_sha256": {
+          "experiments/utf8_offset_reuse/benchmark.py": "f4a527e3851bca333e00e15ddcc7f8f115c00a13d950a45a3ce9e34671581445",
+          "experiments/utf8_offset_reuse/candidate.py": "1c9445fe0f59544b8746e1f45ce52720ab471c829f046737e9305413d0633f2a",
+          "src/tokenizer_engine/sense_fusion.py": "4da0b2ff12d8f2817969677e86db505f5a13f06eec5b7204c2bcf8c49ea40163",
+          "src/tokenizer_engine/sense_router.py": "5ba895b989b84e34bdb9986097fddbe9f6c5daba8806068b23adf5202943c94b"
+        },
+        "study": "EXP038"
+      }
+    },
+    {
+      "job_id": 151956189623,
+      "receipt": {
+        "cases": {
+          "ascii": {
+            "codepoints": 27040,
+            "document_digest": "f8cd730aeeab52895e60e190804436fa443ab60a3ff9fe2d9a2adb0130884243",
+            "text_sha256": "c584aa4a6121d7f1a150a9407ceb00c0ab6fdb6f7d482686971a9568e7163904",
+            "word_count": 4940
+          },
+          "mixed": {
+            "codepoints": 21390,
+            "document_digest": "763cd5a5a024673d6f9e7c3d42d96c10d2cda5588611ff028712dba45e042bd0",
+            "text_sha256": "3e520031b909e0444a1e2cdf2ad6d95141990d3c197435c2732a4d6adb99985c",
+            "word_count": 3220
+          },
+          "multibyte": {
+            "codepoints": 13860,
+            "document_digest": "dfd5cfe63a019489843f2eb72da5e9fafeaa76d8d913100c2fde8dccadee83d3",
+            "text_sha256": "c6850ce857ca69f04a2e1d0856b86a1c3557bdbea505035d11d7d6f3318b0eb7",
+            "word_count": 2420
+          },
+          "swedish": {
+            "codepoints": 22990,
+            "document_digest": "4d743b98045192db9b773a2ea646010f1fb9a5675dfd1c1fbd6a536e15c165c8",
+            "text_sha256": "cccefa1ccbafe45eb1d45dc6b7cfa10960ea75c7eb4b292c70ab89b101b0b546",
+            "word_count": 2470
+          }
+        },
+        "checkout": "bc485d6359d8bc235543b385e4a3eedec26d5a4d",
+        "cpus": [
+          0,
+          1
+        ],
+        "fixture_sha256": "19c2c24d9d22234eb2ae568ebef073c308165100cc38335f16049c62572c730e",
+        "hashseed": "123",
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "4ab0c5633dd692b81f01e00a0ab8982c4a803110899b05e8756a5a108d0271d0",
+        "runs": {
+          "ascii": {
+            "lead_over_single": 0.9875684483480205,
+            "legacy_over_lead": 1.1015483797357033,
+            "legacy_over_single": 1.0878544241558648,
+            "median_ns": {
+              "lead": 5398934,
+              "legacy": 5947187,
+              "single": 5466896
+            },
+            "raw_ns": {
+              "lead": [
+                5309099,
+                5283190,
+                5398934,
+                5370732,
+                5419344,
+                5371493,
+                6077462,
+                5466375,
+                5426375
+              ],
+              "legacy": [
+                5787478,
+                5801909,
+                5949300,
+                5853707,
+                6501438,
+                5841698,
+                5966867,
+                5947187,
+                5959756
+              ],
+              "single": [
+                5367266,
+                5466896,
+                5443020,
+                5334307,
+                5576831,
+                5485834,
+                5800076,
+                5373716,
+                5488839
+              ]
+            }
+          },
+          "mixed": {
+            "lead_over_single": 1.0102010231375798,
+            "legacy_over_lead": 1.0825580798501697,
+            "legacy_over_single": 1.0936012798704953,
+            "median_ns": {
+              "lead": 3993855,
+              "legacy": 4323580,
+              "single": 3953525
+            },
+            "raw_ns": {
+              "lead": [
+                3993254,
+                4004761,
+                3951291,
+                3976749,
+                3993855,
+                4074075,
+                4497150,
+                3991842,
+                3996028
+              ],
+              "legacy": [
+                4323580,
+                4308396,
+                4296028,
+                4307906,
+                4349228,
+                4364661,
+                4406825,
+                4314436,
+                4370500
+              ],
+              "single": [
+                4573175,
+                3962277,
+                3978682,
+                3944601,
+                3949348,
+                3953525,
+                4004420,
+                3948326,
+                3934066
+              ]
+            }
+          },
+          "multibyte": {
+            "lead_over_single": 1.0111550269758363,
+            "legacy_over_lead": 1.0314797436840208,
+            "legacy_over_single": 1.0429859280498448,
+            "median_ns": {
+              "lead": 3280014,
+              "legacy": 3383268,
+              "single": 3243829
+            },
+            "raw_ns": {
+              "lead": [
+                3238721,
+                3236037,
+                3250228,
+                3244210,
+                3311861,
+                3373563,
+                3280014,
+                3374305,
+                3295937
+              ],
+              "legacy": [
+                3359042,
+                3374045,
+                3378821,
+                3403248,
+                3383268,
+                3380795,
+                3451310,
+                3411862,
+                3443098
+              ],
+              "single": [
+                3254545,
+                3224750,
+                3222156,
+                3204530,
+                3247735,
+                3243829,
+                3216218,
+                3280494,
+                3282948
+              ]
+            }
+          },
+          "swedish": {
+            "lead_over_single": 1.0077898103773566,
+            "legacy_over_lead": 1.1113508727669683,
+            "legacy_over_single": 1.1200080853285328,
+            "median_ns": {
+              "lead": 3345452,
+              "legacy": 3717971,
+              "single": 3319593
+            },
+            "raw_ns": {
+              "lead": [
+                3327835,
+                3405542,
+                3423879,
+                3337169,
+                4404512,
+                3337339,
+                3335126,
+                3345452,
+                3359452
+              ],
+              "legacy": [
+                3698422,
+                3711451,
+                3771672,
+                3747435,
+                3697891,
+                3723429,
+                3717971,
+                3717009,
+                3772092
+              ],
+              "single": [
+                3346873,
+                3326844,
+                3331230,
+                3313494,
+                3362958,
+                3300524,
+                3319593,
+                3314145,
+                3302958
+              ]
+            }
+          }
+        },
+        "sources_sha256": {
+          "experiments/utf8_offset_reuse/benchmark.py": "f4a527e3851bca333e00e15ddcc7f8f115c00a13d950a45a3ce9e34671581445",
+          "experiments/utf8_offset_reuse/candidate.py": "1c9445fe0f59544b8746e1f45ce52720ab471c829f046737e9305413d0633f2a",
+          "src/tokenizer_engine/sense_fusion.py": "4da0b2ff12d8f2817969677e86db505f5a13f06eec5b7204c2bcf8c49ea40163",
+          "src/tokenizer_engine/sense_router.py": "5ba895b989b84e34bdb9986097fddbe9f6c5daba8806068b23adf5202943c94b"
+        },
+        "study": "EXP038"
+      }
+    }
+  ]
+}
