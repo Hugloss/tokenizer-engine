@@ -91,5 +91,25 @@
     "No measured peak process memory",
     "No generative LM loss or vLLM throughput"
   ],
-  "temporary_workflow_removed_in_same_commit": true
+  "temporary_workflow_removed_in_same_commit": true,
+  "combined_main_qualification": {
+    "checkout_commit": "fd2e9dfffe606d0cea98b393a5ab503cdb6c40e2",
+    "run_id": 49386050067,
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "status": "success",
+    "merged_main_parent": "a05a8da2d66534fed8e631b0f928aacabd2c1f42",
+    "per_seed": {
+      "context_regression": 34,
+      "compact_source_and_pair_tests": 15,
+      "exp045_original_receipt_audit": 9,
+      "exp042_original_receipt_audit": 9,
+      "earlier_exp032_036_037_038_audits": 38,
+      "research_infrastructure": 57
+    },
+    "all_original_receipts_preserved": true,
+    "default_changed": false
+  }
 }
