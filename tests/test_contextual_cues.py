@@ -215,6 +215,54 @@ class ContextCueTests(unittest.TestCase):
             RULES.rules=()
         self.assertEqual(RULES.for_surface("BILADE"),RULES.for_surface("bilade"))
 
+    def test_wsd008_frame_evidence_can_support_one_independent_cue(self):
+        from tokenizer_engine.contextual_frames import ContextFrame, ContextFrameIndex
+        doc=ContextDocument.from_text("Eva bilade ner.")
+        m=mention(doc,"bilade")
+        one_rule=compile_cue_rules((
+            rule("bilade","drive",("ner",),"after","motion"),
+        ))
+        alone=route_cue_evidence(doc,m,CANDIDATES,one_rule)
+        self.assertIsNone(alone.chosen_sense)
+        frames=ContextFrameIndex((
+            ContextFrame("syntax.reviewed","drive","bilade",
+                         "syntax_review","independent_author_review",
+                         after=("ner",),strength=1.0),
+        ))
+        source=frames.match(doc,m)
+        self.assertEqual(source.document_sha256,doc.sha256)
+        self.assertEqual(source.mention,m)
+        self.assertEqual(source.reason,"matched")
+        combined=route_cue_evidence(
+            doc,m,CANDIDATES,one_rule,extra_signals=source.signals,
+        )
+        self.assertEqual(combined.chosen_sense,"drive")
+        self.assertEqual(
+            {s.family for s in combined.routed.collapsed_evidence},
+            {"motion","syntax_review"},
+        )
+
+    def test_wsd008_correlated_cue_family_cannot_fake_independent_support(self):
+        from tokenizer_engine.contextual_frames import ContextFrame, ContextFrameIndex
+        doc=ContextDocument.from_text("Eva bilade ner.")
+        m=mention(doc,"bilade")
+        one_rule=compile_cue_rules((
+            rule("bilade","drive",("ner",),"after","motion"),
+        ))
+        # Different provider IDs do not make a correlated observation
+        # independent when both sources declare the SAME family.
+        frame=ContextFrameIndex((
+            ContextFrame("duplicate.motion","drive","bilade",
+                         "motion","shared_source_family",
+                         after=("ner",),strength=1.0),
+        )).match(doc,m)
+        combined=route_cue_evidence(
+            doc,m,CANDIDATES,one_rule,extra_signals=frame.signals,
+        )
+        self.assertEqual(len(combined.routed.raw_signals),2)
+        self.assertEqual(len(combined.routed.collapsed_evidence),1)
+        self.assertIsNone(combined.chosen_sense)
+
     def test_original_render_approved_separate_and_cannot_infer_synonyms(self):
         doc=ContextDocument.from_text("Han bilade ner till Lund.")
         result=route_cue_evidence(doc,mention(doc,"bilade"),CANDIDATES,RULES)
