@@ -21,6 +21,8 @@ from tokenizer_engine.utf8 import decode_utf8, encode_utf8
 
 
 CASES = Path(__file__).with_name("cases.jsonl")
+# Deliberately pinned after the first-party cases were frozen before scorer work.
+FROZEN_CASES_SHA256 = "51ef2b9ef5f9eb12e095cc2e037889168948bf1aac292c5f3727c024f6b9d689"
 PHENOMENA = frozenset({
     "compound_interpretation", "literal_figurative", "sense_paraphrase",
 })
@@ -232,6 +234,8 @@ def run(argv: list[str] | None = None) -> int:
     try:
         raw = CASES.read_bytes()
         source_sha256 = sha256(raw).hexdigest()
+        if source_sha256 != FROZEN_CASES_SHA256:
+            raise ValueError("frozen SEM001 source identity changed; version the benchmark")
         with CASES.open(encoding="utf-8") as stream:
             cases = load_cases(stream)
         if args.mode == "validate":
