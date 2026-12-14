@@ -183,6 +183,13 @@
       "model_promoted": false,
       "takeaway": "EXP025 measured existing route_word(k1/k3) without eager top16 snapshot: 1.172–1.195x faster at k1 on 93 synthetic words, 744 complete public k1/k3 route parity checks; no new API/default."
     },
+    "experiments/ordinal_utf8_offsets": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/ordinal_utf8_offsets/RESULTS_040.md",
+      "takeaway": "EXP040 isolates ord(char) UTF-8 width arithmetic with a local byte-position accumulator in a source-only complete ContextDocument constructor candidate. The original source SHA, complete word spans, Unicode-to-byte coordinates and indices match. First canonical two-seed Python3.11.18 2-CPU run passes the frozen all-eight >1.05x constructor gate (1.0753x–1.1640x), preserving all 144 raw observations with source/job checksum pins and independent corruption auditor. Earlier pre-renumber study-ID run is archived separately and not pooled.",
+      "limitation": "Only four previously authored EXP038 synthetic document cohorts, two short GitHub runner jobs and no new real-language holdout. The separate earlier run used an EXP039 study label before a concurrent PR reserved that number. This research-only patch does not change the default constructor, does not measure source construction memory, real Swedish sense correctness, compound token count, learned tokenizer quality, language-model loss or inference. Default adoption requires separate integrated regression verification.",
+      "model_promoted": false
+    },
     "experiments/policy_lattice_reuse": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/policy_lattice_reuse/RESULTS_020.md",
