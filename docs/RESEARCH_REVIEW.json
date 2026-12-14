@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/binary_gold_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/binary_gold_reuse/RESULTS_029.md",
+      "takeaway": "EXP029's opt-in CompiledBinaryGoldCohort publicly retains original case IDs, canonical ID order, gold labels and source SHA once, then builds exactly matching WSD007 public model evaluation snapshots without repeatedly validating/hashing the same gold or sorting IDs per model. The nine-pair two-core original cold results improved 1.111x, 1.387x and 1.550x for 4/8/16 fictional models. Four complete original receipts retain 144 paired rounds with independent source/parity checks and no pooled medians.",
+      "limitation": "On the 999-case fictional one-model cold workload compiled preparation regressed to 0.521x; all four original complete runs independently reproduced the regression. Warm 1.83–1.86x gains exclude source compilation and cannot be claimed for first use. No real Swedish word-sense accuracy, trained tokenizer or LM inference, source publisher rights qualification, peak heap analysis or generalizable performance guarantee. Default WSD007 API unchanged; use compiled path opt-in for repeated models only.",
+      "model_promoted": false
+    },
     "experiments/bounded_ranking_buckets": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/bounded_ranking_buckets/RESULTS_027.md",
