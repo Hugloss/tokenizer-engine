@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "study": "EXP043",
+  "assessment": "qualified_opt_in_component_tradeoff",
+  "base_main_sha": "3af075605244a93d1dfdce8e7aab855af235bef9",
+  "measured_exact_checkout_sha": "c561eb4989452b1d81e5c1808f7b3f830d9cb22a",
+  "original_two_seed_benchmark": {
+    "workflow_run_id": 49383791352,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49383791352",
+    "conclusion": "success",
+    "python": "3.11.18",
+    "pinned_cpu_cores": 2,
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "codec_families": [
+      "byte",
+      "sentencepiece_bpe_0.2.1"
+    ],
+    "original_individual_timing_samples": 280,
+    "complete_public_route_equalities": 3264,
+    "repeated_guard_passed_both_seeds": true,
+    "negative_all_unique_control_retained": true
+  },
+  "original_receipts": [
+    "receipt_043_seed0.json",
+    "receipt_043_seed123.json"
+  ],
+  "independent_auditor": "audit.py",
+  "auditor_mutation_tests": "test_audit.py",
+  "original_receipt_audit_run": {
+    "workflow_run_id": 49384459990,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49384459990",
+    "conclusion": "success",
+    "focused_tests_two_seeds": 86
+  },
+  "merged_parent_compatibility": {
+    "parent_main_sha": "439f313b9d2ef31b76c369b25f6d82505df84050",
+    "preserved_in_parallel": [
+      "EXP039 exact beam insertion",
+      "EXP042 compact context"
+    ],
+    "verification_run_id": 49385144677,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49385144677",
+    "conclusion": "success",
+    "focused_tests_two_seeds": 118,
+    "research_directories_reviewed": 49
+  },
+  "caveats": [
+    "Input repetition is authored fourfold; not a natural-language distribution.",
+    "All-unique BPE seed123 regressed to 0.943x.",
+    "Distinct model-file SHA256 hashes under same authored training text across seeds; model binary bytes were not retained.",
+    "No real Swedish segmentation, word-sense accuracy, causal LM or production inference throughput, or peak memory measured.",
+    "The full optional-neural dependency suite was not run; focused combined-state tests and independently audited original timing receipts passed."
+  ],
+  "model_promoted": false,
+  "temporary_verification_workflows_to_remove": [
+    ".github/workflows/exp043-combined-main-final-temp.yml"
+  ]
+}
