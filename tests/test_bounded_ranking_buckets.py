@@ -97,6 +97,42 @@ class BoundedRankingBucketTests(unittest.TestCase):
                     self.assertEqual(output, tokenizer.analyze(word, top_k=k))
                     self.assertTrue(all(math.isfinite(x.score) for x in output))
 
+    def test_compiled_routes_accept_opt_in_splitter(self):
+        from tokenizer_engine.compiled_route_depths import compile_route_depths
+        from tokenizer_engine.compound_routing import route_word
+
+        tokenizer = BoundedCompoundTokenizer(
+            {"skog": 20, "skogs": 8, "väg": 15},
+        )
+        word = "skogsväg"
+        encode = lambda surface: list(surface.encode("utf-8"))
+        decode = lambda ids: bytes(ids).decode("utf-8")
+        snapshot = prepare_compound(tokenizer, word)
+        compiled = compile_route_depths(
+            snapshot, encode, decode, depths=(1, 3, 8, 16)
+        )
+        for top_k in (1, 3, 8, 16):
+            direct = route_word(
+                word, tokenizer, encode, decode, top_k=top_k
+            )
+            self.assertEqual(asdict(compiled.route(top_k)), asdict(direct))
+            self.assertEqual(bytes(compiled.route(top_k).ids), word.encode())
+
+    def test_opt_in_retains_single_lexicon_source_scan_per_word(self):
+        class Counted(BoundedCompoundTokenizer):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.scans = []
+
+            def _edges(self, word, offset):
+                self.scans.append((word, offset))
+                return super()._edges(word, offset)
+
+        tokenizer = Counted({"skog": 20, "väg": 15, "skogs": 8})
+        word = "skogsväg"
+        tokenizer.analyze(word, top_k=16)
+        self.assertEqual(tokenizer.scans, [(word, i) for i in range(len(word))])
+
     def test_unicode_nul_and_invalid_inputs_preserved(self):
         tokenizer = BoundedCompoundTokenizer(
             {"snö": 30, "väg": 20, "åker": 12, "hus": 18},
