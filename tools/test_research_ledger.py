@@ -128,6 +128,53 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(plans[0].study, 'source_only_lexical')
         self.assertEqual(plans[1].study, 'source_only_lexical@public')
 
+    def test_wsd006_real_pairwise_provisional_study_remains_nonpromoted(self):
+        path = study(self.root, 'swewic_context_baselines', 'WSD006',
+                     results=True, receipt=False, verification=True)
+        (path / 'receipt_WSD006.json').write_text('{"real": true}\\n')
+        (path / 'receipt_reuse_WSD006.json').write_text('{"synthetic": true}\\n')
+        (path / 'audit.py').write_text('"""real and benchmark audit"""\\n')
+        public = self.root / 'tests' / 'test_context_features.py'
+        public.parent.mkdir()
+        public.write_text('import unittest\\n')
+        key = 'experiments/swewic_context_baselines'
+        review(self.root, {key: dict(
+            assessment='real_pairwise_provisional',
+            evidence=key + '/RESULTS_WSD006.md',
+            takeaway='Small real Swedish paired context baseline',
+            limitation='No significant improvement or trained sense IDs',
+            model_promoted=False)})
+        inv = inventory(self.root)
+        self.assertEqual((inv['study_count'], inv['evidence_family_count'],
+                          inv['unreviewed']), (1, 1, ()))
+        record, = inv['records']
+        self.assertEqual(record['study_id'], 'WSD006')
+        self.assertEqual(record['review']['assessment'], 'real_pairwise_provisional')
+        self.assertFalse(record['review']['model_promoted'])
+        self.assertEqual(record['derived_status'], 'documented_experiment')
+        self.assertIn(key + '/receipt_WSD006.json',
+                      record['evidence_families'][0]['receipts'])
+        self.assertEqual(record['unassigned_receipts'],
+                         (key + '/receipt_reuse_WSD006.json',))
+        self.assertIn('tests/test_context_features.py',record['tests'])
+        from verify_experiments import plans_from_record
+        plans=plans_from_record(self.root,scan_experiments(self.root)[0])
+        self.assertEqual([x.study for x in plans],
+                         ['swewic_context_baselines','swewic_context_baselines@public'])
+
+    def test_wsd006_real_label_cannot_promote_protocol_preflight(self):
+        path=study(self.root,'swewic_context_baselines','WSD006',
+                   results=False,receipt=False,verification=False)
+        key='experiments/swewic_context_baselines'
+        review(self.root,{key:dict(
+            assessment='real_pairwise_provisional',
+            evidence=key+'/PROTOCOL_WSD006.md',
+            takeaway='Incorrectly promoted source-only study',
+            limitation='No original model result',
+            model_promoted=False)})
+        with self.assertRaisesRegex(ValueError,'cannot treat preregistration'):
+            inventory(self.root)
+
     def test_wsd005_level_one_source_audit_cannot_impersonate_predictions(self):
         path = study(self.root, 'swewic_evaluation', 'WSD005',
                      results=False, receipt=False, verification=False)
