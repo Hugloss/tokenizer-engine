@@ -71,6 +71,16 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(inv['records'][1]['derived_status'],'protocol_preflight_only')
         self.assertEqual(numeric_collisions(scan_experiments(self.root)),inv['numeric_collisions'])
 
+    def test_workflow_public_suite_exists_without_mislabelled_experiment_tests(self):
+        p=study(self.root,'compound_workflow','017',receipt=False,verification=False)
+        (p/'test_fixture.py').unlink()
+        (self.root/'tests').mkdir()
+        (self.root/'tests'/'test_compound_workflow.py').write_text('import unittest\n')
+        review(self.root,{'experiments/compound_workflow':meta('compound_workflow','017')})
+        r=inventory(self.root)['records'][0]
+        self.assertEqual(r['tests'],('tests/test_compound_workflow.py',))
+        self.assertEqual(r['evidence_gaps'],('original_receipt_not_committed','verification_record_not_found'))
+
     def test_public_package_test_fallback_is_explicit_and_checked(self):
         study(self.root,'compound_snapshots','016',results=True,receipt=False)
         review(self.root,{'experiments/compound_snapshots':meta('compound_snapshots','016')})
