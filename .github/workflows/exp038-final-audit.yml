@@ -1,0 +1,40 @@
+name: EXP038 final negative receipt and Unicode auditor (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp038-reuse-validated-utf8
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: EXP038 original Unicode/source parity and strict errors
+        run: python -m unittest experiments.utf8_offset_reuse.test_candidate -v
+      - name: EXP038 all raw historical timings, failed gate and mutations
+        run: python -m unittest experiments.utf8_offset_reuse.audit -v
+      - name: Existing contextual source regression checks
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: Earlier EXP032 historical negative evidence audit
+        run: python -m unittest experiments.context_set_reuse.audit -v
+      - name: Earlier EXP036 source-pin and corruption audit
+        run: python -m unittest experiments.context_intersection.audit -v
+      - name: Earlier EXP037 source index evidence audit
+        run: python -m unittest experiments.mention_source_index.audit -v
+      - name: Research infrastructure integrity
+        run: python -m unittest discover -s tools -p 'test*.py' -v
