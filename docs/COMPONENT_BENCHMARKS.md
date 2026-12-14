@@ -97,3 +97,18 @@ The original run has **nine interleaved timing pairs per arm**, exactly CPU affi
 Source-build-only observations were **1.974003→0.998548 ms** (sparse), **32.851965→4.033524 ms** (medium) and **1792.035897→15.475603 ms** (dense): **1.98×, 8.14× and 115.8×**. These are **single build observations, not medians** and exclude downstream reranking. All 27 extra paired timings from an unplanned complete second run are kept separately and never silently pooled with the preregistered primary nine-pair results. The primary raw receipt SHA-256 is `139f85b2e1e026cec4e95479e8902a0c2a083dfaf998c08b88131693ffce0a61`.
 
 **Scope restriction:** This component optimization improves a synthetic **cold, multi-policy exact-reranking workload** by skipping an unused first top-k DP, not Swedish segmentation quality, trained BPE/Unigram, LM compression or inference. No negative cold regression appeared on the three tested arms; this is **not** a claim that one-shot or other lexicons always improve. Peak memory and full package suite are unmeasured. Keep EXP022 separate from EXP018's single-rank comparison and EXP019's codec-route cache numbers.
+
+## EXP023 — Reuse complete exact routing decisions across depth consumers
+
+[Pre-registered protocol](../experiments/compiled_route_depths/PROTOCOL_023.md), [complete results](../experiments/compiled_route_depths/RESULTS_023.md), [original 36-round raw receipt](../experiments/compiled_route_depths/receipt_023.json), [independent auditor](../experiments/compiled_route_depths/audit.py), and [API guide](COMPILED_ROUTE_DEPTHS.md).
+
+| Actual codec, frozen 313 authored words | Direct | Existing session | EXP023 compiled | Direct / compiled | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| BPE, 4 depths | 27.870 ms | 29.014 ms | 23.891 ms | **1.167×** | Repeated component gain |
+| Unigram, 4 depths | 23.916 ms | 26.920 ms | 21.822 ms | **1.096×** | Repeated component gain |
+| BPE, cold k3 | 7.358 ms | — | 14.385 ms | **0.511×** | **Regression** |
+| Unigram, cold k3 | 6.217 ms | — | 12.948 ms | **0.480×** | **Regression** |
+
+Actual SentencePiece C++ callbacks; models trained only on synthetic forms, not externally licensed Swedish data. Exactly two CPU cores, Python3.11.18, SentencePiece0.2.1, nine rotated paired/triplet rounds per cell. Public route/candidate parity **1,252/1,252** per codec; physical encoder calls **3,724→931** and decoder calls **1,252→313**. All selected whole-word paths, so this is routing **component latency** only; no lexical boundary accuracy, real compound token savings or LM gain. Compile only for repeated unchanged-word/codec consumers; no default modification.
+
+**EXP023 additional original timing receipts:** [#49307487722](../experiments/compiled_route_depths/receipt_023.replay_49307487722.json), [#49307741167](../experiments/compiled_route_depths/receipt_023.replay_49307741167.json), [#49307863067](../experiments/compiled_route_depths/receipt_023.replay_49307863067.json), [#49307926179](../experiments/compiled_route_depths/receipt_023.replay_49307926179.json), [#49307961210](../experiments/compiled_route_depths/receipt_023.replay_49307961210.json). Across six completed runs, all 12 repeated-depth codec results pass the **>1.05×** gate, all 12 cold codec results regress, and 216 raw triplet/pair rounds (540 individual arm samples) are retained. The model's path-insensitive protobuf fingerprint matches per codec across runs; serialized raw hashes differ. Evidence is synthetic, opt-in and not natural-language or LM quality.
