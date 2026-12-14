@@ -11,6 +11,17 @@
 - **Total:** **274/274 executed tests passed** across two independent hash seeds; no reported skips or failures. The source-derived research inventory was also computed without error.
 - This is a deterministic functional verification with authored fixtures, **not** an estimate of held-out meaning accuracy. No timing/speedup claim was measured.
 
+## Final combined-main qualification and retained unsuccessful preflight
+
+- **Final verified PR head:** `158cddb559922212003075e505009830c418deab`.
+- **Pinned upstream main:** `ee2e32b54e9e3ec54fe3a31e4f4cf6150b618838` (includes merged WSD008).
+- **Runner-only, non-pushed merge SHA:** `236ec0b0b70e587d58b4e39002bed54b718e5d91`; no repository source file was modified during this merge.
+- **[Integrated verification run #49399323126](https://github.com/Hugloss/tokenizer-engine/actions/runs/49399323126): SUCCESS**, Ubuntu CPython 3.11, **two pinned CPU cores (0,1)**, independent `PYTHONHASHSEED=0` and `123`.
+- **Per seed: 163/163 tests passed:** 15 phrase expansion; 4 integrated WSD008/009 bridge; 9 WSD008 frames; 10 meaning-choice benchmark schema/scorer; 69 existing sense/lexical/source/challenge/compound/reliability regressions; 2 experiment-local; 54 research-ledger tests. **326/326 total**, no reported skips or failed assertions. The research inventory also validated twice.
+- New Unicode guards reject CR/LF, Unicode NEL (U+0085), line (U+2028) and paragraph (U+2029) separators between phrase words/guards, while preserving exact nonbreaking horizontal whitespace. Reviewed source IDs and replacements with vertical control characters are rejected.
+- The [unsuccessful preflight #49399288031](https://github.com/Hugloss/tokenizer-engine/actions/runs/49399288031) is preserved. Its 11 failed/error assertions were caused by **double-backslash fixture strings** that represented literal `\\u2028` or `\\n` text instead of real Unicode separator characters. The fixture spelling was corrected in the subsequently tested commit; the implementation's control policy was not relaxed to make tests pass. No results were discarded.
+- Initial qualification run #49398269163 and its earlier 274/274 controls remain separate evidence; the final combined-main run adds WSD008 and Unicode safety coverage. **No runtime, WSD accuracy or production performance measurements were taken.**
+
 ## Observed controlled contrasts
 
 | Authored control | Reference behavior | WSD009 behavior |
@@ -30,4 +41,4 @@ The evidence used to select each sense is **authored/oracle-like and supplied se
 
 **Not established:** learned Swedish WSD accuracy, compound-boundary F1, synonym/metaphor precision on real corpora, right-to-publish language resources, token compression, causal generative LM loss, throughput or cross-domain generalization. A future study must freeze rights-cleared original text and gold phrase spans before evaluation, separate lexemes/source families across train/dev/test and report coverage alongside error rates. Negative literal and abstention controls must remain in the denominator.
 
-The temporary CI workflow used for qualification is intended to be removed before merge. Removing only that workflow does not modify the tested source files.
+The temporary CI workflow was removed after the final passing run. This cleanup and result documentation do not alter the code verified by #49399323126.
