@@ -1,6 +1,13 @@
 {
   "schema_version": 1,
   "studies": {
+    "experiments/adaptive_compound_ranking": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/adaptive_compound_ranking/RESULTS_028.md",
+      "limitation": "Three exact-checkout two-core authored-fictional benchmarks all failed original sparse/Unicode no-regression guard. 5.632–6.078x dense only and 1.344x amended unknown control; no real Swedish gold, causal language-model loss, SentencePiece latency, rights attestation or production speedup. The multi-consumer prepared adapter has not been timed for end-to-end inference.",
+      "model_promoted": false,
+      "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
+    },
     "experiments/binary_gold_reuse": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/binary_gold_reuse/RESULTS_029.md",
