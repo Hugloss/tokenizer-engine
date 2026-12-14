@@ -1,0 +1,37 @@
+name: EXP050 anchored semantic cue qualification (temporary)
+on:
+  push:
+    branches:
+      - research/exp050-anchored-context-cues
+permissions:
+  contents: read
+jobs:
+  qualify-exp050:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run anchored cue, original WSD and challenge integrity regressions
+        env:
+          PYTHONPATH: src:.
+        run: |
+          for seed in 0 123; do
+            export PYTHONHASHSEED=$seed
+            python -m unittest discover -s tests -p 'test_contextual_cues.py' -v
+            python -m unittest discover -s tests -p 'test_sense_router.py' -v
+            python -m unittest discover -s tests -p 'test_sense_fusion.py' -v
+            python -m unittest discover -s tests -p 'test_context_challenge_benchmark.py' -v
+          done
+      - name: Execute original frozen authored cue comparison with separate seeds
+        env:
+          PYTHONPATH: src:.
+        run: |
+          for seed in 0 123; do
+            export PYTHONHASHSEED=$seed
+            python experiments/anchored_cue_evidence/benchmark.py
+          done
