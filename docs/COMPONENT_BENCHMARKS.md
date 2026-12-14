@@ -141,3 +141,16 @@ This measures the *same* original EXP012 synthetic 122/98/93 word fixture, six a
 | Unigram512 hybrid (371 pieces) | 336 | 336 | 0 | 15.52× slower | **1.509×** |
 
 Benchmark exactly 2 CPUs and 9 alternating pairs per model×mode: **108 complete timing pairs**, 1,146 per-word model observations, 4,584 compiled/direct-depth parity checks. Initial lexical work is included in one-shot cost but excluded equally from both pre-prepared four-depth arms. This is an experimental **engineering tradeoff** and historical synthetic token-count replay, not real Swedish morphology, validated semantics, throughput at vLLM scale or causal LM bits-per-byte.
+
+## EXP025 — Existing one-shot shallow route avoids unused top-16 ranking
+
+[Pre-run protocol](../experiments/one_shot_routes/PROTOCOL_025.md), [full original results](../experiments/one_shot_routes/RESULTS_025.md), [complete lossless XZ receipt](../experiments/one_shot_routes/receipt_025.json.xz), [independent auditor](../experiments/one_shot_routes/audit.py) and [usage guide](ONE_SHOT_ROUTE_COST.md). This measures an existing public one-shot API, not a new decoder/LM improvement or an optimization in a production default.
+
+| Actual SentencePiece model, synthetic 93 words | Direct `route_word(k1)` | Eager `snapshot16+k1` | Eager / direct | Direct vs ordinary codec-only |
+| --- | ---: | ---: | ---: | ---: |
+| BPE512 raw | 5.654 ms | 6.628 ms | **1.172×** | 13.63× slower |
+| BPE512 hybrid | 5.685 ms | 6.721 ms | **1.182×** | 13.69× slower |
+| Unigram512 raw (379 pieces) | 5.574 ms | 6.614 ms | **1.187×** | 16.50× slower |
+| Unigram512 hybrid (371 pieces) | 9.188 ms | 10.976 ms | **1.195×** | 16.46× slower |
+
+Both k1 and k3 public direct routes match **all 744 full prepared-route comparisons** across four models. Nine rotated five-arm rounds per model (**36 complete rounds, 180 individual timed arm samples**) use 2 CPU cores and include ordinary codec-only as a distinct cheaper function. Synthetic fixture reproduced EXP012 tokens; the k1/k3 narrow beam is not universally equivalent to a sliced k16 beam in pathological ties. No real Swedish, causal language model or vLLM throughput proof; do **not** make routing mandatory.
