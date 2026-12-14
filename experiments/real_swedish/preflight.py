@@ -237,14 +237,13 @@ def certify_shared_text_exposure(audit: SplitAudit, surfaces: tuple[str, ...]) -
     """
     if not isinstance(surfaces, tuple):
         raise ValueError("shared training text inventory must be immutable")
-    expected = {_nfc(w.surface) for w in audit.cohorts["train"]}
+    # NFC is for identity/dedup only. Never rewrite training bytes implicitly.
+    expected = {w.surface for w in audit.cohorts["train"]}
     for surface in surfaces:
         if not isinstance(surface, str) or not surface:
             raise ValueError("invalid training word")
-        if _nfc(surface) != surface:
-            raise ValueError("training surfaces must match approved NFC spellings")
     if len(surfaces) != len(expected) or set(surfaces) != expected:
-        raise ValueError("training text has missing, duplicated or non-train surfaces")
+        raise ValueError("training text has missing, duplicated, normalized or non-train surfaces")
     data = json.dumps(sorted(expected), ensure_ascii=False,
                       separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(data).hexdigest()
