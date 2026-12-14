@@ -18,3 +18,11 @@ Base `50f91837f3fe57b7ca939bd7ec02427a4ea032df` (merged WSD003 admission). **Sco
 - Test on two CPU cores under two hash seeds; keep a qualified receipt distinguishing local reconstructed-source tests and exact GitHub tree evidence. No hosted Actions, no training or real Swedish acquisition.
 
 **No measured performance optimization** is claimed in this cycle. Component benchmark performance already resides in WSD003's separate validated result/receipt.
+
+## Post-implementation review and negative source limits
+
+A complete GitHub branch-tree read found 19 experiment directories, **21** independently identifiable evidence families, four unchanged historical EXP-number collisions, no unknown review rows, and 35/35 local documentation links resolved. The two additional families are WSD001 in `contextual_senses` and `WSD003:LOOKUP` in `sense_lexicon`. Five *primary* studies have no receipt matching their own study identity, including WSD003 (its separately audited LOOKUP receipt cannot qualify that primary). This is a more conservative structural gap report, **not** proof that their original authors have no private verification or that a model failed.
+
+The old `StudyRecord.receipts` member intentionally retains directory-wide paths for backward compatibility. Consumers making evidence/qualification decisions should use the new `StudyRecord.evidence_families[*].receipts` and `evidence_gaps` instead. Unrecognized receipt/verification names are not silently assigned. The `derive_evidence_families()` method consumes an already captured immutable path tuple and never reads source files.
+
+**Verification caveat:** the local synthetic two-core checks use independently reconstructed Python paths and authored temporary trees, not a byte-identical original GitHub checkout. Exact source-tree names and links were checked through the GitHub connector, but original study data/models, release accuracy, PR #23's EXP018 work, and historical raw receipts were not replayed or modified. No new measured speedup is claimed.
