@@ -125,8 +125,10 @@ def word_evidence(rows, splitter, processor, *, family, cap, policy, split):
                                             ensure_ascii=False).encode("utf-8"))
             parity_hasher.update(b"\n")
 
-        best1, best16 = direct[0], direct[-1]
-        if len(best16.ids) > len(best1.ids) or len(best1.ids) > len(whole_ids):
+        best1, best3, best16 = direct[0], direct[1], direct[-1]
+        if (len(best16.ids) > len(best3.ids)
+                or len(best3.ids) > len(best1.ids)
+                or len(best1.ids) > len(whole_ids)):
             raise AssertionError("bounded route was not monotone/min-of-whole")
         counts = Counter(c.outcome for c in best16.candidates)
         records.append({
@@ -136,7 +138,8 @@ def word_evidence(rows, splitter, processor, *, family, cap, policy, split):
             "whole": len(whole_ids),
             "exp012_adaptive": len(adaptive_ids),
             "exp012_source": adaptive_source,
-            "route_k1": len(best1.ids), "route_k16": len(best16.ids),
+            "route_k1": len(best1.ids), "route_k3": len(best3.ids),
+            "route_k16": len(best16.ids),
             "selected_k1": best1.source, "selected_k16": best16.source,
             "saved_k1": best1.saved_tokens,
             "saved_k16": best16.saved_tokens,
@@ -160,6 +163,7 @@ def aggregate(records):
         "whole_tokens": sum(r["whole"] for r in records),
         "exp012_adaptive_tokens": sum(r["exp012_adaptive"] for r in records),
         "route_k1_tokens": sum(r["route_k1"] for r in records),
+        "route_k3_tokens": sum(r["route_k3"] for r in records),
         "route_k16_tokens": sum(r["route_k16"] for r in records),
         "route_k1_compounds": sum(r["selected_k1"] == "compound" for r in records),
         "route_k16_compounds": sum(r["selected_k16"] == "compound" for r in records),
@@ -176,6 +180,7 @@ def aggregate(records):
             "whole": sum(r["whole"] for r in rows),
             "exp012_adaptive": sum(r["exp012_adaptive"] for r in rows),
             "route_k1": sum(r["route_k1"] for r in rows),
+            "route_k3": sum(r["route_k3"] for r in rows),
             "route_k16": sum(r["route_k16"] for r in rows),
             "selected_compound": sum(r["selected_k16"] == "compound" for r in rows),
         }
