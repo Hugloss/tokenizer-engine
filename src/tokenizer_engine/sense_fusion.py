@@ -165,7 +165,7 @@ def render_expansions(text: str, decisions: Iterable[SenseDecision]) -> str:
     """Derive a paraphrased string; preserve original text separately.
 
     Includes explicit collision checking and exact original-span validation.
-    Callers should use the original \`text\` for reversible tokenization.
+    Callers should use the original `text` for reversible tokenization.
     """
     _checked_text(text)
     ordered = sorted(tuple(decisions), key=lambda d: d.mention.start)
