@@ -241,11 +241,14 @@ def render_approved(document: ContextDocument,
         if item.decision.abstained:
             reason = "abstained"
         else:
-            applicable = [t for t in approved
-                          if t.sense_id == item.chosen_sense and
-                          t.surface == mention.surface and
-                          (not t.required_after or document.following_words(
-                              mention, len(t.required_after)) == t.required_after)]
+            relevant = [t for t in approved if t.sense_id == item.chosen_sense
+                        and t.surface == mention.surface]
+            # Read the source sentence once for this mention. Every candidate
+            # template compares against these same original word offsets.
+            max_after = max((len(t.required_after) for t in relevant), default=0)
+            following = document.following_words(mention, max_after)
+            applicable = [t for t in relevant
+                          if following[:len(t.required_after)] == t.required_after]
             alternatives = {t.replacement for t in applicable}
             if not applicable:
                 reason = "no_approved_template"
