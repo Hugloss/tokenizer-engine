@@ -60,6 +60,7 @@ class CompiledStableCompoundRanking:
     examined_updates: int
     max_k: int
     byte_offsets: tuple[int, ...]
+    atomic_score_evaluations: int = 0  # source-edge scoring calls, not DP updates
 
     def ranked_top_k(self, k: int) -> tuple[ExactRankedCompound, ...]:
         if type(k) is not int or not 1 <= k <= self.max_k:
@@ -83,7 +84,8 @@ def _as_float(score_units: int) -> float:
 
 def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                                  max_k: int = 16, max_edges: int = 50000,
-                                 max_updates: int = 1000000) -> CompiledStableCompoundRanking:
+                                 max_updates: int = 1000000,
+                                 reuse_atomic_scores: bool = False) -> CompiledStableCompoundRanking:
     """Compile a word once; exact-additive top-k is a prefix of one frozen list.
 
     A caller may use all public source_edges, score_units and byte_offsets
@@ -98,6 +100,8 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                                 ("max_updates", max_updates, 100000000)):
         if type(value) is not int or not 1 <= value <= ceiling:
             raise ValueError(f"invalid {key} budget")
+    if type(reuse_atomic_scores) is not bool:
+        raise TypeError("reuse_atomic_scores must be a plain bool")
     if len(word) > splitter.max_word_length:
         raise ValueError("word exceeds configured length limit")
     original = encode_utf8(word)
@@ -111,6 +115,8 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
     n = len(word)
     outgoing: list[tuple[StableCompoundEdge, ...]] = []
     edge_count = 0
+    atomic_score_evaluations = 0
+    units_by_frequency: dict[float, int] = {}  # local to THIS compilation
     for pos in range(n):
         entries = []
         for end, entry in splitter._edges(word, pos):
@@ -123,9 +129,21 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
             edge_count += 1
             if edge_count > max_edges:
                 raise ValueError("budget_exceeded: compound candidate edges")
+            # The exact atomic value depends only on the already-validated
+            # positive frequency. Duplicate source edges can safely share its
+            # log1p + dyadic conversion, without sharing candidate identities.
+            if reuse_atomic_scores:
+                units = units_by_frequency.get(entry.frequency)
+                if units is None:
+                    units = score_float_units(math.log1p(entry.frequency))
+                    units_by_frequency[entry.frequency] = units
+                    atomic_score_evaluations += 1
+            else:
+                units = score_float_units(math.log1p(entry.frequency))
+                atomic_score_evaluations += 1
             entries.append(StableCompoundEdge(pos, end, entry.surface, entry.lexeme,
                                               entry.linker, entry.edit, entry.frequency,
-                                              score_float_units(math.log1p(entry.frequency))))
+                                              units))
         entries.sort(key=lambda e: (e.end, e.lexeme, e.linker, e.edit, e.surface))
         outgoing.append(tuple(entries))
     outgoing.append(())
@@ -189,4 +207,5 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                                    splitter.unknown_score, "unknown")
         ranked.append(ExactRankedCompound(unknown, unknown_units))
     return CompiledStableCompoundRanking(word, tuple(outgoing), tuple(ranked),
-                                         edge_count, updates, max_k, offsets)
+                                         edge_count, updates, max_k, offsets,
+                                         atomic_score_evaluations)
