@@ -126,3 +126,18 @@ Actual SentencePiece C++ callbacks; models trained only on synthetic forms, not 
 A separately observed **single initial source preparation** took **1.708629 ms** (one sample, not a median). No unfavorable arm was observed in this fixed repeated workload, **but one-shot and smaller inputs were not compared**, and peak heap/real-Swedish end-to-end inference cost remain unmeasured. The public immutable `PreparedMentionContext` and `compare_prepared_contexts` expose the fully derived evidence to consumers; there is no hidden global cache. Original raw receipt SHA-256 `c0f100106e512e5d50855326ef354b6a1668f16716741b157aa386bb8f94214e`, all nine source timings independently audited.
 
 **Do not interpret the component speedup as a model improvement:** WSD006's separately measured **real Swedish** clean-test pairwise logistic accuracy was **538/999 (53.85%)** versus always-same **500/999 (50.05%)**, with **exact paired p=0.1145561** (not significant at 0.05). No newly trained generative tokenizer, per-mention sense-ID model, Swedish compound-segmentation result or source/domain-disjoint evaluation has been established.
+
+## EXP024 — Actual accepted BPE compound routes, with complete cold latency
+
+This measures the *same* original EXP012 synthetic 122/98/93 word fixture, six actual SentencePiece BPE/Unigram raw/hybrid models, [preregistered protocol](../experiments/competitive_codec_routes/PROTOCOL_024.md), [complete results](../experiments/competitive_codec_routes/RESULTS_024.md), [full original lossless XZ receipt](../experiments/competitive_codec_routes/receipt_024.json.xz) and [independent auditor](../experiments/competitive_codec_routes/audit.py). No model promoted. The explicit k1 public router accepts **3–4 BPE compound candidates** and exactly reproduces EXP012's adaptive token totals; k16 adds **zero** savings on all six models. Unigram has zero accepted routes and unequal actual raw/hybrid vocabulary allocations.
+
+| Actual codec / synthetic test (93 words) | Whole tokens | Safe routed tokens | Actual accepted | Full one-shot vs codec-only cost | Prepared 4-depth compiled gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BPE384 raw | 215 | 211 | 4 | 12.95× slower | **1.484×** |
+| BPE384 hybrid | 222 | 218 | 4 | 14.36× slower | **1.547×** |
+| BPE512 raw | 198 | 194 | 4 | 12.92× slower | **1.531×** |
+| BPE512 hybrid | 194 | 191 | 3 | 13.11× slower | **1.579×** |
+| Unigram512 raw (379 pieces) | 338 | 338 | 0 | 15.41× slower | **1.522×** |
+| Unigram512 hybrid (371 pieces) | 336 | 336 | 0 | 15.52× slower | **1.509×** |
+
+Benchmark exactly 2 CPUs and 9 alternating pairs per model×mode: **108 complete timing pairs**, 1,146 per-word model observations, 4,584 compiled/direct-depth parity checks. Initial lexical work is included in one-shot cost but excluded equally from both pre-prepared four-depth arms. This is an experimental **engineering tradeoff** and historical synthetic token-count replay, not real Swedish morphology, validated semantics, throughput at vLLM scale or causal LM bits-per-byte.
