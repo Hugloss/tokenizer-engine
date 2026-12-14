@@ -1,4 +1,4 @@
-"""Opt-in compact, source-bound exact context features (EXP039).
+"""Opt-in compact, source-bound exact context features (EXP042).
 
 A single compiled word source retains document-wide token frequencies. Each
 mention keeps only the missing whole-context vocabulary types plus short
