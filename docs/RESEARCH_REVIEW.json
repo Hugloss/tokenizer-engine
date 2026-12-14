@@ -99,6 +99,13 @@
       "model_promoted": false,
       "takeaway": "One frozen compound snapshot supports multiple ranked-depth and decoder consumers without repeated lexical dynamic programming in authored integration tests."
     },
+    "experiments/context_intersection": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/context_intersection/RESULTS_036.md",
+      "limitation": "The two original source-pinned Python 3.11.18 2-CPU hashseed-0/123 experiments were fictional 64-context/256-pair workloads, not real Swedish sense accuracy. Full cold one-off comparisons regress to 0.8519x/0.8162x versus original WSD006; no default path, model accuracy, tokenizer or causal LM speedup promoted. The C-level set intersection allocates ephemeral intersection objects. Official 162 original raw timings remain separate from 162 additional pre-rename observations and unchanged historical EXP032 negative findings.",
+      "model_promoted": false,
+      "takeaway": "EXP036 replaces Python membership-scanning Jaccard within the already opt-in compiled source sets with native len(left & right), preserving all nine WSD006 feature outputs and source identity. Official two-seed warm B/C gains 1.4683x/1.4514x and build-inclusive A/C gains 1.5786x/1.5450x pass frozen >1.05x component gates; one-off controls regress, so original default stays unchanged."
+    },
     "experiments/context_reuse": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/context_reuse/RESULTS.md",
