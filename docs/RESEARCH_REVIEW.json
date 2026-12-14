@@ -50,6 +50,13 @@
       "model_promoted": false,
       "takeaway": "EXP042's explicit compact vocabulary source reuses a prepared EXP037 word index and missing-type sets to avoid copying full source tokens per mention while preserving all nine WSD006 vectors; original two-seed cold 128-mention+256-comparison speedups were 2.9446x and 2.8200x, warm 3.5110x and 3.3675x, with full 512-vector parity per seed. One-off regressions preclude default admission."
     },
+    "experiments/compact_source_pair": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/compact_source_pair/RESULTS_045.md",
+      "takeaway": "EXP045 provides explicit opt-in CompiledCompactSourcePair for two exact EXP042 compact sources. It computes the immutable common source vocabulary once, retains all nine original WSD006/EXP042 features and exact source-identity validation, with 512/512 independently checked nontrivial vectors per hash seed. Original two-core Python3.11.18 source-pinned run archives all 108 raw observations: 256 pairs×four consumers improved 5.3680x/5.1119x warm and 5.4164x/5.1047x with source-pair construction included, passing both preregistered cold-batch gates. The final and reconciled combined-main receipt/parity checks passed independently.",
+      "limitation": "The original two fictional documents have 1,539/1,538 vocabulary types and 769 shared word types. One cold source-pair comparison regressed to 0.9641x/0.9592x in independent jobs, so compilation is explicit, never a default. Timing excludes initial ContextDocument parsing and mention snapshot construction equally in both arms. No matched RSS or memory, real Swedish sense correctness, morphology, learned token quality, source rights, general pair topology or LLM-inference gains established.",
+      "model_promoted": false
+    },
     "experiments/competitive_codec_routes": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/competitive_codec_routes/RESULTS_024.md",
