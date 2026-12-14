@@ -1,0 +1,32 @@
+name: EXP039 short exact-checkout qualification (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp039-exact-ranked-beams
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: EXP039 exact source parity and adversarial checks under two hash seeds
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_exact_beam_insertion.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_exact_beam_insertion.py' -v
+      - name: EXP018 original mathematical and EXP034 atomic reuse controls
+        run: |
+          PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_stable_rank.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_atomic_score_reuse.py' -v
+      - name: EXP039 two-core original nine-pair benchmark (original receipt unchanged)
+        run: |
+          PYTHONHASHSEED=0 python experiments/exact_beam_insertion/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp039-original.json
