@@ -1,0 +1,24 @@
+name: EXP047 short-to-long source crossover (temporary)
+on:
+  push:
+    branches:
+      - research/exp047-short-document-offset-crossover
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['0','123']
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONPATH: 'src:.'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: EXP047 separate fixture and exact source parity
+        run: python -m unittest discover -s tests -p test_source_offset_crossover.py -v
+      - name: Exactly two CPU cores, eight source cohorts, nine paired rounds
+        run: python experiments/source_offset_crossover/benchmark.py
