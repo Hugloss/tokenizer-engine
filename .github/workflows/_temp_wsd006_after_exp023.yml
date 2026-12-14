@@ -1,0 +1,47 @@
+name: Temporary WSD006 final combined-main smoke qualification
+
+on:
+  push:
+    branches:
+      - research/swewic-context-baselines-wsd006
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify merged EXP023 and WSD006 coexist without source/catalog conflicts
+        env:
+          PYTHONPATH: tools:src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tools -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tools -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python tools/research_ledger.py --json --require-reviewed > /tmp/ledger.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/ledger.json'))
+          assert (r['study_count'],r['evidence_family_count'],len(r['unreviewed']))==(29,31,0),r
+          x={row['key']:row for row in r['records']}
+          for k in ('experiments/compiled_route_depths','experiments/swewic_context_baselines'):
+              assert x[k]['review'] is not None, k
+          assert x['experiments/swewic_evaluation']['review']['assessment']=='source_preflight_only'
+          assert x['experiments/swewic_context_baselines']['review']['assessment']=='real_pairwise_provisional'
+          assert x['experiments/swewic_context_baselines']['review']['model_promoted'] is False
+          print(json.dumps({'studies':r['study_count'],'families':r['evidence_family_count'],
+                            'unreviewed':r['unreviewed'],
+                            'old_exp023_preserved':True,'new_wsd006_provisional':True},sort_keys=True))
+          PY
+          PYTHONHASHSEED=0 taskset -c "$CORES" python tools/verify_experiments.py --study swewic_context_baselines --run --hash-seed 0 --timeout 120
+          PYTHONHASHSEED=123 taskset -c "$CORES" python tools/verify_experiments.py --study swewic_context_baselines --run --hash-seed 123 --timeout 120
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_context_baselines/audit.py
