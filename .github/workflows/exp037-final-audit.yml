@@ -1,0 +1,36 @@
+name: EXP037 final source index and receipt auditor (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp037-indexed-mention-contexts
+
+permissions:
+  contents: read
+
+jobs:
+  final:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Current contextual-feature regressions (includes new index)
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: Full frozen EXP037 raw timing and corruption auditor
+        run: python -m unittest experiments.mention_source_index.audit -v
+      - name: Original EXP032 receipt audit unchanged
+        run: python -m unittest experiments.context_set_reuse.audit -v
+      - name: Original EXP036 receipt audit unchanged
+        run: python -m unittest experiments.context_intersection.audit -v
+      - name: Existing research infrastructure integrity
+        run: python -m unittest discover -s tools -p 'test*.py' -v
