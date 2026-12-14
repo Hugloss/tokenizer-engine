@@ -25,7 +25,7 @@ jobs:
           PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
           PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
           PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_prediction/audit_receipt.py
-      - name: Original publisher data replay: exact all model fields, explicit interval tolerance
+      - name: Original publisher data replay with exact model fields and bounded intervals
         env:
           PYTHONPATH: src:.
           PYTHONDONTWRITEBYTECODE: '1'
