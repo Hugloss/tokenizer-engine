@@ -52,7 +52,7 @@ LEXICON={
     "tele":200, "fon":200, "telefon":1, "räka":20,
 }
 WORDS=("skogsväg","snöväg","foobar","skogsväg","telefon",
-       "snöväg","nonsens","🐎","foobar","", "å\\x00🐎","foo")
+       "snöväg","nonsens","🐎","foobar","", "å\x00🐎","foo")
 
 
 class BatchRouteTests(unittest.TestCase):
@@ -123,7 +123,7 @@ class BatchRouteTests(unittest.TestCase):
     def test_protected_known_words_and_utf8_are_unchanged(self):
         prepared=prepare_streaming_batch(
             StreamingCompoundTokenizer(LEXICON),
-            ("foobar","foobar","telefon","telefon","å\\x00🐎","🐎","")
+            ("foobar","foobar","telefon","telefon","å\x00🐎","🐎","")
         )
         codec=Codec(("foo","bar","tele","fon"))
         plans=compile_streaming_route_batch(prepared,codec.encode,codec.decode)
