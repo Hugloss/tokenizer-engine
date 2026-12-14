@@ -33,7 +33,22 @@
   "threshold_passed": false,
   "production_candidate_promoted": false,
   "model_promoted": false,
-  "independent_audit_status": "pending standalone receipt-source audit",
+  "independent_audit_status": "PASS: original receipt 27/27 raw pairs, original archived source, 13/13 mutation controls; no production implementation",
   "historical_production_candidate": "original measured code and tests retained byte-for-byte in experiment archive",
-  "full_optional_neural_suite": "not run"
+  "full_optional_neural_suite": "not run",
+  "independent_audit_run": 49384546181,
+  "followup_test_counts": {
+    "original_receipt_and_corruptions": "13/13 PASS",
+    "restored_exp039_seed0": "8/8 PASS",
+    "restored_exp039_seed123": "8/8 PASS",
+    "research_ledger": "43/43 PASS"
+  },
+  "research_ledger": {
+    "directories": 48,
+    "unreviewed": 0,
+    "run_id": 49384546181
+  },
+  "temporary_workflow_deleted": true,
+  "source_candidate_reverted": true,
+  "original_source_archive_preserved": true
 }
