@@ -1,0 +1,32 @@
+name: Temporary independent EXP029 original binary reuse audit
+
+on:
+  push:
+    branches:
+      - research/compiled-binary-gold-cohort-exp029
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source-and-timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay exact saved source and full original model-output evidence
+        env:
+          PYTHONPATH: src:experiments/binary_gold_reuse
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/binary_gold_reuse/audit.py
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/binary_gold_reuse -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/binary_gold_reuse -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tests -p test_binary_gold_reuse.py -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tests -p test_binary_gold_reuse.py -v
