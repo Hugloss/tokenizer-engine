@@ -55,5 +55,49 @@
     "PR #37 not rewritten or merged",
     "No changes to publisher files, pretrained models, historical experimental receipts",
     "No full optional neural package test"
-  ]
+  ],
+  "latest_main_sync_and_exp024_preservation": {
+    "merged_upstream_main": "b36203d3379dc6ce73db6ce2b0247c8b0ad684ba",
+    "preserved_exp024_original_research": true,
+    "clean_checkout_run": {
+      "run_id": 49310952219,
+      "job_id": 151728030451,
+      "conclusion": "success",
+      "python": "3.13.18",
+      "two_cpu_affinity": [
+        0,
+        1
+      ],
+      "hash_seed0": {
+        "tools_tests": 55,
+        "failures": 0,
+        "skips": 0
+      },
+      "hash_seed123": {
+        "tools_tests": 55,
+        "failures": 0,
+        "skips": 0
+      },
+      "inventory_require_reviewed": true,
+      "reviewed_study_directories": 30,
+      "evidence_families": 32,
+      "unreviewed": 0,
+      "old_numeric_exp_collisions": [
+        "008",
+        "010",
+        "011",
+        "012"
+      ],
+      "new_exp_identity_collisions": [
+        "EXP008",
+        "EXP010",
+        "EXP011",
+        "EXP012"
+      ],
+      "duplicate_wsd006_current_main": false,
+      "synthetic_two_directory_wsd006_collision_test": true
+    },
+    "no_model_promotion_claim": true,
+    "no_historical_study_or_source_files_changed": true
+  }
 }
