@@ -30,17 +30,17 @@ Validation, without selecting arms: BPE384 whole 234 → 232, BPE512 219 → 218
 - **764** evaluation records (191 validation+test forms × four fits), each evaluated by four policies (whole, protected top-1, protected top-8, unprotected top-8); the **3,056 chosen ID streams** were checked against an unmodified SentencePiece decoder. **0 mismatches** were observed.
 - Observed top-8 routing required **659 encoder calls per model** for the 191 validation/test forms, versus 191 calls for plain whole-word encoding (**3.45× calls**, *not a wall-clock measurement*). Top-8 decoder calls were 196 per BPE model, and 191 per Unigram model. There were no rejected short candidate streams in the authored cohort.
 - **Seven** previously known words among the 191 evaluation forms were conservatively protected in every model. No known-word-vs-compound collisions occurred in this particular cohort; such a collision is tested with a separate authored control. Unprotected top-8 did not improve the test totals over protected top-8 here.
-- The router returns the precomputed lexical object, exact ID stream and candidate explanations for downstream consumers. The 11 focused tests include UTF-8/emoji/NUL, noncompositional decoder rejection, forged lexical offsets, duplicate alternative deduplication and conservative known-word behavior.
+- The router returns the precomputed lexical object, exact ID stream and candidate explanations for downstream consumers. The 11 focused tests include UTF-8/emoji/NUL, noncompositional decoder rejection, forged lexical offsets, duplicate alternative deduplication, infinite-generator admission bounding and conservative known-word behavior.
 
 ## Local verification and important source limitation
 
-Local Python **3.13.5**, `sentencepiece==0.2.1`, CPU affinity exactly **[0,1]**. **Four** local model fits completed; **11/11 focused tests passed** with zero failures/errors/skips. A first local pre-API-refinement receipt and a second receipt were preserved separately; both gave the same token counts. The second full original **253,896-byte JSON receipt** contains all 764 rows and four model fingerprints. Its SHA-256 is `9abf73101de9cf1e950ff8ba8484880c7fd6cb2399d7d116e19f775f750f7bc5`; the compressed local XZ counterpart is 5,672 bytes, SHA-256 `c4ac28a5c8284da1f60cbc1e69049afe0272da4328df52a1176076dee256e83f`. Full original bytes were **not committed to GitHub**; use the benchmark to produce a fresh, separately named receipt.
+Local Python **3.13.5**, `sentencepiece==0.2.1`, CPU affinity exactly **[0,1]**. **Four** local model fits completed; **11/11 focused tests passed** with zero failures/errors/skips. Two earlier local pre-refinement receipts were preserved separately; all three runs gave the same token counts. The final full original **253,896-byte JSON receipt** contains all 764 rows and four model fingerprints. Its SHA-256 is `9fad90bad96cda2e9b3aa10fe5a071b28f018a53b01dc81c5755a776980ca38c`; the compressed local XZ counterpart is 5,676 bytes, SHA-256 `5cfb923cd8b11f2938d5b05c4f32b2b21c50e55474305064fcb051ced85aa5e9`. Full original bytes were **not committed to GitHub**; use the benchmark to produce a fresh, separately named receipt.
 
 **Crucial qualification:** the run was executed from a manually reconstructed *semantically matching* local repository source subset, **not a clean checkout of this branch**. The unchanged EXP008 fixture is byte-identical to the published source (SHA-256 `3eb694f4f1a9a0230986efd0181d08eb65bca6488adb2e448136aabd17822246`), and the main trainer gives the same raw BPE/Unigram 215/198/338 test baselines seen in prior work. However, the local `compounds.py` and `compound_routing.py` **do not match the remote source files byte for byte**; local comments/docstrings differ, and a clean-branch test/replay was not performed. These results must remain **provisional** until clean-source tests and receipt regeneration independently pass. No hosted Actions, complete repository suite, latency benchmark or causal LM were run.
 
 Local original full receipt source SHA-256s:
 - `src/tokenizer_engine/compounds.py`: `aaae2e2682903d5f8cd309af5a3bf25b764a8e1af6f7bbc7d42d792ea79957ac` (*manual reconstruction; not GitHub version*)
-- `src/tokenizer_engine/compound_routing.py`: `276cb78a26eeb7eaaa51bb6fa03d8a3bfec77b7f922135cb6e1dbf5f56b98e7c` (*local version; not GitHub byte identity*)
+- `src/tokenizer_engine/compound_routing.py`: `01273d77816e9ed10a31255775e63ab5c6101b11fda2e306567bff9f5b3fef49` (*local version; not GitHub byte identity*)
 - `experiments/compound_multiroute/benchmark.py`: `caa880d5923c683b9c546abd49938a0115ae22c3388a52d328f2310ceb500d83`
 - `experiments/compound_lattice/fixture.py`: `3eb694f4f1a9a0230986efd0181d08eb65bca6488adb2e448136aabd17822246`
 
@@ -53,6 +53,6 @@ Real-data gate remains blocked pending CoDeRooMor original-byte provenance, righ
 Replay after clean checkout (requires optional SentencePiece):
 
 ```bash
-PYTHONPATH=src taskset -c 0,1 python -m unittest tests.test_compound_routing -v
+PYTHONPATH=src taskset -c 0,1 python -m unittest discover -s tests -p test_compound_routing.py -v
 PYTHONPATH=src taskset -c 0,1 python experiments/compound_multiroute/benchmark.py --output /tmp/exp014-new-receipt.json
 ```
