@@ -32,7 +32,25 @@
   "distinct_speedup": 0.9690250663187716,
   "model_promoted": false,
   "default_changed": false,
-  "independent_audit_status": "pending archived-receipt CI",
+  "independent_audit_status": "PASS: original source/receipt checked, 13/13 corruption controls; no new timed samples",
   "full_repo_optional_neural_suite": "not run",
-  "original_exp018_strict_historical_audit": "not run on changed source; source identity retained"
+  "original_exp018_strict_historical_audit": "not run on changed source; source identity retained",
+  "independent_audit_run": 49383476993,
+  "integrated_head_before_workflow_removal": "c9723d93c34b12d66f0adc7191af05b1a7b57721",
+  "audit_test_counts": {
+    "exp039_hashseed0": 8,
+    "exp039_hashseed123": 8,
+    "exp018_math": 16,
+    "exp034_atomic": 7,
+    "exp039_original_receipt_and_corruptions": 13,
+    "research_ledger": 43
+  },
+  "research_ledger": {
+    "directories": 47,
+    "unreviewed": 0,
+    "run_id": 49383476993
+  },
+  "temporary_workflow_deleted": true,
+  "source_verified_original_receipt": true,
+  "performance_promotion": "ordered opt-in only, reference default retained"
 }
