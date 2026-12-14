@@ -317,3 +317,26 @@ so callers must pass trusted full-width results. No real Swedish
 morphology, trained tokenizer, generative inference, task classification
 or causal LM quality is implied. Original default and ranking algorithms
 are unchanged.
+
+## EXP040 — Original UTF-8 byte coordinates from ordinal widths
+
+[Predeclared first exact-checkout protocol](../experiments/ordinal_utf8_offsets/PROTOCOL_040.md),
+[full two-seed results and limits](../experiments/ordinal_utf8_offsets/RESULTS_040.md),
+[all original 144 timing values](../experiments/ordinal_utf8_offsets/receipt_040.json),
+[independent checksum/corruption auditor](../experiments/ordinal_utf8_offsets/audit.py)
+and [standalone component entry](COMPONENT_BENCHMARK_EXP040.md).
+
+| Complete authored document construction | Hashseed 0 | Hashseed 123 |
+| --- | ---: | ---: |
+| ASCII | **1.0882×** | **1.0920×** |
+| Swedish | **1.1640×** | **1.1601×** |
+| Multibyte-heavy | **1.0753×** | **1.1294×** |
+| Mixed | **1.1329×** | **1.1200×** |
+
+All eight source-controlled two-core Python 3.11.18 original
+cohort×seed ratios passed the frozen strict **>1.05×** performance
+gate. The separate pre-renumber run is preserved but not pooled; the
+original EXP038 multibyte **failure** remains a distinct experiment
+with a different algorithm. This is only exact document construction
+work, not improved word sense selection, segmentation or LM inference.
+The experiment branch initially retains the original public default.

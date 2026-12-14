@@ -65,6 +65,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [stable_compound_rank](../experiments/stable_compound_rank/RESULTS_018.md) | **Tradeoff synthetic EXP018** | Opt-in exact-dyadic summation of frozen binary64 lexical scores yields stable k-prefixes and source-lattice reuse, but **0.688× sparse and 0.968× medium regressions**; dense 1.023× gain is modest. This is not exact logarithm, real Swedish sense correctness or LM speed. |
 | [stable_score_reuse](../experiments/stable_score_reuse/RESULTS_034.md) | **Tradeoff synthetic EXP034** | Per-compilation frequency caching reduces dense atomic conversions **4,724→192** (−95.94%) with exact ranking parity, but full-compiler time improves only **1.003×**; sparse (0.993×) and distinct-frequency control (0.992×) regress. Original default unchanged; all 27 pairs and a post-run nonmedian-timing integrity amendment retained. |
 | [exact_beam_insertion](../experiments/exact_beam_insertion/RESULTS_039.md) | **Opt-in dense component EXP039** | Replacing repeated exact per-state sorting with stable ordered insertion yields **4.7406× dense** full-compiler speedup; **sparse 0.9634× and distinct 0.9690× regress**. Entire exact lattice/score/byte evidence equal, original 27 pairs retained, default unchanged. |
+| [exact_score_floor](../experiments/exact_score_floor/RESULTS_044.md) | **Negative synthetic EXP044; not promoted** | Strict exact score-floor admission saved representative ranking-key operations **970→849**, but gained only **1.0298×** full dense compilation versus EXP039, failing the preregistered **1.05×** threshold. Original 27 timings/implementation archived, source candidate reverted; distinct-frequency 0.9905× regressed. |
 | [route_session](../experiments/route_session/RESULTS_019.md) | **Tradeoff synthetic EXP019** | Read-only scoped word/codec cache saves 75% of repeated encoder/decoder calls; deliberately CPU-expensive codec reaches 2.269×, but **cheap repeated codec regresses to 0.853× and cold single use to 0.577×**. Actual focused GitHub run + complete 9-pair timing receipt; no real-language/LM-quality claim. |
 | [policy_lattice_reuse](../experiments/policy_lattice_reuse/RESULTS_020.md) | Positive component with cold tradeoff | EXP020 reuses exact lexical edges and score atoms across policies: 1.63×/3.24×/10.08× warm synthetic speedups, but sparse first use regresses 0.954×; no model/Swedish gain. |
 | [real_codec_routing](../experiments/real_codec_routing/RESULTS_021.md) | Measured real-codec synthetic-data tradeoff | EXP021's actual SentencePiece BPE/Unigram reduce callback counts 75% but not wall-time meaningfully; BPE 1.012×, Unigram 0.954×; both cold regress; no accepted compound path or LM-quality evidence. |
@@ -79,6 +80,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [context_reuse](../experiments/context_reuse/RESULTS.md) | **Tradeoff synthetic unnumbered study** | Explicit one-document word/index and compiled reviewed-template reuse: 247.231× repeated fictional mention lookup and 25.313× multi-mention template rendering. **Cold document construction regresses to 0.904×**. Separate seven-pair original receipt, no Swedish/WSD or LM-quality claim. Original `PROTOCOL.md`/`RESULTS.md` are retained without invented numbering. |
 | [context_set_reuse](../experiments/context_set_reuse/RESULTS_032.md) | **Tradeoff synthetic EXP032** | Public immutable WSD context sets reuse four prepared source-feature sets. The **primary build-inclusive gate failed (1.0396×)** and first replication achieved 1.0049×; 3/7 complete build-inclusive replays exceeded 1.05×, and **7/7 one-off runs regressed**. All 378 timing observations preserved; do not promote as default or claim real Swedish accuracy. |
 | [mention_source_index](../experiments/mention_source_index/RESULTS_037.md) | **Positive opt-in component EXP037; cold one-off regression** | One indexed source traversal enables 128 prepared fictional mentions with **8.7276×/6.2548× cold batch gains**, while **one-off construction regresses to 0.3562×/0.2975×**. Full public evidence matches; 108 original timings preserved, no real sense labels. |
+| [compact_context](../experiments/compact_context/RESULTS_042.md) | **Positive opt-in EXP042; cold-one tradeoff** | Compact source vocabulary and exact nine-feature Jaccard preserve **512/512 pair vectors** per seed, improving cold repeated batch **2.9446×/2.8200×** and warm **3.5110×/3.3675×**. **One-off 0.9219×/0.9165× regressions** remain; 108 official observations and 540 separate incidental timing values retained, no automatic source construction. |
 | [context_intersection](../experiments/context_intersection/RESULTS_036.md) | **Positive opt-in component EXP036; cold tradeoff** | C-level intersection on reusable immutable WSD context sets improves warm comparisons **1.4683×/1.4514×** and build-inclusive comparisons **1.5786×/1.5450×** across the two original hash seeds, preserving 512 exact feature vectors per run. **One-off controls regress (0.8519×/0.8162×)**, so no default promotion. Official 162 raw observations and 162 separate pre-rename observations retained; no semantic-accuracy claim. |
 | [source_only_lexical](../experiments/source_only_lexical/RESULTS_022.md) | **Positive synthetic EXP022 cold component** | Avoids unused initial exact-dyadic ranking when several policies need one lexical source; 576/576 full reference outputs. Measured full cold source+3-policy speedups 1.1833×/1.8991×/4.3488× for sparse/medium/dense fictional inputs. Two separate 27-pair receipts, clean-checkout audit, no Swedish/LM gain. |
 | [utf8_offset_reuse](../experiments/utf8_offset_reuse/RESULTS_038.md) | **Tradeoff synthetic EXP038; default rejected** | Reusing validated UTF-8 bytes improves ASCII/Swedish/mixed source construction (~1.08–1.12×), but multibyte-heavy gains **1.0417×/1.0430×** fail the precommitted 1.05× gate in both seeds. All 216 timings retained, no production default change. |
@@ -111,6 +113,37 @@ The source-driven scanner identifies missing receipt/verification files, not pro
 
 The real Swedish data gate is **not** bypassed by any of these synthetic achievements: [data-index issue #446](https://github.com/Hugloss/data-index/issues/446) and [data-acquisition issue #562](https://github.com/Hugloss/data-acquisition/issues/562) require source identity, original bytes, rights and annotation verification before real-word training. Unqualified original data and proprietary training rows must remain out of Git.
 
+## EXP043 — Exact codec routing reuse across repeated batch occurrences
+
+The independent [EXP043 experimental directory](../experiments/batch_codec_routes/)
+provides an opt-in `CompiledStreamingRouteBatch` integration between
+merged EXP033's immutable lexical batch and EXP023's complete decoder-verified
+multi-depth route compiler. **No existing default tokenizer or router is
+changed.** The new public `route_at(position, k)` and
+`route_for_word(word, k)` reuse all full candidate IDs, original ranking,
+known-word protection and exact UTF-8 output without repeating encoder
+or decoder callbacks for duplicate exact surfaces.
+
+Both successful exact GitHub checkout, 2-core Python 3.11.18 jobs compared
+a cheap real byte-ID codec and **genuine SentencePiece BPE 0.2.1 C++ callbacks**
+on the same authored fictional source, retaining **280 original raw timing
+samples, 3,264 complete public route comparisons and all negative
+controls**. Actual BPE repeated-work speedups ranged from
+**1.181–1.182×** for dense ambiguity to **2.795–2.802×** for unknown words.
+The **all-unique** BPE control regressed to **0.943×** in one seed:
+the adapter remains opt-in, not a universal default.
+
+Both BPE models had the same authored training text SHA and the same exact
+public route digests, but the **original model-file hashes differed**
+between jobs. The binary model files are not retained, so their recorded
+hashes cannot be recomputed by the receipt auditor without the original
+bytes. This limit, all other provenance pins, the two full raw receipts
+and independent mutation auditor are documented in
+[RESULTS_043.md](../experiments/batch_codec_routes/RESULTS_043.md)
+and [component ledger](COMPONENT_BENCHMARK_EXP043.md).
+These are reversible codec component results, **not learned real Swedish
+morphology, word-sense accuracy or causal LM/vLLM inference improvements**.
+
 ## How to explore and qualify evidence locally
 
 The inventory is read-only and has no model or network dependency:
@@ -139,3 +172,24 @@ The repository-wide package checks remain separately documented by the root [AGE
 Freeze hypotheses and exact source identities **before** fitting. Record data edition/rights, train/validation/test isolation, budgets, seeds, complete negative results, path/byte-offset reversibility and exact receipts. Use new unique EXP numbers when possible, but preserve historical collisions exactly. Add a **new directory-keyed review** only after reading its protocol, results and limitations. A new experiment appears as `unreviewed` until then; don't silently classify it based only on filenames.
 
 Reuse expensive derived structures **explicitly** (compound decisions, frozen compound snapshots, codec-bound route sessions, byte-prefix matchers and finite-state probability tables); expose original inputs and intermediate states for independent review. Benchmark cold build cost, warm repeated reuse and regressions separately. Treat expected non-worsening minima within a policy as mathematical inequalities, not proof of superior learning. If an experiment needs additional linguistic knowledge or causal autoregressive context, treat that as a separate identified source of information, not something a pooling architecture can invent.
+
+## EXP040 — Full original-document byte offsets, source arithmetic study
+
+[Research protocol](../experiments/ordinal_utf8_offsets/PROTOCOL_040.md),
+[canonical results](../experiments/ordinal_utf8_offsets/RESULTS_040.md)
+and [component ledger](COMPONENT_BENCHMARK_EXP040.md) compare the current
+`ContextDocument.from_text` to an experimental, source-identical
+UTF-8 length recurrence using `ord(char)` rather than encoding each
+character again. Four frozen authored source cohorts, two independent
+hash seeds and complete original fields passed with 1.0753–1.1640×
+full-constructor gains; **all 144 original timing values** and the
+separate historical pre-renumber record are retained. The independent
+auditor pins code/source/job/raw identities.
+
+The ordinal variant is different from **EXP038's failed multibyte
+byte-lead scan**. Do not retroactively label that study successful.
+This is constructor engineering, not real Swedish semantic understanding,
+new token savings, learned tokenizer quality, language-model loss or
+production inference. The concurrent EXP039 exact-beam experiment is
+independent; the administrative study-ID correction is explicit in the
+original protocol and research receipts.
