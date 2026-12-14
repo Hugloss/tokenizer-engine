@@ -1,0 +1,32 @@
+name: EXP036 native-intersection qualification (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp035-native-set-intersection
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Current contextual-feature regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: EXP036 independent exact parity tests
+        run: python -m unittest experiments.context_intersection.test_candidate -v
+      - name: Frozen two-core three-arm benchmark (two independent seed jobs)
+        run: python experiments/context_intersection/benchmark.py
