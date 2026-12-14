@@ -257,6 +257,111 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing original unnumbered protocol'):
             scan_experiments(self.root)
 
+    def test_existing_context_source_public_tests_are_explicitly_mapped(self):
+        for name,number,test_name in (
+            ('context_set_reuse','032','test_context_sets.py'),
+            ('compact_context','042','test_compact_context.py'),
+            ('mention_source_index','037','test_context_document_index.py'),
+        ):
+            with self.subTest(study=name):
+                root=self.root
+                directory=study(root,name,number)
+                (directory/'test_fixture.py').unlink()
+                public=root/'tests'/test_name
+                public.parent.mkdir(parents=True,exist_ok=True)
+                public.write_text('import unittest\\n')
+                record=next(x for x in scan_experiments(root)
+                            if x.key=='experiments/'+name)
+                self.assertEqual(record.tests,(public.relative_to(root).as_posix(),))
+                self.assertNotIn('no_experiment_tests_found',record.evidence_gaps)
+                from verify_experiments import plans_from_record
+                plans=plans_from_record(root,record)
+                self.assertEqual([x.study for x in plans],[name])
+
+    def test_public_fallback_requires_real_existing_file(self):
+        directory=study(self.root,'compact_context','042')
+        (directory/'test_fixture.py').unlink()
+        record,=scan_experiments(self.root)
+        self.assertIn('no_experiment_tests_found',record.evidence_gaps)
+        self.assertEqual(record.tests,())
+        public=self.root/'tests'/'test_compact_context.py'
+        public.parent.mkdir(parents=True)
+        public.write_text('import unittest\\n')
+        record,=scan_experiments(self.root)
+        self.assertEqual(record.tests,('tests/test_compact_context.py',))
+
+    def test_public_fallback_symlink_is_not_trusted(self):
+        directory=study(self.root,'mention_source_index','037')
+        (directory/'test_fixture.py').unlink()
+        public=self.root/'tests'/'test_context_document_index.py'
+        public.parent.mkdir(parents=True)
+        public.symlink_to(directory/'RESULTS_037.md')
+        with self.assertRaisesRegex(ValueError,'symlinked public package test'):
+            scan_experiments(self.root)
+
+    def test_source_pinned_seeded_original_receipts_are_owned(self):
+        path = study(self.root, 'batch_codec_routes', '043',
+                     receipt=False, verification=True)
+        for seed in ('0', '123'):
+            (path / f'receipt_043_seed{seed}.json').write_text('{}\\n')
+        record, = scan_experiments(self.root)
+        primary, = record.evidence_families
+        self.assertEqual(primary.identity, 'EXP043')
+        self.assertEqual(primary.receipts, (
+            'experiments/batch_codec_routes/receipt_043_seed0.json',
+            'experiments/batch_codec_routes/receipt_043_seed123.json',
+        ))
+        self.assertEqual(primary.evidence_gaps, ())
+        self.assertEqual(record.unassigned_receipts, ())
+        self.assertEqual(record.receipts, primary.receipts)
+
+    def test_plural_exact_original_receipt_is_not_mislabeled_missing(self):
+        path = study(self.root, 'compact_context', '042',
+                     receipt=False, verification=True)
+        (path / 'RECEIPTS_042.json').write_text('{}\\n')
+        # Historical incidental measurements must remain separate
+        # and cannot replace official main study evidence.
+        (path / 'PRE_RENUMBER_042.json').write_text('{}\\n')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.evidence_families[0].receipts, (
+            'experiments/compact_context/RECEIPTS_042.json',
+        ))
+        self.assertEqual(record.unassigned_receipts, ())
+        self.assertNotIn('original_receipt_not_committed', record.evidence_gaps)
+
+    def test_seeded_receipts_cannot_cross_family_or_claim_missing_primary(self):
+        path = study(self.root, 'alpha', '043',
+                     receipt=False, verification=True)
+        # Negative controls for different original numbered studies and
+        # component benchmarks. These are not qualified primary receipts.
+        for filename in (
+            'receipt_044_seed0.json', 'RECEIPTS_044.json',
+            'receipt_lookup_043_seed0.json', 'receipt_043_seedX.json',
+            'receipt_043_seed0_backup.json', 'PRE_RENUMBER_043.json',
+        ):
+            (path / filename).write_text('{}\\n')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.evidence_families[0].receipts, ())
+        self.assertIn('original_receipt_not_committed', record.evidence_gaps)
+        self.assertNotIn('experiments/alpha/receipt_lookup_043_seed0.json',
+                         record.evidence_families[0].receipts)
+        self.assertTrue(record.unassigned_receipts)
+
+    def test_secondary_component_seed_receipt_is_not_primary_evidence(self):
+        path = study(self.root, 'alpha', '043',
+                     receipt=False, verification=True)
+        (path / 'LOOKUP_PROTOCOL_043.md').write_text('benchmark preregistration\\n')
+        (path / 'LOOKUP_RESULTS_043.md').write_text('benchmark results\\n')
+        (path / 'receipt_lookup_043_seed0.json').write_text('{}\\n')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.evidence_families[0].receipts, ())
+        component, = record.evidence_families[1:]
+        self.assertEqual(component.identity, 'EXP043:LOOKUP')
+        self.assertEqual(component.receipts, (
+            'experiments/alpha/receipt_lookup_043_seed0.json',
+        ))
+        self.assertIn('original_receipt_not_committed',record.evidence_gaps)
+
     def test_plain_receipt_unrelated_to_context_does_not_satisfy_alpha(self):
         path = study(self.root, 'alpha', '022', receipt=False, verification=True)
         (path / 'receipt.json').write_text('{"unrelated": true}')
