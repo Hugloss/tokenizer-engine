@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP019",
+  "date": "2026-12-14",
+  "scope": "Real GitHub checked-out frozen route-session source; focused new API, independent auditor, and authored toy benchmark only",
+  "protocol": "experiments/route_session/PROTOCOL_019.md",
+  "results": "experiments/route_session/RESULTS_019.md",
+  "benchmark": "experiments/route_session/benchmark.py",
+  "raw_receipt": "experiments/route_session/receipt_019.json",
+  "receipt_git_blob": "f40ae21bb3b7b4c594405532862586e9338283d9",
+  "independent_auditor": "experiments/route_session/audit.py",
+  "ci": {
+    "run_id": 49296066300,
+    "job_id": 151675682607,
+    "verified_source_commit": "21351474e6f93fd480543eee57604e491aa9535d",
+    "event": "push",
+    "conclusion": "success",
+    "temp_workflow_deleted": true,
+    "python": "3.14.4",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      0,
+      123
+    ],
+    "tests": [
+      {
+        "suite": "tests/test_route_session.py",
+        "hash_seed": 0,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "suite": "tests/test_route_session.py",
+        "hash_seed": 123,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "suite": "experiments/route_session/test_audit.py",
+        "hash_seed": 0,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "suite": "experiments/route_session/test_audit.py",
+        "hash_seed": 123,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      }
+    ],
+    "benchmark_auditor": "PASS on exact source and independently authored paired timings",
+    "followup_exact_source_validation": {
+      "run_id": 49296943561,
+      "job_id": 151678735945,
+      "head_commit": "b96861f211723f1081ee9f60aeb1f96f0adc97b4",
+      "conclusion": "success",
+      "python": "3.14.4",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "hash_seeds": [
+        0,
+        123
+      ],
+      "tools_tests_per_seed": 40,
+      "focused_auditor_tests_per_seed": 9,
+      "focused_public_api_tests_per_seed": 9,
+      "total_test_executions": 116,
+      "failed": 0,
+      "skips": 0,
+      "source_tree_inventory": {
+        "directories": 20,
+        "evidence_families": 22,
+        "unreviewed": 0,
+        "EXP019_primary_evidence_gaps": 0
+      },
+      "raw_receipt_and_source_sha256_audit": "PASS; all 3 x 9 raw timing pairs, negative outcome statements and frozen source hashes verified",
+      "temporary_workflow_deleted": true
+    },
+    "synchronized_main_validation": {
+      "run_id": 49297511507,
+      "job_id": 151680753862,
+      "head_commit": "3587eb157f591bbf81154e58c9fa83005030ea22",
+      "conclusion": "success",
+      "integrated_main_sha": "a6cec76275d17f22b27e89610fb12c03a62a2bcf",
+      "main_contains": "EXP018 stable_compound_rank merged while EXP019 was being reviewed",
+      "hash_seeds": [
+        0,
+        123
+      ],
+      "tools_tests_per_seed": 40,
+      "EXP018_focused_tests_per_seed": 27,
+      "EXP019_experiment_audit_tests_per_seed": 9,
+      "EXP019_public_api_tests_per_seed": 9,
+      "tests_per_seed": 85,
+      "total_test_executions": 170,
+      "failures": 0,
+      "skips": 0,
+      "inventory": {
+        "directories": 21,
+        "evidence_families": 23,
+        "unreviewed": 0,
+        "primary_evidence_gaps_EXP018": 0,
+        "primary_evidence_gaps_EXP019": 0,
+        "historical_numeric_collisions": [
+          "008",
+          "010",
+          "011",
+          "012"
+        ]
+      },
+      "independent_original_receipt_audits": [
+        "EXP018 archived xz original",
+        "EXP019 all 27 raw paired timing observations"
+      ],
+      "temporary_workflow_deleted": true
+    }
+  },
+  "benchmark_summary": {
+    "word_count": 313,
+    "depths": [
+      1,
+      3,
+      8,
+      16
+    ],
+    "trials": 9,
+    "source": "author-created toy roots, not real Swedish gold",
+    "scenarios": [
+      {
+        "id": "cheap_repeat_k1_3_8_16",
+        "median_direct_ns": 33278037,
+        "median_reuse_ns": 39003507,
+        "speedup": 0.8532062770663161,
+        "improved": false,
+        "timing_sha256": "c97e91f43dc4722860fbd9c5fba1416e0f53a54e5cfd5f03122987f015450712"
+      },
+      {
+        "id": "deliberately_heavy_repeat_k1_3_8_16",
+        "median_direct_ns": 161288127,
+        "median_reuse_ns": 71097146,
+        "speedup": 2.268559795635116,
+        "improved": true,
+        "timing_sha256": "1dc20f497592a2a42eb5db93fdd71941732c5e2ec270aa541af40382fe738fcb"
+      },
+      {
+        "id": "cold_single_k3",
+        "median_direct_ns": 10524827,
+        "median_reuse_ns": 18251711,
+        "speedup": 0.576648786516508,
+        "improved": false,
+        "timing_sha256": "e6fdeeeafa3c6008cee9860a0075562a5cb9a1a385660e5029245d02a68d89bd"
+      }
+    ],
+    "repeated_scenario_callback_counts": {
+      "encode_direct": 3724,
+      "encode_reuse": 931,
+      "decode_direct": 2504,
+      "decode_reuse": 626
+    }
+  },
+  "limits": [
+    "Focused suites only; no full repository regressions, optional neural dependencies, historical model training or pretrained tokenizer evaluation were run.",
+    "Artificially CPU-expensive deterministic codec is not real language model inference; no generative LM claim.",
+    "One Linux/GitHub-runner environment and nine paired timings per case, no general hardware scaling claim.",
+    "Prior experiments' negative findings are not amended or reconciled in this cycle.",
+    "Temporary branch-only GitHub Actions workflow was deleted after success; it is not part of merged main.",
+    "Receipt source SHA256 pins original router, splitter, snapshot, new session and benchmark code; documentation and navigator edits after the run do not change these files.",
+    "A second exact-source temporary GitHub checkout run qualified the updated 20-study/22-family ledger and official 40+9+9 per-seed suites; the workflow was then deleted to avoid recurring CI usage.",
+    "A third exact-checkout run after merging concurrent EXP018 into the PR checked 170 combined test executions across two hash seeds, both original independent receipt auditors, and the 21-directory/23-family inventory; new temporary workflow deleted."
+  ]
+}
