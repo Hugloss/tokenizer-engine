@@ -83,6 +83,79 @@ def _as_float(score_units: int) -> float:
     return score_units / DYADIC_DENOMINATOR
 
 
+
+def _expand_ordered_prefix_key_beams(
+    outgoing: list[tuple[StableCompoundEdge, ...]],
+    *,
+    max_parts: int,
+    max_k: int,
+    max_updates: int,
+    split_units: int,
+    whole_units: int,
+    linker_units: int,
+    edit_units: int,
+) -> tuple[dict[tuple[int, int], list[tuple[int, tuple[StableCompoundEdge, ...]]]], int]:
+    """EXP046 opt-in: reuse accepted exact rank-prefix tuples across extensions.
+
+    The original scoring and full lexicographic key are unchanged. Only the
+    new beam strategy executes this separate loop; legacy reference/ordered
+    loops continue without extra per-candidate branches or bookkeeping.
+    """
+    states: dict[tuple[int, int], list[tuple[int, tuple[StableCompoundEdge, ...]]]] = {
+        (0, 0): [(0, ())]
+    }
+    # The complete _rank_key for the empty path is (-0, 0, ()).
+    keys: dict[tuple[int, int], list[tuple]] = {(0, 0): [(0, 0, ())]}
+    updates = 0
+    for pos in range(len(outgoing) - 1):
+        for count in range(max_parts):
+            state = (pos, count)
+            partials = states.get(state, ())
+            if not partials:
+                continue
+            original_keys = keys[state]
+            if len(original_keys) != len(partials):
+                raise AssertionError("candidate/key lengths differ in exact prefix beam")
+            for edge in outgoing[pos]:
+                # Derive original lexical identity ONCE for all parents of this
+                # edge; the complete candidate key still evaluates *all* ties.
+                edge_identity = (
+                    edge.start, edge.end, edge.lexeme, edge.linker, edge.edit,
+                )
+                for (score, path), parent_key in zip(
+                    partials, original_keys, strict=True,
+                ):
+                    updates += 1
+                    if updates > max_updates:
+                        raise ValueError("budget_exceeded: compound DP expansions")
+                    value = score + edge.atomic_score_units
+                    if count:
+                        value -= split_units
+                    elif edge.end == len(outgoing) - 1:
+                        value += whole_units
+                    if edge.linker:
+                        value -= linker_units
+                    if edge.edit:
+                        value -= edit_units
+
+                    destination = (edge.end, count + 1)
+                    destination_keys = keys.setdefault(destination, [])
+                    exact_key = (
+                        -value, count + 1, parent_key[2] + (edge_identity,),
+                    )
+                    insertion = bisect_right(destination_keys, exact_key)
+                    if insertion >= max_k:
+                        continue
+                    bucket = states.setdefault(destination, [])
+                    # Only winners need an actual new source-edge path.
+                    bucket.insert(insertion, (value, path + (edge,)))
+                    destination_keys.insert(insertion, exact_key)
+                    if len(bucket) > max_k:
+                        bucket.pop()
+                        destination_keys.pop()
+    return states, updates
+
+
 def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                                  max_k: int = 16, max_edges: int = 50000,
                                  max_updates: int = 1000000,
@@ -104,8 +177,8 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
             raise ValueError(f"invalid {key} budget")
     if type(reuse_atomic_scores) is not bool:
         raise TypeError("reuse_atomic_scores must be a plain bool")
-    if type(beam_strategy) is not str or beam_strategy not in ("reference", "ordered"):
-        raise ValueError("beam_strategy must be reference or ordered")
+    if type(beam_strategy) is not str or beam_strategy not in ("reference", "ordered", "ordered_prefix_keys"):
+        raise ValueError("beam_strategy must be reference, ordered or ordered_prefix_keys")
     if len(word) > splitter.max_word_length:
         raise ValueError("word exceeds configured length limit")
     original = encode_utf8(word)
@@ -157,57 +230,70 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
     linker_units = score_float_units(splitter.linker_penalty)
     edit_units = score_float_units(splitter.edit_penalty)
     unknown_units = score_float_units(splitter.unknown_score)
-    states: dict[tuple[int,int], list[tuple[int, tuple[StableCompoundEdge, ...]]]] = {
-        (0, 0): [(0, ())]
-    }
-    # EXP039 opt-in: cache exact original path ordering keys only while the
-    # state beam is live. A separate dictionary avoids changing the public
-    # source graph and leaves the historical reference DP untouched.
-    ordered = beam_strategy == "ordered"
-    rank_keys: dict[tuple[int, int], list[tuple]] = (
-        {(0, 0): [_rank_key((0, ()))]} if ordered else {}
-    )
-    updates = 0
-    for pos in range(n):
-        for count in range(splitter.max_parts):
-            partials = states.get((pos, count), ())
-            if not partials:
-                continue
-            for edge in outgoing[pos]:
-                for score, path in partials:
-                    updates += 1
-                    if updates > max_updates:
-                        raise ValueError("budget_exceeded: compound DP expansions")
-                    value = score + edge.atomic_score_units
-                    if count:
-                        value -= split_units
-                    elif edge.end == n:
-                        value += whole_units
-                    if edge.linker:
-                        value -= linker_units
-                    if edge.edit:
-                        value -= edit_units
-                    candidate = (value, path + (edge,))
-                    state = (edge.end, count + 1)
-                    bucket = states.setdefault(state, [])
-                    if ordered:
-                        # Python sort is stable: equal keys must land AFTER
-                        # previous equally ranked entries, including at a full
-                        # beam boundary. The original source candidate and the
-                        # exact score are never altered by this bookkeeping.
-                        keys = rank_keys.setdefault(state, [])
-                        candidate_key = _rank_key(candidate)
-                        insertion = bisect_right(keys, candidate_key)
-                        if insertion < max_k:
-                            bucket.insert(insertion, candidate)
-                            keys.insert(insertion, candidate_key)
-                            if len(bucket) > max_k:
-                                bucket.pop()
-                                keys.pop()
-                    else:
-                        bucket.append(candidate)
-                        bucket.sort(key=_rank_key)
-                        del bucket[max_k:]
+    if beam_strategy == "ordered_prefix_keys":
+        states, updates = _expand_ordered_prefix_key_beams(
+            outgoing,
+            max_parts=splitter.max_parts,
+            max_k=max_k,
+            max_updates=max_updates,
+            split_units=split_units,
+            whole_units=whole_units,
+            linker_units=linker_units,
+            edit_units=edit_units,
+        )
+    else:
+        states: dict[tuple[int,int], list[tuple[int, tuple[StableCompoundEdge, ...]]]] = {
+            (0, 0): [(0, ())]
+        }
+        # EXP039 opt-in: cache exact original path ordering keys only while the
+        # state beam is live. A separate dictionary avoids changing the public
+        # source graph and leaves the historical reference DP untouched.
+        ordered = beam_strategy == "ordered"
+        rank_keys: dict[tuple[int, int], list[tuple]] = (
+            {(0, 0): [_rank_key((0, ()))]} if ordered else {}
+        )
+        updates = 0
+        for pos in range(n):
+            for count in range(splitter.max_parts):
+                partials = states.get((pos, count), ())
+                if not partials:
+                    continue
+                for edge in outgoing[pos]:
+                    for score, path in partials:
+                        updates += 1
+                        if updates > max_updates:
+                            raise ValueError("budget_exceeded: compound DP expansions")
+                        value = score + edge.atomic_score_units
+                        if count:
+                            value -= split_units
+                        elif edge.end == n:
+                            value += whole_units
+                        if edge.linker:
+                            value -= linker_units
+                        if edge.edit:
+                            value -= edit_units
+                        candidate = (value, path + (edge,))
+                        state = (edge.end, count + 1)
+                        bucket = states.setdefault(state, [])
+                        if ordered:
+                            # Python sort is stable: equal keys must land AFTER
+                            # previous equally ranked entries, including at a full
+                            # beam boundary. The original source candidate and the
+                            # exact score are never altered by this bookkeeping.
+                            keys = rank_keys.setdefault(state, [])
+                            candidate_key = _rank_key(candidate)
+                            insertion = bisect_right(keys, candidate_key)
+                            if insertion < max_k:
+                                bucket.insert(insertion, candidate)
+                                keys.insert(insertion, candidate_key)
+                                if len(bucket) > max_k:
+                                    bucket.pop()
+                                    keys.pop()
+                        else:
+                            bucket.append(candidate)
+                            bucket.sort(key=_rank_key)
+                            del bucket[max_k:]
+    
 
     complete = [p for count in range(1, splitter.max_parts + 1)
                 for p in states.get((n, count), ())]
