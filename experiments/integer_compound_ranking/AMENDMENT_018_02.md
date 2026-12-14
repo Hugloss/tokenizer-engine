@@ -1,0 +1,7 @@
+# EXP018 amendment 02 — Reuse deterministic lexical path tie keys
+
+**Frozen after amendment-01 trial and before altering any code.** Baseline-02 nine-round receipt `tokenizer_exp018_receipt_2.json`, SHA-256 `a60cbf31e5891d21babda305dc648f31cd3eaa8e43c0be2f522e887d3582bc26`: old float repeated k1/3/8 median **23.143295 ms**, new integer on compiled edges k1/3/8 **20.561630 ms** (**1.1256×** old/new, unlike the original negative **0.9576×**); old float k16 **8.216207 ms**, integer already compiled k16 **7.762705 ms** (1.0584×). Original integer compile+rank **13.380426 ms**, slower than old float k16. All eight local focused controls PASS and 313 first choices unchanged.
+
+The DP sorts a short candidate bucket on every insert, currently reconstructing the lexicographic path tie-key tuple from the entire path for every existing candidate *on every sort*. This is avoidable repeated derivation.
+
+Trial B: add an immutable per-state cached lexical tie key as part of each DP candidate; extend it once on adding an edge, sort by `(-integer_score, len(path), existing_key)`. Preserve **exact** quantized score ordering and lexicographic tie-breaks (not just similar predictions). Verify against independent complete oracle including all 44-character repeated ties, 313 fixture cases, Unicode, stale-lexicon protections and budget errors. Run nine controlled two-core timing rounds in a separately named receipt and retain failure/regression if any. This does not optimize the old floating algorithm or claim real Swedish quality.
