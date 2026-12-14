@@ -316,6 +316,13 @@
       "model_promoted": false,
       "takeaway": "EXP022 compiles immutable lexical source edges once without the unused initial EXP018 top-k DP, then reuses existing EXP020 exact policy reranking. 192/192 source graphs and 576/576 ranked results matched frozen references in clean two-core GitHub checkout tests; original and duplicate raw timing receipts were kept separate."
     },
+    "experiments/source_pair_crossover": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/source_pair_crossover/RESULTS_048.md",
+      "takeaway": "EXP048 source-qualified the explicit EXP045 compile-once source-pair vocabulary index against uncached EXP042 direct comparisons at fixed pair counts 1/2/4/8/16/32/64/128/256 across three authored source families and two CPython 3.11.18 2-core hashseed jobs. All 972 original raw samples, 512 full nine-value parity controls per source family/seed, source identities and independent mutation checks are archived. The first observed cold-comparison count above 1.05x in both independent seeds was 2 in large overlapping and mostly-disjoint sources and 4 for the small overlapping source; crossover varies with source and is not an implemented admission rule.",
+      "limitation": "Crucial negative one-cold-pair controls regressed: large overlapping 0.954x/0.933x, large mostly disjoint 0.958x/0.937x, and small overlap 0.851x/0.844x; small overlap at two comparisons remained below qualification at 1.016x/1.028x. Original documents and compact source/mention objects were prepared outside timed arms. Fictional static two-source reuse, no production caching, cold arbitrary topology, memory/RSS, real Swedish sense correctness, learned tokenizer quality, language-model loss or inference improvements are measured.",
+      "model_promoted": false
+    },
     "experiments/stable_compound_rank": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/stable_compound_rank/RESULTS_018.md",
