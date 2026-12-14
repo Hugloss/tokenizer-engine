@@ -16,7 +16,7 @@ from tokenizer_engine.compact_context import (
     compile_compact_context_source, compare_compact_contexts,
 )
 from tokenizer_engine.compact_source_pair import compile_compact_source_pair
-from tokenizer_engine.projected_source_pair import (
+from experiments.projected_source_pair.candidate import (
     compile_projected_compact_source_pair,
 )
 from tokenizer_engine.context_features import (
