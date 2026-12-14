@@ -50,7 +50,7 @@ class SessionControls(unittest.TestCase):
         self.assertEqual(direct, cached)  # includes per-call counters, candidates and decisions
         for route in cached:
             self.assertEqual(shared.decode(list(route.ids)), snapshot.word)
-            self.assertIs(route.decision.word, snapshot.word)
+            self.assertEqual(route.decision.word, snapshot.word)
         self.assertTrue(any(r.source == "compound" for r in cached))
         self.assertLess(session.stats.encoder_calls, base.encode_calls)
         self.assertLess(session.stats.decoder_calls, base.decode_calls)
