@@ -32,17 +32,17 @@ class OrdinalWidthConstructionTests(unittest.TestCase):
         text = (
             chr(0) + chr(0x7f) + chr(0x80) + chr(0x7ff) +
             chr(0x800) + chr(0xffff) + chr(0x10000) + chr(0x10ffff) +
-            "Åsa bilade till Europa, Straße STRASSE \\x00東京 🐎 a\\u0308 e\\u0301"
+            "Åsa bilade till Europa, Straße STRASSE \x00東京 🐎 a\u0308 e\u0301"
         )
         assert_full_parity(self, text)
 
     def test_empty_and_unusual_wordless_texts(self):
-        for text in ("", "  ", "\\x00🐎", "🧬", "----", "\\x00", "foo  foo"):
+        for text in ("", "  ", "\x00🐎", "🧬", "----", "\x00", "foo  foo"):
             with self.subTest(text=text):
                 assert_full_parity(self, text)
 
     def test_invalid_unicode_scalar_and_input_types(self):
-        for value in ("\\ud800", "good\\udfff", "a\\ud800b"):
+        for value in ("\ud800", "good\udfff", "a\ud800b"):
             with self.subTest(value=repr(value)):
                 with self.assertRaises(ValueError):
                     ContextDocument.from_text(value)
