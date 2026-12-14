@@ -7,6 +7,7 @@ redirects, proxies, or unbounded inference. It is not a network sandbox.
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import ipaddress
 import json
 import os
@@ -95,9 +96,30 @@ def parse_choice_reply(payload: bytes, options: set[str]) -> str | None:
         raise ModelReplyError('malformed model response') from exc
 
 
+@lru_cache(maxsize=1)
+def _public_inputs_by_id() -> dict[str, dict]:
+    with PUBLIC_CASES.open(encoding='utf-8') as source:
+        canonical = load_cases(source)
+    return {entry['id']: entry for entry in model_inputs(canonical)}
+
+
+def require_public_model_input(case: dict) -> None:
+    # The *lowest* HTTP-capable function rejects any text/options not from
+    # the frozen public fixture, even if a caller bypasses the CLI and batch.
+    if type(case) is not dict:
+        raise ValueError('only authored public model input is accepted')
+    try:
+        expected = _public_inputs_by_id().get(case.get('id'))
+    except TypeError as exc:
+        raise ValueError('only authored public model input is accepted') from exc
+    if expected is None or case != expected:
+        raise ValueError('only authored public model input is accepted')
+
+
 def choose_for_public_case(opener, endpoint: str, model: str, case: dict, *,
                            timeout: float, max_tokens: int, disable_thinking: bool,
                            api_key: str | None) -> str | None:
+    require_public_model_input(case)
     require_loopback_chat_endpoint(endpoint)
     # The only fields sent to the server are these public model_inputs fields.
     prompt = {
