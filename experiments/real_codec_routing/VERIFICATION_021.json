@@ -45,5 +45,53 @@
     "All synthetic compound candidates dominated; no accepted route savings.",
     "No pretrained codec or causal LM/vLLM inference.",
     "Cold-session regressions preserved."
-  ]
+  ],
+  "replays": [
+    {
+      "run_id": 49300363437,
+      "receipt": "experiments/real_codec_routing/receipt_021.replay_49300363437.json",
+      "status": "PASS",
+      "pairs": 36,
+      "source_hashes_equal": true,
+      "route_digests_equal": true
+    },
+    {
+      "run_id": 49300644488,
+      "receipt": "experiments/real_codec_routing/receipt_021.replay_49300644488.json",
+      "status": "PASS",
+      "pairs": 36,
+      "source_hashes_equal": true,
+      "route_digests_equal": true
+    },
+    {
+      "run_id": 49301154696,
+      "receipt": "experiments/real_codec_routing/receipt_021.replay_49301154696.json",
+      "status": "PASS",
+      "pairs": 36,
+      "source_hashes_equal": true,
+      "route_digests_equal": true
+    }
+  ],
+  "total_archived_paired_timing_observations": 144,
+  "final_synchronized_run": {
+    "run_id": 49301154696,
+    "source_commit": "31e5145dfbf093c3c6e6395afc961fdae14d4183",
+    "research_inventory_studies": 23,
+    "research_inventory_families": 25,
+    "tools_tests_passed": 40,
+    "focused_tests_passed": 19,
+    "original_receipt_audit": "PASS"
+  },
+  "provenance_failure": {
+    "run_id": 49300798797,
+    "stage": "research-ledger integration",
+    "reason": "Feature branch lacked merged EXP020 source, while curated review referenced it",
+    "fixed_by_merge_commit": "31e5145dfbf093c3c6e6395afc961fdae14d4183"
+  },
+  "model_serialization": {
+    "byte_identical_across_replays": false,
+    "same_training_text_sha": true,
+    "same_route_signature_sha": true,
+    "cause_of_model_file_hash_difference": "not established"
+  }
 }
