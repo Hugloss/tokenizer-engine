@@ -1,4 +1,4 @@
-"""EXP035 frozen ABC native-intersection crossover, 2 CPUs per hash seed.
+"""EXP036 frozen ABC native-intersection crossover, 2 CPUs per hash seed.
 
 Run: PYTHONHASHSEED=0|123 PYTHONPATH=src:. python experiments/context_intersection/benchmark.py
 No external datasets, trained models or optional runtime dependencies.
@@ -166,7 +166,7 @@ def execute():
         )
     }
     receipt={
-        "study":"EXP035","protocol":1,"hashseed":hashseed,
+        "study":"EXP036","protocol":1,"hashseed":hashseed,
         "affinity":list(cpus),"python":platform.python_version(),
         "commit":os.environ.get("GITHUB_SHA","unverified-local"),
         "fixture_sha256":sha({"texts":fixture.TEXTS,"pairs":fixture.PAIRS}),
@@ -185,5 +185,5 @@ def execute():
 
 
 if __name__=="__main__":
-    print("EXP035_RECEIPT_JSON="+canonical(execute()).decode("utf-8"),
+    print("EXP036_RECEIPT_JSON="+canonical(execute()).decode("utf-8"),
           flush=True)
