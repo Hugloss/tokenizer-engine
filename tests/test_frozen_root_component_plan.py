@@ -100,7 +100,7 @@ class ImmutableComponentPlanTests(unittest.TestCase):
         for obj in maps:
             with self.subTest(which=repr(list(obj)[:2])):
                 def in_place():
-                    obj |= {"forged": ()}
+                    obj.__ior__({"forged": ()})
                 def set_item():
                     obj["forged"] = ()
                 def delete_item():
@@ -196,7 +196,7 @@ class ImmutableComponentPlanTests(unittest.TestCase):
                 (rows[0], rows[0],), min_compounds=1,min_controls=1)
         with self.assertRaises(ValueError):
             module.prepare_frozen_root_component_plan(
-                (replace(rows[0], surface="\\ud800"),),
+                (replace(rows[0], surface="\ud800"),),
                 min_compounds=1,min_controls=1)
 
 
