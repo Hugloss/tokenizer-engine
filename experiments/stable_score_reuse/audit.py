@@ -86,14 +86,13 @@ def audit_data(receipt, *, check_sources=False, recompute=False):
                     and row["iteration"] == i, "pair order")
             expected_order = ["default", "reuse"] if i % 2 == 0 else ["reuse", "default"]
             require(row.get("order") == expected_order, "method alternation")
-            canonical = (
-                f"{name}|{i}|{','.join(row['order'])}|"
-                f"{row['default_ns']}|{row['reuse_ns']}\\n"
-            )
-            # Digest validation belongs after integer/type admission below.
             for key in ("default_ns", "reuse_ns"):
                 require(type(row.get(key)) is int and row[key] > 0,
                         "missing or invalid raw timing " + key)
+            canonical = (
+                f"{name}|{i}|{','.join(row['order'])}|"
+                f"{row['default_ns']}|{row['reuse_ns']}\n"
+            )
             actual_crc = f"{zlib.crc32(canonical.encode('ascii')) & 0xFFFFFFFF:08x}"
             require(actual_crc == expected[name][i], "raw pair checksum drift")
         a = statistics.median(row["default_ns"] for row in pairs)
