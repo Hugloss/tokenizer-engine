@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Standard-library source and pairwise safety checks
+      - name: WSD005 safety plus source-pinned publisher ZIP audit (no output sentences)
         env:
           PYTHONPATH: src:.
           PYTHONDONTWRITEBYTECODE: "1"
@@ -23,25 +23,4 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_context_pair.py' -v
           python3 -m unittest discover -s tests -p 'test_sense_router.py' -v
           python3 -m unittest discover -s tests -p 'test_reliability_guard.py' -v
-          python3 - <<'PY'
-          import hashlib, io, urllib.request, zipfile
-          url = "https://svn.spraakbanken.gu.se/sb-arkiv/pub/swewic/2.0/swewic.zip"
-          try:
-              with urllib.request.urlopen(url, timeout=12) as response:
-                  data = response.read(2_000_001)
-              if len(data) > 2_000_000:
-                  raise ValueError("archive exceeds controlled 2 MB download")
-              zf = zipfile.ZipFile(io.BytesIO(data))
-              print("SOURCE_DOWNLOAD_STATUS=ACQUIRED")
-              print("SOURCE_ZIP_SHA256=" + hashlib.sha256(data).hexdigest())
-              for item in zf.infolist():
-                  if item.file_size > 8_000_000:
-                      raise ValueError("member exceeds controlled size")
-                  print("SOURCE_MEMBER_NAME=" + item.filename)
-                  print("SOURCE_MEMBER_UNCOMPRESSED_BYTES=" + str(item.file_size))
-              print("SOURCE_ARCHIVE_MEMBERS=" + str(len(zf.infolist())))
-          except Exception as exc:
-              print("SOURCE_DOWNLOAD_STATUS=BLOCKED")
-              print("SOURCE_DOWNLOAD_ERROR_TYPE=" + type(exc).__name__)
-              print("SOURCE_DOWNLOAD_ERROR=" + str(exc)[:240])
-          PY
+          python3 -m experiments.swewic_evaluation.inspect_publisher_zip --download
