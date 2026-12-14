@@ -36,3 +36,18 @@ synthetic repeated-character words cannot be interpreted as Swedish
 compound correctness or LLM generation speed. Consult the frozen
 [EXP046 protocol](../experiments/exact_prefix_keys/PROTOCOL_046.md) and
 its fully retained results before using a new strategy.
+
+## Original measured performance and selection
+
+[EXP046 original result](../experiments/exact_prefix_keys/RESULTS_046.md)
+qualified a **1.8880× dense** full-compiler gain over EXP039's already
+optimized ordered strategy in one fixed 64-word original two-core synthetic
+benchmark. The original sparse cohort **regressed to 0.9636×**, while
+distinct-frequency source was **1.0065×**. Full frozen numeric public output
+remained identical. These are matched paired timing ratios within the
+original run; they are not production LM speedups.
+
+**Keep the `"reference"` default, and use `"ordered_prefix_keys"`
+explicitly only after profiling a comparably dense workload.** The
+incremental full-key construction is not an implicit semantic source
+cache and does not invent labels or Swedish word senses.
