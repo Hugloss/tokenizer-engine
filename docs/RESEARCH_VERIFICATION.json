@@ -1,0 +1,78 @@
+{
+  "created_utc_date": "2026-12-14",
+  "evidence_gap_counts": {
+    "missing_original_receipts": 3,
+    "missing_standalone_verification_records": 4
+  },
+  "limitations": [
+    "Full current GitHub repository checkout was not available via local DNS; source Git blobs were independently compared to local test snapshots.",
+    "The 17-study layout compatibility check reconstructed only file-existence metadata in a separate artificial directory; historical original bytes and historical test suites were not loaded or rerun.",
+    "One original EXP005 full receipt and several newer experiment receipts remain unavailable in GitHub; the inventory does not imply they are present or reproducible.",
+    "The real Swedish source intake remains blocked on data-index issue #446 and data-acquisition issue #562.",
+    "No tokenizer model fits, real Swedish model evaluation, consumer integration, hosted CI or production model promotion were performed by this quality PR."
+  ],
+  "local_verification": {
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "includes": [
+      "duplicate EXP numeric study identities",
+      "WSD002 nonnumeric ID",
+      "source metadata and review escape detection",
+      "missing receipt and verification gaps",
+      "two independent same-name test_audit subprocesses",
+      "zero-test, skip and syntax-error outcomes",
+      "single package-level test fallback",
+      "two-core process launch constraints",
+      "symlink test and review rejection"
+    ],
+    "kind": "19 base regression tests + 3 incremental WSD/source-hardening tests + 2 further symlink controls = 24 tests in each run",
+    "method": "PYTHONPATH=<exact local snapshot tools> PYTHONHASHSEED=<seed> taskset -c 0,1 python -m unittest discover -s <tools snapshot> -p 'test_*.py' -q",
+    "python": "3.13.5",
+    "runs": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "hash_seed": "0",
+        "skips": 0,
+        "tests": 24
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "hash_seed": "123",
+        "skips": 0,
+        "tests": 24
+      }
+    ]
+  },
+  "numeric_collisions": [
+    "008",
+    "010",
+    "011",
+    "012"
+  ],
+  "other_namespace_ids": [
+    "WSD002"
+  ],
+  "reviewed_directory_count": 17,
+  "reviewed_main_sha": "bf46348b9677227404b20001365a82e73ef44a80",
+  "schema_version": 1,
+  "scope": "isolated exact GitHub-byte-matched tool+test+review source snapshots; NOT a complete checkout; NOT all historical experiment suites",
+  "source_git_blob_sha1": {
+    "docs/RESEARCH_REVIEW.json": "3f955f27725ecbbd8094cb97888e6f70cf30a698",
+    "tools/research_ledger.py": "940dd80630171fbfb2448778feb17fffac5a70a6",
+    "tools/test_research_ledger.py": "955e666b0d23481f23108dfc35ef317054fa77e0",
+    "tools/test_verify_experiments.py": "b07a9f1fd21cbc32eb0de994a50e9d0ff1a4ee1b",
+    "tools/verify_experiments.py": "008ca3d67d8783e9d345b2792f541408428602ca"
+  },
+  "source_sha256": {
+    "docs/RESEARCH_REVIEW.json": "4da4f609387c787daa5d3dc543409d821270c0bcdc0507d90480e593563745e8",
+    "tools/research_ledger.py": "dfd1b71d7646ade151cc60ed5f540118830532f1bd65d35ecd0e73d7daab91a7",
+    "tools/test_research_ledger.py": "9a91e45fb685ab3d8b33a50fc461f6132882910be2c15a0b24a5dd9730834de0",
+    "tools/test_verify_experiments.py": "711bd82108ca12ce2eb9fb7b55d9e204eecc0076e97472a3841161394d33355f",
+    "tools/verify_experiments.py": "a8c1d4d6aa3bd4297b0f192549b79e4c043511bb2b981a942f864054c1b9e6b1"
+  },
+  "study_directory_count": 17
+}
