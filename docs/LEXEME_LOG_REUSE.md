@@ -18,13 +18,13 @@ from tokenizer_engine.compounds import CompoundTokenizer
 splitter = CompoundTokenizer({"skog": 20, "väg": 15})
 terms = splitter.lexeme_log_weights    # stable, read-only mapping
 assert terms["skog"] == math.log1p(20.0)
-assert terms is splitter.lexeme_log_weights
+assert dict(terms) == dict(splitter.lexeme_log_weights)
 
 # The same precomputed term is reused for surface "skog" and linked "skogs".
 assert splitter.analyze("skogsväg")[0].verify_round_trip()
 ```
 
-The public mapping is an immutable view over construction-time lexical
+Each public access returns a read-only view over construction-time lexical
 scoring evidence. It is not a language-model probability, calibrated frequency,
 surface-level posterior, permission to copy a source lexicon or automatic
 invalidator for caller-mutated private tokenizer fields. The original weights
