@@ -189,6 +189,13 @@
       "limitation": "Exact integer accumulation of already-rounded binary64 contributions is not exact logarithm optimization or real Swedish morphology. Small synthetic workloads regress at 0.688x sparse and 0.968x medium; dense-only 1.023x gain is modest. No full clean checkout, trained tokenizer or LM result.",
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
+    },
+    "experiments/swewic_evaluation": {
+      "assessment": "source_preflight_only",
+      "evidence": "experiments/swewic_evaluation/PROTOCOL_WSD005.md",
+      "model_promoted": false,
+      "takeaway": "WSD005 acquired and audited the real SweWiC 2.0 publisher ZIP with 5,986 original annotated Swedish context pairs and explicit original train/dev/test member checksums; source-readiness results are independently preserved in RESULTS_SOURCE_WSD005.md, not a fictional semantic training result.",
+      "limitation": "This is Level 1 source qualification, not Level 2 learned Swedish sense accuracy. One identical original pair dev:4/test:455 requires a 999-pair exact-pair-clean cohort (997 router-compatible); the original 1,000-case inventory remains. Forty-seven focus occurrences are not whole-word-router compatible. Literal pairwise same/different labels are not per-occurrence sense IDs. Rights require publisher attribution and CC BY-SA 4.0 for the complete dataset. No training predictions, licensed sentence bytes or model weights are in Git."
     }
   }
 }

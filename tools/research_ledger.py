@@ -22,6 +22,7 @@ PACKAGE_TEST_FALLBACK = {
     'context_reuse': 'tests/test_context_reuse.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
     'reliability_guard': 'tests/test_reliability_guard.py',
+    'swewic_evaluation': 'tests/test_context_pair.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
@@ -293,7 +294,7 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
         owned_verifications = {p for f in families for p in f.verification}
         unassigned_receipts = tuple(p for p in receipts if p not in owned_receipts)
         unassigned_verification = tuple(p for p in verification if p not in owned_verifications)
-        auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'summarize.py')
+        auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'audit_receipt.py', 'summarize.py')
                          or re.fullmatch(r'audit_[a-z0-9_]+\.py', Path(p).name))
         gaps = list(families[0].evidence_gaps)
         status = 'documented_experiment' if results else 'protocol_preflight_only'

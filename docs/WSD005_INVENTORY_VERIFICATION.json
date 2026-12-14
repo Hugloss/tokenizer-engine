@@ -1,0 +1,62 @@
+{
+  "study": "WSD005",
+  "scope": "Level 1 original publisher source readiness catalog only",
+  "frozen_base_commit": "378c7f848b54ca639a83230c4af18945beca6134",
+  "full_clean_checkout_run": {
+    "run_id": 49306531047,
+    "job_id": 151712369939,
+    "status": "PASS",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "catalog_tests": 48,
+      "results": "PASS",
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "catalog_tests": 48,
+      "results": "PASS",
+      "skips": 0
+    },
+    "inventory": {
+      "reviewed_studies": 27,
+      "evidence_families": 29,
+      "unreviewed": 0,
+      "primary_status": "protocol_preflight_only",
+      "model_promoted": false
+    },
+    "source_local_tests": {
+      "seed0": 17,
+      "seed123": 17
+    },
+    "public_api_tests": {
+      "seed0": 9,
+      "seed123": 9
+    }
+  },
+  "original_publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+  "original_source_bytes_committed": false,
+  "original_source_reacquired_this_pr": false,
+  "source_level_findings": {
+    "rows": {
+      "train": 4486,
+      "dev": 500,
+      "test": 1000
+    },
+    "duplicate_source_pair": [
+      "dev:4",
+      "test:455"
+    ],
+    "exact_pair_clean_test": 999,
+    "router_eligible_clean_test": 997
+  },
+  "restrictions": [
+    "No Level 2 trained Swedish sense model accuracy",
+    "No original publisher sentence text or lexical model weights shipped",
+    "No historical WSD005 protocol/source report changed",
+    "No fabricated canonical RESULTS_WSD005.md file"
+  ]
+}
