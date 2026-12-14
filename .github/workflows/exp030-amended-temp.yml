@@ -1,0 +1,36 @@
+name: EXP030 temporary amended early-promotion benchmark
+on:
+  push:
+    branches:
+      - research/exp030-streaming-bucket-promotion
+permissions:
+  contents: read
+jobs:
+  verify-exp030-amended:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Four-path local promotion and original public parity controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          CORES=$(python -c 'import os; a=sorted(os.sched_getaffinity(0)); assert len(a)>=2; print(",".join(map(str,a[:2])))')
+          echo "Two CPU cores: $CORES"
+          taskset -c "$CORES" python -m unittest discover -s tests -p 'test_streaming_compounds.py' -v
+          taskset -c "$CORES" python -m unittest discover -s tests -p 'test_compound*.py' -v
+          taskset -c "$CORES" python -m unittest discover -s tests -p 'test_bounded_ranking_buckets.py' -v
+          taskset -c "$CORES" python -m unittest discover -s tests -p 'test_adaptive_compounds.py' -v
+      - name: Seven frozen workloads plus independent authored stress holdout
+        run: python experiments/streaming_bucket_promotion/benchmark.py
