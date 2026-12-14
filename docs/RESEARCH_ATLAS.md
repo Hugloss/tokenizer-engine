@@ -191,6 +191,39 @@ and [public consumer API](ANCHORED_CONTEXT_CUES.md). No
 production/trained-model promotion follows; source rights remain the
 caller’s responsibility.
 
+## WSD012 — Nonblind earlier-public BENCH046 stress against frozen WSD010 cues
+
+The [WSD012 prior-public transfer directory](../experiments/wsd010_public_transfer/)
+retains a **no-retuning** read-only evaluation of merged WSD010's 29
+authored cue declarations against all **56** previously public
+BENCH046 ambiguous-focus cases, including exact original codepoint/
+UTF-8 offsets and all original negative abstentions. The model
+predictor receives text, focus, occurrence and opaque ID **only**;
+gold and rationale are scoring information, never input features.
+No library implementation, original source, lexical labels or
+approved synonym/phrase renderer was modified.
+
+Only **14** challenge focus forms match the existing four reviewed
+WSD010 surfaces, leaving **42 explicitly unsupported**. Full-cohort
+meaning-or-abstention correctness was **19/56** vs **10/56**
+always-abstain, with **12/14** supported-case correctness,
+only **9/46** answerable selection coverage, **10/10**
+required abstentions, and two missed supported digital-file/idiom
+contexts. Complete original seed-0/123 prediction SHA256s match.
+This is a **prior-public nonblind** stress check because those
+examples were visible during original WSD010 development, not
+a fresh externally annotated and source-disjoint test; 9/9
+selected-only accuracy cannot be extrapolated to natural Swedish.
+
+[Precommitted protocol](../experiments/wsd010_public_transfer/PROTOCOL_WSD012.md),
+[complete raw outcomes and limitations](../experiments/wsd010_public_transfer/RESULTS_WSD012.md),
+[original seed-0 receipt](../experiments/wsd010_public_transfer/receipt_WSD012_seed0.json),
+[original seed-123 receipt](../experiments/wsd010_public_transfer/receipt_WSD012_seed123.json)
+and [Git-source independent auditor](../experiments/wsd010_public_transfer/audit.py).
+Do not promote a default semantic model, automatic sense substitutions,
+transitive synonyms, generalized compounds, causal LM-quality or
+production inference gain from these authored controls.
+
 ## How to explore and qualify evidence locally
 
 The inventory is read-only and has no model or network dependency:
