@@ -1,0 +1,254 @@
+{
+  "study": "EXP037",
+  "kind": "preregistered-exact-checkout",
+  "run_id": 49373267260,
+  "checkout": "9b8f401e59cc2af41cb05202b24b7f76ea28715e",
+  "receipts": [
+    {
+      "job_id": 151951595248,
+      "receipt": {
+        "checkout": "9b8f401e59cc2af41cb05202b24b7f76ea28715e",
+        "clauses": 768,
+        "context_sha256": "21025300ad4bcf829908a6104599485e6f2c7bdd3857c3fea65d4f1af8eba555",
+        "cpus": [
+          0,
+          1
+        ],
+        "fixture_sha256": "eefb9b6fc4d51bcaa0cc214aab76628ebe30afb5db76175642533bd8958cacbb",
+        "hashseed": "0",
+        "mentions": 128,
+        "parity_checks": 128,
+        "parity_sha256": "3cd7a376289ba583f03db416b5e1cd8ad4c7e114282afa7b9c4bf19b9199ed95",
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "101fec2e788f0687078318fd53097cd2ee58594120435265d17299cd03dcce87",
+        "runs": {
+          "cold_many": {
+            "direct_over_indexed": 8.727609907194086,
+            "median_ns": {
+              "direct": 23578092,
+              "indexed": 2701552
+            },
+            "raw_ns": {
+              "direct": [
+                23578092,
+                23698001,
+                23460516,
+                23793524,
+                24065512,
+                23312715,
+                23529079,
+                23782307,
+                23485803
+              ],
+              "indexed": [
+                2717897,
+                2666570,
+                2698027,
+                2672469,
+                2737687,
+                2701552,
+                2746861,
+                2688823,
+                2717206
+              ]
+            }
+          },
+          "cold_one": {
+            "direct_over_indexed": 0.3561744402211881,
+            "median_ns": {
+              "direct": 180480,
+              "indexed": 506718
+            },
+            "raw_ns": {
+              "direct": [
+                180580,
+                180480,
+                177576,
+                180740,
+                204707,
+                180250,
+                181752,
+                179309,
+                176915
+              ],
+              "indexed": [
+                502823,
+                517805,
+                511806,
+                500408,
+                504365,
+                510394,
+                506718,
+                500639,
+                510134
+              ]
+            }
+          },
+          "warm_many": {
+            "direct_over_indexed": 10.588117088267532,
+            "median_ns": {
+              "direct": 23647416,
+              "indexed": 2233392
+            },
+            "raw_ns": {
+              "direct": [
+                23380286,
+                23365294,
+                23269420,
+                33238898,
+                23962458,
+                23525152,
+                23766114,
+                23647416,
+                26113716
+              ],
+              "indexed": [
+                2269015,
+                2196226,
+                2233392,
+                2185971,
+                2253442,
+                2201304,
+                2285380,
+                2225340,
+                2316226
+              ]
+            }
+          }
+        },
+        "source_sha256": {
+          "experiments/mention_source_index/benchmark.py": "a75cfdbedd7328ec15207faa4fb01c9ece3572fd74d2bcd954e85e77d7d9584d",
+          "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/sense_router.py": "5ba895b989b84e34bdb9986097fddbe9f6c5daba8806068b23adf5202943c94b"
+        },
+        "study": "EXP037",
+        "words": 2112
+      }
+    },
+    {
+      "job_id": 151951596017,
+      "receipt": {
+        "checkout": "9b8f401e59cc2af41cb05202b24b7f76ea28715e",
+        "clauses": 768,
+        "context_sha256": "21025300ad4bcf829908a6104599485e6f2c7bdd3857c3fea65d4f1af8eba555",
+        "cpus": [
+          0,
+          1
+        ],
+        "fixture_sha256": "eefb9b6fc4d51bcaa0cc214aab76628ebe30afb5db76175642533bd8958cacbb",
+        "hashseed": "123",
+        "mentions": 128,
+        "parity_checks": 128,
+        "parity_sha256": "3cd7a376289ba583f03db416b5e1cd8ad4c7e114282afa7b9c4bf19b9199ed95",
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "400bbdbd7025eb714395832dec6d0d1e20a9208101b6600fc029310d347604e9",
+        "runs": {
+          "cold_many": {
+            "direct_over_indexed": 6.254787967949226,
+            "median_ns": {
+              "direct": 23604863,
+              "indexed": 3773887
+            },
+            "raw_ns": {
+              "direct": [
+                23371179,
+                23286949,
+                23604863,
+                23581854,
+                23556548,
+                27731495,
+                42998911,
+                43389254,
+                43314111
+              ],
+              "indexed": [
+                3669855,
+                3682828,
+                3723249,
+                3796303,
+                3671948,
+                3773887,
+                5891163,
+                5831747,
+                5789829
+              ]
+            }
+          },
+          "cold_one": {
+            "direct_over_indexed": 0.29750596594787293,
+            "median_ns": {
+              "direct": 344334,
+              "indexed": 1157402
+            },
+            "raw_ns": {
+              "direct": [
+                383860,
+                350134,
+                327501,
+                319228,
+                347311,
+                336574,
+                344334,
+                328397,
+                348652
+              ],
+              "indexed": [
+                1218706,
+                1157402,
+                1136139,
+                1157813,
+                1145564,
+                1141857,
+                1177415,
+                1148223,
+                1162645
+              ]
+            }
+          },
+          "warm_many": {
+            "direct_over_indexed": 7.5892692279455,
+            "median_ns": {
+              "direct": 23362093,
+              "indexed": 3078306
+            },
+            "raw_ns": {
+              "direct": [
+                23267077,
+                23209055,
+                23430261,
+                23580940,
+                23366247,
+                23722571,
+                23344833,
+                23270072,
+                23362093
+              ],
+              "indexed": [
+                3073013,
+                3071113,
+                3085500,
+                3061625,
+                3448727,
+                3121761,
+                3078306,
+                3082274,
+                3065381
+              ]
+            }
+          }
+        },
+        "source_sha256": {
+          "experiments/mention_source_index/benchmark.py": "a75cfdbedd7328ec15207faa4fb01c9ece3572fd74d2bcd954e85e77d7d9584d",
+          "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/sense_router.py": "5ba895b989b84e34bdb9986097fddbe9f6c5daba8806068b23adf5202943c94b"
+        },
+        "study": "EXP037",
+        "words": 2112
+      }
+    }
+  ]
+}
