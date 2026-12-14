@@ -31,6 +31,22 @@ class BoundCompactMention:
     evidence: CompactMentionEvidence
     missing_shared_types: frozenset[str]
 
+    def __post_init__(self) -> None:
+        # Validate externally constructed frozen snapshots ONCE, never on
+        # each repeated comparison. They must be exact source projections.
+        if (type(self.pair) is not ProjectedCompactSourcePair
+                or type(self.evidence) is not CompactMentionEvidence
+                or type(self.missing_shared_types) is not frozenset):
+            raise TypeError("invalid projected mention fields")
+        source = self.evidence.source
+        if source is not self.pair.left_source and source is not self.pair.right_source:
+            raise ValueError("projected mention source is not registered")
+        if not self.evidence.missing_full_types <= source.vocabulary:
+            raise ValueError("excluded lexemes do not belong to original source")
+        if self.missing_shared_types != (
+                self.evidence.missing_full_types & self.pair.common_vocabulary):
+            raise ValueError("projected lexemes disagree with original missing types")
+
 
 @dataclass(frozen=True, slots=True)
 class ProjectedCompactSourcePair:
