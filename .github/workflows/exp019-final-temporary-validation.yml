@@ -1,0 +1,49 @@
+name: EXP019 final temporary provenance qualification
+on:
+  push:
+    branches:
+      - experiment/019-route-evidence-reuse
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source ledger, both experiment suites and original receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/src:$PWD/tools"
+          export OMP_NUM_THREADS=2
+          export OPENBLAS_NUM_THREADS=2
+          for seed in 0 123; do
+            PYTHONHASHSEED="$seed" python -m unittest discover -s tools -p 'test_*.py' -v
+            PYTHONHASHSEED="$seed" python tools/verify_experiments.py --study route_session --run --hash-seed "$seed"
+          done
+          python tools/research_ledger.py --require-reviewed --json > /tmp/exp019_inventory.json
+          python - <<'PY'
+          import json
+          with open("/tmp/exp019_inventory.json",encoding="utf-8") as f: d=json.load(f)
+          assert d["study_count"] == 20, d["study_count"]
+          assert d["evidence_family_count"] == 22, d["evidence_family_count"]
+          assert not d["unreviewed"], d["unreviewed"]
+          assert sorted(d["numeric_collisions"]) == ["008","010","011","012"]
+          rec = next(x for x in d["records"] if x["key"] == "experiments/route_session")
+          assert rec["study_id"] == "EXP019"
+          assert len(rec["tests"]) == 2, rec["tests"]
+          assert len(rec["evidence_families"]) == 1
+          assert not rec["evidence_gaps"], rec["evidence_gaps"]
+          assert rec["review"]["model_promoted"] is False
+          print("EXP019_FINAL_LEDGER_OK: 20 directories, 22 evidence families, zero missing receipt/verification for EXP019")
+          PY
+          python experiments/route_session/audit.py experiments/route_session/receipt_019.json > /tmp/exp019_final_audit.json
+          python - <<'PY'
+          import json
+          d=json.load(open("/tmp/exp019_final_audit.json"))
+          assert d["cheap_repeat_k1_3_8_16"]["speedup"] < 1
+          assert d["deliberately_heavy_repeat_k1_3_8_16"]["speedup"] > 2
+          assert d["cold_single_k3"]["speedup"] < 1
+          print("EXP019_FINAL_RECEIPT_AUDIT_OK: three raw nine-pair results + pinned exact-source SHA256")
+          PY
