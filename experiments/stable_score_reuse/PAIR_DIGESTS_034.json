@@ -1,0 +1,42 @@
+{
+  "experiment": "EXP034",
+  "measurement_source_commit": "6838d8d83e3b8f307e2819b879b293fe5f5d29f8",
+  "checksum_kind": "per-pair CRC32 ASCII canonical row",
+  "canonical_row": "arm_name|zero_based_index|comma_joined_order|default_ns|reuse_ns\\n",
+  "meaning": "accidental/undocumented raw sample drift detection; not a cryptographic signature",
+  "checksums": {
+    "sparse_mixed": [
+      "9a816f46",
+      "16806fad",
+      "334aec14",
+      "08ef2b59",
+      "b9ac4997",
+      "e9e7e9e6",
+      "0aa51d4e",
+      "73b362ed",
+      "58c40606"
+    ],
+    "dense_repeated": [
+      "5acdff3f",
+      "09473586",
+      "e99affc2",
+      "62a160b9",
+      "21b53183",
+      "9b7282d1",
+      "677aa1f9",
+      "329a89c2",
+      "aff585cf"
+    ],
+    "distinct_negative": [
+      "4c5df409",
+      "bfc4b302",
+      "0c8c7068",
+      "c38f7e58",
+      "6fab0323",
+      "8855c47d",
+      "30630694",
+      "8dc5e24d",
+      "23ab4e32"
+    ]
+  }
+}
