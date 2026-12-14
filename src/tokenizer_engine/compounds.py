@@ -5,7 +5,6 @@ linguistically correct. The caller supplies word-form frequencies and any
 licensing/provenance checks. Splits use the exact input Unicode codepoints.
 """
 
-from bisect import bisect_right
 from dataclasses import dataclass
 from types import MappingProxyType
 import math
@@ -225,18 +224,14 @@ class CompoundTokenizer:
         for char in word:
             prefix_bytes.append(prefix_bytes[-1] + len(char.encode("utf-8")))
         assert prefix_bytes[-1] == len(original_bytes)
-        # Each state retains up to k ordered paths and their original full
-        # comparison keys. Reusing these keys avoids sorting the entire bounded
-        # bucket after *every* new lexical edge, without changing tie order.
-        first = (0.0, ())
-        states = {(0, 0): ([first], [self._key(first)])}
+        # (position, number of recognized lexemes) -> best k paths
+        states: dict[tuple[int, int], list[tuple[float, tuple[tuple[int, int, _Entry], ...]]]] = {
+            (0, 0): [(0.0, ())]
+        }
         outgoing = [self._edges(word, i) for i in range(n)]
         for pos in range(n):
             for count in range(self.max_parts):
-                group = states.get((pos, count))
-                if not group:
-                    continue
-                partials = group[0]
+                partials = states.get((pos, count), ())
                 if not partials:
                     continue
                 for end, entry in outgoing[pos]:
@@ -252,23 +247,13 @@ class CompoundTokenizer:
                             new_score -= self.edit_penalty
                         candidate = (new_score, path + ((pos, end, entry),))
                         key = (end, count + 1)
-                        bucket, ranks = states.setdefault(key, ([], []))
-                        rank = self._key(candidate)
-                        # Match Python's stable sort: candidates with equal
-                        # ordering keys go *after* existing paths.
-                        index = bisect_right(ranks, rank)
-                        if index >= top_k:
-                            continue
-                        bucket.insert(index, candidate)
-                        ranks.insert(index, rank)
-                        if len(bucket) > top_k:
-                            bucket.pop()
-                            ranks.pop()
+                        bucket = states.setdefault(key, [])
+                        bucket.append(candidate)
+                        bucket.sort(key=self._key)
+                        del bucket[top_k:]
         complete = []
         for count in range(1, self.max_parts + 1):
-            group = states.get((n, count))
-            if group:
-                complete.extend(group[0])
+            complete.extend(states.get((n, count), ()))
         complete.sort(key=self._key)
         final: list[CompoundAnalysis] = []
         seen: set[tuple] = set()
