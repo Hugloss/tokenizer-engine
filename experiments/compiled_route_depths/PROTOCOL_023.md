@@ -1,0 +1,26 @@
+# EXP023 — One compiled exact route, many lexical depth consumers
+
+**Preregistered before implementation, training or timing.** Parent main `378c7f848b54ca639a83230c4af18945beca6134`. Different from merged EXP022 source-only policy scoring, EXP021's route-session cache and ongoing WSD studies. Do not edit historical source, frozen receipts, other research, default route behavior or AGENTS.md.
+
+## Question
+For one unchanged word/codec and *multiple* `k`-depth consumers, can we reuse the complete already-decoded candidate route and derive exact per-depth `CompoundTokenRoute` outputs without repeatedly executing `route_decision()`? Is the improvement real when the underlying tokenizer is an actual SentencePiece BPE/Unigram, rather than a synthetic slow callback? Include cold regressions.
+
+## Frozen public contract
+- Add **opt-in** standard-library module `tokenizer_engine.compiled_route_depths` implementing `compile_route_depths(snapshot, encode, decode, depths=(1,3,8,16), protect_known_words=True, max_token_ids=65536)` -> immutable `CompiledRouteDepths`.
+- One previously prepared `CompoundSnapshot` from `prepare_compound`, one existing `route_decision(snapshot.decision_top_k(max(depths)))` call, no second lexical scan; no different implementation of the tokenizer's byte verification.
+- Expose `full_route` (complete candidate evidence), `routes` (immutable tuples of exact requested depth and corresponding `CompoundTokenRoute`), `route(depth)` read-only lookup, `physical_encoder_calls`/`physical_decoder_calls` for the one actual routing call. Never hide generated evidence or rely on process-global caches.
+- Rebuild per-depth logical encoder calls/cache hits, decoder calls, selected tokens, complete candidate outcomes and safe known-word behavior from the **original single full route**. Check entire public dataclass equality to independent direct routing (including original per-depth logical counters and lexical decisions) for all requested depths. Guarantee original bytes and safety; reject malformed depth tuples and wrong scopes; do not imply thread safety or mutable-codec consistency.
+- A full planned max-depth may reject a malformed high-depth alternative that a lower-depth direct route would not encounter. Report this fail-closed prevalidation distinction. Do **not** substitute this as the default or change `route_decision`.
+- Cold single-depth requests do not need this API; explicitly measure setup overhead.
+
+## Pre-committed experiment
+- Use **unchanged** synthetic EXP019/EXP021 fixture: 313 words; caller builds exactly one immutable lexical snapshot per word before timing. No publisher Swedish dataset. Depths (1,3,8,16), plus cold k=3.
+- For each model family BPE and Unigram, train **one true SentencePiece 0.2.1 codec** using EXP021's source-neutral `training_data` and `train_model` exactly, requested cap 512, pinned flags and 2 trainer threads; record model hashes, realized vocab, original training bytes SHA-256. The actual corpus is synthetic, not rights-verified real Swedish.
+- Three repeated-depth arms: `direct` (four independent route_decision calls), `session` (existing RouteReuseSession four calls), and `compiled` (one full route_decision plus constant-time route(depth) reads). For cold k3 use direct and compiled only; preserve both scenarios per family.
+- Check **1,252 complete public route objects per arm** per model for repeated routing, **313** per cold arm. Independent parity of original bytes via the ordinary SentencePiece decoder. Record all individual candidate outcomes, route choice and token savings. Expect all whole selections on EXP021 fixture, and state this representativeness limitation.
+- 9 paired/triplet rounds per family/scenario, deterministic rotation of arm order, exactly two CPU affinity cores, hashseed=0. Preflight equality and physical callback counts are **outside timings**; no model training or lexical analysis during timed intervals. Include plan construction in compiled arm's measured cost. Save **all** raw timing observations and individual hashes; preserve negative results.
+- Success gate: exact full-route parity, no alteration of default APIs, and **>1.05×** ratio of median direct/compiled repeated routing for **both** real-codec families; report session baseline, any cold regressions and absence of accepted compound paths. If threshold fails, retain opt-in component API only or remove it if the reuse has no defensible benefit.
+- Add independent auditor validating source SHA256s, corpus/training identity, model/vocab controls, raw timing rounds/order, parity and callback accounting. Add tests against accepted linked compound, protected known word, duplicate surface analyses, Unicode/NUL, exhaustion and malformed callbacks.
+- No pretrained model, Swedish-gold claims, downstream classification, causal bits-per-byte, vLLM throughput or generative inference speedup. No fixed output winner is assumed.
+
+Reproduce from exact checkout: `PYTHONHASHSEED=0 PYTHONPATH=src python experiments/compiled_route_depths/benchmark.py --output /tmp/exp023.json`, then `python experiments/compiled_route_depths/audit.py /tmp/exp023.json`; optional SentencePiece is a research-only dependency. No permanent workflow.
