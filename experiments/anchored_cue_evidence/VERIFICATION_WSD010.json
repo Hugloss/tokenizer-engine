@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "canonical_study_id": "WSD010",
+  "original_study_id_in_frozen_receipts": "EXP050",
+  "historical_original_preregistration_commit": "e6d8c6484f5585e42943ee5dc19e4461c030d099",
+  "original_rules_commit": "248a5bc629d2a991de913c8021a3b62f739d70f7",
+  "original_cases_commit": "2baa4260a7618c72170b614ed7b4ade36e8fc01a",
+  "original_tested_source_head": "6b851bb1efd128f96e57078e67e0241f829adef1",
+  "first_complete_run": {
+    "id": 49398352925,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49398352925",
+    "status": "success",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "cases": 44,
+    "rules": 29,
+    "original_complete_outcome_sha256": "9d909a3260445b9b0527e4bb20e2a64dc2220b51d6ee7bdb8b4d36eab8257d7d"
+  },
+  "source_sha256": {
+    "rules": "e228e7d6cba224b42b19eac40b580f6c3a6ba3d2603dd8bb7aa3c6fbef9c0778",
+    "cases": "140e4a1658d8ccc92822ff3dd5699b39495b493aa423610e681033109fb92774"
+  },
+  "original_byte_identical_receipts": [
+    "receipt_WSD010_seed0.json",
+    "receipt_WSD010_seed123.json"
+  ],
+  "scored_controlled_cohort": {
+    "total": 44,
+    "answerable": 36,
+    "abstention_controls": 8,
+    "all_abstain_correct": 8,
+    "global_cue_correct": 28,
+    "anchored_cue_correct": 42,
+    "global_multioccurrence_correct": 1,
+    "anchored_multioccurrence_correct": 15,
+    "multioccurrence_total": 16,
+    "selected_clear_cases": 34,
+    "selected_clear_correct": 34,
+    "missed_answerable_ids": [
+      "a050-001-fil",
+      "a050-011-fil"
+    ],
+    "preregistered_guard_passed": true
+  },
+  "tested_with_existing_wsd008": {
+    "interoperability_tests_added": true,
+    "wsd001_source_family_collapse_unchanged": true,
+    "original_wsd_defaults_unchanged": true
+  },
+  "post_renumber_qualification": {
+    "id": 49400565879,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49400565879",
+    "status": "success",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "original_receipt_git_audit": true,
+    "bench046_and_bench050_schema_tests": true,
+    "meanings_sha_unchanged": true,
+    "research_catalog_reconciled_for_exp049": true
+  },
+  "limitations": [
+    "Controlled first-party authored fixtures and rule-co-designed cues; not independent real-world Swedish generalization.",
+    "Document-global cue baseline intentionally weak.",
+    "Two discontinuous digital-file patterns abstain; no posthoc tuning.",
+    "Opt-in evidence provider, no automatic synonyms or phrase rewrites.",
+    "No pretrained model, causal LM loss, vLLM throughput or peak RSS measurement."
+  ],
+  "model_promoted": false,
+  "final_combined_main_qualification": {
+    "run_id": 49401242596,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49401242596",
+    "conclusion": "success",
+    "checked_git_branch_head": "e0c68eb7864d7f46d42b9c7b8f8fffe90bdd9220",
+    "parent_main_sha": "57a2b84195eed0ebfd70894d6520a14353a29432",
+    "checks": "378/378 focused and research test executions, two hash seeds 0/123",
+    "benchmark_data": "original 44-case SHA256 unchanged; 42/44 anchored, 28/44 global, 8/8 required abstentions",
+    "compatibility": [
+      "WSD008 context frames",
+      "WSD009 phrase renderer",
+      "WSD010 cue evidence",
+      "WSD011 synonym alignment",
+      "BENCH046 contextual challenge",
+      "BENCH050 meaning choices",
+      "SEM001 authored semantic benchmark",
+      "EXP049 negative source-pair evidence"
+    ],
+    "reviewed_experiment_directories": 60,
+    "temporary_ci_workflow_removed": true,
+    "limitations": "Not full optional-neural dependency suite or independent semantic accuracy test"
+  },
+  "final_post_root_reconciliation": {
+    "run_id": 49401704643,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49401704643",
+    "conclusion": "success",
+    "sha": "a1324f66ad2c03bb0be0d0e9a263b63572dac40d",
+    "source_main_before_reconciliation": "78083066e0fcfc42264d426b39ba856d2ac8bffe",
+    "focused_test_executions": "288/288 across hash seeds 0 and 123",
+    "reviewed_study_directories": 61,
+    "distinct_merged_studies": {
+      "experiments/root_component_split": "EXP050",
+      "experiments/anchored_cue_evidence": "WSD010",
+      "experiments/contextual_frames": "WSD008",
+      "experiments/phrase_expansion": "WSD009",
+      "experiments/semantic_alignment": "WSD011"
+    },
+    "original_44_case_predictions_unmodified": true,
+    "original_negative_cases_preserved": true,
+    "temporary_ci_workflow_removed": true,
+    "scope": "Original exact-source deterministic engineering and first-party authored controlled semantic cases, no independent generalization claim."
+  }
+}
