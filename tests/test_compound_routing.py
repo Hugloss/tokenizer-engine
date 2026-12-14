@@ -119,6 +119,7 @@ class CompoundRoutingTests(unittest.TestCase):
         c=ToyCodec({'fo':801,'obar':802})
         r=route_decision(d,c.encode,c.decode)
         self.assertEqual(r.source,'compound')
+        self.assertIs(r.decision,d)
         self.assertEqual(r.encoder_calls,len(set(c.calls)))
 
     def test_invalid_forged_lexical_offsets_fail_closed(self):
