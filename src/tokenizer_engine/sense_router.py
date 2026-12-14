@@ -7,6 +7,7 @@ EXP012's score fusion is reused without altering its frozen experiment code.
 
 from dataclasses import dataclass, field
 import hashlib
+import json
 import math
 from types import MappingProxyType
 from typing import Iterable, Mapping
@@ -45,6 +46,8 @@ class ContextDocument:
     words: tuple[TextSpan, ...]
     byte_offsets: tuple[int, ...] = field(repr=False)
     _word_index: Mapping[int, int] = field(repr=False, compare=False)
+    surface_index: Mapping[str, tuple[TextSpan, ...]] | None = field(
+        default=None, repr=False, compare=False)
 
     @classmethod
     def from_text(cls, text: str) -> "ContextDocument":
@@ -53,14 +56,28 @@ class ContextDocument:
         for char in text:
             offsets.append(offsets[-1] + len(char.encode("utf-8")))
         words = word_spans(text)
+        by_surface: dict[str, list[TextSpan]] = {}
+        for span in words:
+            by_surface.setdefault(span.surface.casefold(), []).append(span)
         return cls(text, hashlib.sha256(raw).hexdigest(), words, tuple(offsets),
-                   MappingProxyType({span.start: i for i, span in enumerate(words)}))
+                   MappingProxyType({span.start: i for i, span in enumerate(words)}),
+                   MappingProxyType({key: tuple(value)
+                                     for key, value in by_surface.items()}))
+
+    @property
+    def word_start_index(self) -> Mapping[int, int]:
+        """Read-only precomputed start-codepoint -> word ordinal index."""
+        return self._word_index
 
     def mentions(self, surface: str) -> tuple[TextSpan, ...]:
         """Return whole word occurrences using the already extracted words."""
         _identifier(surface)
         if not all(c.isalnum() or c == "_" for c in surface):
             raise ValueError("surface must be a single whole-word form")
+        # Reuse the once-built surface index for the normal from_text path.
+        # Directly constructed legacy instances retain the original scan path.
+        if self.surface_index is not None:
+            return self.surface_index.get(surface.casefold(), ())
         return tuple(w for w in self.words if w.surface.casefold() == surface.casefold())
 
     def require_mention(self, mention: TextSpan) -> int:
@@ -80,7 +97,10 @@ class ContextDocument:
             return ()
         previous = mention.end
         found = []
-        for word in self.words[idx + 1:]:
+        # Do not copy the entire remaining sentence when only n <= 16 words
+        # can possibly be needed. This matters for repeated early mentions.
+        for position in range(idx + 1, len(self.words)):
+            word = self.words[position]
             if any(not c.isspace() for c in self.text[previous:word.start]):
                 break
             found.append(word.surface)
@@ -200,9 +220,48 @@ def _checked_template(template: ExpansionTemplate) -> None:
             raise ValueError("required_after elements must be single word surfaces")
 
 
+
+@dataclass(frozen=True, init=False, slots=True)
+class CompiledExpansionTemplates:
+    """Reusable, immutable validated templates keyed by exact sense and form.
+
+    Compile once for repeated documents/mentions. A regular tuple passed to
+    render_approved retains its legacy one-shot validation and scan behavior.
+    The read-only by_key map and ordered templates are public derived evidence.
+    """
+
+    templates: tuple[ExpansionTemplate, ...]
+    by_key: Mapping[tuple[str, str], tuple[ExpansionTemplate, ...]]
+    source_sha256: str
+
+    def __init__(self, templates: Iterable[ExpansionTemplate]):
+        entries = tuple(templates)
+        index: dict[tuple[str, str], list[ExpansionTemplate]] = {}
+        for template in entries:
+            _checked_template(template)
+            index.setdefault((template.sense_id, template.surface), []).append(template)
+        manifest = [
+            (t.sense_id, t.surface, t.replacement, t.required_after, t.source)
+            for t in entries
+        ]
+        raw = json.dumps(manifest, ensure_ascii=False, separators=(",", ":"),
+                         allow_nan=False).encode("utf-8")
+        object.__setattr__(self, "templates", entries)
+        object.__setattr__(self, "by_key", MappingProxyType(
+            {key: tuple(values) for key, values in index.items()}))
+        object.__setattr__(self, "source_sha256", hashlib.sha256(raw).hexdigest())
+
+    def for_mention(self, sense_id: str,
+                    surface: str) -> tuple[ExpansionTemplate, ...]:
+        """Return ordered exact-sense templates without rescanning the source."""
+        _identifier(sense_id)
+        _identifier(surface)
+        return self.by_key.get((sense_id, surface), ())
+
+
 def render_approved(document: ContextDocument,
                     decisions: Iterable[RoutedDecision],
-                    templates: Iterable[ExpansionTemplate]) -> RenderedExpansion:
+                    templates: Iterable[ExpansionTemplate] | CompiledExpansionTemplates) -> RenderedExpansion:
     """Build a separate rewrite only where sense and reviewed template agree.
 
     No automatic lemmatization, synonym substitution or probabilistic rewrite.
@@ -212,9 +271,12 @@ def render_approved(document: ContextDocument,
     if not isinstance(document, ContextDocument):
         raise TypeError("document must be a ContextDocument")
     choices = tuple(decisions)
-    approved = tuple(templates)
-    for template in approved:
-        _checked_template(template)
+    if isinstance(templates, CompiledExpansionTemplates):
+        approved = templates
+    else:
+        approved = tuple(templates)
+        for template in approved:
+            _checked_template(template)
     if not all(isinstance(d, RoutedDecision) for d in choices):
         raise TypeError("decisions must be RoutedDecision objects")
     for item in choices:
@@ -241,8 +303,10 @@ def render_approved(document: ContextDocument,
         if item.decision.abstained:
             reason = "abstained"
         else:
-            relevant = [t for t in approved if t.sense_id == item.chosen_sense
-                        and t.surface == mention.surface]
+            relevant = (approved.for_mention(item.chosen_sense, mention.surface)
+                        if isinstance(approved, CompiledExpansionTemplates)
+                        else tuple(t for t in approved if t.sense_id == item.chosen_sense
+                                   and t.surface == mention.surface))
             # Read the source sentence once for this mention. Every candidate
             # template compares against these same original word offsets.
             max_after = max((len(t.required_after) for t in relevant), default=0)
