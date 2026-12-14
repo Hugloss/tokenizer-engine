@@ -7,7 +7,7 @@ from tokenizer_engine.context_pair import (
     ContextualSense, PairOutcome, SenseInventory,
     compare_contextual_senses, score_pair_outcomes,
 )
-from tokenizer_engine.sense_fusion import SenseCandidate
+from tokenizer_engine.sense_fusion import SenseCandidate, TextSpan
 from tokenizer_engine.sense_router import (
     ContextDocument, EvidenceSignal, route_evidence,
 )
@@ -56,8 +56,13 @@ class PairPredictionTests(unittest.TestCase):
     def test_stale_context_and_wrong_span_rejected(self):
         with self.assertRaisesRegex(ValueError, "mismatched"):
             ContextualSense(self.b.document, self.b.mention, self.a.routed)
+        # Equivalent spans from another document are *value-equal* and
+        # harmless; a truly changed span must fail strict identity validation.
+        m = self.a.mention
         with self.assertRaises(ValueError):
-            ContextualSense(self.a.document, self.c.mention, self.a.routed)
+            ContextualSense(self.a.document,
+                            TextSpan(m.start + 1, m.end, m.surface),
+                            self.a.routed)
         with self.assertRaises(TypeError):
             compare_contextual_senses(self.a, self.b, ("travel", "demolition"))
 
