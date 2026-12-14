@@ -36,6 +36,20 @@
       "model_promoted": false,
       "takeaway": "Explicit Swedish-style linking transitions improve authored compound segmentation."
     },
+    "experiments/compound_multiroute": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/compound_multiroute/RESULTS_014.md",
+      "limitation": "Complete original receipt not committed and source subset differed byte-for-byte from GitHub; clean replay and real Swedish checks remain open.",
+      "model_promoted": false,
+      "takeaway": "Bounded alternative routing reuses lexical decisions and protects reversible token IDs; top-8 added no savings over top-1 in the fictional cohort."
+    },
+    "experiments/compound_snapshots": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/compound_snapshots/RESULTS_016.md",
+      "limitation": "Local comparisons were not from byte-exact full GitHub checkout and raw timing receipts were not committed.",
+      "model_promoted": false,
+      "takeaway": "One immutable compound decision can serve several top-k consumers without rescanning; single-request overhead regressed."
+    },
     "experiments/contextual_senses": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/contextual_senses/RESULTS_012.md",
