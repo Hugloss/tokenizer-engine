@@ -180,6 +180,23 @@ class SemanticChoicesTests(unittest.TestCase):
             self.assertNotIn("candidate_a", out.getvalue())
             self.assertNotIn("candidate_b", out.getvalue())
 
+    def test_frozen_original_sha_blocks_numerically_identical_case_rewrites(self):
+        expected = bench.sha256(bench.CASES.read_bytes()).hexdigest()
+        self.assertEqual(expected, bench.FROZEN_CASES_SHA256)
+        changed = [dict(x) for x in self.cases]
+        changed[0]["text"] += " En extra mening."
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "same_denominators_but_rewritten.jsonl"
+            path.write_text("\n".join(json.dumps(c, ensure_ascii=False)
+                                      for c in changed) + "\n", encoding="utf-8")
+            with patch.object(bench, "CASES", path):
+                out, err = io.StringIO(), io.StringIO()
+                with redirect_stdout(out), redirect_stderr(err):
+                    status = bench.run(["validate"])
+                self.assertEqual(status, 2)
+                self.assertEqual(out.getvalue(), "")
+                self.assertIn("frozen SEM001 source identity changed", err.getvalue())
+
     def test_cli_rejects_wrong_mode_flag_and_json(self):
         with redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as error:
