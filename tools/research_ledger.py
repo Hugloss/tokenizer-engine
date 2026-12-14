@@ -25,6 +25,7 @@ PACKAGE_TEST_FALLBACK = {
     'reliability_guard': 'tests/test_reliability_guard.py',
     'swewic_evaluation': 'tests/test_context_pair.py',
     'swewic_context_baselines': 'tests/test_context_features.py',
+    'swewic_paired_comparison': 'tests/test_paired_binary_eval.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
