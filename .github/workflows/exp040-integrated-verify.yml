@@ -1,0 +1,32 @@
+name: EXP040 exact combined main verification (temporary)
+on:
+  push:
+    branches:
+      - research/exp040-ordinal-offsets-integrated
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['0','123']
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONPATH: 'src:.'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: EXP040 ordinal source and Unicode parity
+        run: python -m unittest discover -s tests -p test_ordinal_utf8_offsets.py -v
+      - name: EXP040 independent source/timing receipt audit
+        run: python -m unittest discover -s experiments/ordinal_utf8_offsets -p test_audit.py -v
+      - name: Existing contextual source regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: Concurrent EXP039 exact-beam compatibility
+        run: python -m unittest discover -s tests -p test_exact_beam_insertion.py -v
+      - name: Concurrent EXP042 context API compatibility
+        run: python -m unittest discover -s tests -p test_compact_context.py -v
+      - name: Joined research inventory no orphan studies
+        run: python tools/research_ledger.py --require-reviewed
