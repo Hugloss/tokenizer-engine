@@ -40,7 +40,8 @@ def _identifier(value: str) -> None:
 
 def _phrase(value: str) -> None:
     if (type(value) is not str or not value or value != value.strip()
-            or any(ord(char) < 32 or ord(char) == 127 for char in value)):
+            or any(unicodedata.category(char) in ("Cc", "Zl", "Zp")
+                   for char in value)):
         raise ValueError("replacement must be printable nonblank text")
     try:
         value.encode("utf-8", errors="strict")
