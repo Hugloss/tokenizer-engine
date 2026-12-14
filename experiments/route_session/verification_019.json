@@ -59,7 +59,36 @@
         "skips": 0
       }
     ],
-    "benchmark_auditor": "PASS on exact source and independently authored paired timings"
+    "benchmark_auditor": "PASS on exact source and independently authored paired timings",
+    "followup_exact_source_validation": {
+      "run_id": 49296943561,
+      "job_id": 151678735945,
+      "head_commit": "b96861f211723f1081ee9f60aeb1f96f0adc97b4",
+      "conclusion": "success",
+      "python": "3.14.4",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "hash_seeds": [
+        0,
+        123
+      ],
+      "tools_tests_per_seed": 40,
+      "focused_auditor_tests_per_seed": 9,
+      "focused_public_api_tests_per_seed": 9,
+      "total_test_executions": 116,
+      "failed": 0,
+      "skips": 0,
+      "source_tree_inventory": {
+        "directories": 20,
+        "evidence_families": 22,
+        "unreviewed": 0,
+        "EXP019_primary_evidence_gaps": 0
+      },
+      "raw_receipt_and_source_sha256_audit": "PASS; all 3 x 9 raw timing pairs, negative outcome statements and frozen source hashes verified",
+      "temporary_workflow_deleted": true
+    }
   },
   "benchmark_summary": {
     "word_count": 313,
@@ -110,6 +139,7 @@
     "One Linux/GitHub-runner environment and nine paired timings per case, no general hardware scaling claim.",
     "Prior experiments' negative findings are not amended or reconciled in this cycle.",
     "Temporary branch-only GitHub Actions workflow was deleted after success; it is not part of merged main.",
-    "Receipt source SHA256 pins original router, splitter, snapshot, new session and benchmark code; documentation and navigator edits after the run do not change these files."
+    "Receipt source SHA256 pins original router, splitter, snapshot, new session and benchmark code; documentation and navigator edits after the run do not change these files.",
+    "A second exact-source temporary GitHub checkout run qualified the updated 20-study/22-family ledger and official 40+9+9 per-seed suites; the workflow was then deleted to avoid recurring CI usage."
   ]
 }
