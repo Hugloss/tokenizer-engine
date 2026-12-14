@@ -6,7 +6,8 @@ from pathlib import Path
 import tempfile
 import unittest
 from research_ledger import (derive_evidence_families, inventory, main, numeric_collisions,
-                             primary_identity, read_review, scan_experiments)
+                             primary_identity, read_review, scan_experiments,
+                             study_id_collisions)
 
 
 def study(root, name, number, *, results=True, receipt=True, verification=True):
@@ -44,6 +45,93 @@ class LedgerTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
         (self.root/'experiments').mkdir()
+
+    def test_wsd006_collision_preserves_both_original_directory_identities(self):
+        study(self.root, 'swewic_context_baselines', 'WSD006')
+        study(self.root, 'swewic_prediction', 'WSD006')
+        source_records = scan_experiments(self.root)
+        expected = {'WSD006': (
+            'experiments/swewic_context_baselines',
+            'experiments/swewic_prediction')}
+        self.assertEqual(study_id_collisions(source_records), expected)
+        self.assertEqual(numeric_collisions(source_records), {})
+        from unittest.mock import patch
+        # The public helper is completely derived: no second source-file walk.
+        with patch.object(Path, 'rglob',
+                          side_effect=AssertionError('second source walk')):
+            self.assertEqual(study_id_collisions(source_records), expected)
+        review(self.root, {
+            'experiments/swewic_context_baselines':
+                meta('swewic_context_baselines', 'WSD006'),
+            'experiments/swewic_prediction':
+                meta('swewic_prediction', 'WSD006')})
+        result = inventory(self.root)
+        self.assertEqual(result['study_id_collisions'], expected)
+        self.assertEqual(result['numeric_collisions'], {})
+        self.assertEqual(result['unreviewed'], ())
+        self.assertEqual(main(['--repo', str(self.root), '--require-reviewed']), 0)
+
+    def test_distinct_wsd_numbers_do_not_create_false_collision(self):
+        study(self.root, 'swewic_context_baselines', 'WSD006')
+        study(self.root, 'reliability_guard', 'WSD004')
+        records = scan_experiments(self.root)
+        self.assertEqual(study_id_collisions(records), {})
+        self.assertEqual(numeric_collisions(records), {})
+        self.assertEqual(study_id_collisions((records[0],)), {})
+
+    def test_old_numeric_exp_collisions_remain_backwards_compatible(self):
+        study(self.root, 'alpha', '012')
+        study(self.root, 'beta', '012')
+        study(self.root, 'swewic_prediction', 'WSD006')
+        source_records = scan_experiments(self.root)
+        self.assertEqual(numeric_collisions(source_records),
+                         {'012': ('experiments/alpha', 'experiments/beta')})
+        self.assertEqual(study_id_collisions(source_records),
+                         {'EXP012': ('experiments/alpha', 'experiments/beta')})
+        review(self.root, {
+            'experiments/alpha': meta('alpha', '012'),
+            'experiments/beta': meta('beta', '012'),
+            'experiments/swewic_prediction': meta('swewic_prediction', 'WSD006')})
+        inv = inventory(self.root)
+        self.assertEqual(inv['numeric_collisions'],
+                         {'012': ('experiments/alpha', 'experiments/beta')})
+        self.assertEqual(inv['study_id_collisions'],
+                         {'EXP012': ('experiments/alpha', 'experiments/beta')})
+        self.assertEqual(inv['study_count'], 3)
+        self.assertEqual(inv['unreviewed'], ())
+
+    def test_mixed_exp_and_wsd_collisions_are_deterministic(self):
+        # Source directories deliberately enter out of label order.
+        study(self.root, 'zeta', 'WSD006')
+        study(self.root, 'theta', '012')
+        study(self.root, 'alpha', 'WSD006')
+        study(self.root, 'beta', '012')
+        source_records = scan_experiments(self.root)
+        expect = {
+            'EXP012': ('experiments/beta', 'experiments/theta'),
+            'WSD006': ('experiments/alpha', 'experiments/zeta'),
+        }
+        self.assertEqual(study_id_collisions(source_records), expect)
+        self.assertEqual(list(study_id_collisions(source_records)), ['EXP012', 'WSD006'])
+        self.assertEqual(numeric_collisions(source_records),
+                         {'012': ('experiments/beta', 'experiments/theta')})
+
+    def test_invalid_forged_records_and_duplicate_source_paths_fail_closed(self):
+        from dataclasses import replace
+        with self.assertRaises(TypeError):
+            study_id_collisions([])
+        with self.assertRaises(ValueError):
+            study_id_collisions((object(),))
+        study(self.root, 'alpha', 'WSD006')
+        original, = scan_experiments(self.root)
+        with self.assertRaisesRegex(ValueError, 'duplicated'):
+            study_id_collisions((original, original))
+        for forged in (replace(original, key='experiments/../alpha'),
+                       replace(original, key='not-a-real-experiment'),
+                       replace(original, study_id=''),
+                       replace(original, study_id=123)):
+            with self.subTest(forged=repr(forged)), self.assertRaises(ValueError):
+                study_id_collisions((forged,))
 
     def test_original_unnumbered_context_family_and_receipt_are_scoped(self):
         path = self.root / 'experiments' / 'context_reuse'
