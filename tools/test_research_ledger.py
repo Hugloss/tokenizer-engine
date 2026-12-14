@@ -128,6 +128,23 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(plans[0].study, 'source_only_lexical')
         self.assertEqual(plans[1].study, 'source_only_lexical@public')
 
+    def test_wsd004_merged_study_keeps_local_and_public_tests(self):
+        study(self.root, 'reliability_guard', 'WSD004')
+        path = self.root / 'tests' / 'test_reliability_guard.py'
+        path.parent.mkdir()
+        path.write_text('import unittest\\n')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.study_id, 'WSD004')
+        self.assertEqual(record.protocol,
+                         'experiments/reliability_guard/PROTOCOL_WSD004.md')
+        self.assertEqual(record.result,
+                         'experiments/reliability_guard/RESULTS_WSD004.md')
+        self.assertIn('tests/test_reliability_guard.py', record.tests)
+        from verify_experiments import plans_from_record
+        plans = plans_from_record(self.root, record)
+        self.assertEqual([p.study for p in plans],
+                         ['reliability_guard', 'reliability_guard@public'])
+
     def test_wsd_protocol_family_is_not_assumed_to_be_an_exp_number(self):
         study(self.root,'learned_sense_gate','WSD002')
         study(self.root,'hybrid_compounds','012')
