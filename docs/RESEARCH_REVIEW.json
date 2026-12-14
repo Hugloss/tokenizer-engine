@@ -239,6 +239,13 @@
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
     },
+    "experiments/streaming_batch_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/streaming_batch_reuse/RESULTS_033.md",
+      "limitation": "Only self-authored cold, exact-surface word repetition; fourfold repetition is constructed, not production coverage. All-unique first-use regressed to 0.953x, no peak heap measurements, natural Swedish morphology, WSD, learned vocabulary, real codec, causal LM or vLLM throughput. Two fixture-admission preflight runs failed before timing and are documented.",
+      "model_promoted": false,
+      "takeaway": "EXP033 opt-in caller-owned PreparedStreamingBatch compiles each exact word once, consumes original input only once, and reuses public full conservative snapshots and k3 decisions. In the 2-CPU 70-sample source-pinned benchmark four repeated cohorts gain 2.514x–3.944x with 408 exact public parity checks and 75% fewer source callbacks; all-unique workload regresses 0.953x. Original default and EXP031 one-shot are unchanged."
+    },
     "experiments/streaming_bucket_promotion": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/streaming_bucket_promotion/RESULTS_030.md",
