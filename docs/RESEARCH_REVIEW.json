@@ -267,6 +267,13 @@
       "model_promoted": false,
       "takeaway": "One lexical source scan builds public StreamingAnalysisEvidence and an exactly identical original conservative CompoundSnapshot; shared source-independent decision factory also eliminates duplicate EXP028 preparation logic. Exact matched-work speedups 1.380x–1.977x, 440 full public equality checks, 456 saved physical source-position callbacks, complete negative controls retained."
     },
+    "experiments/projected_source_pair": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/projected_source_pair/RESULTS_049.md",
+      "limitation": "All six preregistered cold 256-comparison tests regressed to 0.7809–0.8078x on 2-core Python 3.11.18 synthetic cross-document context fixtures across hash seeds 0/123. Warm reuse stayed 0.9855–1.0345x, below 1.05x, and all cold one-off controls were 0.616–0.645x. The preregistered protocol initially misstated total sample count: exact unchanged design generated 162 timings per seed, 324 total; the transparent arithmetic erratum records this correction. No real Swedish WSD, tokenizer accuracy, causal LM, heap or vLLM gain; production candidate was removed and archived only in experiment.",
+      "model_promoted": false,
+      "takeaway": "EXP049's correct projected missing-vocabulary identity reuses EXP045 compiled source-pair evidence but binding 128+128 original source mentions costs more than saved intersections. Full nine-feature parity held on 512 original vectors per source family and seed; 324 original raw timings and six failed cold admission cells were independently audited on pinned Git source and exact fictional inputs. The slower candidate remains experimental in candidate.py; default and original EXP045 API unchanged."
+    },
     "experiments/real_codec_routing": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/real_codec_routing/RESULTS_021.md",
