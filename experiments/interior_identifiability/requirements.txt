@@ -1,0 +1,5 @@
+# EXP006 local verification dependencies (not imported by tokenizer_engine root).
+# Environment used for the frozen 5-fit result: Python 3.13.5, 2 CPU cores.
+numpy==2.3.5
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
