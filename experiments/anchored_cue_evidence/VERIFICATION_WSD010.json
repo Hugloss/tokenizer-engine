@@ -71,5 +71,27 @@
     "Opt-in evidence provider, no automatic synonyms or phrase rewrites.",
     "No pretrained model, causal LM loss, vLLM throughput or peak RSS measurement."
   ],
-  "model_promoted": false
+  "model_promoted": false,
+  "final_combined_main_qualification": {
+    "run_id": 49401242596,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49401242596",
+    "conclusion": "success",
+    "checked_git_branch_head": "e0c68eb7864d7f46d42b9c7b8f8fffe90bdd9220",
+    "parent_main_sha": "57a2b84195eed0ebfd70894d6520a14353a29432",
+    "checks": "378/378 focused and research test executions, two hash seeds 0/123",
+    "benchmark_data": "original 44-case SHA256 unchanged; 42/44 anchored, 28/44 global, 8/8 required abstentions",
+    "compatibility": [
+      "WSD008 context frames",
+      "WSD009 phrase renderer",
+      "WSD010 cue evidence",
+      "WSD011 synonym alignment",
+      "BENCH046 contextual challenge",
+      "BENCH050 meaning choices",
+      "SEM001 authored semantic benchmark",
+      "EXP049 negative source-pair evidence"
+    ],
+    "reviewed_experiment_directories": 60,
+    "temporary_ci_workflow_removed": true,
+    "limitations": "Not full optional-neural dependency suite or independent semantic accuracy test"
+  }
 }
