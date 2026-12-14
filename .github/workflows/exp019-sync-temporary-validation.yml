@@ -1,0 +1,42 @@
+name: EXP019 synchronized final review
+on:
+  push:
+    branches:
+      - experiment/019-route-evidence-reuse
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: EXP018 and EXP019 exact-source isolated tests and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/src:$PWD/tools"
+          export OMP_NUM_THREADS=2
+          export OPENBLAS_NUM_THREADS=2
+          for seed in 0 123; do
+            PYTHONHASHSEED="$seed" python -m unittest discover -s tools -p 'test_*.py' -v
+            PYTHONHASHSEED="$seed" python tools/verify_experiments.py --study stable_compound_rank --study route_session --run --hash-seed "$seed"
+          done
+          python tools/research_ledger.py --require-reviewed --json > /tmp/combined.json
+          python - <<'PY'
+          import json
+          r=json.load(open("/tmp/combined.json",encoding="utf-8"))
+          assert r["study_count"] == 21, r["study_count"]
+          assert r["evidence_family_count"] == 23, r["evidence_family_count"]
+          assert not r["unreviewed"], r["unreviewed"]
+          assert sorted(r["numeric_collisions"]) == ["008","010","011","012"]
+          for name in ("stable_compound_rank","route_session"):
+              rec = next(x for x in r["records"] if x["key"] == f"experiments/{name}")
+              assert rec["derived_status"] == "documented_experiment", rec
+              assert not rec["evidence_gaps"], rec["evidence_gaps"]
+              assert rec["review"]["model_promoted"] is False
+          print("EXP019_SYNCHRONIZED_INVENTORY_OK: 21 directories/23 families/zero unreviewed")
+          PY
+          python experiments/route_session/audit.py experiments/route_session/receipt_019.json > /tmp/route_audit.json
+          PYTHONPATH="$PWD/src:experiments/stable_compound_rank" python experiments/stable_compound_rank/audit.py > /tmp/rank_audit.txt
+          echo "EXP019_AND_EXP018_ORIGINAL_RECEIPTS_AUDITED_OK"
