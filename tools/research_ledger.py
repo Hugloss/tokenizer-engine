@@ -254,7 +254,7 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
         unassigned_receipts = tuple(p for p in receipts if p not in owned_receipts)
         unassigned_verification = tuple(p for p in verification if p not in owned_verifications)
         auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'summarize.py')
-                         or re.fullmatch(r'audit_[a-z0-9_]+\\.py', Path(p).name))
+                         or re.fullmatch(r'audit_[a-z0-9_]+\.py', Path(p).name))
         gaps = list(families[0].evidence_gaps)
         status = 'documented_experiment' if results else 'protocol_preflight_only'
         if not tests:
