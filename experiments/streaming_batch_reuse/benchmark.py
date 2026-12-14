@@ -45,7 +45,7 @@ def workloads():
     sparse_vocab = {**{a: 20+i for i, a in enumerate(left)},
                     **{b: 30+i for i, b in enumerate(right)}}
     unicode_left = ("🐎🐎", "räv", "åska", "snö")
-    unicode_right = ("väg", "🌟", "gång")
+    unicode_right = ("väg", "🌟🌟", "gång")
     unicode = tuple(a+b for a in unicode_left for b in unicode_right)
     unicode_vocab = {**{a: 15+i for i,a in enumerate(unicode_left)},
                      **{b: 17+i for i,b in enumerate(unicode_right)}}
