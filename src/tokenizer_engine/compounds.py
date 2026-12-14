@@ -5,8 +5,9 @@ linguistically correct. The caller supplies word-form frequencies and any
 licensing/provenance checks. Splits use the exact input Unicode codepoints.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
+from types import MappingProxyType
 from typing import Mapping
 
 
@@ -79,6 +80,7 @@ class _Entry:
     frequency: float
     linker: str = ""
     edit: str = ""
+    log_weight: float = field(kw_only=True, repr=False, compare=False)
 
 
 class _Node:
@@ -144,15 +146,32 @@ class CompoundTokenizer:
                     or frequency <= 0):
                 raise ValueError("frequency weights must be positive finite numbers")
         self._whole_weights = {word: float(freq) for word, freq in frequencies.items()}
+        # Every lexical weight is immutable after validation. Linker/edit forms
+        # reuse the same term; no path extension recomputes log1p.
+        self._lexeme_log_weights = MappingProxyType({
+            word: math.log1p(frequency)
+            for word, frequency in self._whole_weights.items()
+        })
         for word, frequency in sorted(frequencies.items()):
             freq = float(frequency)
-            self._insert(_Entry(word, word, freq))
+            log_weight = self._lexeme_log_weights[word]
+            self._insert(_Entry(word, word, freq, log_weight=log_weight))
             if allow_s and len(word) >= 3:
-                self._insert(_Entry(word, word + "s", freq, "s"))
+                self._insert(_Entry(word, word + "s", freq, "s", log_weight=log_weight))
             if allow_e and len(word) >= 3:
-                self._insert(_Entry(word, word + "e", freq, "e"))
+                self._insert(_Entry(word, word + "e", freq, "e", log_weight=log_weight))
             if allow_drop_e_s and len(word) >= 4 and word.endswith("e"):
-                self._insert(_Entry(word, word[:-1] + "s", freq, "s", "drop_final_e_add_s"))
+                self._insert(_Entry(word, word[:-1] + "s", freq, "s", "drop_final_e_add_s", log_weight=log_weight))
+
+    @property
+    def lexeme_log_weights(self) -> Mapping[str, float]:
+        """Read-only original lexeme -> precomputed log1p(frequency).
+
+        Reused by all morphological surface forms and all analyses of this
+        tokenizer instance. This is additive scoring evidence, not calibrated
+        probabilities or permission to mutate a caller's source dictionary.
+        """
+        return self._lexeme_log_weights
 
     def _insert(self, entry: _Entry) -> None:
         node = self._root
@@ -216,7 +235,7 @@ class CompoundTokenizer:
                     continue
                 for end, entry in outgoing[pos]:
                     for score, path in partials:
-                        new_score = score + math.log1p(entry.frequency)
+                        new_score = score + entry.log_weight
                         if count:
                             new_score -= self.split_penalty
                         elif end == n:
@@ -282,7 +301,7 @@ class CompoundTokenizer:
             whole = CompoundAnalysis(
                 word, (CompoundPiece(word, word, 0, len(word), 0,
                                      len(word.encode("utf-8"))),),
-                math.log1p(frequency) + self.whole_bonus, "recognized")
+                self._lexeme_log_weights[word] + self.whole_bonus, "recognized")
         compound = next((candidate for candidate in ranked
                          if candidate.is_compound), None)
         clash = whole is not None and compound is not None
