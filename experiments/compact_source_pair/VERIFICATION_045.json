@@ -1,0 +1,95 @@
+{
+  "study": "EXP045",
+  "result": "qualified explicit cross-document source-pair reuse; default unchanged",
+  "original_protocol": "experiments/compact_source_pair/PROTOCOL_045.md",
+  "frozen_base_main": "439f313b9d2ef31b76c369b25f6d82505df84050",
+  "official_benchmark": {
+    "run_id": 49384783891,
+    "source_commit": "530a0642792766910c7ffdb0c450e291a77bff68",
+    "python": "3.11.18",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "documents": [
+      {
+        "word_occurrences": 3840,
+        "unique_types": 1539
+      },
+      {
+        "word_occurrences": 3072,
+        "unique_types": 1538
+      }
+    ],
+    "shared_types": 769,
+    "mentions_each": 128,
+    "comparison_pairs": 256,
+    "repeated_consumers": 4,
+    "exact_full_vectors_per_seed": 512,
+    "original_raw_timings": 108,
+    "cold_four_gate_threshold": 1.05,
+    "cold_four_gate_passed_both": true,
+    "cold_four_speedup": {
+      "seed0": 5.416447548101492,
+      "seed123": 5.104709375903417
+    },
+    "warm_four_speedup": {
+      "seed0": 5.3680378038720455,
+      "seed123": 5.111912194577669
+    },
+    "cold_one_negative": {
+      "seed0": 0.9641002652321715,
+      "seed123": 0.9592023032090443
+    },
+    "receipt": "experiments/compact_source_pair/RECEIPTS_045.json"
+  },
+  "exact_test_run": {
+    "run_id": 49385489628,
+    "commit": "fc3fae1837fe043312813f37dd63216cfd877f36",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "status": "success",
+    "per_seed": {
+      "context": 34,
+      "exp042_compact_api": 8,
+      "exp045_source_pair_api": 7,
+      "exp045_original_receipt_audit": 9,
+      "exp042_historical_receipts": 9,
+      "exp032_historical": 11,
+      "exp036_historical": 9,
+      "exp037_historical": 9,
+      "exp038_historical": 9,
+      "research_infrastructure": 57
+    }
+  },
+  "historical_receipts_preserved": [
+    "EXP032",
+    "EXP036",
+    "EXP037",
+    "EXP038",
+    "EXP042"
+  ],
+  "implementation_scope": {
+    "public": "tokenizer_engine.compact_source_pair",
+    "common_vocabulary_immutable_public": true,
+    "source_identity_required": true,
+    "existing_compare_compact_contexts_unchanged_semantics": true,
+    "shared_nine_feature_assembler": true,
+    "default_changed": false,
+    "global_cache": false
+  },
+  "limitations": [
+    "Cold one-off comparison regresses",
+    "Synthetic component latency only",
+    "No real Swedish sense prediction accuracy",
+    "No measured peak process memory",
+    "No generative LM loss or vLLM throughput"
+  ],
+  "temporary_workflow_removed_in_same_commit": true
+}
