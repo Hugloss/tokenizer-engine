@@ -127,6 +127,13 @@
       "model_promoted": false,
       "takeaway": "Marker-free constituent training preserves bytes but loses whole-word token efficiency."
     },
+    "experiments/one_shot_routes": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/one_shot_routes/RESULTS_025.md",
+      "limitation": "Only 93 historical authored synthetic test forms with 4 real SentencePiece models; narrow k1/k3 matches eager-snapshot public routes here but is not universally guaranteed under dense ties. Direct k1 is still ~14–17x slower than ordinary codec encode+decode; no causal LM or real Swedish quality measured.",
+      "model_promoted": false,
+      "takeaway": "EXP025 measured existing route_word(k1/k3) without eager top16 snapshot: 1.172–1.195x faster at k1 on 93 synthetic words, 744 complete public k1/k3 route parity checks; no new API/default."
+    },
     "experiments/policy_lattice_reuse": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/policy_lattice_reuse/RESULTS_020.md",
