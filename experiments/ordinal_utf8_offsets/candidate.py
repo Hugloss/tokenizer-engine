@@ -1,4 +1,4 @@
-"""EXP039 source-only candidate: UTF-8 widths from already validated scalars.
+"""EXP040 source-only candidate: UTF-8 widths from already validated scalars.
 
 Keep the original ContextDocument.from_text and EXP038 algorithms unchanged.
 This isolates ordinal offset arithmetic: the original word_spans() call
