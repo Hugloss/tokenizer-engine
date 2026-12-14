@@ -162,9 +162,11 @@ def audit_batch(bundle,runid):
     }
 
 
-def audit_original():
-    official=json.loads((HERE/"RECEIPTS_042.json").read_text())
-    history=json.loads((HERE/"PRE_RENUMBER_042.json").read_text())
+def audit_original(*, official=None, history=None):
+    if official is None:
+        official=json.loads((HERE/"RECEIPTS_042.json").read_text())
+    if history is None:
+        history=json.loads((HERE/"PRE_RENUMBER_042.json").read_text())
     if (official.get("study"),official.get("kind"))!=(
         "EXP042","official-renumbered-preregistered-exact-checkout"):
         raise ValueError("official acceptance data misidentified")
@@ -246,9 +248,11 @@ class OriginalCompactContextReceiptTests(unittest.TestCase):
         x=copy.deepcopy(self.pre)
         x["runs"].pop()
         with self.assertRaises(ValueError):
-            # In contrast to audit_batch, audit_original requires five runs.
-            if len(x["runs"])!=5:
-                raise ValueError("pre-renumber run missing")
+            audit_original(history=x)
+        x=copy.deepcopy(self.pre)
+        x["runs"][0]["run_id"]=999
+        with self.assertRaises(ValueError):
+            audit_original(history=x)
 
     def test_invalid_cpu_hashseed_python_rejected(self):
         for key,value in (("hashseed","44"),("cpus",[0]),
