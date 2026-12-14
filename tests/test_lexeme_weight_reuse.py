@@ -1,0 +1,88 @@
+"""EXP026: freeze/share lexical log weights without changing scoring semantics."""
+
+import math
+import unittest
+from unittest.mock import patch
+
+from tokenizer_engine.compounds import CompoundTokenizer
+
+
+class LexemeLogWeightTests(unittest.TestCase):
+    def test_public_scoring_evidence_is_read_only_and_exact(self):
+        lexicon = {"skog": 20, "väg": 15, "arbete": 7, "plats": 100}
+        tokenizer = CompoundTokenizer(lexicon)
+        weights = tokenizer.lexeme_log_weights
+        self.assertIs(weights, tokenizer.lexeme_log_weights)
+        self.assertEqual(set(weights), set(lexicon))
+        for word, frequency in lexicon.items():
+            self.assertEqual(weights[word], math.log1p(float(frequency)))
+        with self.assertRaises(TypeError):
+            weights["skog"] = 0.0
+        with self.assertRaises(TypeError):
+            weights["extra"] = 1.0
+        lexicon["skog"] = 9999
+        self.assertEqual(weights["skog"], math.log1p(20.0))
+
+    def test_no_logarithms_are_recomputed_during_analysis_or_decision(self):
+        lexicon = {
+            "skog": 20, "väg": 10, "skogs": 4,
+            "arbete": 35, "plats": 20, "telefon": 3,
+            "tele": 80, "fon": 100, "hund": 10, "hus": 25,
+        }
+        original = math.log1p
+        with patch("tokenizer_engine.compounds.math.log1p", wraps=original) as spy:
+            tokenizer = CompoundTokenizer(lexicon, allow_e=True)
+            self.assertEqual(spy.call_count, len(lexicon))
+            spy.reset_mock()
+            for word in ("skogsväg", "arbetsplats", "telefon", "hundehus",
+                         "skogs", "främmande", "", "🐎"):
+                for top_k in (1, 3, 8, 16):
+                    self.assertTrue(all(x.verify_round_trip()
+                                        for x in tokenizer.analyze(word, top_k=top_k)))
+                    decision = tokenizer.decide(word, top_k=top_k)
+                    self.assertTrue(decision.safe.verify_round_trip())
+            self.assertEqual(spy.call_count, 0)
+
+    def test_surface_variants_share_the_original_weight(self):
+        tokenizer = CompoundTokenizer(
+            {"arbete": 9, "plats": 11, "hund": 4, "hus": 7},
+            allow_e=True, allow_drop_e_s=True,
+        )
+        for word in ("arbetsplats", "hundehus", "arbetesplats"):
+            for start in range(len(word)):
+                for _, entry in tokenizer._edges(word, start):
+                    self.assertEqual(
+                        entry.log_weight,
+                        tokenizer.lexeme_log_weights[entry.lexeme],
+                    )
+
+    def test_ranking_score_and_collision_controls_are_preserved(self):
+        tokenizer = CompoundTokenizer(
+            {"klava": 1000, "trana": 1000, "klavatrana": 1,
+             "aa": 4, "aaa": 4, "aaaa": 4},
+            max_parts=6, split_penalty=0.0, whole_bonus=0.0,
+        )
+        for word in ("klavatrana", "a" * 22, "a" * 25, "unknown"):
+            for top_k in (1, 3, 8, 16):
+                decision = tokenizer.decide(word, top_k=top_k)
+                self.assertEqual(decision.alternatives,
+                                 tokenizer.analyze(word, top_k=16)[:top_k])
+                self.assertEqual(decision.suggested,
+                                 tokenizer.analyze(word, top_k=16)[0])
+                for candidate in decision.alternatives:
+                    self.assertTrue(candidate.verify_round_trip())
+                    if candidate.status == "recognized":
+                        expected = 0.0
+                        for number, piece in enumerate(candidate.pieces):
+                            expected += math.log1p(
+                                {"klava": 1000, "trana": 1000,
+                                 "klavatrana": 1, "aa": 4,
+                                 "aaa": 4, "aaaa": 4}[piece.lexeme])
+                            if number == 0 and len(candidate.pieces) == 1:
+                                expected += tokenizer.whole_bonus
+                        self.assertEqual(candidate.score, expected)
+        self.assertTrue(tokenizer.decide("klavatrana").abstained)
+
+
+if __name__ == "__main__":
+    unittest.main()
