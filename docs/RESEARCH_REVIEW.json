@@ -197,6 +197,13 @@
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
     },
+    "experiments/swewic_context_baselines": {
+      "assessment": "real_pairwise_provisional",
+      "evidence": "experiments/swewic_context_baselines/RESULTS_WSD006.md",
+      "takeaway": "WSD006 source-pinned a first real SweWiC 2.0 pairwise same/different baseline: immutable public context snapshots reuse nine source-neutral features, and a fixed train-only 4,486-case logistic reached 538/999 (53.85%) on exact-pair-clean test versus 500/999 always-same. Nine paired synthetic feature-reuse observations measured 2.33x cold and 4.07x warm component gains, separate from Swedish prediction quality.",
+      "limitation": "Primary real Swedish accuracy improvement is statistically unconfirmed in exact paired B0 comparison (294 improved, 256 harmed, two-sided p=0.114556). Only binary same/different labels; no per-mention sense IDs, lemma/source/domain disjointness, semantic synonyms, generative tokenizer quality or real compound boundaries. B1 predicts overwhelmingly different senses; B2 misses 461/999. Full publisher sources CC BY-SA 4.0, original text and trained weights not shipped; frozen receipts contain only numerical results.",
+      "model_promoted": false
+    },
     "experiments/swewic_evaluation": {
       "assessment": "source_preflight_only",
       "evidence": "experiments/swewic_evaluation/PROTOCOL_WSD005.md",

@@ -113,6 +113,20 @@ Actual SentencePiece C++ callbacks; models trained only on synthetic forms, not 
 
 **EXP023 additional original timing receipts:** [#49307487722](../experiments/compiled_route_depths/receipt_023.replay_49307487722.json), [#49307741167](../experiments/compiled_route_depths/receipt_023.replay_49307741167.json), [#49307863067](../experiments/compiled_route_depths/receipt_023.replay_49307863067.json), [#49307926179](../experiments/compiled_route_depths/receipt_023.replay_49307926179.json), [#49307961210](../experiments/compiled_route_depths/receipt_023.replay_49307961210.json). Across six completed runs, all 12 repeated-depth codec results pass the **>1.05×** gate, all 12 cold codec results regress, and 216 raw triplet/pair rounds (540 individual arm samples) are retained. The model's path-insensitive protobuf fingerprint matches per codec across runs; serialized raw hashes differ. Evidence is synthetic, opt-in and not natural-language or LM quality.
 
+## WSD006 — Context-feature reuse across four independent consumers
+
+**Component-only, separate from the real-Swedish prediction experiment.** This fixed authored synthetic study used 128 fictional context pairs × four consumers = **512 source pair comparisons**, Python 3.13.18, exactly two CPU affinity cores [0,1], hash seed 0, and **nine alternating timing pairs**. [Preregistered protocol](../experiments/swewic_context_baselines/PROTOCOL_WSD006.md), [complete results](../experiments/swewic_context_baselines/RESULTS_WSD006.md), [original 9-pair receipt](../experiments/swewic_context_baselines/receipt_reuse_WSD006.json), [independent auditor](../experiments/swewic_context_baselines/audit.py), [verification](../experiments/swewic_context_baselines/VERIFICATION_WSD006.json), [public API guide](CONTEXT_FEATURE_REUSE.md).
+
+| 512 fictional pair feature comparisons | Median | Improvement vs original |
+| --- | ---: | ---: |
+| Recompute original source-derived features for all four consumers | **9.806662 ms** | Reference |
+| Prepare once and explicitly reuse for four consumers, **source build included** | **4.204857 ms** | **2.3322×** |
+| Warm repeated compares, **source build excluded** | **2.410949 ms** | **4.0676×** |
+
+A separately observed **single initial source preparation** took **1.708629 ms** (one sample, not a median). No unfavorable arm was observed in this fixed repeated workload, **but one-shot and smaller inputs were not compared**, and peak heap/real-Swedish end-to-end inference cost remain unmeasured. The public immutable `PreparedMentionContext` and `compare_prepared_contexts` expose the fully derived evidence to consumers; there is no hidden global cache. Original raw receipt SHA-256 `c0f100106e512e5d50855326ef354b6a1668f16716741b157aa386bb8f94214e`, all nine source timings independently audited.
+
+**Do not interpret the component speedup as a model improvement:** WSD006's separately measured **real Swedish** clean-test pairwise logistic accuracy was **538/999 (53.85%)** versus always-same **500/999 (50.05%)**, with **exact paired p=0.1145561** (not significant at 0.05). No newly trained generative tokenizer, per-mention sense-ID model, Swedish compound-segmentation result or source/domain-disjoint evaluation has been established.
+
 ## EXP024 — Actual accepted BPE compound routes, with complete cold latency
 
 This measures the *same* original EXP012 synthetic 122/98/93 word fixture, six actual SentencePiece BPE/Unigram raw/hybrid models, [preregistered protocol](../experiments/competitive_codec_routes/PROTOCOL_024.md), [complete results](../experiments/competitive_codec_routes/RESULTS_024.md), [full original lossless XZ receipt](../experiments/competitive_codec_routes/receipt_024.json.xz) and [independent auditor](../experiments/competitive_codec_routes/audit.py). No model promoted. The explicit k1 public router accepts **3–4 BPE compound candidates** and exactly reproduces EXP012's adaptive token totals; k16 adds **zero** savings on all six models. Unigram has zero accepted routes and unequal actual raw/hybrid vocabulary allocations.
