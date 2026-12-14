@@ -32,6 +32,11 @@ EXPECTED_BYTES = {
     "train": 2_229_310, "dev": 311_230, "test": 637_707,
 }
 EXPECTED_DOC_BYTES = 8_954
+MEMBER_SHA256 = {
+    "train": "d1fc3bcf3444d57132a11d12c065d23eb890c4cae1f3bdc241f533dbc3063ea7",
+    "dev": "42c7bf8deee24c2aa806fc40d5054a8d47d6fc9b5a73a8331d8f1ac7e356b9e7",
+    "test": "48bad7e8309b62b78597514e31fa18c58b43834d0a709585fcf5d726299fd6e1",
+}
 MAX_ZIP_BYTES = 2_000_000
 
 
@@ -63,10 +68,15 @@ def verify_zip(original: bytes) -> dict:
         for split, name in MEMBERS.items():
             raw = archive.read(name)
             digest = hashlib.sha256(raw).hexdigest()
+            if digest != MEMBER_SHA256[split]:
+                raise ValueError("publisher JSONL member checksum changed: " + split)
             checksums[split] = digest
             splits[split] = read_jsonl(raw, split=split, expected_sha256=digest,
                                        expected_count=PUBLISHER_COUNTS[split][0])
-    observed = audit_splits(splits)
+    # Original publisher dev/test contains exact duplicates; the default
+    # audit_splits() still fails closed, while explicit source diagnostics
+    # report every source row without dropping or silently relabeling cases.
+    observed = audit_splits(splits, allow_known_overlap=True)
     return {
         "source": "SweWiC 2.0 / Bouma 2023 / DOI 10.23695/cxtk-xe95",
         "source_url": URL,
@@ -80,7 +90,16 @@ def verify_zip(original: bytes) -> dict:
         "positives": dict(observed.positives),
         "nonrouter_occurrences": dict(observed.nonrouter_occurrences),
         "exact_focus_overlap": dict(observed.exact_focus_overlap),
-        "source_qualification": "level_1_original_bytes_and_schema_audited",
+        "exact_pair_overlap": dict(observed.exact_pair_overlap),
+        "swapped_pair_overlap": dict(observed.swapped_pair_overlap),
+        "within_split_repeats": dict(observed.within_split_repeats),
+        "conflicting_shared_labels": observed.conflicting_shared_labels,
+        "clean_test_case_count": len(observed.clean_test_case_ids),
+        "clean_test_case_ids_sha256": hashlib.sha256(json.dumps(
+            observed.clean_test_case_ids, separators=(",", ":")
+        ).encode("utf-8")).hexdigest(),
+        "unrestricted_test_qualified": observed.unrestricted_test_qualified,
+        "source_qualification": "level_1_original_bytes_and_schema_audited_with_leakage_diagnostics",
         "semantic_model_evaluated": False,
     }
 
