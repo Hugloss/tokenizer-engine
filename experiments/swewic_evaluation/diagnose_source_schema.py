@@ -46,6 +46,11 @@ def main():
                             for key, value in obj.items():
                                 focus_types[side + ".word." + key + ":" +
                                             type(value).__name__] += 1
+                            location = obj.get("location")
+                            if isinstance(location, dict):
+                                for key, value in location.items():
+                                    focus_types[side + ".word.location." + key + ":" +
+                                                type(value).__name__] += 1
                             if isinstance(context, str) and all(
                                     type(obj.get(k)) is int for k in ("start", "stop")):
                                 start, stop = obj["start"], obj["stop"]
