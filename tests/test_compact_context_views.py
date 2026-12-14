@@ -143,7 +143,7 @@ class CompactContextTests(unittest.TestCase):
         source=compile_compact_context_source(compile_mention_source(doc))
         with self.assertRaises(TypeError):
             compile_compact_context_source(doc)
-        bad=(TextSpan(0,2,"A "),TextSpan(1,1,""),
+        bad=(TextSpan(0,2,"A🐎"),TextSpan(1,1,""),
              TextSpan(1,len(doc.text)+1,"bad"),
              TextSpan(0,1,"wrong"),TextSpan(True,2,"A "),
              TextSpan(0,True,"A"),None,42)
