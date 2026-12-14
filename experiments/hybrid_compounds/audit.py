@@ -124,6 +124,34 @@ def training_text(splits,vocab,splitter,policy):
         "segmented_repetitions":0 if policy=="raw" else 4}
 
 
+def route_decomposition(d: dict, split: str = "test") -> dict:
+    """Public deterministic route totals derived from original per-row evidence.
+
+    No refitting, hidden cache, test-selection logic or model callbacks.
+    Never substitute hand-written result tables for this receipt-based view.
+    """
+    if split not in SPLITS:
+        raise ValueError("unrecognized evaluation split")
+    _,cohorts=make_fixture()
+    expected_count=len(cohorts[split])
+    output={}
+    for family in FAMILIES:
+        for cap in CAPS:
+            route_totals={}
+            for policy,mode in (("raw","whole"),("raw","adaptive"),
+                                ("hybrid","whole"),("hybrid","adaptive")):
+                rows=[r for r in d["per_row"]
+                      if (r["family"],r["cap"],r["policy"],r["mode"],r["split"])
+                      ==(family,cap,policy,mode,split)]
+                if len(rows)!=expected_count or any(
+                        type(row["tokens"]) is not int or row["tokens"]<=0
+                        for row in rows):
+                    raise ValueError("missing or invalid route observations")
+                route_totals[f"{policy}_{mode}"]=sum(row["tokens"] for row in rows)
+            output[f"{family}_{cap}"]=route_totals
+    return output
+
+
 def verify_document(d):
     vocab,splits=make_fixture()
     if (d.get("experiment")!="012" or d.get("synthetic_only") is not True
@@ -211,6 +239,7 @@ def verify_document(d):
     if d.get("comparisons")!=comps:
         raise ValueError("paired comparison arithmetic mismatch")
     return {"fits":len(seen),"word_observations":len(expected),
+            "test_decomposition":route_decomposition(d),
             "primary_test_deltas":{f"{v['family']}_{v['requested_cap']}":
                 v["hybrid_vs_raw"]["right_minus_left"] for v in comps}}
 
