@@ -83,6 +83,14 @@ def _cuts(surface: str, gaps: tuple[int, ...]) -> None:
         raise ValueError("boundary splits a combining-mark sequence")
 
 
+def byte_offsets_for_gaps(surface: str, gaps: tuple[int, ...]) -> tuple[int, ...]:
+    """Use tokenizer-engine's reversible codec for codepoint->UTF-8 conversion."""
+    _cuts(surface, gaps)
+    from tokenizer_engine.utf8 import encode_utf8
+    encoded = encode_utf8(surface)  # strict bytes, no normalization/replacement
+    return tuple(encoded.codepoint_byte_offsets[gap] for gap in gaps)
+
+
 def family_map(words: tuple[ReviewedWord, ...], aliases: tuple[ReviewedAlias, ...] = ()) -> dict[str, str]:
     """Union only explicitly reviewed allomorph aliases, never fuzzy spellings."""
     parent: dict[str, str] = {}
