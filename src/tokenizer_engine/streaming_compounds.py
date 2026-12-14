@@ -1,7 +1,7 @@
 """Opt-in state-local streaming rank promotion (EXP030).
 
 Unlike global word-density selection, this runs the original lexical source
-scan once and promotes only path-dense DP buckets to bounded-key insertion.
+scan once and promotes only sufficiently competitive DP buckets to bounded-key insertion.
 The original default, EXP027 bounded and EXP028 adaptive APIs are unchanged.
 All derived performance diagnostics are opt-in and immutable.
 """
@@ -87,7 +87,7 @@ class StreamingCompoundTokenizer(CompoundTokenizer):
                 source_edge_count=0, scanned_positions=n,
                 promoted_state_count=0, top_k=top_k,
             ) if include_evidence else analyses)
-        promoted_ranks = {}  # Only buckets reaching eight live paths.
+        promoted_ranks = {}  # Only buckets reaching four live paths.
         for pos in range(n):
             for count in range(self.max_parts):
                 partials = states.get((pos, count), ())
@@ -127,7 +127,7 @@ class StreamingCompoundTokenizer(CompoundTokenizer):
                             bucket.append(candidate)
                             bucket.sort(key=self._key)
                             del bucket[top_k:]
-                            if top_k >= 8 and len(bucket) >= 8:
+                            if top_k >= 4 and len(bucket) >= 4:
                                 # Transition exactly once per state; reuse
                                 # already sorted keys for future competitors.
                                 promoted_ranks[key] = [self._key(item)
