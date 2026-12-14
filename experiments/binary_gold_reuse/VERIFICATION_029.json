@@ -135,5 +135,44 @@
     "Warm speedups exclude source compilation and are not first-use results",
     "No pretrained tokenizer, Swedish model, generative inference, publisher dataset or source-disjoint semantic result"
   ],
-  "temporary_ci_workflows_removed_after_verification": true
+  "temporary_ci_workflows_removed_after_verification": true,
+  "final_post_exp028_clean_checkout": {
+    "synced_upstream_main": "14397ab81ba98e593110d8667cfd52827dfc8ebe",
+    "run_id": 49328642536,
+    "job_id": 151791358017,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "catalog_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "catalog_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "inventory": {
+      "reviewed_studies": 37,
+      "evidence_families": 39,
+      "unreviewed": 0,
+      "exp028_source_and_negative_research_preserved": true,
+      "exp029_tradeoff": true,
+      "wsd007_original_unchanged": true
+    },
+    "all_four_original_receipts_source_and_raw_sha_pinned": true,
+    "all_144_original_paired_rounds_kept": true,
+    "one_model_cold_regressions_preserved": true,
+    "model_promotion": false,
+    "original_source_and_public_model_code_unchanged": true,
+    "temporary_ci_deleted_after_success": true
+  }
 }
