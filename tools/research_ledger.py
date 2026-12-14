@@ -17,16 +17,151 @@ from typing import Any
 PACKAGE_TEST_FALLBACK = {
     'compound_snapshots': 'tests/test_compound_snapshot.py',
     'compound_workflow': 'tests/test_compound_workflow.py',
+    'sense_lexicon': 'tests/test_sense_lexicon.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
 RESULT = re.compile(r'^RESULTS_(\d{3}|WSD\d{3})\.md$')
+# WSD003 froze the inverse WSD-prefixed naming convention before merging.
+# Neither naming convention may be silently renamed after its experiment.
+PROTOCOL_WSD_FIRST = re.compile(r'^(WSD\d{3})_PROTOCOL\.md$')
+RESULT_WSD_FIRST = re.compile(r'^(WSD\d{3})_RESULTS\.md$')
+COMPONENT_PROTOCOL = re.compile(r'^([A-Z][A-Z0-9_]*)_PROTOCOL_(\d{3}|WSD\d{3})\.md$')
+COMPONENT_RESULT = re.compile(r'^([A-Z][A-Z0-9_]*)_RESULTS_(\d{3}|WSD\d{3})\.md$')
 STUDY = re.compile(r'^experiments/[a-z][a-z0-9_]*$')
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
     'provisional_synthetic',
 })
+
+
+def primary_identity(filename: str, kind: str) -> str | None:
+    """Recognize a possible primary evidence filename under either convention.
+
+    The scanner prioritizes the older convention when two independent source
+    families coexist in one directory (EXP012 plus WSD001). This helper never
+    classifies component-specific LOOKUP_PROTOCOL_WSD003.md as primary.
+    """
+    if kind not in ('protocol', 'result'):
+        raise ValueError('kind must be protocol or result')
+    patterns = ((PROTOCOL, PROTOCOL_WSD_FIRST) if kind == 'protocol'
+                else (RESULT, RESULT_WSD_FIRST))
+    for pattern in patterns:
+        match = pattern.fullmatch(filename)
+        if match:
+            return match.group(1)
+    return None
+
+
+@dataclass(frozen=True)
+class EvidenceFamily:
+    """One frozen, explicitly named source family derived from a single file walk.
+
+    A directory may carry its original EXP study, a later WSD study, and an
+    independently measured component benchmark. These are not interchangeable
+    results. Frozen source references are paths, not rights attestations.
+    """
+
+    identity: str             # EXP012, WSD001, WSD003 or WSD003:LOOKUP
+    role: str                 # primary, secondary_study or component_benchmark
+    protocol: str
+    result: str | None
+    receipts: tuple[str, ...]
+    verification: tuple[str, ...]
+    auditors: tuple[str, ...]
+    evidence_gaps: tuple[str, ...]
+
+
+def derive_evidence_families(primary_protocol: str,
+                             files: tuple[str, ...]) -> tuple[EvidenceFamily, ...]:
+    """Group already-discovered paths; NEVER rescan/reopen source-file contents.
+
+    Unknown receipts and verifications remain in StudyRecord's unassigned
+    fields. A named component receipt cannot qualify its parent study.
+    """
+    if type(primary_protocol) is not str or type(files) is not tuple:
+        raise TypeError('expected canonical primary protocol and immutable file paths')
+    suffix = primary_identity(Path(primary_protocol).name, 'protocol')
+    if suffix is None or primary_protocol not in files:
+        raise ValueError('primary protocol must be present in discovered paths')
+    directory = Path(primary_protocol).parent.as_posix()
+    if not STUDY.fullmatch(directory):
+        raise ValueError('noncanonical evidence family directory')
+    protocols: dict[str, list[str]] = defaultdict(list)
+    results: dict[str, list[str]] = defaultdict(list)
+    components: dict[tuple[str, str], list[str]] = defaultdict(list)
+    component_results: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for path in files:
+        if (type(path) is not str or not path.startswith(directory + '/')
+                or Path(path).is_absolute() or '..' in Path(path).parts
+                or path != Path(path).as_posix()):
+            raise ValueError('unsafe or cross-study evidence path')
+        if Path(path).parent.as_posix() != directory:
+            continue
+        name = Path(path).name
+        p_id = primary_identity(name, 'protocol')
+        r_id = primary_identity(name, 'result')
+        if p_id is not None:
+            protocols[p_id].append(path)
+        if r_id is not None:
+            results[r_id].append(path)
+        component = COMPONENT_PROTOCOL.fullmatch(name)
+        if component:
+            components[(component.group(1), component.group(2))].append(path)
+        component = COMPONENT_RESULT.fullmatch(name)
+        if component:
+            component_results[(component.group(1), component.group(2))].append(path)
+    if set(results) - set(protocols):
+        raise ValueError('research results without matching frozen protocol')
+    if set(component_results) - set(components):
+        raise ValueError('component results without matching frozen protocol')
+    if any(len(v) != 1 for v in protocols.values()) or any(len(v) > 1 for v in results.values()):
+        raise ValueError('ambiguous duplicate frozen study identity')
+    if any(len(v) != 1 for v in components.values()) or any(len(v) > 1 for v in component_results.values()):
+        raise ValueError('ambiguous duplicate component evidence identity')
+    if protocols.get(suffix) != [primary_protocol]:
+        raise ValueError('primary evidence identity mismatch')
+
+    def make(identity: str, role: str, protocol: str, result: str | None,
+             receipt_stem: str, verify_stem: str, auditor_names: tuple[str, ...]) -> EvidenceFamily:
+        own_receipts = tuple(p for p in files if Path(p).name.startswith(receipt_stem + '.')
+                             and (p.endswith('.xz') or p.endswith('.json')))
+        own_verification = tuple(p for p in files
+                                 if Path(p).name.lower().startswith(verify_stem.lower() + '.')
+                                 and p.endswith('.json'))
+        own_auditors = tuple(p for p in files if Path(p).name in auditor_names)
+        gaps = []
+        if result is not None and not own_receipts:
+            gaps.append('original_receipt_not_committed')
+        if result is not None and not own_verification:
+            gaps.append('verification_record_not_found')
+        return EvidenceFamily(identity, role, protocol, result, own_receipts,
+                              own_verification, own_auditors, tuple(gaps))
+
+    groups = []
+    order = [suffix, *sorted(x for x in protocols if x != suffix)]
+    for key in order:
+        ident = f'EXP{key}' if key.isdigit() else key
+        role = 'primary' if key == suffix else 'secondary_study'
+        groups.append(make(
+            ident, role, protocols[key][0], results[key][0] if results[key] else None,
+            f'receipt_{key}', f'verification_{key}',
+            ('audit.py', 'summarize.py') if role == 'primary' else (),
+        ))
+    for (tag, id_suffix), paths in sorted(components.items()):
+        parent_identity = f'EXP{id_suffix}' if id_suffix.isdigit() else id_suffix
+        if id_suffix not in protocols:
+            raise ValueError('component benchmark references absent study family')
+        result_paths = component_results.get((tag, id_suffix), ())
+        groups.append(make(
+            f'{parent_identity}:{tag}', 'component_benchmark',
+            paths[0], result_paths[0] if result_paths else None,
+            f'receipt_{tag.lower()}_{id_suffix}',
+            f'verification_{tag.lower()}_{id_suffix}',
+            (f'audit_{tag.lower()}.py',),
+        ))
+    return tuple(groups)
 
 
 @dataclass(frozen=True)
@@ -41,6 +176,9 @@ class StudyRecord:
     auditors: tuple[str, ...]
     derived_status: str
     evidence_gaps: tuple[str, ...]
+    evidence_families: tuple[EvidenceFamily, ...] = ()
+    unassigned_receipts: tuple[str, ...] = ()
+    unassigned_verification: tuple[str, ...] = ()
 
 
 def _files_in(study_dir: Path, root: Path) -> tuple[str, ...]:
@@ -74,13 +212,28 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
             raise ValueError('noncanonical experiment directory name')
         files = _files_in(study_dir, base)
         top_level = tuple(p for p in files if Path(p).parent.as_posix() == key)
-        protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
-        if len(protocols) != 1:
+        # Existing EXP012 contextual_senses also has the later WSD001 study's
+        # protocol/results in the same directory. Keep the historical primary
+        # identity instead of treating both source families as duplicate primaries.
+        classic_protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
+        inverted_protocols = tuple(p for p in top_level if PROTOCOL_WSD_FIRST.fullmatch(Path(p).name))
+        protocols = classic_protocols or inverted_protocols
+        if (len(protocols) != 1 or
+                (classic_protocols and any(
+                    primary_identity(Path(p).name, 'protocol') ==
+                    primary_identity(Path(protocols[0]).name, 'protocol')
+                    for p in inverted_protocols))):
             raise ValueError(f'{key}: expected one numbered frozen protocol')
-        suffix = PROTOCOL.fullmatch(Path(protocols[0]).name).group(1)
+        suffix = primary_identity(Path(protocols[0]).name, 'protocol')
         study_id = f'EXP{suffix}' if suffix.isdigit() else suffix
-        results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
-        if len(results) > 1 or (results and RESULT.fullmatch(Path(results[0]).name).group(1) != suffix):
+        classic_results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
+        inverted_results = tuple(p for p in top_level if RESULT_WSD_FIRST.fullmatch(Path(p).name))
+        results = classic_results if classic_protocols else inverted_results
+        other_results = inverted_results if classic_protocols else classic_results
+        if (len(results) > 1 or
+                (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
+                any(primary_identity(Path(p).name, 'result') == suffix
+                    for p in other_results)):
             raise ValueError(f'{key}: mismatched or multiple result identities')
         verification = tuple(p for p in files if Path(p).name.lower().startswith('verification_')
                              and p.endswith('.json'))
@@ -94,17 +247,23 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                 raise ValueError(f'{key}: symlinked public package test')
             if target.is_file():
                 tests += (package_suite,)
-        auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'summarize.py'))
-        gaps = []
+        families = derive_evidence_families(protocols[0], files)
+        # Keep the original aggregate paths for backward compatibility, but
+        # qualify gaps against the PRIMARY family only. A WSD003 LOOKUP receipt
+        # must not satisfy the primary study's receipt requirement.
+        owned_receipts = {p for f in families for p in f.receipts}
+        owned_verifications = {p for f in families for p in f.verification}
+        unassigned_receipts = tuple(p for p in receipts if p not in owned_receipts)
+        unassigned_verification = tuple(p for p in verification if p not in owned_verifications)
+        auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'summarize.py')
+                         or re.fullmatch(r'audit_[a-z0-9_]+\.py', Path(p).name))
+        gaps = list(families[0].evidence_gaps)
         status = 'documented_experiment' if results else 'protocol_preflight_only'
-        if results and not receipts:
-            gaps.append('original_receipt_not_committed')
-        if results and not verification:
-            gaps.append('verification_record_not_found')
         if not tests:
             gaps.append('no_experiment_tests_found')
         records.append(StudyRecord(key, study_id, protocols[0], results[0] if results else None,
-                                   verification, receipts, tests, auditors, status, tuple(gaps)))
+                                   verification, receipts, tests, auditors, status, tuple(gaps),
+                                   families, unassigned_receipts, unassigned_verification))
     return tuple(records)
 
 
@@ -175,12 +334,16 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
             raise ValueError(f'{key}: cannot treat preregistration as a completed result')
         if known[key].derived_status == 'documented_experiment' and judgment['assessment'] == 'source_preflight_only':
             raise ValueError(f'{key}: completed result mislabelled as preflight')
+        expected_evidence = known[key].result or known[key].protocol
+        if judgment['evidence'] != expected_evidence:
+            raise ValueError(f'{key}: curated evidence must reference its frozen primary result or preflight protocol')
         evidence = root / judgment['evidence']
         if (evidence.is_symlink() or not evidence.is_file() or
                 not evidence.resolve(strict=True).is_relative_to(root)):
             raise ValueError(f'{key}: missing or symlinked curated evidence')
     return {'schema_version': 1, 'source': 'local_git_checkout_files_only',
-            'study_count': len(studies), 'numeric_collisions': numeric_collisions(studies),
+            'study_count': len(studies), 'evidence_family_count': sum(len(s.evidence_families) for s in studies),
+            'numeric_collisions': numeric_collisions(studies),
             'unreviewed': tuple(sorted(set(known) - set(review))),
             'records': tuple({**asdict(s), 'review': review.get(s.key)} for s in studies)}
 

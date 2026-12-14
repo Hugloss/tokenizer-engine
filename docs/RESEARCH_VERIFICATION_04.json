@@ -1,0 +1,101 @@
+{
+  "schema_version": 4,
+  "review_date": "2026-12-14",
+  "base_main_sha": "50f91837f3fe57b7ca939bd7ec02427a4ea032df",
+  "reviewed_branch_tree_sha": "729a60007d8664aa0408762e4c04814c5425cba5",
+  "scope": "Independent family-level source provenance review; structural source audit and authored synthetic paths, not original study reruns",
+  "github_source_tree_audit": {
+    "source": "GitHub connector full PR-branch tree; original source filenames and curated review path checks",
+    "experiment_directories": 19,
+    "primary_evidence_families": 19,
+    "secondary_study_families": 1,
+    "component_benchmark_families": 1,
+    "total_evidence_families": 21,
+    "secondary_study": "experiments/contextual_senses/WSD001_PROTOCOL.md",
+    "component_benchmark": "experiments/sense_lexicon/LOOKUP_PROTOCOL_WSD003.md",
+    "component_receipt": "experiments/sense_lexicon/receipt_lookup_WSD003.json",
+    "primary_wsd003_original_receipt_present": false,
+    "primary_studies_missing_own_identified_receipt": [
+      "experiments/component_semantics",
+      "experiments/compound_multiroute",
+      "experiments/compound_snapshots",
+      "experiments/compound_workflow",
+      "experiments/sense_lexicon"
+    ],
+    "historical_exp_collisions": [
+      "008",
+      "010",
+      "011",
+      "012"
+    ],
+    "reviewed_primary_studies": 19,
+    "models_promoted": 0,
+    "local_document_links_checked": 35,
+    "broken_document_links": 0
+  },
+  "synthetic_local_checks": {
+    "code_source": "independently authored /mnt/data/tokenizer_review/tools reconstructions of the proposed grouping implementation; not source-identical to GitHub blob",
+    "python": "3.13.5",
+    "cpu_core_affinity": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      0,
+      123
+    ],
+    "runs": [
+      {
+        "hash_seed": 0,
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "hash_seed": 123,
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      }
+    ],
+    "synthetic_19_directory_fixture": {
+      "experiment_directories": 19,
+      "evidence_families": 21,
+      "planned_suites": 20,
+      "unreviewed": 0,
+      "exp_collisions": [
+        "008",
+        "010",
+        "011",
+        "012"
+      ]
+    },
+    "negative_controls": [
+      "orphan named component results",
+      "component with absent parent family",
+      "WSD001 secondary versus EXP012 receipt separation",
+      "WSD003 primary versus WSD003:LOOKUP receipt separation",
+      "unassigned unknown receipt and verification paths",
+      "path traversal, malformed paths and cross-study reference",
+      "immutable public family object",
+      "no second source walk for derived families"
+    ]
+  },
+  "source_git_blobs": {
+    "tools/research_ledger.py": "4d084a95b9fe340f016f8f61ea5ad03fcc578a08",
+    "tools/test_research_ledger.py": "baf1a691edfcdfd7c7083c474e59de976178244d",
+    "docs/RESEARCH_ATLAS.md": "4763da9481fb3588f590e7a009b77d692b1797f5",
+    "docs/COMPONENT_BENCHMARKS.md": "31afc3ac8b26730130430e43be188313b8120e33",
+    "docs/RESEARCH_EVIDENCE_FAMILY_SCOPE.md": "c302d495417f2023d5fc121b6358c086a98f347a"
+  },
+  "limits": [
+    "No byte-identical complete GitHub checkout was available locally: the newly committed official test changes were reviewed, but not run from the exact commit.",
+    "GitHub repository paths, reports and proof of separate identities were verified, not the contents of original historical model fits, code execution on original data or raw benchmark receipt arithmetic.",
+    "Receipt-not-found flags are structural source-tree observations, not proof no private receipt exists or that model quality failed.",
+    "WSD003-L's existing 23.6598x warm lookup improvement is not rerun or attributed to this PR; this PR has NO new measured performance improvement.",
+    "WSD002 IID and distribution-shift unsafe expansion findings, missing historical primary receipts, rights acquisition and real Swedish model evaluation remain unresolved.",
+    "No hosted GitHub Actions were used; no status checks are claimed."
+  ]
+}

@@ -15,7 +15,26 @@ The following unrelated studies intentionally retain their already committed num
 | EXP011 | [`causal_byte_accounting`](../experiments/causal_byte_accounting/) and [`marker_free_compounds`](../experiments/marker_free_compounds/) | Exact probability accounting is not the same question as tokenizer fertility. |
 | EXP012 | [`contextual_senses`](../experiments/contextual_senses/) and [`hybrid_compounds`](../experiments/hybrid_compounds/) | Word-sense selection and subword token-count efficiency are distinct goals. |
 
-The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID. Some newer experiments use a separate `WSD###` namespace; the navigator parses both `PROTOCOL_012.md` and `PROTOCOL_WSD002.md` without forcing them into the same numeric numbering system.
+The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID. Some newer experiments use a separate `WSD###` namespace; the navigator parses both `PROTOCOL_012.md` / `PROTOCOL_WSD002.md` and the frozen `WSD003_PROTOCOL.md` naming convention without renaming evidence. `LOOKUP_PROTOCOL_WSD003.md` is a *separate component benchmark*, not a second primary protocol. `contextual_senses` also contains separately frozen `WSD001_PROTOCOL.md` / `WSD001_RESULTS.md` alongside its earlier EXP012; the scanner retains EXP012 as that directory's primary identity and does not misclassify WSD001 as a duplicate primary. The canonical identity remains the directory.
+
+## Derived evidence families within a study directory
+
+A directory is still the canonical, unrenumbered study identity; **not every frozen result or receipt in that directory belongs to its primary study**. The public `tools.research_ledger.EvidenceFamily` record exposes `identity`, `role`, `protocol`, `result`, `receipts`, `verification`, `auditors` and qualified `evidence_gaps`, computed **from the same single file walk** as the original inventory. The caller can reuse `StudyRecord.evidence_families` rather than reading or scanning source files again.
+
+At the reviewed source snapshot, 19 study directories contain **21 individually identified evidence families**: the original 19 primary studies, a later **WSD001 secondary study** within `contextual_senses`, and the separately preregistered **WSD003:LOOKUP component benchmark** within `sense_lexicon`. The latter's `receipt_lookup_WSD003.json` belongs to **WSD003:LOOKUP only**; it does not prove a primary WSD003 study-level original receipt exists. The scanner preserves existing directory-wide `StudyRecord.receipts` for consumers that need a full file list, while the parent `evidence_gaps` now considers **only its own primary family**. Unknown receipt/verification names remain visible in `unassigned_receipts` and `unassigned_verification` rather than silently attributed.
+
+```python
+from pathlib import Path
+from tools.research_ledger import scan_experiments
+
+studies = scan_experiments(Path("."))
+for study in studies:
+    for family in study.evidence_families:  # no second source-file walk
+        print(study.key, family.identity, family.role,
+              family.protocol, family.receipts, family.evidence_gaps)
+```
+
+These are source-path claims, not validated receipt contents, independent publication rights, model quality, or a new benchmark result. Named component reports and their existing source auditors remain the authoritative measurement evidence. Preflight-only families are not promoted simply because they have a protocol.
 
 ## Reviewed evidence and limitations
 
@@ -36,6 +55,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [causal_byte_accounting](../experiments/causal_byte_accounting/RESULTS_011.md) | Mathematical control | A selected token path's likelihood differs from the marginal probability of the decoded byte string. |
 | [contextual_senses](../experiments/contextual_senses/RESULTS_012.md) | Mixed synthetic | Per-occurrence contextual evidence routes and abstains on hand-authored ambiguities; out-of-pattern uses remain missed. |
 | [learned_sense_gate](../experiments/learned_sense_gate/RESULTS_WSD002.md) | Mixed fictional-numerical **WSD002** | Learned evidence-family weights raise acceptance but fail the observed-error target on IID test and distribution shift; no real sense-model promotion. |
+| [sense_lexicon](../experiments/sense_lexicon/WSD003_RESULTS.md) | Positive synthetic engineering **WSD003** | Immutable sense/form/relation indices and reviewed templates preserve authored ambiguity; the [lookup benchmark](COMPONENT_BENCHMARKS.md) records 23.6598× warm synthetic lookup speed on 10k queries but a nontrivial cold-build cost. **No verified Swedish synonyms**; WSD002 shift failures remain. |
 | [finite_state_byte_dp](../experiments/finite_state_byte_dp/RESULTS_013.md) | Positive synthetic component | Exact byte-string probability computed by finite-state DP while reusing lexical edges; not a general transformer speedup. |
 | [compound_multiroute](../experiments/compound_multiroute/RESULTS_014.md) | **Provisional synthetic** | One lexical decision reused in multiple reversible ID routes; top-8 offers **no saving** beyond top-1 in the experiment; original receipt **not** in GitHub and local source differs. |
 | [compiled_byte_matching](../experiments/compiled_byte_matching/RESULTS_015.md) | Positive synthetic component | Explicit reusable immutable vocabulary trie speeds repeated large-vocab byte-path matching, but **regresses at eight tokens**; not an LM inference speedup. |
@@ -53,6 +73,7 @@ The source-driven scanner identifies missing receipt/verification files, not pro
 - `compound_workflow`: no standalone original receipt or verification file committed; package-level `tests/test_compound_workflow.py` covers the new integration path, but original upstream dependencies were not tested from a byte-identical checkout.
 - `contextual_senses`: standalone verification file not present; its report describes an independent auditor and locally run tests.
 - `learned_sense_gate`: the numerical WSD002 shift experiment fails its risk target on IID and shifted tests; a model-selection receipt cannot be interpreted as a linguistic correctness guarantee.
+- `sense_lexicon` (WSD003): the source-neutral graph and its separately benchmarked lookup index use only authored toy senses, not a rights-qualified Swedish lexical resource or independent held-out contextual evaluation. Its direct-synonym policies do not solve the WSD002 risk failures.
 
 The real Swedish data gate is **not** bypassed by any of these synthetic achievements: [data-index issue #446](https://github.com/Hugloss/data-index/issues/446) and [data-acquisition issue #562](https://github.com/Hugloss/data-acquisition/issues/562) require source identity, original bytes, rights and annotation verification before real-word training. Unqualified original data and proprietary training rows must remain out of Git.
 
@@ -75,7 +96,7 @@ python tools/verify_experiments.py --study compiled_byte_matching --run --hash-s
 python tools/verify_experiments.py --study compound_snapshots --run
 ```
 
-The `compound_snapshots` package-level fallback is explicit and source-checked, not a heuristic import of an arbitrary test. A completed run reports discovered test count, actual skips, exit code, bounded output and selected two-core affinity. **Any failure, zero tests or skipped tests prevents a clean PASS.** If the complete suite is requested, external optional dependencies may still be missing; failure is retained, not relabelled.
+The `compound_snapshots` package-level fallback is explicit and source-checked, not a heuristic import of an arbitrary test. WSD003 additionally has both an experiment-local lookup/auditor test and package-level semantic API tests: inventory and explicit test plans must keep both visible. A completed run reports discovered test count, actual skips, exit code, bounded output and selected two-core affinity. **Any failure, zero tests or skipped tests prevents a clean PASS.** If the complete suite is requested, external optional dependencies may still be missing; failure is retained, not relabelled.
 
 The repository-wide package checks remain separately documented by the root [AGENTS.md](../AGENTS.md): `PYTHONPATH=src python -m unittest discover -s tests -v`. The current inventory checks and synthetic regression tests are **not** a substitute for running this complete suite, clean source history verification, external data audit or model training.
 
