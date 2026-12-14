@@ -1,0 +1,442 @@
+{
+  "all_full_route_equalities": 1632,
+  "all_raw_timing_samples": 140,
+  "checkout": "c561eb4989452b1d81e5c1808f7b3f830d9cb22a",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "dataset_sha256": "d5f1a34d476702c12654563c012562e61e5cbdbaf99e5389b4b4cd1d125a4aeb",
+  "depths": [
+    1,
+    3,
+    8,
+    16
+  ],
+  "hashseed": "0",
+  "passes_frozen_repeated_guard": true,
+  "protocol": 1,
+  "python": "3.11.18",
+  "raw_timing_sha256": "98e9e3e76a07c51acf9e3dfd2ccfe9fde7a0fdab67b51a2d537e7a9a59f63f6c",
+  "rounds": 7,
+  "scenarios": [
+    {
+      "baseline_decoder_calls": 64,
+      "baseline_encoder_calls": 192,
+      "codec": "byte",
+      "cold_speedup": 2.567412716152654,
+      "full_public_equalities": 256,
+      "full_route_sha256": "0c95afd084bf76c0719265be328d11288670e5594e16f4806a47883ce320c05e",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 2995575,
+        "reuse_ns": 1166768
+      },
+      "name": "sparse_repeat",
+      "occurrences": 64,
+      "raw_ns": {
+        "baseline_ns": [
+          2995575,
+          2991197,
+          3037657,
+          2993472,
+          3017101,
+          2962418,
+          3118963
+        ],
+        "reuse_ns": [
+          1199253,
+          1149773,
+          1166768,
+          1148697,
+          1206750,
+          1123074,
+          1172314
+        ]
+      },
+      "reuse_decoder_calls": 16,
+      "reuse_encoder_calls": 48,
+      "unique_words": 16
+    },
+    {
+      "baseline_decoder_calls": 12,
+      "baseline_encoder_calls": 100,
+      "codec": "byte",
+      "cold_speedup": 1.1665847825396638,
+      "full_public_equalities": 48,
+      "full_route_sha256": "bcb1031dffc44d014dfccf586961814b1b2aa0eb629b64bc404426689e273d92",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 6539270,
+        "reuse_ns": 5605482
+      },
+      "name": "dense_repeat",
+      "occurrences": 12,
+      "raw_ns": {
+        "baseline_ns": [
+          6537982,
+          6537122,
+          6553212,
+          6539270,
+          6585199,
+          6537065,
+          6636675
+        ],
+        "reuse_ns": [
+          5596045,
+          5631161,
+          5605482,
+          5620845,
+          5593671,
+          5576945,
+          6482708
+        ]
+      },
+      "reuse_decoder_calls": 3,
+      "reuse_encoder_calls": 25,
+      "unique_words": 3
+    },
+    {
+      "baseline_decoder_calls": 48,
+      "baseline_encoder_calls": 144,
+      "codec": "byte",
+      "cold_speedup": 2.5677194919210917,
+      "full_public_equalities": 192,
+      "full_route_sha256": "6d6c93c78406999872d957e2e7593c56e6c431f62772c7d4902cb31f41061df7",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 2353849,
+        "reuse_ns": 916708
+      },
+      "name": "unicode_repeat",
+      "occurrences": 48,
+      "raw_ns": {
+        "baseline_ns": [
+          2322360,
+          2353849,
+          2365380,
+          2322066,
+          2328513,
+          2387946,
+          2354713
+        ],
+        "reuse_ns": [
+          929190,
+          883091,
+          938771,
+          892786,
+          916708,
+          878935,
+          922073
+        ]
+      },
+      "reuse_decoder_calls": 12,
+      "reuse_encoder_calls": 36,
+      "unique_words": 12
+    },
+    {
+      "baseline_decoder_calls": 64,
+      "baseline_encoder_calls": 64,
+      "codec": "byte",
+      "cold_speedup": 2.7633896033068805,
+      "full_public_equalities": 256,
+      "full_route_sha256": "d44709b73c5e279907c30dc69a51c46c3ae4be2b2c60aae1d1c333d20444c1b0",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 2168675,
+        "reuse_ns": 784788
+      },
+      "name": "unknown_repeat",
+      "occurrences": 64,
+      "raw_ns": {
+        "baseline_ns": [
+          2252927,
+          2176796,
+          2173112,
+          2108884,
+          2168675,
+          2108017,
+          2156790
+        ],
+        "reuse_ns": [
+          800120,
+          766532,
+          808982,
+          765776,
+          784271,
+          791086,
+          784788
+        ]
+      },
+      "reuse_decoder_calls": 16,
+      "reuse_encoder_calls": 16,
+      "unique_words": 16
+    },
+    {
+      "baseline_decoder_calls": 16,
+      "baseline_encoder_calls": 48,
+      "codec": "byte",
+      "cold_speedup": 0.9920302227619586,
+      "full_public_equalities": 64,
+      "full_route_sha256": "a2f94dcc0e7bbe48470d14d2c956e451f528433a6727b4ccfdb6d46dff323fc3",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 1068485,
+        "reuse_ns": 1077069
+      },
+      "name": "unique_control",
+      "occurrences": 16,
+      "raw_ns": {
+        "baseline_ns": [
+          1068485,
+          1065787,
+          1053130,
+          1075064,
+          1050748,
+          1068909,
+          1072932
+        ],
+        "reuse_ns": [
+          1081646,
+          1109770,
+          1065161,
+          1098723,
+          1076032,
+          1077069,
+          1064252
+        ]
+      },
+      "reuse_decoder_calls": 16,
+      "reuse_encoder_calls": 48,
+      "unique_words": 16
+    },
+    {
+      "baseline_decoder_calls": 64,
+      "baseline_encoder_calls": 192,
+      "codec": "sentencepiece_bpe",
+      "cold_speedup": 2.6433587046496134,
+      "full_public_equalities": 256,
+      "full_route_sha256": "be7e4da3d943c8dd28eaa9f6640b13eea99422849b13385a5021768d3ab35bbd",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 3273205,
+        "reuse_ns": 1238275
+      },
+      "name": "sparse_repeat",
+      "occurrences": 64,
+      "raw_ns": {
+        "baseline_ns": [
+          3276832,
+          3259452,
+          3273205,
+          3302993,
+          3255829,
+          3262645,
+          3274774
+        ],
+        "reuse_ns": [
+          1279860,
+          1205221,
+          1277810,
+          1221145,
+          1238275,
+          1221601,
+          1259100
+        ]
+      },
+      "reuse_decoder_calls": 16,
+      "reuse_encoder_calls": 48,
+      "unique_words": 16
+    },
+    {
+      "baseline_decoder_calls": 12,
+      "baseline_encoder_calls": 100,
+      "codec": "sentencepiece_bpe",
+      "cold_speedup": 1.1819242806872357,
+      "full_public_equalities": 48,
+      "full_route_sha256": "05b7404270136783a2f62abeb7e836a3f037f412981aae88322f68e9ec8fd581",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 6621115,
+        "reuse_ns": 5601979
+      },
+      "name": "dense_repeat",
+      "occurrences": 12,
+      "raw_ns": {
+        "baseline_ns": [
+          6641986,
+          6596941,
+          6621115,
+          6590643,
+          6627100,
+          6616714,
+          6652206
+        ],
+        "reuse_ns": [
+          5589094,
+          5587082,
+          5586286,
+          5601979,
+          5689862,
+          5647450,
+          5608530
+        ]
+      },
+      "reuse_decoder_calls": 3,
+      "reuse_encoder_calls": 25,
+      "unique_words": 3
+    },
+    {
+      "baseline_decoder_calls": 48,
+      "baseline_encoder_calls": 144,
+      "codec": "sentencepiece_bpe",
+      "cold_speedup": 2.641369784221887,
+      "full_public_equalities": 192,
+      "full_route_sha256": "593459725bf35231ee1f096755729dba05c5e67bae3959377bed101aa4d17128",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 2470629,
+        "reuse_ns": 935359
+      },
+      "name": "unicode_repeat",
+      "occurrences": 48,
+      "raw_ns": {
+        "baseline_ns": [
+          2453943,
+          2460620,
+          2470629,
+          2455996,
+          2501988,
+          2474679,
+          2515964
+        ],
+        "reuse_ns": [
+          977960,
+          908781,
+          970080,
+          919878,
+          959875,
+          935359,
+          918389
+        ]
+      },
+      "reuse_decoder_calls": 12,
+      "reuse_encoder_calls": 36,
+      "unique_words": 12
+    },
+    {
+      "baseline_decoder_calls": 64,
+      "baseline_encoder_calls": 64,
+      "codec": "sentencepiece_bpe",
+      "cold_speedup": 2.802197993547312,
+      "full_public_equalities": 256,
+      "full_route_sha256": "f8b2217317a061ef929b6051943730d5280810fee140703e71afdaf3044d3b23",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 2252984,
+        "reuse_ns": 804006
+      },
+      "name": "unknown_repeat",
+      "occurrences": 64,
+      "raw_ns": {
+        "baseline_ns": [
+          2230341,
+          2252984,
+          2234105,
+          2226366,
+          2269738,
+          2310686,
+          2287723
+        ],
+        "reuse_ns": [
+          837927,
+          792419,
+          816009,
+          797090,
+          802907,
+          813637,
+          804006
+        ]
+      },
+      "reuse_decoder_calls": 16,
+      "reuse_encoder_calls": 16,
+      "unique_words": 16
+    },
+    {
+      "baseline_decoder_calls": 16,
+      "baseline_encoder_calls": 48,
+      "codec": "sentencepiece_bpe",
+      "cold_speedup": 1.0020983378547723,
+      "full_public_equalities": 64,
+      "full_route_sha256": "fd09ebade48c3e6cb93fca9ab0693226be5654b93a7a0e53fa906e4047f1083e",
+      "max_parts": 6,
+      "median_ns": {
+        "baseline_ns": 1164310,
+        "reuse_ns": 1161872
+      },
+      "name": "unique_control",
+      "occurrences": 16,
+      "raw_ns": {
+        "baseline_ns": [
+          1164310,
+          1182646,
+          1151022,
+          1148092,
+          1172135,
+          1138392,
+          1180271
+        ],
+        "reuse_ns": [
+          1158286,
+          1144603,
+          1166623,
+          1163724,
+          1162569,
+          1161872,
+          1134091
+        ]
+      },
+      "reuse_decoder_calls": 16,
+      "reuse_encoder_calls": 48,
+      "unique_words": 16
+    }
+  ],
+  "sentencepiece_model": {
+    "family": "sentencepiece_bpe",
+    "library_version": "0.2.1",
+    "model_sha256": "0f618c2c7db3cfae42ab4d8cb3876249eb6e60fe60792c5aa5fa388e2044232d",
+    "realized_vocabulary": 512,
+    "trainer_options": {
+      "add_dummy_prefix": false,
+      "bos_id": -1,
+      "byte_fallback": true,
+      "character_coverage": 1,
+      "eos_id": -1,
+      "hard_vocab_limit": false,
+      "input_sentence_size": 0,
+      "model_type": "bpe",
+      "normalization_rule_name": "identity",
+      "num_threads": 2,
+      "pad_id": -1,
+      "remove_extra_whitespaces": false,
+      "shuffle_input_sentence": false,
+      "split_by_whitespace": false,
+      "unk_id": 0,
+      "vocab_size": 512
+    },
+    "training_sha256": "e285ff3d29b288bcf0b3b52e067cc9112db38a2fadcda4c566e3f615f860362d"
+  },
+  "source_sha256": {
+    "experiments/batch_codec_routes/benchmark.py": "bc23567bb8bf89c41b9d5377c7051fd6f5effa2fed67094b8f98db204e9adf61",
+    "experiments/marker_free_compounds/benchmark.py": "f90b98d9265ec2d22e7dade1a6d4d3678bab2aa2b189819eba5d2a11bc9093c9",
+    "experiments/streaming_batch_reuse/benchmark.py": "e9fd8d4d0d9ab6ad3ae9c668b9173ba03f447c2df6d9cae2463fe4637abe67ee",
+    "src/tokenizer_engine/compiled_route_batch.py": "8b8c54065f153113a674676afd92f5e93e7466d6d2f99af923dfe8123d431092",
+    "src/tokenizer_engine/compiled_route_depths.py": "b4d968c91db34c65c63d5dc7068afab354b5269c92209fe2f9ceaa64d6f953cc",
+    "src/tokenizer_engine/compound_routing.py": "f2bd9213e32519611004a48a4d67715fba9e64242f507f56b30a6c6143e06ea0",
+    "src/tokenizer_engine/compounds.py": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "src/tokenizer_engine/streaming_batch.py": "f9cc50ce2567948efa589d134b66bd439cdb38767fda2302514b4114dcc09e15",
+    "src/tokenizer_engine/streaming_compounds.py": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b",
+    "src/tokenizer_engine/streaming_prepared.py": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e"
+  },
+  "study": "EXP043"
+}

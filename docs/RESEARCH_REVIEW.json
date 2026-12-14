@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/batch_codec_routes": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/batch_codec_routes/RESULTS_043.md",
+      "limitation": "Only independently authored fictional fourfold repeated words, frozen byte IDs and genuine but synthetically trained SentencePiece 0.2.1 BPE. All-unique BPE seed123 regressed to 0.943x and no physical callback savings occur for all-unique words. The two original BPE model-file SHA256 digests differ despite identical training text/options and exact route digests; binary files are not retained, so model bytes cannot be independently rehashed. No real Swedish morphological gold, learned WSD, causal LM loss, production vLLM throughput or peak RSS memory.",
+      "model_promoted": false,
+      "takeaway": "EXP043's opt-in CompiledStreamingRouteBatch reuses original EXP023 full-depth decoded and candidate-validated routes once per distinct EXP033 batch word, then provides immutable exact public k1/3/8/16 original-order results without more codec calls. A 2-core two-seed original checkout kept 280 raw timing observations and 3,264 exact original route comparisons. Real SentencePiece BPE cold repeated speedups were 2.643–2.721x sparse, 1.181–1.182x dense, 2.630–2.641x Unicode and 2.795–2.802x unknown; unique-only sometimes regressed. Remains explicit opt-in."
+    },
     "experiments/batch_crossover": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/batch_crossover/RESULTS_035.md",
