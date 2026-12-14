@@ -106,6 +106,20 @@
       "model_promoted": false,
       "takeaway": "Marker-free constituent training preserves bytes but loses whole-word token efficiency."
     },
+    "experiments/policy_lattice_reuse": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/policy_lattice_reuse/RESULTS_020.md",
+      "limitation": "An opt-in exact reranker improves repeated synthetic dense/medium policy workloads, but first sparse three-policy use regresses 0.954x; 576 source rankings match. No pretrained tokenizer, Swedish gold or language model result.",
+      "model_promoted": false,
+      "takeaway": "Reusing immutable lexical source edges and score atoms across policies cuts repeated rescans: 1.630x sparse, 3.237x medium and 10.080x dense warm component speedups; first-build cost matters."
+    },
+    "experiments/real_codec_routing": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/real_codec_routing/RESULTS_021.md",
+      "limitation": "Genuine SentencePiece BPE/Unigram codecs were trained only on 313 authored forms. All candidate compounds were dominated, no real Swedish word gold or LM inference was tested. Four-depth BPE 1.012x is below prespecified 1.05x, Unigram 0.954x and both cold controls 0.546x/0.519x regress.",
+      "model_promoted": false,
+      "takeaway": "In EXP021 real C++ SentencePiece callbacks, 75% fewer physical encode/decode calls did not produce meaningful routing wall-time speedups; opt-in route cache must remain default-off."
+    },
     "experiments/real_swedish": {
       "assessment": "source_preflight_only",
       "evidence": "experiments/real_swedish/PROTOCOL_008.md",
