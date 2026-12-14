@@ -1,4 +1,4 @@
-# EXP050 — Whole-phrase meaning expansion with original-text guards
+# WSD009 — Whole-phrase meaning expansion with original-text guards
 
 The historical WSD001 `render_approved` replaces **only the focused word**. This is appropriate for independently reviewed one-word paraphrases but cannot safely rewrite an idiom such as `kastade in handduken`: substituting just `handduken` produces `kastade in gav upp`. Some metaphors similarly require consuming prepositions or surrounding words for grammatical output.
 
@@ -52,6 +52,6 @@ Abstentions, unmatched templates and mutually conflicting matching templates ret
 
 ## Semantic-quality study boundary
 
-EXP050 tests **engineering correctness conditioned on explicitly supplied senses**. It compares grammatical full-phrase output against the historical head-only renderer on first-party, newly authored Swedish examples. Those fixtures are **not held-out Swedish model evaluation**, and do not measure independently inferred WSD accuracy, synonym precision on a real corpus, metaphor detection or compound-boundary F1. The next study needs independent, rights-cleared examples with lexeme/source-disjoint splits, annotated full phrase spans, alternative plausible senses, inflection review and unconditional-vs-selective risk reporting. Keep all private knowledge-bank texts, IDs, answers and annotations out of this public repository and GitHub Actions.
+WSD009 tests **engineering correctness conditioned on explicitly supplied senses**. It compares grammatical full-phrase output against the historical head-only renderer on first-party, newly authored Swedish examples. Those fixtures are **not held-out Swedish model evaluation**, and do not measure independently inferred WSD accuracy, synonym precision on a real corpus, metaphor detection or compound-boundary F1. The next study needs independent, rights-cleared examples with lexeme/source-disjoint splits, annotated full phrase spans, alternative plausible senses, inflection review and unconditional-vs-selective risk reporting. Keep all private knowledge-bank texts, IDs, answers and annotations out of this public repository and GitHub Actions.
 
-See [the frozen engineering protocol](../experiments/phrase_expansion/PROTOCOL_050.md) and [the verification report](../experiments/phrase_expansion/RESULTS_050.md).
+See [the frozen engineering protocol](../experiments/phrase_expansion/PROTOCOL_WSD009.md) and [the verification report](../experiments/phrase_expansion/RESULTS_WSD009.md).
