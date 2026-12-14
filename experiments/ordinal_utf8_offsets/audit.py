@@ -127,7 +127,7 @@ def audit_bundle(bundle):
 
 
 def audit_original():
-    return audit_bundle(json.loads((HERE / "RECEIPTS_040.json").read_text(
+    return audit_bundle(json.loads((HERE / "receipt_040.json").read_text(
         encoding="utf-8")))
 
 
