@@ -8,6 +8,7 @@ from argparse import ArgumentParser
 from collections import Counter
 import hashlib
 import json
+import lzma
 import math
 from pathlib import Path
 import re
@@ -53,8 +54,11 @@ def strict_pairs(items):
 
 
 def read_receipt(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"),
-                      object_pairs_hook=strict_pairs)
+    target = Path(path)
+    contents = target.read_bytes()
+    if target.suffix == ".xz":
+        contents = lzma.decompress(contents)
+    return json.loads(contents.decode("utf-8"), object_pairs_hook=strict_pairs)
 
 
 def aggregate(rows):
