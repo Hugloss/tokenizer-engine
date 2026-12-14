@@ -155,6 +155,20 @@ The preregistered [EXP026 tests](experiments/lexeme_weight_reuse/RESULTS_026.md)
 <1.05× component gains and an ~10% construction regression.
 No performance promotion is justified; see the [public API guide](docs/LEXEME_LOG_REUSE.md).
 
+## Explicit dense-ambiguity lexical ranking (EXP027)
+
+`tokenizer_engine.bounded_compounds.BoundedCompoundTokenizer` is an
+**opt-in** subclass that retains stable ranked DP candidate buckets without
+re-sorting every new path. It shares the original lexicon and inherited
+conservative `decide` behavior; the default `CompoundTokenizer` remains
+source-identical. Two exact original-source synthetic benchmarks show
+**6.086×/6.072×** faster dense decisions, with **2,192/2,192 complete
+public-output parity checks** across both runs. But sparse, Unicode and
+no-match analyses were slower, so **do not enable by default**. See the
+[API guide](docs/BOUNDED_RANKING_BUCKETS.md) and
+[complete benchmark evidence](experiments/bounded_ranking_buckets/RESULTS_027.md).
+No real Swedish or generative-model quality gain is claimed.
+
 ## Existing shallow one-shot routing path (EXP025)
 
 [EXP025](experiments/one_shot_routes/RESULTS_025.md) finds no need for a new API: when only one k=1 or k=3 lexical route is requested, existing `route_word(..., top_k=k)` avoids `prepare_compound()`'s eager top16 ranking. On the historical 93-word synthetic SentencePiece fixture, the direct route matched **744 complete public k1/k3 outputs** and improved one-shot routing latency **1.172–1.195×** at k1. **But it still cost ~14–17× ordinary encode+decode.** The direct vs prepared-depth equivalence is **not proven for all ambiguous tie cases**. Repeated consumers should retain explicit snapshot/compiled routing only after profiling; no default changes. [Usage guide](docs/ONE_SHOT_ROUTE_COST.md).
