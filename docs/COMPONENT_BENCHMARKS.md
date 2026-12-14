@@ -340,3 +340,31 @@ original EXP038 multibyte **failure** remains a distinct experiment
 with a different algorithm. This is only exact document construction
 work, not improved word sense selection, segmentation or LM inference.
 The experiment branch initially retains the original public default.
+
+## EXP047 — Full constructor short-to-long source crossover
+
+[Independent preregistration](../experiments/source_offset_crossover/PROTOCOL_047.md),
+[full original results](../experiments/source_offset_crossover/RESULTS_047.md),
+[original raw two-seed receipts](../experiments/source_offset_crossover/receipt_047.json),
+[independent checksum/corruption auditor](../experiments/source_offset_crossover/audit.py)
+and [standalone component entry](COMPONENT_BENCHMARK_EXP047.md).
+
+| Original complete source class | Hashseed 0 old/ordinal | Hashseed 123 old/ordinal |
+| --- | ---: | ---: |
+| Empty | 1.0177× | 1.0014× |
+| Single word | 1.0070× | 1.0177× |
+| Short Swedish | 1.0745× | 1.0685× |
+| Short multibyte | 1.0680× | 1.0741× |
+| Medium ASCII | 1.1262× | 1.1023× |
+| Medium Unicode | 1.1244× | 1.1355× |
+| Long ASCII | 1.1167× | 1.1143× |
+| Long Unicode | 1.1239× | 1.1004× |
+
+All **16/16** frozen length-stratified two-core, Python 3.11.18
+no-regression/performance gates passed; **288** original full-loop
+timings archived. Empty and single-word ratios are near neutral.
+New source classes are **synthetic** and repeated within each timed
+round, not a true cold-new-input production sample. Default source
+constructor and prior EXP040/EXP038 receipts remain unchanged on this
+research branch. No source rights, real Swedish sense accuracy,
+tokenizer training, memory or LLM-inference improvement is established.
