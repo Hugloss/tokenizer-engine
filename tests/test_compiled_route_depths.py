@@ -126,9 +126,9 @@ class CompiledRouteControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot reconstruct"):
             compile_route_depths(snapshot, codec.encode,
                                  lambda ids: "wrong")
-        with self.assertRaises(TypeError):
+        with self.assertRaisesRegex(ValueError, "non-integer/negative"):
             compile_route_depths(snapshot, lambda text: [True], codec.decode)
-        with self.assertRaises(TypeError):
+        with self.assertRaisesRegex(ValueError, "non-integer/negative"):
             compile_route_depths(snapshot, lambda text: [1.5], codec.decode)
 
     def test_small_requested_rank_does_not_materialize_unused_depth(self):
