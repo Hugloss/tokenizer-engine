@@ -114,13 +114,13 @@ class RunnerTests(unittest.TestCase):
 
     def test_inventory_record_reuse_preserves_both_wsd003_test_suites(self):
         create_suite(self.root, 'sense_lexicon', body=(
-            'import unittest\\nclass C(unittest.TestCase):\\n'
-            ' def test_local(self): self.assertTrue(True)\\n'))
+            'import unittest\nclass C(unittest.TestCase):\n'
+            ' def test_local(self): self.assertTrue(True)\n'))
         public = self.root / 'tests' / 'test_sense_lexicon.py'
         public.parent.mkdir()
         public.write_text(
-            'import unittest\\nclass C(unittest.TestCase):\\n'
-            ' def test_public(self): self.assertTrue(True)\\n')
+            'import unittest\nclass C(unittest.TestCase):\n'
+            ' def test_public(self): self.assertTrue(True)\n')
         record = scan_experiments(self.root)[0]
         self.assertIn('tests/test_sense_lexicon.py', record.tests)
         # A caller owning its source record must not implicitly rescan it.
@@ -136,7 +136,7 @@ class RunnerTests(unittest.TestCase):
                          [('PASS', 1), ('PASS', 1)])
 
     def test_record_plan_rejects_external_or_stale_test_paths(self):
-        create_suite(self.root, 'alpha', body='import unittest\\n')
+        create_suite(self.root, 'alpha', body='import unittest\n')
         record = scan_experiments(self.root)[0]
         with self.assertRaisesRegex(ValueError, 'recorded test path'):
             plan_from_record(self.root, replace(record, tests=('../../external.py',)))
@@ -145,7 +145,7 @@ class RunnerTests(unittest.TestCase):
             plan_from_record(self.root, record)
 
     def test_exp_root_symlink_rejected_by_both_planning_routes(self):
-        create_suite(self.root, 'alpha', body='import unittest\\n')
+        create_suite(self.root, 'alpha', body='import unittest\n')
         record = scan_experiments(self.root)[0]
         exp = self.root / 'experiments'
         saved = self.root / 'saved_experiments'
@@ -157,7 +157,7 @@ class RunnerTests(unittest.TestCase):
             plan_from_record(self.root, record)
 
     def test_no_public_suite_fabricated_when_absent(self):
-        create_suite(self.root, 'alpha', body='import unittest\\n')
+        create_suite(self.root, 'alpha', body='import unittest\n')
         record = scan_experiments(self.root)[0]
         self.assertEqual(len(plans_from_record(self.root, record)), 1)
         with self.assertRaisesRegex(ValueError, 'package-level'):
