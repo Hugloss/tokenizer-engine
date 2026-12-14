@@ -1,0 +1,36 @@
+name: EXP048 final source-pair crossover evidence audit (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp048-source-pair-crossover
+
+permissions:
+  contents: read
+
+jobs:
+  final:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: EXP048 original 972 timings source-parity and tamper auditor
+        run: python -m unittest experiments.source_pair_crossover.audit -v
+      - name: Current compact context and paired source API
+        run: python -m unittest discover -s tests -p 'test_compact*.py' -v
+      - name: EXP042 and EXP045 preserved original research receipts
+        run: python -m unittest experiments.compact_context.audit experiments.compact_source_pair.audit -v
+      - name: Earlier source-pinned EXP032/036/037/038 auditors
+        run: python -m unittest experiments.context_set_reuse.audit experiments.context_intersection.audit experiments.mention_source_index.audit experiments.utf8_offset_reuse.audit -v
+      - name: Combined research inventory and proof receipts
+        run: python -m unittest discover -s tools -p 'test*.py' -v
