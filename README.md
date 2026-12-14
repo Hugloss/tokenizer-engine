@@ -128,3 +128,21 @@ For several score policies on one lexical source, `tokenizer_engine.policy_latti
 ## Source-only exact compound evidence (EXP022)
 
 When downstream consumers will evaluate multiple numerical policies on a word's immutable lexical evidence, `tokenizer_engine.lexical_source` avoids EXP020's **unused initial top-k ranking**. It exposes `CompiledLexicalSource`, `compile_compound_lexical_source()` and `rerank_lexical_source()` without modifying historical EXP018/020 implementations. See the [API guide](docs/SOURCE_ONLY_LEXICAL.md) and [fully qualified fictional benchmark](experiments/source_only_lexical/RESULTS_022.md). The measured cold **source-build plus three-policy** component speedups are 1.18×, 1.90× and 4.35× on its three authored workloads, with all original and unplanned repeat timing observations preserved. No new Swedish-language or generative-model quality is claimed.
+
+## Compiled repeated-depth routes (EXP023)
+
+`tokenizer_engine.compiled_route_depths.compile_route_depths` builds one full byte-exact `route_decision()` and publicly exposes its immutable per-depth results, original candidates and physical callback counts for repeated same-word/same-codec k=1/3/8/16 consumers. On the [synthetic-trained real SentencePiece benchmark](experiments/compiled_route_depths/RESULTS_023.md), BPE/Unigram repeated routing improved **1.167×/1.096×**, but one-shot use regressed to **0.511×/0.480×**; all compound candidates remained dominated. Original router and all frozen studies are unchanged; **use opt-in only**. See [API guide](docs/COMPILED_ROUTE_DEPTHS.md).
+
+## Reusable contextual evidence and first real-Swedish pair predictions (WSD006)
+
+`tokenizer_engine.context_features` exposes an immutable, inspectable `PreparedMentionContext` per source mention and `compare_prepared_contexts()` to derive a nine-element symmetric pair-feature vector **without rereading source text**; it supports exact Unicode and UTF-8 positions and does not infer a sense ID. See [public API guide](docs/CONTEXT_FEATURE_REUSE.md) and [component benchmark ledger](docs/COMPONENT_BENCHMARKS.md).
+
+A source-pinned, two-core real SweWiC 2.0 study trained a fixed pairwise context logistic baseline on 4,486 training-only examples and selected its threshold from 500 dev examples; the primary 999-case duplicate-excluded test reached **538/999 (53.85%)** against **500/999 (50.05%)** always-same and **514/999 (51.45%)** lexical overlap. The **paired improvement is not statistically significant** (exact p=0.1146); the work does **not** solve semantic word identities, Swedish compound segmentation or generative language-model tokenization. See the [complete positive and negative evidence](experiments/swewic_context_baselines/RESULTS_WSD006.md).
+
+## Competitive actual-codec compound routing (EXP024)
+
+[EXP024](experiments/competitive_codec_routes/RESULTS_024.md) measures six actual SentencePiece BPE/Unigram codecs using the frozen synthetic EXP012 train/validation/test fixture. The public original-decoder-verified `route_decision` at k1 exactly matches EXP012's adaptive held-out counts; the BPE512 hybrid within-model saving is **194→191 tokens** (three accepted compounds) and k16 adds no gain. However, the **complete one-shot lexical preparation plus routing** is **~13–16× slower than ordinary codec-only** on the 93-word synthetic test. Pre-prepared four-depth compiled routing still improves **1.48–1.58×**. No API/default is changed, and there are no real Swedish or generative LM quality claims. See [consumer workflow](docs/COMPETITIVE_CODEC_ROUTING.md).
+
+## Existing shallow one-shot routing path (EXP025)
+
+[EXP025](experiments/one_shot_routes/RESULTS_025.md) finds no need for a new API: when only one k=1 or k=3 lexical route is requested, existing `route_word(..., top_k=k)` avoids `prepare_compound()`'s eager top16 ranking. On the historical 93-word synthetic SentencePiece fixture, the direct route matched **744 complete public k1/k3 outputs** and improved one-shot routing latency **1.172–1.195×** at k1. **But it still cost ~14–17× ordinary encode+decode.** The direct vs prepared-depth equivalence is **not proven for all ambiguous tie cases**. Repeated consumers should retain explicit snapshot/compiled routing only after profiling; no default changes. [Usage guide](docs/ONE_SHOT_ROUTE_COST.md).

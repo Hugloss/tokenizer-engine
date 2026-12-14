@@ -1,0 +1,728 @@
+{
+  "environment": {
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hashseed": "0",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "python": "3.11.18",
+    "sentencepiece": "0.2.1",
+    "timing_unit": "nanoseconds"
+  },
+  "experiment": "EXP023",
+  "limitations": [
+    "Candidate compound routes were dominated in EXP021 fixture, not real Swedish morphological gold.",
+    "Cold setup must be reported even if repeated routing gains.",
+    "No LM quality, causal next-byte bits-per-byte, or vLLM throughput measured.",
+    "Serialized model SHA can reflect path metadata; canonical hash clears only two known path fields."
+  ],
+  "results": [
+    {
+      "model": {
+        "canonical_model_sha256": "e1d3884d904ba8d77846196150aaac8043d18d4bf9933330507e1ec099ce8ddf",
+        "family": "bpe",
+        "model_sha256": "015fc8878ba4df9dfd5d3d37a5c85083f1d3781d4d2f5ebd9e91084db8786668",
+        "realized_vocab": 512,
+        "requested_vocab": 512,
+        "trainer_options": {
+          "add_dummy_prefix": false,
+          "bos_id": -1,
+          "byte_fallback": true,
+          "character_coverage": 1.0,
+          "eos_id": -1,
+          "hard_vocab_limit": false,
+          "input_sentence_size": 0,
+          "model_type": "bpe",
+          "normalization_rule_name": "identity",
+          "num_threads": 2,
+          "pad_id": -1,
+          "remove_extra_whitespaces": false,
+          "shuffle_input_sentence": false,
+          "vocab_size": 512
+        },
+        "training_sha256": "a80f717d97a300c7e97349146fb1f8f68e0a9df7aaf8b6f84d4b594d983f28f9"
+      },
+      "scenarios": [
+        {
+          "arms": [
+            "direct",
+            "session",
+            "compiled"
+          ],
+          "decisions_per_arm": 1252,
+          "direct_over_compiled": 1.1875648929575215,
+          "direct_over_session": 1.01348224339713,
+          "median_ns": {
+            "compiled_ns": 15250114,
+            "direct_ns": 18110500,
+            "session_ns": 17869578
+          },
+          "name": "repeat_k1_3_8_16",
+          "passes_1_05x_compiled_gate": true,
+          "preflight": {
+            "compiled": {
+              "arm": "compiled",
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "exact_routes": 1252,
+              "logical_decoder": 1252,
+              "logical_encoder": 3724,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 1252,
+              "route_signature_sha256": "6615f12d4e85aba3aa4caaba7282de05b981798c2f21e54cd1c17dccfd3bdcd1",
+              "selected": {
+                "whole": 1252
+              },
+              "tokens_saved": 0
+            },
+            "direct": {
+              "arm": "direct",
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "exact_routes": 1252,
+              "logical_decoder": 1252,
+              "logical_encoder": 3724,
+              "physical_decoder": 1252,
+              "physical_encoder": 3724,
+              "route_calls": 1252,
+              "route_signature_sha256": "6615f12d4e85aba3aa4caaba7282de05b981798c2f21e54cd1c17dccfd3bdcd1",
+              "selected": {
+                "whole": 1252
+              },
+              "tokens_saved": 0
+            },
+            "session": {
+              "arm": "session",
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "exact_routes": 1252,
+              "logical_decoder": 1252,
+              "logical_encoder": 3724,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 1252,
+              "route_signature_sha256": "6615f12d4e85aba3aa4caaba7282de05b981798c2f21e54cd1c17dccfd3bdcd1",
+              "selected": {
+                "whole": 1252
+              },
+              "tokens_saved": 0
+            }
+          },
+          "timings": [
+            {
+              "compiled_ns": 15532079,
+              "direct_ns": 18764932,
+              "order": [
+                "direct",
+                "session",
+                "compiled"
+              ],
+              "pair": 0,
+              "session_ns": 18064151
+            },
+            {
+              "compiled_ns": 15560669,
+              "direct_ns": 18107672,
+              "order": [
+                "session",
+                "compiled",
+                "direct"
+              ],
+              "pair": 1,
+              "session_ns": 18257346
+            },
+            {
+              "compiled_ns": 15551780,
+              "direct_ns": 18978705,
+              "order": [
+                "compiled",
+                "direct",
+                "session"
+              ],
+              "pair": 2,
+              "session_ns": 17866389
+            },
+            {
+              "compiled_ns": 15093110,
+              "direct_ns": 18185171,
+              "order": [
+                "direct",
+                "session",
+                "compiled"
+              ],
+              "pair": 3,
+              "session_ns": 17975597
+            },
+            {
+              "compiled_ns": 15069622,
+              "direct_ns": 17934101,
+              "order": [
+                "session",
+                "compiled",
+                "direct"
+              ],
+              "pair": 4,
+              "session_ns": 18341435
+            },
+            {
+              "compiled_ns": 15394073,
+              "direct_ns": 18110500,
+              "order": [
+                "compiled",
+                "direct",
+                "session"
+              ],
+              "pair": 5,
+              "session_ns": 17577789
+            },
+            {
+              "compiled_ns": 15053079,
+              "direct_ns": 18186428,
+              "order": [
+                "direct",
+                "session",
+                "compiled"
+              ],
+              "pair": 6,
+              "session_ns": 17485246
+            },
+            {
+              "compiled_ns": 15142437,
+              "direct_ns": 17792770,
+              "order": [
+                "session",
+                "compiled",
+                "direct"
+              ],
+              "pair": 7,
+              "session_ns": 17869578
+            },
+            {
+              "compiled_ns": 15250114,
+              "direct_ns": 17867250,
+              "order": [
+                "compiled",
+                "direct",
+                "session"
+              ],
+              "pair": 8,
+              "session_ns": 17391566
+            }
+          ],
+          "timings_sha256": "4c37331be58e44c24884832197a42e6c0731b8f57567fd142bab62e3e2b5b18f"
+        },
+        {
+          "arms": [
+            "direct",
+            "compiled"
+          ],
+          "decisions_per_arm": 313,
+          "direct_over_compiled": 0.5272579822960869,
+          "direct_over_session": null,
+          "median_ns": {
+            "compiled_ns": 9163059,
+            "direct_ns": 4831296
+          },
+          "name": "cold_k3",
+          "passes_1_05x_compiled_gate": false,
+          "preflight": {
+            "compiled": {
+              "arm": "compiled",
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "exact_routes": 313,
+              "logical_decoder": 313,
+              "logical_encoder": 931,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 313,
+              "route_signature_sha256": "ea435c39727b1e9bc51317fafe77e183c539ee6453ea5ad089542df2cc35567c",
+              "selected": {
+                "whole": 313
+              },
+              "tokens_saved": 0
+            },
+            "direct": {
+              "arm": "direct",
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "exact_routes": 313,
+              "logical_decoder": 313,
+              "logical_encoder": 931,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 313,
+              "route_signature_sha256": "ea435c39727b1e9bc51317fafe77e183c539ee6453ea5ad089542df2cc35567c",
+              "selected": {
+                "whole": 313
+              },
+              "tokens_saved": 0
+            }
+          },
+          "timings": [
+            {
+              "compiled_ns": 9229074,
+              "direct_ns": 4848619,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 0
+            },
+            {
+              "compiled_ns": 9166367,
+              "direct_ns": 4741533,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 1
+            },
+            {
+              "compiled_ns": 9179878,
+              "direct_ns": 4840904,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 2
+            },
+            {
+              "compiled_ns": 9138456,
+              "direct_ns": 4785800,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 3
+            },
+            {
+              "compiled_ns": 9119979,
+              "direct_ns": 4831296,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 4
+            },
+            {
+              "compiled_ns": 9163059,
+              "direct_ns": 4834816,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 5
+            },
+            {
+              "compiled_ns": 9094044,
+              "direct_ns": 4848598,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 6
+            },
+            {
+              "compiled_ns": 9201771,
+              "direct_ns": 4819975,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 7
+            },
+            {
+              "compiled_ns": 9152886,
+              "direct_ns": 4826660,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 8
+            }
+          ],
+          "timings_sha256": "ebd75b301dabe1566ac7df03039490469d30a9833af1756623b907144e562707"
+        }
+      ]
+    },
+    {
+      "model": {
+        "canonical_model_sha256": "3e4c46e5da7ed3dd155307b4ee570dd04928991bd3c9214a416c3ebb128f0633",
+        "family": "unigram",
+        "model_sha256": "6b706415f8936a9cd9b6483a9b71e79f5fcc02426ea37315fa28d4a8c5aad073",
+        "realized_vocab": 332,
+        "requested_vocab": 512,
+        "trainer_options": {
+          "add_dummy_prefix": false,
+          "bos_id": -1,
+          "byte_fallback": true,
+          "character_coverage": 1.0,
+          "eos_id": -1,
+          "hard_vocab_limit": false,
+          "input_sentence_size": 0,
+          "model_type": "unigram",
+          "normalization_rule_name": "identity",
+          "num_threads": 2,
+          "pad_id": -1,
+          "remove_extra_whitespaces": false,
+          "shuffle_input_sentence": false,
+          "vocab_size": 512
+        },
+        "training_sha256": "a80f717d97a300c7e97349146fb1f8f68e0a9df7aaf8b6f84d4b594d983f28f9"
+      },
+      "scenarios": [
+        {
+          "arms": [
+            "direct",
+            "session",
+            "compiled"
+          ],
+          "decisions_per_arm": 1252,
+          "direct_over_compiled": 1.105440865008715,
+          "direct_over_session": 0.9350454162517836,
+          "median_ns": {
+            "compiled_ns": 14669910,
+            "direct_ns": 16216718,
+            "session_ns": 17343241
+          },
+          "name": "repeat_k1_3_8_16",
+          "passes_1_05x_compiled_gate": true,
+          "preflight": {
+            "compiled": {
+              "arm": "compiled",
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "exact_routes": 1252,
+              "logical_decoder": 1252,
+              "logical_encoder": 3724,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 1252,
+              "route_signature_sha256": "7709421c94821d041b99cfe89c7bace02d5150bfebfca69c446dcbdaf4eb1483",
+              "selected": {
+                "whole": 1252
+              },
+              "tokens_saved": 0
+            },
+            "direct": {
+              "arm": "direct",
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "exact_routes": 1252,
+              "logical_decoder": 1252,
+              "logical_encoder": 3724,
+              "physical_decoder": 1252,
+              "physical_encoder": 3724,
+              "route_calls": 1252,
+              "route_signature_sha256": "7709421c94821d041b99cfe89c7bace02d5150bfebfca69c446dcbdaf4eb1483",
+              "selected": {
+                "whole": 1252
+              },
+              "tokens_saved": 0
+            },
+            "session": {
+              "arm": "session",
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "exact_routes": 1252,
+              "logical_decoder": 1252,
+              "logical_encoder": 3724,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 1252,
+              "route_signature_sha256": "7709421c94821d041b99cfe89c7bace02d5150bfebfca69c446dcbdaf4eb1483",
+              "selected": {
+                "whole": 1252
+              },
+              "tokens_saved": 0
+            }
+          },
+          "timings": [
+            {
+              "compiled_ns": 14683530,
+              "direct_ns": 16653106,
+              "order": [
+                "direct",
+                "session",
+                "compiled"
+              ],
+              "pair": 0,
+              "session_ns": 17435375
+            },
+            {
+              "compiled_ns": 14310055,
+              "direct_ns": 16203825,
+              "order": [
+                "session",
+                "compiled",
+                "direct"
+              ],
+              "pair": 1,
+              "session_ns": 17127357
+            },
+            {
+              "compiled_ns": 14669910,
+              "direct_ns": 16104810,
+              "order": [
+                "compiled",
+                "direct",
+                "session"
+              ],
+              "pair": 2,
+              "session_ns": 17253954
+            },
+            {
+              "compiled_ns": 14715825,
+              "direct_ns": 16607924,
+              "order": [
+                "direct",
+                "session",
+                "compiled"
+              ],
+              "pair": 3,
+              "session_ns": 17506458
+            },
+            {
+              "compiled_ns": 14435661,
+              "direct_ns": 16019162,
+              "order": [
+                "session",
+                "compiled",
+                "direct"
+              ],
+              "pair": 4,
+              "session_ns": 17207855
+            },
+            {
+              "compiled_ns": 14709183,
+              "direct_ns": 16253089,
+              "order": [
+                "compiled",
+                "direct",
+                "session"
+              ],
+              "pair": 5,
+              "session_ns": 17479190
+            },
+            {
+              "compiled_ns": 14725649,
+              "direct_ns": 16436285,
+              "order": [
+                "direct",
+                "session",
+                "compiled"
+              ],
+              "pair": 6,
+              "session_ns": 17343241
+            },
+            {
+              "compiled_ns": 14509302,
+              "direct_ns": 16007088,
+              "order": [
+                "session",
+                "compiled",
+                "direct"
+              ],
+              "pair": 7,
+              "session_ns": 17369077
+            },
+            {
+              "compiled_ns": 14627921,
+              "direct_ns": 16216718,
+              "order": [
+                "compiled",
+                "direct",
+                "session"
+              ],
+              "pair": 8,
+              "session_ns": 17330730
+            }
+          ],
+          "timings_sha256": "864a8690e66f9601f1852a41b227ae3e3c8a5d5c5b3a8cf85c5b1127dc6f01f5"
+        },
+        {
+          "arms": [
+            "direct",
+            "compiled"
+          ],
+          "decisions_per_arm": 313,
+          "direct_over_compiled": 0.5047603488435183,
+          "direct_over_session": null,
+          "median_ns": {
+            "compiled_ns": 8349073,
+            "direct_ns": 4214281
+          },
+          "name": "cold_k3",
+          "passes_1_05x_compiled_gate": false,
+          "preflight": {
+            "compiled": {
+              "arm": "compiled",
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "exact_routes": 313,
+              "logical_decoder": 313,
+              "logical_encoder": 931,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 313,
+              "route_signature_sha256": "577f02711fef148655875a3df2a657efea074ffd9b0de708073d6ef41486e647",
+              "selected": {
+                "whole": 313
+              },
+              "tokens_saved": 0
+            },
+            "direct": {
+              "arm": "direct",
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "exact_routes": 313,
+              "logical_decoder": 313,
+              "logical_encoder": 931,
+              "physical_decoder": 313,
+              "physical_encoder": 931,
+              "route_calls": 313,
+              "route_signature_sha256": "577f02711fef148655875a3df2a657efea074ffd9b0de708073d6ef41486e647",
+              "selected": {
+                "whole": 313
+              },
+              "tokens_saved": 0
+            }
+          },
+          "timings": [
+            {
+              "compiled_ns": 8345488,
+              "direct_ns": 4290008,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 0
+            },
+            {
+              "compiled_ns": 8358070,
+              "direct_ns": 4149840,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 1
+            },
+            {
+              "compiled_ns": 8338558,
+              "direct_ns": 4319659,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 2
+            },
+            {
+              "compiled_ns": 8298292,
+              "direct_ns": 4145296,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 3
+            },
+            {
+              "compiled_ns": 8369789,
+              "direct_ns": 4214281,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 4
+            },
+            {
+              "compiled_ns": 8350203,
+              "direct_ns": 4157963,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 5
+            },
+            {
+              "compiled_ns": 8242132,
+              "direct_ns": 4221526,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 6
+            },
+            {
+              "compiled_ns": 8349073,
+              "direct_ns": 4185040,
+              "order": [
+                "compiled",
+                "direct"
+              ],
+              "pair": 7
+            },
+            {
+              "compiled_ns": 8436953,
+              "direct_ns": 4214399,
+              "order": [
+                "direct",
+                "compiled"
+              ],
+              "pair": 8
+            }
+          ],
+          "timings_sha256": "b59053afe243fca671c30e72a30fffe2c20966b227873b0eeb3449ae95fe1d1d"
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": {
+    "experiments/compiled_route_depths/benchmark.py": "ec99150dcc13ff095698f4303ae3fc31023fe72d552b2544d2bad414802dc38c",
+    "experiments/real_codec_routing/benchmark.py": "a7b1b510457ecb39882af6755196fd51d46d237698b5119b84c89e9865eeb514",
+    "experiments/route_session/benchmark.py": "254f70fe51791e1c1a632503cb4d1bad87b81c3fa45e9dc2e934c6ab9df29790",
+    "src/tokenizer_engine/compiled_route_depths.py": "b4d968c91db34c65c63d5dc7068afab354b5269c92209fe2f9ceaa64d6f953cc",
+    "src/tokenizer_engine/compound_routing.py": "f2bd9213e32519611004a48a4d67715fba9e64242f507f56b30a6c6143e06ea0",
+    "src/tokenizer_engine/compound_snapshot.py": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+    "src/tokenizer_engine/compounds.py": "56b8bcd65fca058825880eb2861681752f351566771482ea8e0ba42c46585f66",
+    "src/tokenizer_engine/route_session.py": "053e91de4b8ed7a6d5287afc42ef2bed1960c45a9116e4fc9c9956f8f32f11fd"
+  },
+  "workload": {
+    "depths": [
+      1,
+      3,
+      8,
+      16
+    ],
+    "lexical_analysis_outside_timing": true,
+    "model_training_outside_timing": true,
+    "paired_rounds": 9,
+    "real_swedish_gold": false,
+    "root_count": 37,
+    "synthetic_source": "EXP019/EXP021 unchanged 313-word source-neutral fixture",
+    "word_count": 313
+  }
+}

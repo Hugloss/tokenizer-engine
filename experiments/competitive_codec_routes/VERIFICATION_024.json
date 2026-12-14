@@ -1,0 +1,50 @@
+{
+  "experiment": "EXP024",
+  "status": "completed_exact_checkout_negative_cold_no_model_promotion",
+  "source_commit": "7b36513e647259d4a2ead7de24a831c5906f7a67",
+  "protocol_commit": "4eb1b72f7efb60adf2f7881947d457a470a23fa0",
+  "action_run_id": 49309208564,
+  "job_id": 151721877367,
+  "action_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49309208564",
+  "original_raw_receipt_bytes": 1164831,
+  "original_raw_receipt_sha256": "b47246f83ac9174c4a47a90343256779f1116e933c8eeee3812b5319b32eccf6",
+  "archived_xz_path": "experiments/competitive_codec_routes/receipt_024.json.xz",
+  "archived_xz_bytes": 11324,
+  "archived_xz_sha256": "023d6a669c5a57837da9c03d0a82f2315698345397c4ace6d8f889d83f4a0c06",
+  "archived_xz_git_blob": "dc2f1ba566c439bee7bbec2d4ed0d09938538f82",
+  "environment": {
+    "python": "3.11.18",
+    "sentencepiece": "0.2.1",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hashseed": "0"
+  },
+  "suites": [
+    {
+      "name": "experiments/competitive_codec_routes/test_audit.py",
+      "passed": 11,
+      "failures": 0
+    },
+    {
+      "name": "tests/test_compiled_route_depths.py",
+      "passed": 9,
+      "failures": 0
+    }
+  ],
+  "six_models_completed": 6,
+  "per_word_observations": 1146,
+  "whole_byte_exact": true,
+  "direct_compiled_parity_checks": 4584,
+  "total_paired_timing_rounds": 108,
+  "per_arm_samples": 216,
+  "original_receipt_audit": "PASS",
+  "main_limitations": [
+    "All inputs are historical synthetic EXP008/012 forms, not independent natural Swedish gold.",
+    "Full on-demand routing includes lexical preparation, unlike the prepared route-depth benchmark.",
+    "Unigram actual vocab sizes differ 379 vs 371, so cross-model capacity not matched.",
+    "No pretrained language model, causal bits-per-byte, downstream prediction or production vLLM throughput."
+  ],
+  "temporary_workflow": "to be deleted after archived XZ independent verification"
+}

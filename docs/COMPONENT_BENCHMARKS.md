@@ -97,3 +97,60 @@ The original run has **nine interleaved timing pairs per arm**, exactly CPU affi
 Source-build-only observations were **1.974003→0.998548 ms** (sparse), **32.851965→4.033524 ms** (medium) and **1792.035897→15.475603 ms** (dense): **1.98×, 8.14× and 115.8×**. These are **single build observations, not medians** and exclude downstream reranking. All 27 extra paired timings from an unplanned complete second run are kept separately and never silently pooled with the preregistered primary nine-pair results. The primary raw receipt SHA-256 is `139f85b2e1e026cec4e95479e8902a0c2a083dfaf998c08b88131693ffce0a61`.
 
 **Scope restriction:** This component optimization improves a synthetic **cold, multi-policy exact-reranking workload** by skipping an unused first top-k DP, not Swedish segmentation quality, trained BPE/Unigram, LM compression or inference. No negative cold regression appeared on the three tested arms; this is **not** a claim that one-shot or other lexicons always improve. Peak memory and full package suite are unmeasured. Keep EXP022 separate from EXP018's single-rank comparison and EXP019's codec-route cache numbers.
+
+## EXP023 — Reuse complete exact routing decisions across depth consumers
+
+[Pre-registered protocol](../experiments/compiled_route_depths/PROTOCOL_023.md), [complete results](../experiments/compiled_route_depths/RESULTS_023.md), [original 36-round raw receipt](../experiments/compiled_route_depths/receipt_023.json), [independent auditor](../experiments/compiled_route_depths/audit.py), and [API guide](COMPILED_ROUTE_DEPTHS.md).
+
+| Actual codec, frozen 313 authored words | Direct | Existing session | EXP023 compiled | Direct / compiled | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| BPE, 4 depths | 27.870 ms | 29.014 ms | 23.891 ms | **1.167×** | Repeated component gain |
+| Unigram, 4 depths | 23.916 ms | 26.920 ms | 21.822 ms | **1.096×** | Repeated component gain |
+| BPE, cold k3 | 7.358 ms | — | 14.385 ms | **0.511×** | **Regression** |
+| Unigram, cold k3 | 6.217 ms | — | 12.948 ms | **0.480×** | **Regression** |
+
+Actual SentencePiece C++ callbacks; models trained only on synthetic forms, not externally licensed Swedish data. Exactly two CPU cores, Python3.11.18, SentencePiece0.2.1, nine rotated paired/triplet rounds per cell. Public route/candidate parity **1,252/1,252** per codec; physical encoder calls **3,724→931** and decoder calls **1,252→313**. All selected whole-word paths, so this is routing **component latency** only; no lexical boundary accuracy, real compound token savings or LM gain. Compile only for repeated unchanged-word/codec consumers; no default modification.
+
+**EXP023 additional original timing receipts:** [#49307487722](../experiments/compiled_route_depths/receipt_023.replay_49307487722.json), [#49307741167](../experiments/compiled_route_depths/receipt_023.replay_49307741167.json), [#49307863067](../experiments/compiled_route_depths/receipt_023.replay_49307863067.json), [#49307926179](../experiments/compiled_route_depths/receipt_023.replay_49307926179.json), [#49307961210](../experiments/compiled_route_depths/receipt_023.replay_49307961210.json). Across six completed runs, all 12 repeated-depth codec results pass the **>1.05×** gate, all 12 cold codec results regress, and 216 raw triplet/pair rounds (540 individual arm samples) are retained. The model's path-insensitive protobuf fingerprint matches per codec across runs; serialized raw hashes differ. Evidence is synthetic, opt-in and not natural-language or LM quality.
+
+## WSD006 — Context-feature reuse across four independent consumers
+
+**Component-only, separate from the real-Swedish prediction experiment.** This fixed authored synthetic study used 128 fictional context pairs × four consumers = **512 source pair comparisons**, Python 3.13.18, exactly two CPU affinity cores [0,1], hash seed 0, and **nine alternating timing pairs**. [Preregistered protocol](../experiments/swewic_context_baselines/PROTOCOL_WSD006.md), [complete results](../experiments/swewic_context_baselines/RESULTS_WSD006.md), [original 9-pair receipt](../experiments/swewic_context_baselines/receipt_reuse_WSD006.json), [independent auditor](../experiments/swewic_context_baselines/audit.py), [verification](../experiments/swewic_context_baselines/VERIFICATION_WSD006.json), [public API guide](CONTEXT_FEATURE_REUSE.md).
+
+| 512 fictional pair feature comparisons | Median | Improvement vs original |
+| --- | ---: | ---: |
+| Recompute original source-derived features for all four consumers | **9.806662 ms** | Reference |
+| Prepare once and explicitly reuse for four consumers, **source build included** | **4.204857 ms** | **2.3322×** |
+| Warm repeated compares, **source build excluded** | **2.410949 ms** | **4.0676×** |
+
+A separately observed **single initial source preparation** took **1.708629 ms** (one sample, not a median). No unfavorable arm was observed in this fixed repeated workload, **but one-shot and smaller inputs were not compared**, and peak heap/real-Swedish end-to-end inference cost remain unmeasured. The public immutable `PreparedMentionContext` and `compare_prepared_contexts` expose the fully derived evidence to consumers; there is no hidden global cache. Original raw receipt SHA-256 `c0f100106e512e5d50855326ef354b6a1668f16716741b157aa386bb8f94214e`, all nine source timings independently audited.
+
+**Do not interpret the component speedup as a model improvement:** WSD006's separately measured **real Swedish** clean-test pairwise logistic accuracy was **538/999 (53.85%)** versus always-same **500/999 (50.05%)**, with **exact paired p=0.1145561** (not significant at 0.05). No newly trained generative tokenizer, per-mention sense-ID model, Swedish compound-segmentation result or source/domain-disjoint evaluation has been established.
+
+## EXP024 — Actual accepted BPE compound routes, with complete cold latency
+
+This measures the *same* original EXP012 synthetic 122/98/93 word fixture, six actual SentencePiece BPE/Unigram raw/hybrid models, [preregistered protocol](../experiments/competitive_codec_routes/PROTOCOL_024.md), [complete results](../experiments/competitive_codec_routes/RESULTS_024.md), [full original lossless XZ receipt](../experiments/competitive_codec_routes/receipt_024.json.xz) and [independent auditor](../experiments/competitive_codec_routes/audit.py). No model promoted. The explicit k1 public router accepts **3–4 BPE compound candidates** and exactly reproduces EXP012's adaptive token totals; k16 adds **zero** savings on all six models. Unigram has zero accepted routes and unequal actual raw/hybrid vocabulary allocations.
+
+| Actual codec / synthetic test (93 words) | Whole tokens | Safe routed tokens | Actual accepted | Full one-shot vs codec-only cost | Prepared 4-depth compiled gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BPE384 raw | 215 | 211 | 4 | 12.95× slower | **1.484×** |
+| BPE384 hybrid | 222 | 218 | 4 | 14.36× slower | **1.547×** |
+| BPE512 raw | 198 | 194 | 4 | 12.92× slower | **1.531×** |
+| BPE512 hybrid | 194 | 191 | 3 | 13.11× slower | **1.579×** |
+| Unigram512 raw (379 pieces) | 338 | 338 | 0 | 15.41× slower | **1.522×** |
+| Unigram512 hybrid (371 pieces) | 336 | 336 | 0 | 15.52× slower | **1.509×** |
+
+Benchmark exactly 2 CPUs and 9 alternating pairs per model×mode: **108 complete timing pairs**, 1,146 per-word model observations, 4,584 compiled/direct-depth parity checks. Initial lexical work is included in one-shot cost but excluded equally from both pre-prepared four-depth arms. This is an experimental **engineering tradeoff** and historical synthetic token-count replay, not real Swedish morphology, validated semantics, throughput at vLLM scale or causal LM bits-per-byte.
+
+## EXP025 — Existing one-shot shallow route avoids unused top-16 ranking
+
+[Pre-run protocol](../experiments/one_shot_routes/PROTOCOL_025.md), [full original results](../experiments/one_shot_routes/RESULTS_025.md), [complete lossless XZ receipt](../experiments/one_shot_routes/receipt_025.json.xz), [independent auditor](../experiments/one_shot_routes/audit.py) and [usage guide](ONE_SHOT_ROUTE_COST.md). This measures an existing public one-shot API, not a new decoder/LM improvement or an optimization in a production default.
+
+| Actual SentencePiece model, synthetic 93 words | Direct `route_word(k1)` | Eager `snapshot16+k1` | Eager / direct | Direct vs ordinary codec-only |
+| --- | ---: | ---: | ---: | ---: |
+| BPE512 raw | 5.654 ms | 6.628 ms | **1.172×** | 13.63× slower |
+| BPE512 hybrid | 5.685 ms | 6.721 ms | **1.182×** | 13.69× slower |
+| Unigram512 raw (379 pieces) | 5.574 ms | 6.614 ms | **1.187×** | 16.50× slower |
+| Unigram512 hybrid (371 pieces) | 9.188 ms | 10.976 ms | **1.195×** | 16.46× slower |
+
+Both k1 and k3 public direct routes match **all 744 full prepared-route comparisons** across four models. Nine rotated five-arm rounds per model (**36 complete rounds, 180 individual timed arm samples**) use 2 CPU cores and include ordinary codec-only as a distinct cheaper function. Synthetic fixture reproduced EXP012 tokens; the k1/k3 narrow beam is not universally equivalent to a sliced k16 beam in pathological ties. No real Swedish, causal language model or vLLM throughput proof; do **not** make routing mandatory.

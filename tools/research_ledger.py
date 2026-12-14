@@ -21,7 +21,10 @@ PACKAGE_TEST_FALLBACK = {
     'route_session': 'tests/test_route_session.py',
     'context_reuse': 'tests/test_context_reuse.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
+    'compiled_route_depths': 'tests/test_compiled_route_depths.py',
     'reliability_guard': 'tests/test_reliability_guard.py',
+    'swewic_evaluation': 'tests/test_context_pair.py',
+    'swewic_context_baselines': 'tests/test_context_features.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
@@ -42,7 +45,7 @@ UNNUMBERED_PRIMARY = {
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
-    'provisional_synthetic',
+    'provisional_synthetic', 'real_pairwise_provisional',
 })
 
 
@@ -293,7 +296,7 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
         owned_verifications = {p for f in families for p in f.verification}
         unassigned_receipts = tuple(p for p in receipts if p not in owned_receipts)
         unassigned_verification = tuple(p for p in verification if p not in owned_verifications)
-        auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'summarize.py')
+        auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'audit_receipt.py', 'summarize.py')
                          or re.fullmatch(r'audit_[a-z0-9_]+\.py', Path(p).name))
         gaps = list(families[0].evidence_gaps)
         status = 'documented_experiment' if results else 'protocol_preflight_only'
@@ -303,6 +306,31 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                                    verification, receipts, tests, auditors, status, tuple(gaps),
                                    families, unassigned_receipts, unassigned_verification))
     return tuple(records)
+
+
+def study_id_collisions(studies: tuple[StudyRecord, ...]) -> dict[str, tuple[str, ...]]:
+    """Expose *all* source-derived EXP/WSD ID collisions without a second scan.
+
+    A repeated study label does not equate original protocols, licensing,
+    results, model quality, or evidence families; the directory is the ID.
+    Takes caller-owned immutable StudyRecord objects, not a path/second walk.
+    """
+    if type(studies) is not tuple:
+        raise TypeError("expected an immutable tuple of already-scanned study records")
+    groups: dict[str, list[str]] = defaultdict(list)
+    paths = set()
+    for study in studies:
+        if (type(study) is not StudyRecord
+                or type(study.key) is not str or not STUDY.fullmatch(study.key)
+                or type(study.study_id) is not str or not study.study_id):
+            raise ValueError("invalid source-derived study identity")
+        if study.key in paths:
+            raise ValueError("duplicated source study directory")
+        paths.add(study.key)
+        groups[study.study_id].append(study.key)
+    return {identity: tuple(sorted(paths))
+            for identity, paths in sorted(groups.items())
+            if len(paths) > 1}
 
 
 def numeric_collisions(studies: tuple[StudyRecord, ...]) -> dict[str, tuple[str, ...]]:
@@ -382,6 +410,7 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
     return {'schema_version': 1, 'source': 'local_git_checkout_files_only',
             'study_count': len(studies), 'evidence_family_count': sum(len(s.evidence_families) for s in studies),
             'numeric_collisions': numeric_collisions(studies),
+            'study_id_collisions': study_id_collisions(studies),
             'unreviewed': tuple(sorted(set(known) - set(review))),
             'records': tuple({**asdict(s), 'review': review.get(s.key)} for s in studies)}
 
@@ -400,6 +429,9 @@ def main(argv=None):
         print(f"Research directories: {result['study_count']}")
         for number, paths in result['numeric_collisions'].items():
             print(f"EXP{number} collides: {', '.join(paths)}")
+        for identity, paths in result['study_id_collisions'].items():
+            if identity.startswith('WSD'):
+                print(f"{identity} collides: {', '.join(paths)}")
         for item in result['records']:
             gaps = ', '.join(item['evidence_gaps']) if item['evidence_gaps'] else 'none'
             print(f"{item['key']}: {item['derived_status']}; evidence gaps: {gaps}")
