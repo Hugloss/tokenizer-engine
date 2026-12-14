@@ -79,5 +79,66 @@
     "Synthetic performance applies only to repeated context-feature preparation on fixed authored sentences",
     "No full repository optional PyTorch suite, language-model bits-per-byte, generative tokenizer, Swedish compound-segmentation accuracy, or peak memory measured",
     "Model coefficients and publisher original sentences not committed"
-  ]
+  ],
+  "final_clean_catalog_and_affected_suites": {
+    "run_id": 49308672242,
+    "job_id": 151719972675,
+    "status": "PASS",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "catalog_and_planner_tests_passed": 50,
+      "failed": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "catalog_and_planner_tests_passed": 50,
+      "failed": 0,
+      "skips": 0
+    },
+    "source_inventory": {
+      "reviewed_studies": 28,
+      "evidence_families": 30,
+      "unreviewed": 0,
+      "wsd005_source_only": "source_preflight_only",
+      "wsd006_real_status": "real_pairwise_provisional",
+      "model_promoted": false
+    },
+    "actual_affected_suites": [
+      {
+        "suite": "swewic_context_baselines",
+        "hash_seed": "0",
+        "tests": 15,
+        "status": "PASS",
+        "skips": 0
+      },
+      {
+        "suite": "swewic_context_baselines@public",
+        "hash_seed": "0",
+        "tests": 6,
+        "status": "PASS",
+        "skips": 0
+      },
+      {
+        "suite": "swewic_context_baselines",
+        "hash_seed": "123",
+        "tests": 15,
+        "status": "PASS",
+        "skips": 0
+      },
+      {
+        "suite": "swewic_context_baselines@public",
+        "hash_seed": "123",
+        "tests": 6,
+        "status": "PASS",
+        "skips": 0
+      }
+    ],
+    "original_receipt_audit_replayed": true,
+    "temporary_workflows_removed": true,
+    "full_repo_optional_neural_suite_ran": false
+  }
 }
