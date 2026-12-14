@@ -1,0 +1,83 @@
+{
+  "study": "WSD006",
+  "evidence_level": "level_2_real_swedish_binary_pairwise_provisional_no_model_promotion",
+  "source_main_commit": "378c7f848b54ca639a83230c4af18945beca6134",
+  "frozen_protocol_commit": "78fba5416de480349794f60172adcdd96c07caaf",
+  "frozen_implementation_before_run_commit": "8bd277d7ad794b5947a07114b78469f0d686b2f9",
+  "original_publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+  "publisher": "Gerlof Bouma / Språkbanken SweWiC 2.0 2023 / DOI 10.23695/cxtk-xe95",
+  "source_license": "CC BY-SA 4.0 for complete training/development/test",
+  "original_text_committed": false,
+  "original_source_reacquired_exact": true,
+  "primary_run": {
+    "run_id": 49307522682,
+    "job_id": 151715899805,
+    "status": "PASS",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed": "0",
+    "original_publisher_source_verified": true,
+    "test_local_under_seeds_0_and_123": {
+      "features": 6,
+      "model": 7
+    },
+    "original_real_receipt_sha256": "e8653301b3ee265e0b72b3a3333901101d2d2d6d08a847cd97fc22e0d718d811",
+    "original_real_receipt_bytes": 5303,
+    "original_component_benchmark_sha256": "c0f100106e512e5d50855326ef354b6a1668f16716741b157aa386bb8f94214e",
+    "component_benchmark_bytes": 1607,
+    "nine_alternating_timing_pairs": 9
+  },
+  "independent_audit_and_live_replay": {
+    "run_id": 49308037171,
+    "job_id": 151717706947,
+    "status": "PASS",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "all_source_blobs_checked": 8,
+    "model_and_receipt_tests_per_seed": 15,
+    "public_feature_tests_per_seed": 6,
+    "original_real_numerical_receipt_exact_byte_replay": true,
+    "identical_replayed_real_sha256": "e8653301b3ee265e0b72b3a3333901101d2d2d6d08a847cd97fc22e0d718d811"
+  },
+  "primary_test": {
+    "clean_cases": 999,
+    "original_test_cases": 1000,
+    "router_clean_cases": 997,
+    "baseline_always_same_correct": 500,
+    "context_overlap_correct": 514,
+    "train_logistic_correct": 538,
+    "train_logistic_errors": 461,
+    "train_logistic_accuracy": 0.5385385385385385,
+    "paired_majority_baseline_improved_cases": 294,
+    "paired_majority_baseline_harmed_cases": 256,
+    "paired_exact_two_sided_p": 0.11455611053521397,
+    "claim_statistically_significant_improvement": false,
+    "dev_only_threshold": 0.5
+  },
+  "synthetic_component": {
+    "cases": 128,
+    "consumers_per_case": 4,
+    "pair_observations": 9,
+    "baseline_ns": 9806662,
+    "compile_once_cold_ns": 4204857,
+    "reused_warm_ns": 2410949,
+    "cold_speedup": 2.3322224751043854,
+    "warm_speedup_excluding_build": 4.067552652503226,
+    "first_preparation_ns_single_observation": 1708629
+  },
+  "negative_and_limits": [
+    "Only pairwise same/different supervised labels, no per-occurrence lexical sense IDs or approved synonyms",
+    "Clean test excludes one dev/test exact duplicate but remains not lemma/source/domain disjoint",
+    "No statistically significant paired improvement versus always-same baseline (p=0.1145561)",
+    "B1 predicts overwhelmingly different senses; B2 misses 461/999",
+    "Synthetic performance applies only to repeated context-feature preparation on fixed authored sentences",
+    "No full repository optional PyTorch suite, language-model bits-per-byte, generative tokenizer, Swedish compound-segmentation accuracy, or peak memory measured",
+    "Model coefficients and publisher original sentences not committed"
+  ]
+}
