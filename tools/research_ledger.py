@@ -23,6 +23,7 @@ PACKAGE_TEST_FALLBACK = {
     'source_only_lexical': 'tests/test_lexical_source.py',
     'reliability_guard': 'tests/test_reliability_guard.py',
     'swewic_evaluation': 'tests/test_context_pair.py',
+    'swewic_context_baselines': 'tests/test_context_features.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
@@ -43,7 +44,7 @@ UNNUMBERED_PRIMARY = {
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
-    'provisional_synthetic',
+    'provisional_synthetic', 'real_pairwise_provisional',
 })
 
 
