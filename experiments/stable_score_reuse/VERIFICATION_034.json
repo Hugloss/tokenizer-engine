@@ -27,5 +27,13 @@
     "src/tokenizer_engine/compounds.py": "e8cd302c06a05907dfda2910c6a80a129a260f49",
     "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033"
   },
-  "source_benchmark_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110"
+  "source_benchmark_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110",
+  "audit_correction": {
+    "post_measurement": true,
+    "failed_workflow_run": 49371720812,
+    "issue": "nonmedian timing drift escaped median-only auditor",
+    "action": "separate per-pair CRC32 manifest, original receipt unchanged",
+    "status": "pending_retest",
+    "not_a_signature": true
+  }
 }
