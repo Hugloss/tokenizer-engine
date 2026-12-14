@@ -1,0 +1,86 @@
+{
+  "experiment": "010",
+  "date": "2026-12-14",
+  "status": "completed_synthetic_graph_and_inference_diagnostic_no_tokenizer_training",
+  "protocol_commit": "a92844b6c1f8e447c14dbb53669a67548ad23de5",
+  "frozen_evaluated_source_commit": "d3b2c58fd99f10836048084ccea15b538f06bbf4",
+  "source_sha256": {
+    "experiments/root_connectivity/connectivity.py": "a485229bb965d1352a12f48edca9b7ae4dc93183cf4a3f2f34fc0dbe74263b13",
+    "experiments/root_connectivity/benchmark.py": "a8fcc02be7645313f78233e9215c66658d271913987e2b2a5f20325f6bb1e461",
+    "experiments/root_connectivity/test_connectivity.py": "848186031531ab63101300c95413e5d46db8ce09524c1baf1eb86d7acad9ad83",
+    "experiments/root_connectivity/audit.py": "463139df60a32bb817e1d27d1a4e984fb5203b94a990013f07f5a00487a44b34",
+    "experiments/root_connectivity/test_audit.py": "0f0e8cc0f590aeea8560023945b6e078683f489b4bfeb898704f81cfd6f5b103",
+    "experiments/real_swedish/preflight.py": "1813bad0703871693e2d0a08f659612c08a29c12f4f8beaa8a88b2b7687ef1ba"
+  },
+  "git_blob_sha1": {
+    "experiments/root_connectivity/connectivity.py": "b94189eef8a2de2df93f3af9aab3454cdadc0c78",
+    "experiments/root_connectivity/test_connectivity.py": "fc5f5017d4cd927a6b23d0daee8efa9b338a0667",
+    "experiments/root_connectivity/benchmark.py": "2aac45c708e5b6736d3cb5771c88b13b269ff8d0",
+    "experiments/root_connectivity/audit.py": "7f97315c323f28e7056a255e4f8156e6149b4f07",
+    "experiments/root_connectivity/test_audit.py": "c79f92336358b162001b360001657b5218603d2b",
+    "experiments/root_connectivity/receipt_010.json.xz": "d748cefa43187f705d7ab6da1ce33f1316f50e12"
+  },
+  "receipt": {
+    "path": "experiments/root_connectivity/receipt_010.json.xz",
+    "original_json_bytes": 8353,
+    "original_json_sha256": "51e2994f915de52c423b351e8698110fa2ce53460fd22c4635600b62ce18884b",
+    "xz_bytes": 1468,
+    "xz_sha256": "72e002055f237a8682829b4da9d036644ec49423c30a38639537634636a6cd1f",
+    "losslessly_replayed": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "kind": "exact-source local snapshots matching GitHub blobs",
+    "platform": "Linux",
+    "hosted_github_actions_invoked": false
+  },
+  "test_runs": [
+    {
+      "hash_seed": "0",
+      "focused_tests": 25,
+      "passed": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "auditor_replay": "passed"
+    },
+    {
+      "hash_seed": "123",
+      "focused_tests": 25,
+      "passed": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "auditor_replay": "passed"
+    }
+  ],
+  "benchmark_grid": {
+    "fictional_graph_scenarios": 4,
+    "fictional_cluster_effect_conditions": 2,
+    "paired_bootstrap_repetitions_each": 2000,
+    "assignment_seed": null,
+    "bootstrap_seed": 1011,
+    "n_model_fits": 0,
+    "component_assignment": "fixed SHA-256 salt EXP010-connected-root-v1|, no numeric 1010 applied; see AMENDMENT_010_01.md"
+  },
+  "limitations": {
+    "full_repository_suite_run": false,
+    "raw_coderoomor_csv_downloaded": false,
+    "real_swedish_benchmark_scores": 0,
+    "original_licensing_approval": false,
+    "independence_of_real_source_clusters_unverified": true,
+    "operational_speedup_claimed": false
+  },
+  "notes": "Synthetic graph retention, support and CI width comparisons are research diagnostics only. EXP008 primary root-hash protocol was not altered. Concurrent EXP009 PR#7 remains separate.",
+  "protocol_deviation": {
+    "field": "numeric_component_assignment_seed",
+    "preregistered": 1010,
+    "executed": "fixed versioned hash salt, no numeric seed",
+    "impact": "hashed cohort counts are deterministic exploratory diagnostics, not the exact preregistered numeric-seed realization",
+    "original_receipt_preserved": true
+  }
+}
