@@ -10,6 +10,7 @@ publisher ZIP/member checksum and reviewed rights provenance.
 from dataclasses import dataclass
 import hashlib
 import json
+import math
 import re
 from types import MappingProxyType
 from typing import Mapping
@@ -71,7 +72,9 @@ class DatasetAudit:
     swapped_pair_overlap: Mapping[str, int]
     within_split_repeats: Mapping[str, int]
     conflicting_shared_labels: int
+    overlap_case_ids: Mapping[str, tuple[tuple[str, str], ...]]
     clean_test_case_ids: tuple[str, ...]
+    router_eligible_clean_test_case_ids: tuple[str, ...]
     unrestricted_test_qualified: bool
     # Original publisher ZIP and member paths are separate source provenance.
     level: str = "source_bytes_validated_with_leakage_diagnostics_no_model_accuracy"
@@ -88,6 +91,13 @@ def _strict_object(pairs):
 
 def _reject_constant(token):
     raise ValueError("nonfinite JSON constant " + token)
+
+
+def _finite_json_float(token):
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite JSON floating-point value")
+    return value
 
 
 def _utf8(value, name):
@@ -164,7 +174,8 @@ def read_jsonl(data: bytes, *, split: str, expected_sha256: str,
         try:
             record = json.loads(line.decode("utf-8", "strict"),
                                 object_pairs_hook=_strict_object,
-                                parse_constant=_reject_constant)
+                                parse_constant=_reject_constant,
+                                parse_float=_finite_json_float)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ValueError(f"{split}:{i} invalid UTF-8/JSONL") from exc
         if (type(record) is not dict or
@@ -246,11 +257,17 @@ def audit_splits(sources: Mapping[str, ReadSplit], *,
     }
     repeated = {name: len(identities[name]) - len(by_split[name])
                 for name in SPLITS}
-    overlap, swapped = {}, {}
+    overlap, swapped, overlap_case_ids = {}, {}, {}
     for a, b in (("train", "dev"), ("train", "test"), ("dev", "test")):
         shared = by_split[a] & by_split[b]
         key = a + "__" + b
         overlap[key] = len(shared)
+        overlap_case_ids[key] = tuple(sorted(
+            (left_id, right_id)
+            for fp in shared
+            for canon, _, _, left_id in identities[a] if canon == fp
+            for canon, _, _, right_id in identities[b] if canon == fp
+        ))
         first_orders = {fp: {raw for canon, raw, _, _ in identities[a]
                              if canon == fp} for fp in shared}
         second_orders = {fp: {raw for canon, raw, _, _ in identities[b]
@@ -262,9 +279,15 @@ def audit_splits(sources: Mapping[str, ReadSplit], *,
         for fingerprint, _, label, _ in identities[name]:
             labels.setdefault(fingerprint, set()).add(label)
     conflicts = sum(len(values) > 1 for values in labels.values())
+    excluded = by_split["train"] | by_split["dev"]
     original_test_ids = tuple(
         case_id for fingerprint, _, _, case_id in identities["test"]
-        if fingerprint not in by_split["train"] | by_split["dev"]
+        if fingerprint not in excluded
+    )
+    router_test_ids = tuple(
+        case.case_id for case in sources["test"].cases
+        if case.case_id in set(original_test_ids)
+        and case.first.router_compatible and case.second.router_compatible
     )
     if any(overlap.values()) and not allow_known_overlap:
         raise ValueError("exact sentence-pair reuse across splits: " +
@@ -292,6 +315,8 @@ def audit_splits(sources: Mapping[str, ReadSplit], *,
         swapped_pair_overlap=MappingProxyType(swapped),
         within_split_repeats=MappingProxyType(repeated),
         conflicting_shared_labels=conflicts,
+        overlap_case_ids=MappingProxyType(overlap_case_ids),
         clean_test_case_ids=original_test_ids,
+        router_eligible_clean_test_case_ids=router_test_ids,
         unrestricted_test_qualified=not any(overlap.values()) and not conflicts,
     )
