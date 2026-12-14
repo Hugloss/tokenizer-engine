@@ -1,0 +1,37 @@
+{
+  "schema": "tokenizer-engine-exp009-verification/v1",
+  "protocol_commit": "675202f65c081ce24acfba8d4d34ad14cdfaedef",
+  "frozen_source_commit": "e865dde1e281fefe88d7ba01dcf21c590e5037d7",
+  "source_sha256": {
+    "src/tokenizer_engine/compounds.py": "56b8bcd65fca058825880eb2861681752f351566771482ea8e0ba42c46585f66",
+    "experiments/compound_ambiguity/benchmark.py": "7582268fca36efcc81bea92e813ea1f018e4b2cc7dd79a86f010eecdcdfc3047",
+    "experiments/compound_ambiguity/fixture.py": "0412c922d2176a7655c7b8f7ba14a140ba5768341c2d81de4b7601b1226633f3"
+  },
+  "split_sizes": {"train": 104, "validation": 104, "test": 104},
+  "lexicon_size": 180,
+  "arms": 2,
+  "total_per_row_receipts": 624,
+  "unpacked_original_receipt_sha256": "29f96744ebdeecda3435c4dbca4ce0976f15a594d04a7ab27b42f87e5c0b1e4b",
+  "unpacked_original_receipt_bytes": 246755,
+  "packed_archive_sha256": "adc280f78e6e768f00bb6b02fe22d88794e0f813610ad92a2b31ed8293dbe965",
+  "packed_archive_bytes": 1856,
+  "packed_archive_git_blob": "f2d8a77b1ef5e077b459c747d99a9900339537ea",
+  "cpu_affinity": [0,1],
+  "python": "3.13.5",
+  "focused_tests": {
+    "exp008_compound_math_and_unicode": 8,
+    "ambiguity_decision": 6,
+    "exp009_fixture": 4,
+    "independent_receipt_audit_and_corruption": 5,
+    "passed": 23,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "full_repository_suite_run": false,
+  "hosted_actions_run": false,
+  "synthetic_only": true,
+  "production_promotion": "not justified by these data",
+  "timing_claim": "none",
+  "note": "The deterministic authored parity label is encoded in visible pseudostem indices and could be learned by another model; no information-theoretic impossibility claim is made."
+}

@@ -75,6 +75,8 @@ assert analysis.verify_round_trip()
 
 [EXP008 complete synthetic results](experiments/compound_lattice/RESULTS_008.md) show how allowing linking morphology increases authored held-out exact segmentation from 47/93 to 93/93; this is **not evidence of better real Swedish segmentation or generative tokenization**, and false-positive safety remains unqualified.
 
+[EXP009 ambiguity controls](experiments/compound_ambiguity/RESULTS_009.md) add opt-in `CompoundTokenizer.decide(word)`. If a known complete word also has a possible multi-component analysis, `decision.abstained` is true and `decision.safe` retains the unsplit reversible surface, while `decision.suggested`, `decision.alternatives`, `decision.whole_word`, and `decision.competing_compound` expose the unmodified competing analyses. On the constructed 104-word holdout this avoids forced false-simplex splits (24→0) **but also loses 24 legitimate known-compound splits**; overall exact segmentation stays 80/104. This is a conservative decision policy, not semantic disambiguation or improved generative-tokenizer accuracy.
+
 ## Verify
 
 ```bash
