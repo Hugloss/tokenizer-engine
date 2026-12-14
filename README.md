@@ -398,3 +398,19 @@ evidence-fusion defaults and WSD003's direct-only reviewed synonym forms remain
 unchanged. See [WSD008 usage and limitations](docs/CONTEXTUAL_FRAMES.md),
 [frozen protocol](experiments/contextual_frames/PROTOCOL_WSD008.md), and
 [authored regression tests](tests/test_contextual_frames.py).
+
+## SEM001 — Accuracy-first compound, metaphor and synonym scorecard
+
+The independently scored, first-party authored [SEM001 Swedish meaning-choice
+benchmark](docs/SEMANTIC_ACCURACY_BENCHMARK.md) fixes 36 public examples:
+12 compound interpretations, 12 literal/figurative contrasts, and
+12 context-sensitive word-sense/paraphrase choices. Each category contains
+five A, five B and two required abstentions. The CLI reports per-phenomenon
+and macro exact accuracy, clear-case coverage, selective precision, unsafe
+confident errors, abstention-control accuracy and contrast-group consistency.
+
+Static label-free references score **15/36 (41.67%)** for always A and
+always B, or **6/36 (16.67%)** for abstain-all. These are authored diagnostic
+baselines, *not* Swedish heldout model measurements. No trained predictor
+is bundled. See the [frozen protocol](benchmarks/semantic_choices/PROTOCOL_SEM001.md)
+and [original results](benchmarks/semantic_choices/RESULTS_SEM001.md).
