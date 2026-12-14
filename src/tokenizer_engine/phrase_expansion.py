@@ -139,6 +139,16 @@ class RenderedPhrases:
     template_source_sha256: str
 
 
+def _same_line_gap(text: str, left_end: int, right_start: int) -> bool:
+    """Neighbor words must have a nonempty whitespace-only, same-line gap.
+
+    Paragraphs and line breaks can invert discourse scope, so a reviewed
+    local phrase must not silently match across a CR/LF boundary.
+    """
+    gap = text[left_end:right_start]
+    return bool(gap) and gap.isspace() and "\r" not in gap and "\n" not in gap
+
+
 def _match(document: ContextDocument, index: int,
            template: PhraseExpansionTemplate) -> TextSpan | None:
     """Validate every original word and punctuation-free gap around an anchor."""
@@ -147,24 +157,24 @@ def _match(document: ContextDocument, index: int,
     start, end = index, index + 1
     for expected in reversed(template.phrase_before):
         if (start == 0 or words[start - 1].surface != expected
-                or not text[words[start - 1].end:words[start].start].isspace()):
+                or not _same_line_gap(text, words[start - 1].end, words[start].start)):
             return None
         start -= 1
     for expected in template.phrase_after:
         if (end == len(words) or words[end].surface != expected
-                or not text[words[end - 1].end:words[end].start].isspace()):
+                or not _same_line_gap(text, words[end - 1].end, words[end].start)):
             return None
         end += 1
     outside_left = start
     for expected in reversed(template.required_before):
         if (outside_left == 0 or words[outside_left - 1].surface != expected
-                or not text[words[outside_left - 1].end:words[outside_left].start].isspace()):
+                or not _same_line_gap(text, words[outside_left - 1].end, words[outside_left].start)):
             return None
         outside_left -= 1
     outside_right = end
     for expected in template.required_after:
         if (outside_right == len(words) or words[outside_right].surface != expected
-                or not text[words[outside_right - 1].end:words[outside_right].start].isspace()):
+                or not _same_line_gap(text, words[outside_right - 1].end, words[outside_right].start)):
             return None
         outside_right += 1
     first, last = words[start].start, words[end - 1].end
