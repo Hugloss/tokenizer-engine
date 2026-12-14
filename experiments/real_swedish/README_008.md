@@ -11,8 +11,8 @@
 | Source and rights | [SOURCE_READINESS_008.md](SOURCE_READINESS_008.md) | Publisher metadata only; NO original CSV SHA-256 |
 | Theoretical feasibility | [FEASIBILITY_008.md](FEASIBILITY_008.md) | Exact hash-probability algebra, not corpus results |
 | Certified split/scorer | [preflight.py](preflight.py) | Domain experiment utility, accepts **reviewed inputs**, no guessed CSV parser |
-| Negative controls | [test_preflight.py](test_preflight.py) | 27 offline tests on fictional IDs and ordinary Swedish strings |
-| Machine verification | [VERIFICATION_008.json](VERIFICATION_008.json) | Two pinned test runs at 27/27; exact Git blobs match tested files |
+| Negative controls | [test_preflight.py](test_preflight.py) | 29 offline tests on fictional IDs and ordinary Swedish strings |
+| Machine verification | [VERIFICATION_008.json](VERIFICATION_008.json) | Two pinned test runs at 29/29; exact Git blobs match tested files |
 
 Canonical data-intake issue: [Hugloss/data-index #446](https://github.com/Hugloss/data-index/issues/446). Original-byte retrieval and transport evidence belong to \`Hugloss/data-acquisition\`; this repo must **never become a second source catalog or corpus warehouse**.
 
@@ -39,7 +39,7 @@ PYTHONPATH=src python -m unittest discover -s experiments/real_swedish -p 'test_
 
 Local test qualification: **Python 3.13.5**, CPU affinity **0,1**, \`PYTHONHASHSEED=0\` and \`123\`, **27 passed / zero failures / zero skips on each run**. Source blob SHA-1 and SHA-256 verified against the committed experiment files and the existing tokenizer-engine UTF-8 codec. See [VERIFICATION_008.json](VERIFICATION_008.json).
 
-These were *isolated exact file snapshots*, not a complete checkout; therefore **full repository qualification remains outstanding**. No GitHub Actions or heavy remote training was used. No measured training speedup is claimed.
+These were *isolated exact file snapshots*, not a complete checkout; therefore **full repository qualification remains outstanding**. The test matrix also includes 12 seeded 80-word root-split property batches plus exhaustive enumeration of all 32 possible internal-boundary subsets on a five-gap fictional word. No GitHub Actions or heavy remote training was used. No measured training speedup is claimed.
 
 ## Blocking gates before any performance conclusion
 
