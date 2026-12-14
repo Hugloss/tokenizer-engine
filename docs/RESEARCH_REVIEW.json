@@ -120,6 +120,13 @@
       "model_promoted": false,
       "takeaway": "Root-graph connectivity constrains strict holdout feasibility and independent uncertainty units."
     },
+    "experiments/sense_lexicon": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/sense_lexicon/WSD003_RESULTS.md",
+      "limitation": "Only independently authored toy senses, not a licensed Swedish synonym corpus or accurate contextual WSD. WSD002 IID and distribution-shift failures persist. The 23.6598x indexed lookup improvement applies to 10,000 synthetic queries only; one-shot index construction is costly.",
+      "model_promoted": false,
+      "takeaway": "WSD003 exposes a sealed exact-surface sense graph, direct typed lexical relations and reviewed expansion templates; its separate component benchmark preserves indexed lookup parity and cold-build tradeoffs."
+    },
     "experiments/sentencepiece_compounds": {
       "assessment": "negative_synthetic",
       "evidence": "experiments/sentencepiece_compounds/RESULTS_010.md",
