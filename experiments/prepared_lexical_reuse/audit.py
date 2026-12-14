@@ -33,12 +33,12 @@ def pinned_file(commit, path):
     return subprocess.check_output(["git", "show", f"{commit}:{path}"])
 
 
-def inspect(receipt):
+def inspect(receipt, *, expected_commit=EXPECTED_CANDIDATE):
     if type(receipt) is not dict:
         raise ValueError("Expected complete original JSON object")
     if (receipt.get("study") != "EXP031"
             or receipt.get("baseline_commit") != BASELINE
-            or receipt.get("candidate_commit") != EXPECTED_CANDIDATE
+            or receipt.get("candidate_commit") != expected_commit
             or receipt.get("hash_seed") != "0"
             or receipt.get("rounds") != 9):
         raise ValueError("Original experiment source identity, seed or rounds mismatch")
@@ -53,7 +53,7 @@ def inspect(receipt):
     if type(hashes) is not dict or set(hashes) != set(SOURCES):
         raise ValueError("Incomplete original/source sha256 pins")
     for key,path in SOURCES.items():
-        candidate = pinned_file(EXPECTED_CANDIDATE, path)
+        candidate = pinned_file(expected_commit, path)
         if hashes[key] != hashlib.sha256(candidate).hexdigest():
             raise ValueError(f"{key}: candidate source SHA mismatch")
         if key in PINNED_ORIGINALS:
@@ -133,7 +133,7 @@ def inspect(receipt):
     if expected_total["all_exact_cases"] != 440:
         raise ValueError("Missing complete public output equality evidence")
     return {
-        "candidate_commit": EXPECTED_CANDIDATE,
+        "candidate_commit": expected_commit,
         "cohorts":len(rows),
         "paired_three_arm_rounds":len(rows)*9,
         "raw_timing_samples":len(rows)*9*3,
