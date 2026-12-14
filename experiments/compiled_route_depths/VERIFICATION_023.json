@@ -1,0 +1,135 @@
+{
+  "experiment": "EXP023",
+  "status": "first_exact_checkout_run_complete_no_model_promotion",
+  "source_run_head": "5a0ef863254c6ebec06c254384ca7089bad6e5b6",
+  "original_run_id": 49307384308,
+  "original_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49307384308",
+  "job_id": 151715399903,
+  "preregistered_protocol_commit": "020f8f9ba6b68d2e890dafeeb70a8edc595bdf3b",
+  "python": "3.11.18",
+  "sentencepiece": "0.2.1",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "hashseed": "0",
+  "focused_tests": [
+    {
+      "suite": "tests/test_compiled_route_depths.py",
+      "passed": 9
+    },
+    {
+      "suite": "tests/test_compound_routing.py",
+      "passed": 11
+    },
+    {
+      "suite": "tests/test_route_session.py",
+      "passed": 9
+    },
+    {
+      "suite": "experiments/compiled_route_depths/test_audit.py",
+      "passed": 11
+    }
+  ],
+  "original_independent_audit": "PASS",
+  "original_complete_timing_rounds": 36,
+  "original_individual_timed_arm_observations": 90,
+  "selected_compound_routes": 0,
+  "full_repository_suite": "not executed",
+  "prior_failures": [
+    {
+      "run_id": 49307185997,
+      "reason": "new test incorrectly expected TypeError for invalid bool/nonint ID; unchanged router raises ValueError; test corrected"
+    },
+    {
+      "run_id": 49307284108,
+      "reason": "40/40 tests passed; run ended at optional protobuf import missing; temporary runner dependency added"
+    }
+  ],
+  "limits": [
+    "Synthetic authored data only.",
+    "No natural Swedish segmentation, LM loss, or vLLM throughput.",
+    "High depth upfront can fail when low depth alone would succeed.",
+    "Cold one-shot request loses nearly half throughput."
+  ],
+  "additional_replays": [
+    {
+      "run_id": 49307487722,
+      "receipt": "experiments/compiled_route_depths/receipt_023.replay_49307487722.json",
+      "source_hashes_equal": true,
+      "route_sha256_equal": true,
+      "canonical_model_sha256_equal": true,
+      "raw_model_sha256_equal": false,
+      "bpe_repeated_speedup": 1.1928083858895215,
+      "unigram_repeated_speedup": 1.1138676301990273,
+      "bpe_cold_speedup": 0.5363983458330412,
+      "unigram_cold_speedup": 0.5045883307324098
+    },
+    {
+      "run_id": 49307741167,
+      "receipt": "experiments/compiled_route_depths/receipt_023.replay_49307741167.json",
+      "source_hashes_equal": true,
+      "route_sha256_equal": true,
+      "canonical_model_sha256_equal": true,
+      "raw_model_sha256_equal": false,
+      "bpe_repeated_speedup": 1.1875648929575215,
+      "unigram_repeated_speedup": 1.105440865008715,
+      "bpe_cold_speedup": 0.5272579822960869,
+      "unigram_cold_speedup": 0.5047603488435183
+    },
+    {
+      "run_id": 49307863067,
+      "receipt": "experiments/compiled_route_depths/receipt_023.replay_49307863067.json",
+      "source_hashes_equal": true,
+      "route_sha256_equal": true,
+      "canonical_model_sha256_equal": true,
+      "raw_model_sha256_equal": false,
+      "bpe_repeated_speedup": 1.1849845327581905,
+      "unigram_repeated_speedup": 1.107545074990803,
+      "bpe_cold_speedup": 0.5174950629696652,
+      "unigram_cold_speedup": 0.48970485954678156
+    },
+    {
+      "run_id": 49307926179,
+      "receipt": "experiments/compiled_route_depths/receipt_023.replay_49307926179.json",
+      "source_hashes_equal": true,
+      "route_sha256_equal": true,
+      "canonical_model_sha256_equal": true,
+      "raw_model_sha256_equal": false,
+      "bpe_repeated_speedup": 1.266353006532599,
+      "unigram_repeated_speedup": 1.1854237815623692,
+      "bpe_cold_speedup": 0.5948752397995442,
+      "unigram_cold_speedup": 0.5583798454013483
+    },
+    {
+      "run_id": 49307961210,
+      "receipt": "experiments/compiled_route_depths/receipt_023.replay_49307961210.json",
+      "source_hashes_equal": true,
+      "route_sha256_equal": true,
+      "canonical_model_sha256_equal": true,
+      "raw_model_sha256_equal": false,
+      "bpe_repeated_speedup": 1.1630479402914307,
+      "unigram_repeated_speedup": 1.121187697396046,
+      "bpe_cold_speedup": 0.5362962415060045,
+      "unigram_cold_speedup": 0.5079283595046736
+    }
+  ],
+  "all_six_runs": {
+    "complete_runs": 6,
+    "timing_rounds": 216,
+    "timed_arm_samples": 540,
+    "repeated_families_passing_gate": 12,
+    "cold_families_regressing": 12,
+    "canonical_bpe_model_sha256": "e1d3884d904ba8d77846196150aaac8043d18d4bf9933330507e1ec099ce8ddf",
+    "canonical_unigram_model_sha256": "3e4c46e5da7ed3dd155307b4ee570dd04928991bd3c9214a416c3ebb128f0633"
+  },
+  "synchronized_research_inventory": {
+    "run_id": 49307961210,
+    "status": "PASS",
+    "routing_and_audit_tests": 40,
+    "research_infrastructure_tests": 48,
+    "reviewed_studies": 28,
+    "evidence_families": 30
+  },
+  "intermediate_branch_gap": "Initial branch lacked newly merged WSD005 review; reconciled with current main and verified 28/30 without changing original benchmark"
+}
