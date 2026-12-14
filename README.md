@@ -58,6 +58,23 @@ Unlike probabilistic `segment_pool`, this operation does **not** infer a boundar
 
 [Experiment 007](experiments/learned_boundaries/RESULTS_007.md) replaces the synthetic fixture's test-time oracle boundaries with a training-only character-gap predictor. The fixed decoder reaches 95.77% held-out boundary F1 and 97.22% downstream classification (the no-boundary character TF-IDF reference still reaches 100%). These are noncausal, authored-pseudoword diagnostics, not evidence of real Swedish or generative-tokenizer improvement.
 
+## Reversible compound analyzer (EXP008 research)
+
+The opt-in, standard-library-only `tokenizer_engine.compounds` module supplies a caller-lexicon-driven, **reversible** compound lattice for direct concatenation, productive **-s-** linking, and optional final-`e` deletion plus `-s-`. It exposes exact Unicode/UTF-8 surface offsets, lexeme hypotheses, top-k analyses, and a conservative unknown fallback. The input dictionary and frequency weights must be supplied by the consumer and are **not embedded in the package**.
+
+```python
+from tokenizer_engine.compounds import CompoundTokenizer
+
+splitter = CompoundTokenizer({"skog": 20, "väg": 20, "arbete": 20, "plats": 20})
+analysis = splitter.analyze("skogsväg")[0]
+assert [p.surface for p in analysis.pieces] == ["skogs", "väg"]
+assert [p.lexeme for p in analysis.pieces] == ["skog", "väg"]
+assert analysis.byte_boundaries == (5,)
+assert analysis.verify_round_trip()
+```
+
+[EXP008 complete synthetic results](experiments/compound_lattice/RESULTS_008.md) show how allowing linking morphology increases authored held-out exact segmentation from 47/93 to 93/93; this is **not evidence of better real Swedish segmentation or generative tokenization**, and false-positive safety remains unqualified.
+
 ## Verify
 
 ```bash
