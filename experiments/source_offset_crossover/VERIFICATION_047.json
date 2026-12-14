@@ -1,0 +1,81 @@
+{
+  "study": "EXP047",
+  "status": "first_source_qualified_all_frozen_crossover_gates",
+  "original_protocol_path": "experiments/source_offset_crossover/PROTOCOL_047.md",
+  "original_results_path": "experiments/source_offset_crossover/RESULTS_047.md",
+  "original_complete_receipt_path": "experiments/source_offset_crossover/receipt_047.json",
+  "independent_auditor_path": "experiments/source_offset_crossover/audit.py",
+  "parent_main_sha": "a05a8da2d66534fed8e631b0f928aacabd2c1f42",
+  "original_benchmark_checkout": "5dff2538631065914327836785c78a946e50de60",
+  "original_benchmark_run_id": 49386109693,
+  "original_benchmark_jobs": {
+    "0": 151997485293,
+    "123": 151997486032
+  },
+  "original_platform": {
+    "python": "3.11.18",
+    "pinned_cpu_cores": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "cohorts": 8,
+    "arms": 2,
+    "paired_rounds": 9,
+    "original_timing_observations": 288
+  },
+  "frozen_admission": {
+    "short_min_original_over_candidate": 0.97,
+    "medium_min_original_over_candidate": 1,
+    "long_strict_greater_original_over_candidate": 1.05,
+    "complete_source_and_byte_parity_required": true,
+    "evaluated_cells": 16,
+    "passed_cells": 16,
+    "least_observed": {
+      "cohort": "empty",
+      "seed": "123",
+      "ratio": 1.0014265859197375
+    },
+    "greatest_observed": {
+      "cohort": "medium_mixed",
+      "seed": "123",
+      "ratio": 1.1354932246445515
+    }
+  },
+  "first_preflight_failure": {
+    "workflow_run_id": 49386005054,
+    "result": "failed before timing",
+    "cause": "The test control used printable backslash escapes rather than invalid surrogate scalars. Fixed test literals only, no protocol, benchmark or source change."
+  },
+  "first_auditor_preflight_failure": {
+    "workflow_run_id": 49386717678,
+    "result": "failed independent auditor acceptance before reaching context tests",
+    "cause": "The hand-transcribed long ASCII source SHA256 pin omitted 7 hexadecimal characters. Corrected auditor expected pin from the unchanged first original receipt; no timing, source case, median or threshold modified."
+  },
+  "final_source_audit": {
+    "workflow_run_id": 49386828570,
+    "checkout": "fc5cadcf37b1e87bdaa7427dd8b5b64c73337575",
+    "job_ids": {
+      "0": 152000021857,
+      "123": 152000022281
+    },
+    "conclusion": "success",
+    "per_hashseed": {
+      "exp047_source_parity": 4,
+      "exp047_independent_receipt_and_mutation_audit": 9,
+      "exp040_source_parity": 4,
+      "exp040_independent_receipt_audit": 7,
+      "existing_contextual_regressions": 34
+    },
+    "tests_per_seed": 58,
+    "tests_total": 116,
+    "reviewed_research_directories": 52
+  },
+  "cleanup": "All temporary EXP047 workflows removed after exact-checkout qualification; no recurring hosted workflows. Administrative verification manifest is appended after successful tests without generating a new timed run.",
+  "production_default_modified": false,
+  "model_promoted": false,
+  "limitations": "Newly authored synthetic sources only, same-source repeated constructors within paired rounds, warm caches, two hosted Python 3.11 jobs. The tiny speedup is near neutral. No true cold-new-input, memory, real Swedish sense correctness, learned tokenizer, model accuracy or vLLM throughput evaluation."
+}
