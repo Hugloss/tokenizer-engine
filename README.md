@@ -37,7 +37,7 @@ The routing model uses an additive gap score with a combinatorially corrected pr
 
 ## Additional reusable experimental methods
 
-`tokenizer_engine.legacy_pooling` now owns the extracted `segment_weights`, `candidate_means`, and `pool` functions from the older two-part research baselines. Their behavior, including the straight-through hard routing and fixed global fusion, remains available for explicitly requested compatibility comparisons. For new segmentation studies, prefer the variable-count `segment_pool` API.
+`tokenizer_engine.legacy_pooling` now owns the extracted `segment_weights`, `candidate_means`, and `pool` functions from the older two-part research baselines. Their behavior, including straight-through hard routing and fixed global fusion, remains available for explicitly requested compatibility comparisons. **Legacy pooling assumes contextual features are already zero at padding positions**; unlike the new variable-count engine, it does not independently mask padded feature values. For new segmentation studies, prefer the variable-count `segment_pool` API.
 
 `tokenizer_engine.encoder.ResidualSequenceEncoder` exposes the research character/byte embedding + residual convolution backbone without importing classification labels or a task-specific head. Existing frozen experiment model classes are retained only for source-faithful historical replay; new models should compose reusable encoders from this repository.
 

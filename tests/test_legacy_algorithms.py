@@ -29,16 +29,21 @@ class ExtractedAlgorithmsTests(unittest.TestCase):
 
     def test_exact_soft_legacy_matches_variable_engine_with_fixed_count_two(self):
         torch.manual_seed(19)
-        features = torch.randn((2, 7, 3), dtype=torch.float64, requires_grad=True)
-        scores = torch.randn((2, 7), dtype=torch.float64, requires_grad=True)
         mask = torch.tensor([[True] * 5 + [False] * 2, [True] * 7])
+        # The frozen legacy routine assumes the character encoder has zeroed
+        # padded features. The new general engine masks them itself.
+        features = torch.randn((2, 7, 3), dtype=torch.float64)
+        features = features.masked_fill(~mask[..., None], 0).detach().requires_grad_(True)
+        scores = torch.randn((2, 7), dtype=torch.float64, requires_grad=True)
         old, _, _ = pool(features, mask, scores, "soft", False)
         new = segment_pool(features, mask, scores, allowed_counts=(2,))
         torch.testing.assert_close(old, new.pooled, atol=1e-10, rtol=1e-10)
         old_grad = torch.autograd.grad(old.square().sum(), (features, scores), retain_graph=True)
         new_grad = torch.autograd.grad(new.pooled.square().sum(), (features, scores))
-        for a,b in zip(old_grad,new_grad):
-            torch.testing.assert_close(a,b,atol=1e-10,rtol=1e-10)
+        # Legacy pooling leaks gradient to zero-valued padded feature slots:
+        # compare only admitted positions and retain that limitation explicitly.
+        torch.testing.assert_close(old_grad[0][mask], new_grad[0][mask], atol=1e-10, rtol=1e-10)
+        torch.testing.assert_close(old_grad[1], new_grad[1], atol=1e-10, rtol=1e-10)
 
     def test_fixed_global_fusion_agrees_with_published_arithmetic(self):
         h = torch.tensor([[[1., 2.], [2., 3.], [3., 4.], [5., 8.], [9., 9.]]], dtype=torch.float64)
