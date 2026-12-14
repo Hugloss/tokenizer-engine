@@ -251,3 +251,37 @@ Original run: Python 3.13.18, CPU affinity exactly [0,1], hash seed 0, **nine al
 **Three unplanned additional full runs** preserve every original regression: [49325812193](../experiments/binary_gold_reuse/receipt_029.replay_49325812193.json), [49326324475](../experiments/binary_gold_reuse/receipt_029.replay_49326324475.json) and [49326379830](../experiments/binary_gold_reuse/receipt_029.replay_49326379830.json). Along with the [primary original receipt](../experiments/binary_gold_reuse/receipt_029.json), they preserve **144 complete paired rounds and 432 wall-time timing samples** with **no selected-run pooling**. Their cold results span 0.450–0.521× at one model (**regression**) and 1.519–1.550× at 16 models (positive only for repeated use). The source/observation checksums are pinned in [RECEIPTS_029.json](../experiments/binary_gold_reuse/RECEIPTS_029.json).
 
 [Precommitted protocol](../experiments/binary_gold_reuse/PROTOCOL_029.md), [complete results and negative evidence](../experiments/binary_gold_reuse/RESULTS_029.md), [independent receipt and source auditor](../experiments/binary_gold_reuse/audit.py), [all-repeat corruption controls](../experiments/binary_gold_reuse/test_replays.py), [public API guide](BINARY_GOLD_COHORT_REUSE.md). The original WSD007 public preparation and paired comparison code remain unchanged; this extension has **no real Swedish accuracy, generative tokenizer, source-disjoint semantics, pretrained model, vLLM throughput or peak Python memory claim**. **Do not force compiled preparation onto one-shot requests.**
+
+## EXP030 — Local streaming promotion: failed original guard, passed separate amendment
+
+[Original precommitted protocol](../experiments/streaming_bucket_promotion/PROTOCOL_030.md),
+[pre-timing fixture amendment](../experiments/streaming_bucket_promotion/AMENDMENT_030_01.md),
+[pre-amended-run four-path protocol](../experiments/streaming_bucket_promotion/AMENDMENT_030_02.md),
+[complete raw results](../experiments/streaming_bucket_promotion/RESULTS_030.md),
+[189-sample first receipt](../experiments/streaming_bucket_promotion/receipt_030_initial.json),
+[216-sample amended receipt](../experiments/streaming_bucket_promotion/receipt_030_early_promotion.json),
+[independent original-source auditor](../experiments/streaming_bucket_promotion/audit.py)
+and [consumer API](STREAMING_BUCKET_PROMOTION.md).
+
+| Authored lexical component workload | Original 8-path vs default | Separate 4-path vs default | 4-path vs bounded |
+| --- | ---: | ---: | ---: |
+| Dense ambiguity | **5.013×** | **5.612×** | **0.920×** |
+| Sparse | 1.053× | 1.059× | 1.114× |
+| Unicode | 1.071× | 1.061× | 1.110× |
+| Unknown words | 1.572× | 1.591× | 1.643× |
+| Medium ambiguity | 1.076× | 1.166× | 0.868× |
+| Shallow k1 | 1.095× | 1.092× | 1.139× |
+| Cold construction | 1.003× | 1.006× | 1.014× |
+| Independent post-amendment fictional overlap | Not included | 1.113× | 1.008× |
+
+The first **predeclared dense-relative 90% guard failed** (only 81.4%
+of bounded-only speed). The separately preregistered second variant
+**passed** that guard (92.0%) and passed its >=0.97× non-regression
+controls, including the new fictional holdout. Both runs use exact
+original/default and EXP027 bounded source Git hashes, two CPU cores,
+Python 3.11.18, hash seed 0, nine rotated three-arm rounds per workload,
+**405 raw original timing samples and 7,776 complete public outputs**.
+Original 5-workload identity unchanged. This is a task-neutral CPU
+component observation, **not** training, real Swedish segmentation or
+generative-model performance. Default analyzer unchanged and opt-in
+does not permit a source-data rights assumption.

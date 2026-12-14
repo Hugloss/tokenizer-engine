@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "study": "EXP030",
+  "original_parent_commit": "14397ab81ba98e593110d8667cfd52827dfc8ebe",
+  "latest_reconciled_main_commit": "262011161bdb39b30e7b71163bb94fa4ce7dbb70",
+  "merged_source_history_commit": "71c22e919558ec1ed46f521167d44c3305e9991d",
+  "final_qualified_source_commit": "fc0c2ee406532ff968fc2afc4e1f2989f591980a",
+  "final_verification_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49331312175",
+  "final_verification_status": "success",
+  "python": "3.11.18",
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "hash_seeds": [
+    "0",
+    "123"
+  ],
+  "tests_per_seed": {
+    "streaming": 10,
+    "original_compound_and_routing": 38,
+    "bounded": 8,
+    "adaptive": 9,
+    "prepared": 6,
+    "exp026_compatibility": 7,
+    "exp029_binary_evidence": 8,
+    "exp030_receipt_auditor_and_corruption": 13,
+    "total": 99
+  },
+  "total_test_executions": 198,
+  "reported_failures": 0,
+  "reported_skips": 0,
+  "archived_benchmarks": [
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49329019600",
+      "candidate_commit": "5039078fa276b50e896c086bffce9dc3e29ca03c",
+      "variant": "original_8_path",
+      "exact_full_output_parity": 3312,
+      "raw_individual_samples": 189,
+      "dense_speedup_vs_original": 5.01267583625369,
+      "dense_fraction_of_bounded_speed": 0.8140212803091719,
+      "original_guard_passed": false
+    },
+    {
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49329881621",
+      "candidate_commit": "a3dc2d588d31db491324f583ff6d748e551cb989",
+      "variant": "amended_4_path",
+      "exact_full_output_parity": 4464,
+      "raw_individual_samples": 216,
+      "dense_speedup_vs_original": 5.611749827256559,
+      "dense_fraction_of_bounded_speed": 0.9202372153455783,
+      "amended_guard_passed": true,
+      "new_authored_holdout_speedup_vs_original": 1.1134617557260131
+    }
+  ],
+  "archived_raw_timing_samples": 405,
+  "archived_public_full_output_parity_checks": 7776,
+  "independently_audited_receipts": 2,
+  "final_reviewed_studies": 38,
+  "final_evidence_families": 40,
+  "unreviewed_studies": 0,
+  "public_api": "tokenizer_engine.streaming_compounds.StreamingCompoundTokenizer",
+  "default_changed": false,
+  "previous_experiment_sources_changed": false,
+  "model_promoted": false,
+  "component_opt_in": true,
+  "temporary_workflows_removed": true,
+  "limitations": "Synthetic lexical DP CPU component, not real Swedish segmentation, classification or generative model quality. Amended result was designed after observing failed first guard and is not an independent blind production benchmark."
+}

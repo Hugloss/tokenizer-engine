@@ -232,6 +232,13 @@
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
     },
+    "experiments/streaming_bucket_promotion": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/streaming_bucket_promotion/RESULTS_030.md",
+      "limitation": "All timings are authored fictional lexical CPU components, not real Swedish morphology, semantic disambiguation, classifier accuracy, causal LM loss or vLLM throughput. Original 8-path guard failed (81.4% bounded dense speed). Amended 4-path threshold was explicitly frozen only after the first result; its positive synthetic guard does not validate production defaults.",
+      "model_promoted": false,
+      "takeaway": "State-local streaming rank promotion after four competing paths achieved 5.612x dense, 1.059x sparse, 1.061x Unicode, 1.591x unknown and 1.113x independent authored overlap gains vs original, with 7,776 complete exact parity checks across both runs. The production default is unchanged and all negative original receipts are retained."
+    },
     "experiments/swewic_context_baselines": {
       "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_context_baselines/RESULTS_WSD006.md",
