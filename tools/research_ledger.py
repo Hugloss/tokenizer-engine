@@ -21,6 +21,7 @@ PACKAGE_TEST_FALLBACK = {
     'route_session': 'tests/test_route_session.py',
     'context_reuse': 'tests/test_context_reuse.py',
     'context_set_reuse': 'tests/test_context_sets.py',
+    'anchored_cue_evidence': 'tests/test_contextual_cues.py',
     'compact_context': 'tests/test_compact_context.py',
     'mention_source_index': 'tests/test_context_document_index.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
