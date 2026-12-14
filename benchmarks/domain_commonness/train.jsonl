@@ -1,0 +1,16 @@
+{"id":"sni-tr-01","domain":"sni_activity","label":"plumbing","text":"bolaget bedriver verksamhet med installation av vattenledningar samt service och rådgivning","group":"sni-tr-g01"}
+{"id":"sni-tr-02","domain":"sni_activity","label":"plumbing","text":"bolaget bedriver verksamhet med rörsystem samt service och rådgivning","group":"sni-tr-g02"}
+{"id":"sni-tr-03","domain":"sni_activity","label":"painting","text":"bolaget bedriver verksamhet med målning av fasader","group":"sni-tr-g03"}
+{"id":"sni-tr-04","domain":"sni_activity","label":"painting","text":"bolaget bedriver verksamhet med fasadmålning","group":"sni-tr-g04"}
+{"id":"sni-tr-05","domain":"sni_activity","label":"freight","text":"bolaget bedriver verksamhet med transporter av gods samt service och rådgivning","group":"sni-tr-g05"}
+{"id":"sni-tr-06","domain":"sni_activity","label":"freight","text":"bolaget bedriver verksamhet med godstransporter samt service och rådgivning","group":"sni-tr-g06"}
+{"id":"sni-tr-07","domain":"sni_activity","label":"bakery","text":"bolaget bedriver verksamhet med bakning av bröd samt service och rådgivning","group":"sni-tr-g07"}
+{"id":"sni-tr-08","domain":"sni_activity","label":"bakery","text":"bolaget bedriver verksamhet med bageri samt service och rådgivning","group":"sni-tr-g08"}
+{"id":"parts-tr-01","domain":"spare_parts","label":"bearing","text":"reservdel till maskin kullager för service och montering","group":"parts-tr-g01"}
+{"id":"parts-tr-02","domain":"spare_parts","label":"bearing","text":"reservdel till maskin rullager för service och montering","group":"parts-tr-g02"}
+{"id":"parts-tr-03","domain":"spare_parts","label":"filter","text":"reservdel till maskin oljefilter för service och montering","group":"parts-tr-g03"}
+{"id":"parts-tr-04","domain":"spare_parts","label":"filter","text":"reservdel till maskin bränslefilter för service och montering","group":"parts-tr-g04"}
+{"id":"parts-tr-05","domain":"spare_parts","label":"seal","text":"reservdel till maskin tätning","group":"parts-tr-g05"}
+{"id":"parts-tr-06","domain":"spare_parts","label":"seal","text":"reservdel till maskin packning","group":"parts-tr-g06"}
+{"id":"parts-tr-07","domain":"spare_parts","label":"valve","text":"reservdel till maskin ventil för service och montering","group":"parts-tr-g07"}
+{"id":"parts-tr-08","domain":"spare_parts","label":"valve","text":"reservdel till maskin backventil för service och montering","group":"parts-tr-g08"}
