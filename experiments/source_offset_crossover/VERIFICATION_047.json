@@ -74,8 +74,44 @@
     "tests_total": 116,
     "reviewed_research_directories": 52
   },
-  "cleanup": "All temporary EXP047 workflows removed after exact-checkout qualification; no recurring hosted workflows. Administrative verification manifest is appended after successful tests without generating a new timed run.",
+  "cleanup": "All EXP047 temporary two-core workflows are removed from the final source tree. This manifest update is administrative, after successful verification, not a new performance run or a default constructor change.",
   "production_default_modified": false,
   "model_promoted": false,
-  "limitations": "Newly authored synthetic sources only, same-source repeated constructors within paired rounds, warm caches, two hosted Python 3.11 jobs. The tiny speedup is near neutral. No true cold-new-input, memory, real Swedish sense correctness, learned tokenizer, model accuracy or vLLM throughput evaluation."
+  "limitations": "Newly authored synthetic sources only, same-source repeated constructors within paired rounds, warm caches, two hosted Python 3.11 jobs. The tiny speedup is near neutral. No true cold-new-input, memory, real Swedish sense correctness, learned tokenizer, model accuracy or vLLM throughput evaluation.",
+  "merged_main_qualification": {
+    "main_reconciliation_merge": "b58dda32f93c513d314dd5c7fae0cc27a55f1e8b",
+    "preserved_new_main_developments": [
+      "merged EXP045 exact source-pair source",
+      "merged authored context challenge tests",
+      "merged source-only lexical quality tests"
+    ],
+    "original_public_constructor_git_blob_sha": "02dfc1b98f8614f459aacffa8ab7c99b38604d2b",
+    "unchanged_from_original_qualifying_checkout": true,
+    "first_combined_check_failure": {
+      "workflow_run_id": 49387212311,
+      "root_cause": "The newly merged EXP045 compact_source_pair study had no curated entry in docs/RESEARCH_REVIEW.json, despite its merged source/receipts. All focused tests passed. Added an evidence-grounded review preserving its first-use regression, then repeated the complete gate.",
+      "corrected_without_changing_original_timing": true
+    },
+    "successful_exact_checkout": "57e8f8065b063e90fc87763da9124c6858d580f9",
+    "successful_workflow_run_id": 49387346580,
+    "job_ids": {
+      "0": 152001886921,
+      "123": 152001886129
+    },
+    "conclusion": "success",
+    "per_seed": {
+      "exp047_unicode_parity": 4,
+      "exp047_independent_receipt_audit": 9,
+      "exp040_source_parity": 4,
+      "exp040_independent_receipt_audit": 7,
+      "merged_context_regression_tests": 43,
+      "merged_source_lexical_quality_tests": 5,
+      "merged_authored_challenge_tests": 9
+    },
+    "tests_per_seed": 81,
+    "total_test_executions": 162,
+    "reviewed_research_directories": 53,
+    "temporary_workflow_removed_after_success": true,
+    "model_promoted": false
+  }
 }
