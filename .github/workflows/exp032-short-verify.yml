@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      PYTHONPATH: "src:."
+      PYTHONPATH: "src:.:tools"
       PYTHONHASHSEED: "0"
     steps:
       - uses: actions/checkout@v4
