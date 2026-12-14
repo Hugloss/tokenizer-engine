@@ -16,6 +16,7 @@ from typing import Any
 # Explicit mapping, not a heuristic claim that similarly named tests cover an experiment.
 PACKAGE_TEST_FALLBACK = {
     'compound_snapshots': 'tests/test_compound_snapshot.py',
+    'compound_workflow': 'tests/test_compound_workflow.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
