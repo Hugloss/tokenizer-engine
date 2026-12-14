@@ -1,0 +1,82 @@
+{
+  "experiment": "013",
+  "date": "2026-12-14",
+  "status": "completed_finite_state_component_benchmark_no_trained_model",
+  "protocol_commit": "535f6bc589718d8327b32a9af9bde22a08222e07",
+  "frozen_evaluated_source_commit": "355c9790d04e7124d6aa482ea16a2e4950ea18b6",
+  "source_sha256": {
+    "experiments/finite_state_byte_dp/forward.py": "ad2db03ece39ab97260968e4aa6dd0ebff6e412f80329c842747dab8631e00b5",
+    "experiments/finite_state_byte_dp/benchmark.py": "b017b92f6ad201cd52856ab8fbfc667ede9667df442f5aba116a4cd7b32ab22f",
+    "experiments/finite_state_byte_dp/test_forward.py": "7e1e5273352f501a2dc7c9c23fd15ce5200efcf3d758eb5ba5f14e21d1d4ea3a",
+    "experiments/finite_state_byte_dp/audit.py": "0baa5594a6489af9cca1e21dec4c7ff4474872d88d9f9c9f6598e8fbfe64473b",
+    "experiments/finite_state_byte_dp/test_audit.py": "300b8751ca8469932ee14c9590f4f1ae14a6b8377e42d381133e05b6d0611291",
+    "experiments/causal_byte_accounting/accounting.py": "4801a9002a4ca2bf7f11b1bce35f0395aa4ad6517ec76bc1f22cc9521459f555",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8"
+  },
+  "receipt": {
+    "path": "experiments/finite_state_byte_dp/receipt_013.json.xz",
+    "original_json_bytes": 5483,
+    "original_json_sha256": "a1334b435febe158ea05718057736cb0fce46c8b7947498177abe1d1ce5f5d2a",
+    "compressed_xz_bytes": 1560,
+    "compressed_xz_sha256": "5b6d98d2c9fb3e2047bed7b286a54f873ada38acc92bb3128bba4b06c3ae3d09",
+    "losslessly_replayed": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "kind": "exact source-byte snapshots matched to committed GitHub blob IDs",
+    "hosted_github_actions_invoked": false
+  },
+  "test_runs": [
+    {
+      "hash_seed": "0",
+      "focused_tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "independent_audit": "passed"
+    },
+    {
+      "hash_seed": "123",
+      "focused_tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "independent_audit": "passed"
+    }
+  ],
+  "benchmark": {
+    "toy_target_bytes": 22,
+    "vocabulary_pieces": 2,
+    "finite_states": 2,
+    "complete_tokenization_paths": 28657,
+    "reusable_byte_match_edges": 43,
+    "reachable_state_edges": 82,
+    "exact_decoded_byte_bpb": 0.3092812165270689,
+    "frozen_pairs": 9,
+    "timing_median_seconds": {
+      "exhaustive": 0.19343644699983997,
+      "dp_including_compile": 0.00008532299989383318,
+      "dp_reusing_compile": 0.00004511500037551741
+    },
+    "paired_median_speedup": {
+      "dp_including_compile": 2263.118200723508,
+      "dp_reusing_compile": 4279.99012289276
+    },
+    "note": "Performance is a toy 2-state Python component versus original exponential recursive enumerator; reference replays prefix transitions. Not optimized-native or real LM throughput."
+  },
+  "limitations": {
+    "full_repository_suite_run": false,
+    "publisher_csv_downloaded": false,
+    "trained_model_fits": 0,
+    "causal_transformer_generality_claim": false,
+    "actual_swedish_tokenizer_evaluation": false,
+    "model_promotion": false,
+    "real_corpus_approval": false
+  }
+}
