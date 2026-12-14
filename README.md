@@ -296,3 +296,34 @@ strategy switch on these synthetic measurements alone.
 [Complete EXP035 results](experiments/batch_crossover/RESULTS_035.md),
 [original raw receipt](experiments/batch_crossover/receipt_035.json)
 and [separate component ledger](docs/COMPONENT_BENCHMARK_EXP035.md).
+
+## Exact compact contextual evidence without full-token copies (EXP042)
+
+For **many annotated mentions in the same original document**, the
+opt-in `tokenizer_engine.compact_context` module reuses the already
+compiled EXP037 word index, a public immutable per-document vocabulary,
+and read-only token-frequency evidence. Each compact mention preserves
+the original codepoint/UTF-8 offsets and local context evidence **without
+repeatedly materializing the full `full_tokens` tuple**. All nine WSD006
+pair features remain exactly equal to the original public comparator,
+including when comparing different documents. The explicit
+`materialize_prepared()` adapter recreates the historical representation
+only when a caller needs it; no hidden or global caching is introduced.
+
+On the authored synthetic 2,880-word/128-mention/256-pair workload, the
+two-seed exact-checkout study measured **2.820–2.945×** faster cold
+source preparation and full nine-feature comparisons, including source
+compilation, and **3.368–3.511×** faster warm comparisons. Both cold
+one-mention controls **regressed (0.916–0.922×)**, so the existing
+`prepare_mention_context()` and `compare_compiled_contexts()` defaults
+remain untouched. Peak process memory, real Swedish sense quality,
+compound segmentation, causal language-model loss and inference
+throughput were not measured.
+
+The frozen protocol was renumbered EXP042 to avoid concurrent unrelated
+EXP039 experiments; **all 12 complete two-seed original checkout jobs**
+and their 648 raw timing observations (108 official plus 540 separate
+incidental pre-renumber observations) are preserved and independently
+audited. [API guide](docs/COMPACT_CONTEXT_REUSE.md),
+[full results](experiments/compact_context/RESULTS_042.md) and
+[component benchmark entry](docs/COMPONENT_BENCHMARK_EXP042.md).
