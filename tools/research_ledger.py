@@ -93,7 +93,9 @@ def derive_evidence_families(primary_protocol: str,
     components: dict[tuple[str, str], list[str]] = defaultdict(list)
     component_results: dict[tuple[str, str], list[str]] = defaultdict(list)
     for path in files:
-        if type(path) is not str or not path.startswith(directory + '/'):
+        if (type(path) is not str or not path.startswith(directory + '/')
+                or Path(path).is_absolute() or '..' in Path(path).parts
+                or path != Path(path).as_posix()):
             raise ValueError('unsafe or cross-study evidence path')
         if Path(path).parent.as_posix() != directory:
             continue
