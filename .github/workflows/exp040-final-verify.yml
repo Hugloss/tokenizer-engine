@@ -1,0 +1,28 @@
+name: EXP040 final audit and contextual regressions (temporary)
+on:
+  push:
+    branches:
+      - research/exp039-ordinal-utf8-offsets
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['0','123']
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONPATH: 'src:.'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: EXP040 output and invalid-Unicode controls
+        run: python -m unittest discover -s tests -p test_ordinal_utf8_offsets.py -v
+      - name: Independent EXP040 receipt and corruption auditor
+        run: python -m unittest discover -s experiments/ordinal_utf8_offsets -p test_audit.py -v
+      - name: Existing contextual feature regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: Research review coverage
+        run: python tools/research_ledger.py --require-reviewed
