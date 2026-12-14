@@ -1,0 +1,99 @@
+{
+  "schema": "tokenizer-engine-exp012-verification/v1",
+  "protocol_commit": "7f920dbf6bf3ae0ade4057d641fd95d63bc3ae8d",
+  "frozen_source_commit": "2c56d855baaef83ef9c473083d1ad61e18c2d3ca",
+  "source_sha256": {
+    "experiments/compound_lattice/fixture.py": "3eb694f4f1a9a0230986efd0181d08eb65bca6488adb2e448136aabd17822246",
+    "experiments/hybrid_compounds/benchmark.py": "b9f496da5ec58d6b67baa701cf5e9d18b68aef5d01cf387e09389186231b6eea",
+    "experiments/marker_free_compounds/benchmark.py": "f90b98d9265ec2d22e7dade1a6d4d3678bab2aa2b189819eba5d2a11bc9093c9",
+    "src/tokenizer_engine/compounds.py": "56b8bcd65fca058825880eb2861681752f351566771482ea8e0ba42c46585f66"
+  },
+  "split_sizes": {
+    "train": 122,
+    "validation": 98,
+    "test": 93
+  },
+  "lexicon_size": 37,
+  "sentencepiece_version": "0.2.1",
+  "requested_caps": [
+    384,
+    512
+  ],
+  "families": [
+    "bpe",
+    "unigram"
+  ],
+  "training_policies": [
+    "raw",
+    "hybrid"
+  ],
+  "inference_routes": [
+    "whole",
+    "components",
+    "adaptive"
+  ],
+  "fits": 8,
+  "word_observations": 4584,
+  "original_json_sha256": "9bce600c2e23f77785f7ddeba0708fc9acb906117ee41be32587ff243c1d54ad",
+  "original_json_bytes": 1380384,
+  "packed_archive_sha256": "0c60508f6c1f06aa5e11fd70f0e9feece4d70edd5b1039a65b4367c420d1c572",
+  "packed_archive_bytes": 4168,
+  "packed_archive_git_blob": "5a5eb213ccf9d5c1d65fb6514ee16b00dd20c063",
+  "training_original_utf8_bytes_all_arms": 11366,
+  "raw_training_lines": 1013,
+  "hybrid_training_lines": 1785,
+  "hybrid_extra_newline_bytes": 772,
+  "byte_exact_decoded_observations": 4584,
+  "unknown_tokens": 0,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "python_version": "3.13.5",
+  "focused_tests": {
+    "prefit_bytes_and_route_controls": 5,
+    "postfit_audit_and_corruption": 6,
+    "passed_local": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "note": "The original receipt was reconciled by a separately implemented local independent auditor; the committed auditor has not been separately rerun from a clean GitHub checkout."
+  },
+  "full_repository_suite_run": false,
+  "hosted_actions_run": false,
+  "synthetic_only": true,
+  "production_promotion": "not justified by these data",
+  "causal_language_model_bits_per_byte_evaluated": false,
+  "timing_claim": "none",
+  "posthoc_correction": {
+    "amendment": "experiments/hybrid_compounds/AMENDMENT_012_01.md",
+    "original_bytes_reconstructed_independently": true,
+    "frozen_test_route_totals": {
+      "bpe384": {
+        "raw_whole": 215,
+        "raw_adaptive": 211,
+        "hybrid_whole": 222,
+        "hybrid_adaptive": 218
+      },
+      "bpe512": {
+        "raw_whole": 198,
+        "raw_adaptive": 194,
+        "hybrid_whole": 194,
+        "hybrid_adaptive": 191
+      },
+      "unigram384": {
+        "raw_whole": 338,
+        "raw_adaptive": 338,
+        "hybrid_whole": 336,
+        "hybrid_adaptive": 336
+      },
+      "unigram512": {
+        "raw_whole": 338,
+        "raw_adaptive": 338,
+        "hybrid_whole": 336,
+        "hybrid_adaptive": 336
+      }
+    },
+    "frozen_receipt_and_model_metadata_unchanged": true
+  }
+}

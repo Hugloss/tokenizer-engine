@@ -85,6 +85,10 @@ assert analysis.verify_round_trip()
 
 [EXP011 completed results](experiments/marker_free_compounds/RESULTS_011.md) compare *actual* SentencePiece BPE/Unigram token counts when models train on complete forms versus independently segmented constituent surfaces **without a boundary-marker token**. At inference, concatenated component ID streams decode back to the original UTF-8 bytes **without side information**. A within-model BPE control saved 5–6 held-out tokens, but the **separately component-trained** models used **more total tokens** than ordinary whole-word-trained baselines (BPE +8.8–16.7%; Unigram +88.5%). The complete negative result and 2,292 per-word observations are archived. These synthetic tests do **not** show a better generative tokenizer or causal language-model bits-per-byte.
 
+## Hybrid compound BPE/Unigram (EXP012 experimental)
+
+[EXP012 results](experiments/hybrid_compounds/RESULTS_012.md) measure a frozen hybrid SentencePiece training corpus (half whole words, half independently segmented lexical constituents) with a deterministic **marker-free minimum-token inference route**. At a requested and realized 512-piece BPE vocabulary, the 93-word authored holdout used **191 instead of 198 tokens (−3.54%)**, with exact UTF-8 round trips; **BPE384 regressed (215→218)** and Unigram's tiny gains had **unequal realized vocabulary sizes**. This is a *small synthetic token-efficiency observation*, not evidence of improved causal language-model loss, real Swedish semantics or production performance. Adaptive inference also costs two encodings plus lexical segmentation; no speedup is claimed. Source, all negative controls and 4,584 original per-word observations are preserved. SentencePiece remains an optional experiment dependency.
+
 ## Verify
 
 ```bash
