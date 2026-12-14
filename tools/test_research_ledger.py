@@ -257,6 +257,48 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing original unnumbered protocol'):
             scan_experiments(self.root)
 
+    def test_existing_context_source_public_tests_are_explicitly_mapped(self):
+        for name,number,test_name in (
+            ('context_set_reuse','032','test_context_sets.py'),
+            ('compact_context','042','test_compact_context.py'),
+            ('mention_source_index','037','test_context_document_index.py'),
+        ):
+            with self.subTest(study=name):
+                root=self.root
+                directory=study(root,name,number)
+                (directory/'test_fixture.py').unlink()
+                public=root/'tests'/test_name
+                public.parent.mkdir(parents=True,exist_ok=True)
+                public.write_text('import unittest\\n')
+                record=next(x for x in scan_experiments(root)
+                            if x.key=='experiments/'+name)
+                self.assertEqual(record.tests,(public.relative_to(root).as_posix(),))
+                self.assertNotIn('no_experiment_tests_found',record.evidence_gaps)
+                from verify_experiments import plans_from_record
+                plans=plans_from_record(root,record)
+                self.assertEqual([x.study for x in plans],[name])
+
+    def test_public_fallback_requires_real_existing_file(self):
+        directory=study(self.root,'compact_context','042')
+        (directory/'test_fixture.py').unlink()
+        record,=scan_experiments(self.root)
+        self.assertIn('no_experiment_tests_found',record.evidence_gaps)
+        self.assertEqual(record.tests,())
+        public=self.root/'tests'/'test_compact_context.py'
+        public.parent.mkdir(parents=True)
+        public.write_text('import unittest\\n')
+        record,=scan_experiments(self.root)
+        self.assertEqual(record.tests,('tests/test_compact_context.py',))
+
+    def test_public_fallback_symlink_is_not_trusted(self):
+        directory=study(self.root,'mention_source_index','037')
+        (directory/'test_fixture.py').unlink()
+        public=self.root/'tests'/'test_context_document_index.py'
+        public.parent.mkdir(parents=True)
+        public.symlink_to(directory/'RESULTS_037.md')
+        with self.assertRaisesRegex(ValueError,'symlinked public package test'):
+            scan_experiments(self.root)
+
     def test_source_pinned_seeded_original_receipts_are_owned(self):
         path = study(self.root, 'batch_codec_routes', '043',
                      receipt=False, verification=True)
