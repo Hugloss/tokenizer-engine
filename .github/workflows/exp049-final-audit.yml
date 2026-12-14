@@ -1,0 +1,38 @@
+name: EXP049 final negative evidence and archived candidate audit (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp049-projected-source-pair
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Current released compact context and original source pair
+        run: python -m unittest discover -s tests -p 'test_compact*.py' -v
+      - name: Archived research-only projected comparator exact parity
+        run: python -m unittest experiments.projected_source_pair.test_candidate -v
+      - name: EXP049 original 324 raw timings and negative admission audit
+        run: python -m unittest experiments.projected_source_pair.audit -v
+      - name: Earlier source-pinned EXP042/045/048 receipt auditors
+        run: python -m unittest experiments.compact_context.audit experiments.compact_source_pair.audit experiments.source_pair_crossover.audit -v
+      - name: Earlier EXP032/036/037/038 historical auditors
+        run: python -m unittest experiments.context_set_reuse.audit experiments.context_intersection.audit experiments.mention_source_index.audit experiments.utf8_offset_reuse.audit -v
+      - name: Repository research evidence infrastructure
+        run: python -m unittest discover -s tools -p 'test*.py' -v
