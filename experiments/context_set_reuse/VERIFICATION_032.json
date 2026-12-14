@@ -1,0 +1,32 @@
+{
+  "study": "EXP032",
+  "protocol": "experiments/context_set_reuse/PROTOCOL_032.md",
+  "reference_main_sha": "41a63b7d633f026ec01214b80daa6ed924a62552",
+  "exact_tested_commit": "ca9fab907772f6470987eda0657857e68db9e942",
+  "exact_test_run_id": 49370549511,
+  "exact_test_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49370549511",
+  "test_counts": {
+    "context_regression": 27,
+    "new_api": 6,
+    "receipt_auditor_and_corruption": 11,
+    "research_infrastructure": 57
+  },
+  "all_suites_passed": true,
+  "initial_test_harness_failure_run_id": 49369562211,
+  "initial_test_harness_failure": "Global builtins.set patch affected unittest.mock; narrowed to target module; did not run benchmark.",
+  "completed_timing_runs": [
+    49369699366,
+    49369781493,
+    49369967612,
+    49369981815,
+    49370192011,
+    49370201949,
+    49370245688
+  ],
+  "total_raw_observations": 378,
+  "checks_per_successful_timing_run": 512,
+  "prior_1_05x_primary_build_gate_passed": false,
+  "one_off_regression_in_every_run": true,
+  "result_status": "Mixed and negative; opt-in only, no default promotion.",
+  "scope": "Synthetic contextual feature component only; no real Swedish, compound, LM or production claim."
+}
