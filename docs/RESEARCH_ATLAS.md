@@ -40,6 +40,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [compound_multiroute](../experiments/compound_multiroute/RESULTS_014.md) | **Provisional synthetic** | One lexical decision reused in multiple reversible ID routes; top-8 offers **no saving** beyond top-1 in the experiment; original receipt **not** in GitHub and local source differs. |
 | [compiled_byte_matching](../experiments/compiled_byte_matching/RESULTS_015.md) | Positive synthetic component | Explicit reusable immutable vocabulary trie speeds repeated large-vocab byte-path matching, but **regresses at eight tokens**; not an LM inference speedup. |
 | [compound_snapshots](../experiments/compound_snapshots/RESULTS_016.md) | **Provisional synthetic** | Reusing one full-width lexical snapshot helps multiple top-k consumers but **slows a one-request consumer**; raw receipts uncommitted, reconstructed-source verification. |
+| [compound_workflow](../experiments/compound_workflow/RESULTS_017.md) | **Provisional synthetic integration** | Multiple codecs consume one snapshot without rerunning lexical DP; constructed reversible tests only, older dependency source was locally reconstructed. |
 
 **No experiment in this inventory demonstrates a newly promoted generative tokenizer with independently established real-Swedish improvements.** Performance numbers from different experiments, source distributions, word pools or token budgets are **not comparable** without a preregistered matched measurement.
 
@@ -49,6 +50,7 @@ The source-driven scanner identifies missing receipt/verification files, not pro
 - `component_semantics`: full original EXP005 raw receipts not committed.
 - `compound_multiroute`: original full performance receipt and standalone verification file not committed; complete clean-source replay remains outstanding.
 - `compound_snapshots`: raw timed receipts and standalone verification file not committed; one case uses package-level `tests/test_compound_snapshot.py` rather than an experiment-local test.
+- `compound_workflow`: no standalone original receipt or verification file committed; package-level `tests/test_compound_workflow.py` covers the new integration path, but original upstream dependencies were not tested from a byte-identical checkout.
 - `contextual_senses`: standalone verification file not present; its report describes an independent auditor and locally run tests.
 - `learned_sense_gate`: the numerical WSD002 shift experiment fails its risk target on IID and shifted tests; a model-selection receipt cannot be interpreted as a linguistic correctness guarantee.
 
