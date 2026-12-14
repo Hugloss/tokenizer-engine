@@ -1,0 +1,155 @@
+"""WSD005: literal publisher-described JSONL schema and leakage guards.
+
+All input sentences and scores below are synthetic authored fixtures, not
+real SweWiC source rows or independently annotated Swedish semantics.
+"""
+
+from copy import deepcopy
+import hashlib
+import json
+import unittest
+
+from experiments.swewic_evaluation.source_preflight import (
+    PUBLISHER_COUNTS, audit_splits, read_jsonl,
+)
+
+
+def focus(context, surface):
+    i = context.index(surface)
+    return {"context": context,
+            "word": {"text": surface, "start": i, "stop": i + len(surface)}}
+
+
+def pair(a="Åsa bilade till Europa.", b="Vi bilade ner.", *, label=True):
+    return {"first": focus(a, "bilade"), "second": focus(b, "bilade"),
+            "label": label,
+            "publisher_metadata": {"gold_lemma": "must-not-be-a-feature"}}
+
+
+def read(split, rows):
+    raw = b"".join((json.dumps(x, ensure_ascii=False) + "\n").encode("utf-8")
+                   for x in rows)
+    return read_jsonl(raw, split=split, expected_sha256=hashlib.sha256(raw).hexdigest(),
+                      expected_count=len(rows))
+
+
+class SourceSchemaTests(unittest.TestCase):
+    def test_exact_unicode_and_byte_offsets_and_metadata_exclusion(self):
+        item = pair()
+        item["publisher_metadata"] = {
+            "sense_id": "forbidden-oracle", "label": False, "private_note": "ignore"}
+        obj = read("test", [item])
+        self.assertEqual((obj.size, obj.positive, obj.negative), (1, 1, 0))
+        first = obj.cases[0].first
+        self.assertEqual(first.mention.surface, "bilade")
+        self.assertEqual((first.mention.start, first.mention.end), (4, 10))
+        self.assertEqual(first.byte_start, len("Åsa ".encode("utf-8")))
+        self.assertEqual(first.byte_stop, len("Åsa bilade".encode("utf-8")))
+        self.assertTrue(first.router_compatible)
+        self.assertFalse(hasattr(obj.cases[0], "publisher_metadata"))
+        self.assertEqual(obj.cases[0].case_id, "test:1")
+        self.assertEqual(obj.nonrouter_occurrences, 0)
+
+    def test_source_sha_rejects_changes_to_original_bytes(self):
+        row = pair()
+        raw = (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
+        sha = hashlib.sha256(raw).hexdigest()
+        with self.assertRaisesRegex(ValueError, "SHA256"):
+            read_jsonl(raw + b"\n", split="dev", expected_sha256=sha)
+        with self.assertRaises(ValueError):
+            read_jsonl(raw, split="test", expected_sha256="bad")
+        with self.assertRaises(ValueError):
+            read_jsonl(raw, split="validation", expected_sha256=sha)
+
+    def test_wrong_codepoint_offsets_and_surface_rejected(self):
+        wrong = pair()
+        wrong["first"]["word"]["start"] += 1
+        with self.assertRaisesRegex(ValueError, "focus surface"):
+            read("test", [wrong])
+        bad = pair()
+        bad["second"]["word"]["stop"] = 1_000_000
+        with self.assertRaisesRegex(ValueError, "bounds"):
+            read("test", [bad])
+        bad = pair()
+        bad["first"]["word"]["start"] = True
+        with self.assertRaisesRegex(ValueError, "bounds"):
+            read("test", [bad])
+
+    def test_non_normalized_text_fails_instead_of_silent_offset_rewrite(self):
+        row = pair()
+        row["first"]["context"] = "A\u030asa bilade till Europa."
+        row["first"]["word"] = focus(row["first"]["context"], "bilade")["word"]
+        with self.assertRaisesRegex(ValueError, "NFKC"):
+            read("test", [row])
+
+    def test_non_word_aligned_focus_retained_and_marked_not_routable(self):
+        row = pair()
+        row["first"]["word"] = {
+            "text": "ilad", "start": 5, "stop": 9
+        }
+        loaded = read("train", [row])
+        self.assertFalse(loaded.cases[0].first.router_compatible)
+        self.assertEqual(loaded.nonrouter_occurrences, 1)
+        self.assertEqual(loaded.cases[0].first.mention.surface, "ilad")
+
+    def test_duplicated_json_keys_nan_and_invalid_utf8_rejected(self):
+        for raw in (
+            b'{"label":true,"label":false,"first":{},"second":{}}\n',
+            b'{"label":NaN,"first":{},"second":{}}\n',
+            b'\xff\n',
+        ):
+            with self.assertRaises(ValueError):
+                read_jsonl(raw, split="test",
+                           expected_sha256=hashlib.sha256(raw).hexdigest())
+
+    def test_invalid_gold_and_oversized_input_rejected(self):
+        for bad_label in (1, "same", None):
+            row = pair()
+            row["label"] = bad_label
+            with self.assertRaisesRegex(ValueError, "label"):
+                read("test", [row])
+        raw = (json.dumps(pair(), ensure_ascii=False)+"\n").encode("utf-8")
+        digest = hashlib.sha256(raw).hexdigest()
+        with self.assertRaisesRegex(ValueError, "oversized"):
+            read_jsonl(raw, split="test", expected_sha256=digest, max_bytes=8)
+        with self.assertRaisesRegex(ValueError, "oversized"):
+            read_jsonl(raw, split="test", expected_sha256=digest, max_line_bytes=8)
+        with self.assertRaisesRegex(ValueError, "count"):
+            read_jsonl(raw, split="test", expected_sha256=digest, expected_count=2)
+
+    def test_split_balance_and_exact_pair_overlap_qualification(self):
+        data = {
+            "train": read("train", [pair("Vi bilade till Åbo.", "Vi bilade till Paris.",
+                                         label=True)]),
+            "dev": read("dev", [pair("Hon bilade upp golvet.", "Hen bilade i källaren.",
+                                     label=False)]),
+            "test": read("test", [pair("Åsa bilade till Europa.", "Vi bilade ner.",
+                                       label=True)]),
+        }
+        expected = {"train": (1, 1), "dev": (1, 0), "test": (1, 1)}
+        report = audit_splits(data, expected_counts=expected)
+        self.assertEqual(report.rows, {"train": 1, "dev": 1, "test": 1})
+        self.assertEqual(report.positives, {"train": 1, "dev": 0, "test": 1})
+        self.assertEqual(report.exact_focus_overlap["train__test"], 1)
+        self.assertEqual(report.nonrouter_occurrences["test"], 0)
+        with self.assertRaisesRegex(ValueError, "balance"):
+            audit_splits(data)
+        duplicate = dict(data)
+        duplicate["dev"] = read("dev", [pair("Vi bilade till Åbo.",
+                                              "Vi bilade till Paris.", label=False)])
+        with self.assertRaisesRegex(ValueError, "reuse"):
+            audit_splits(duplicate, expected_counts=expected)
+        with self.assertRaises(ValueError):
+            audit_splits({"test": data["test"]}, expected_counts=expected)
+
+    def test_empty_source_rejected_and_no_fabricated_publisher_sha(self):
+        with self.assertRaisesRegex(ValueError, "empty"):
+            read_jsonl(b"", split="train",
+                       expected_sha256=hashlib.sha256(b"").hexdigest())
+        self.assertEqual(PUBLISHER_COUNTS["train"], (4486, 2243))
+        self.assertEqual(PUBLISHER_COUNTS["dev"], (500, 250))
+        self.assertEqual(PUBLISHER_COUNTS["test"], (1000, 500))
+
+
+if __name__ == "__main__":
+    unittest.main()
