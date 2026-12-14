@@ -1,6 +1,8 @@
 """EXP018: independently enumerated quantized integer compound scores."""
 
 from dataclasses import replace
+import math
+import random
 import sys
 import unittest
 from pathlib import Path
@@ -148,6 +150,58 @@ class IntegerCompoundTests(unittest.TestCase):
         with self.assertRaises(ValueError):StableCompoundRanker(CompoundTokenizer({}),digits=True)
         with self.assertRaises(ValueError):StableCompoundRanker(CompoundTokenizer({}),digits=2)
         with self.assertRaises(TypeError):StableCompoundRanker({})
+
+    def test_unknown_fallback_ties_do_not_change_first_choice_across_k(self):
+        # Mathematically equal quantized whole-word and fallback objective.
+        frequency = 20.0
+        t = CompoundTokenizer({'aa':frequency},
+                              unknown_score=math.log1p(frequency)+1.5)
+        ranker = StableCompoundRanker(t)
+        lattice = ranker.compile_word('aa')
+        full = ranker.rank_compiled(lattice,top_k=16)
+        self.assertEqual(full[0].analysis.status,'recognized')
+        self.assertEqual(full[1].analysis.status,'unknown')
+        self.assertEqual(full[0].integer_score,full[1].integer_score)
+        for k in (1,2,3,8,16):
+            self.assertEqual(ranker.rank_compiled(lattice,top_k=k),full[:k])
+
+        # Equal-score compound versus fallback, without a known whole form.
+        gain = round(math.log1p(frequency) * ranker.profile.scale)
+        threshold = (2 * gain - ranker.profile.split_penalty)/ranker.profile.scale
+        t = CompoundTokenizer({'aa':frequency,'bb':frequency},unknown_score=threshold)
+        ranker = StableCompoundRanker(t)
+        lattice = ranker.compile_word('aabb')
+        full = ranker.rank_compiled(lattice,top_k=16)
+        self.assertEqual(full[0].analysis.status,'recognized')
+        self.assertEqual(full[1].analysis.status,'unknown')
+        self.assertEqual(full[0].integer_score,full[1].integer_score)
+        for k in (1,2,3,8,16):
+            self.assertEqual(ranker.rank_compiled(lattice,top_k=k),full[:k])
+
+    def test_random_small_lattices_match_independent_exhaustive_enumeration(self):
+        rng = random.Random(18018)
+        forms = ('aa','as','sa','se','ea','ae','ss','aaa','aee','see','ase','sea')
+        for trial in range(90):
+            chosen = rng.sample(forms, rng.randint(3,7))
+            lexicon = {word:rng.randint(1,50) for word in chosen}
+            tokenizer = CompoundTokenizer(lexicon,max_parts=4,
+                allow_s=bool(trial%2),allow_e=bool((trial//2)%2),
+                allow_drop_e_s=True,split_penalty=float(trial%3))
+            ranker = StableCompoundRanker(tokenizer)
+            word = ''.join(rng.choices(chosen,k=rng.randint(1,3)))
+            lattice = ranker.compile_word(word)
+            all_expected = exhaustive(lattice,ranker.profile)
+            complete = ranker.rank_compiled(lattice,top_k=16)
+            for i,(score,path) in enumerate(all_expected[:16]):
+                self.assertEqual(complete[i].analysis.status,'recognized')
+                self.assertEqual(complete[i].integer_score,score)
+                self.assertEqual(tuple((p.start,p.end,p.lexeme,p.linker,p.edit)
+                    for p in complete[i].analysis.pieces),
+                    tuple((e.start,e.end,e.lexeme,e.linker,e.edit) for e in path))
+            if len(all_expected)<16:
+                self.assertEqual(complete[-1].analysis.status,'unknown')
+            for k in (1,2,3,8,16):
+                self.assertEqual(ranker.rank_compiled(lattice,top_k=k),complete[:k])
 
     def test_profile_weights_public_and_deterministic(self):
         t=CompoundTokenizer({'skog':20,'väg':20})
