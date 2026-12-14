@@ -62,7 +62,44 @@
     "unseen_model_superiority_claim": false,
     "oracle_label_leaking_upper_bound_correct": 721
   },
-  "independent_receipt_audit": "pending separate clean checkout",
+  "independent_receipt_audit": {
+    "run_id": 49323900697,
+    "job_id": 151774344082,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "research_inventory_tests": 56,
+      "public_paired_api_tests": 10,
+      "experiment_and_audit_tests": 12,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "research_inventory_tests": 56,
+      "public_paired_api_tests": 10,
+      "experiment_and_audit_tests": 12,
+      "failures": 0,
+      "skips": 0
+    },
+    "catalog": {
+      "reviewed_studies": 35,
+      "evidence_families": 37,
+      "unreviewed": 0,
+      "wsd006_frozen_collision_preserved": true,
+      "exp027_preserved": true
+    },
+    "original_source_reacquired_and_rechecked": true,
+    "independently_reproduced_whole_numerical_receipt_byte_identical": true,
+    "original_sha256": "e2713ea3286fa0ae5e0ee6780eb04d2a09869f38aa8fe3574ffad6ddae34feaa",
+    "reproduced_sha256": "e2713ea3286fa0ae5e0ee6780eb04d2a09869f38aa8fe3574ffad6ddae34feaa",
+    "exact_two_sided_p": 0.8747397248974316,
+    "both_models_wrong_cases": 278,
+    "status": "PASS_no_model_promotion"
+  },
   "rights_and_limits": [
     "Only paired binary same/different Swedish senses, not per-occurrence lexical IDs",
     "Both headline test scores were known before WSD007: post hoc",
@@ -71,5 +108,6 @@
     "No measured performance speedup from new public snapshot index",
     "No generative-language-model quality claim"
   ],
-  "historical_exp027_source_preserved": true
+  "historical_exp027_source_preserved": true,
+  "temporary_workflows_removed_after_verification": true
 }
