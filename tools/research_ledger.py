@@ -96,13 +96,28 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
             raise ValueError('noncanonical experiment directory name')
         files = _files_in(study_dir, base)
         top_level = tuple(p for p in files if Path(p).parent.as_posix() == key)
-        protocols = tuple(p for p in top_level if primary_identity(Path(p).name, 'protocol'))
-        if len(protocols) != 1:
+        # Existing EXP012 contextual_senses also has the later WSD001 study's
+        # protocol/results in the same directory. Keep the historical primary
+        # identity instead of treating both source families as duplicate primaries.
+        classic_protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
+        inverted_protocols = tuple(p for p in top_level if PROTOCOL_WSD_FIRST.fullmatch(Path(p).name))
+        protocols = classic_protocols or inverted_protocols
+        if (len(protocols) != 1 or
+                (classic_protocols and any(
+                    primary_identity(Path(p).name, 'protocol') ==
+                    primary_identity(Path(protocols[0]).name, 'protocol')
+                    for p in inverted_protocols))):
             raise ValueError(f'{key}: expected one numbered frozen protocol')
         suffix = primary_identity(Path(protocols[0]).name, 'protocol')
         study_id = f'EXP{suffix}' if suffix.isdigit() else suffix
-        results = tuple(p for p in top_level if primary_identity(Path(p).name, 'result'))
-        if len(results) > 1 or (results and primary_identity(Path(results[0]).name, 'result') != suffix):
+        classic_results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
+        inverted_results = tuple(p for p in top_level if RESULT_WSD_FIRST.fullmatch(Path(p).name))
+        results = classic_results if classic_protocols else inverted_results
+        other_results = inverted_results if classic_protocols else classic_results
+        if (len(results) > 1 or
+                (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
+                any(primary_identity(Path(p).name, 'result') == suffix
+                    for p in other_results)):
             raise ValueError(f'{key}: mismatched or multiple result identities')
         verification = tuple(p for p in files if Path(p).name.lower().startswith('verification_')
                              and p.endswith('.json'))
