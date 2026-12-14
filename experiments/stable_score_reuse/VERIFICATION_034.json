@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP034",
+  "status": "completed_with_negative_results",
+  "base_main": "ee3421541eb4fda709b70e2ee1e0618e19171e8c",
+  "pr": 51,
+  "protocol_commit": "84c266f69fa1a8d752719bd8f13611de23eec3bd",
+  "measured_source_commit": "6838d8d83e3b8f307e2819b879b293fe5f5d29f8",
+  "run_id": 49371286500,
+  "run_conclusion": "success",
+  "python": "3.11.18",
+  "hashseed": "0",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "exact_tests": {
+    "new_seed_0": "7/7",
+    "new_seed_123": "7/7",
+    "exp018_math": "16/16",
+    "exp018_frozen_fixture": "4/4"
+  },
+  "historical_exp018_source_audit": "expected failure on later compounds.py blob drift",
+  "performance_status": "no_material_end_to_end_speedup",
+  "model_promoted": false,
+  "source_blobs": {
+    "src/tokenizer_engine/stable_compound_rank.py": "b374c2f2c05ad5385f78b9b950832554d7d3046e",
+    "src/tokenizer_engine/compounds.py": "e8cd302c06a05907dfda2910c6a80a129a260f49",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033"
+  },
+  "source_benchmark_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110"
+}

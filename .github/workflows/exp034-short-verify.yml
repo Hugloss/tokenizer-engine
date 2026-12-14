@@ -27,6 +27,9 @@ jobs:
         run: |
           PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_stable_rank.py' -v
           PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_benchmark.py' -v
+      - name: EXP034 independent archived receipt and corruption tests
+        run: |
+          PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_score_reuse python -m unittest discover -s experiments/stable_score_reuse -p 'test_audit.py' -v
       - name: EXP034 paired, two-CPU full-compiler timings
         run: |
           PYTHONHASHSEED=0 python experiments/stable_score_reuse/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp034-receipt.json
