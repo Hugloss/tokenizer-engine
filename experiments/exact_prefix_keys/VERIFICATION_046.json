@@ -39,6 +39,24 @@
   "sparse_no_regression_gate_passed": false,
   "default_changed": false,
   "model_promoted": false,
-  "independent_audit_status": "pending archive audit",
-  "full_optional_neural_suite": "not run"
+  "independent_audit_status": "original auditor PASS previously; incidental and integrated recheck pending",
+  "full_optional_neural_suite": "not run",
+  "incidental_completed_runs": [
+    {
+      "source_commit": "caff42efde1bd73540d4a0d897df220f34acc1f5",
+      "run_id": 49386328053,
+      "status": "success",
+      "type": "unplanned_complete_replay_not_primary",
+      "original_receipt": "experiments/exact_prefix_keys/receipt_046_replay1.json",
+      "receipt_sha256": "0f6258fe95865e6818f5a7ec9e7cca33d012c75a4e611a00af3335919adf94f2",
+      "raw_pairs": 27,
+      "merged_or_pooled": false,
+      "ratios": {
+        "sparse_mixed": 0.9880017028643221,
+        "dense_repeated": 1.8337084283360547,
+        "distinct_negative": 1.0268019664821306
+      }
+    }
+  ],
+  "full_standard_library_suite_note": "First combined attempt failed only on preexisting EXP022 semantic-vs-work assertion and absent optional Torch; separate PR #69 corrected assertion and 290/290 stdlib tests passed."
 }

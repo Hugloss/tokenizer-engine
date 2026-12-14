@@ -80,3 +80,13 @@ benefits.** Retain `"reference"` as default and `"ordered"` as an
 independent faster dense opt-in. Unlike EXP044, the new implementation
 offers a materially measured incremental improvement, but its sparse
 regression prevents unqualified promotion.
+
+## Post-measurement incidental replay — kept separate
+
+See [Amendment 01](AMENDMENT_046_01.md) and the [complete unpooled
+replay receipt](receipt_046_replay1.json). A separately completed automatic
+second run reported dense **1.8337×**, sparse **0.9880× regression** and
+distinct-frequency **1.0268×**. All its 27 original paired observations,
+source identities and output digests are retained. The official original
+1.8880× result, 0.9636× sparse regression and frozen acceptance decision
+are unchanged; **no pooled medians or posthoc cohort selection**.

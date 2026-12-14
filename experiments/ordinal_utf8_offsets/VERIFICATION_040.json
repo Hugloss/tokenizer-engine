@@ -1,0 +1,95 @@
+{
+  "study": "EXP040",
+  "status": "qualified_component_research_opt_in_only",
+  "original_protocol_path": "experiments/ordinal_utf8_offsets/PROTOCOL_040.md",
+  "original_result_path": "experiments/ordinal_utf8_offsets/RESULTS_040.md",
+  "original_receipt_path": "experiments/ordinal_utf8_offsets/receipt_040.json",
+  "pre_renumber_receipt_path": "experiments/ordinal_utf8_offsets/PRE_RENUMBER_040.json",
+  "audit_path": "experiments/ordinal_utf8_offsets/audit.py",
+  "original_source_checkout": "7dbff793d0bb5626e85bf72e6ec9c65e7c9b14d1",
+  "original_run_id": 49383282946,
+  "original_hash_seeds": [
+    "0",
+    "123"
+  ],
+  "original_python": "3.11.18",
+  "original_exact_cpu_affinity_count": 2,
+  "original_paired_timing_observations": 144,
+  "previously_archived_pre_renumber_timing_observations": 144,
+  "original_frozen_minimum_speedup": 1.05,
+  "original_all_eight_gates_passed": true,
+  "weakest_cell": {
+    "class": "multibyte",
+    "seed": "0",
+    "original_over_candidate": 1.0753332580658295
+  },
+  "max_cell": {
+    "class": "swedish",
+    "seed": "0",
+    "original_over_candidate": 1.163970550817119
+  },
+  "concurrent_base_commit": "439f313b9d2ef31b76c369b25f6d82505df84050",
+  "preserved_merged_studies": [
+    "EXP039/exact_beam_insertion",
+    "EXP042/compact_context"
+  ],
+  "integrated_success": {
+    "run_id": 49384778746,
+    "source_checkout": "1644d4899fa95e1da191ce856c12b3579248539b",
+    "two_hash_seeds": [
+      "0",
+      "123"
+    ],
+    "job_ids": [
+      151992751767,
+      151992752313
+    ],
+    "conclusion": "success",
+    "per_seed": {
+      "ordinal_parity": 4,
+      "receipt_and_mutation_audit": 7,
+      "context_regression": 34,
+      "exp039_exact_rank_regression": 8,
+      "exp042_compact_context_regression": 8
+    },
+    "package_test_executions_per_seed": 61,
+    "package_test_executions_both_seeds": 122,
+    "reviewed_research_studies": 49
+  },
+  "retained_failed_preflight": {
+    "run_id": 49384665415,
+    "root_cause": "EXP042 independently merged without curated study-review entry. All requested focused tests passed; read-only --require-reviewed inventory failed. Added source-qualified EXP042 positive/cold-negative review and reran exact same full gate.",
+    "resolution": "Original source and timing receipts unchanged; joined research inventory then passed both seeds."
+  },
+  "post_run_cleanup": "All temporary EXP040 workflows removed from final branch. The final manifest itself is an administrative update after the completed 2-seed success and does not claim a new timed run.",
+  "default_changed": false,
+  "model_promoted": false,
+  "limitations": "Only original authored source-constructor benchmark on two-core Python 3.11 CI. No default constructor patch, source rights assumption, measured memory, real Swedish sense correctness, learned token counts, causal LM or vLLM throughput claims.",
+  "additional_mainline_qualification": {
+    "latest_integrated_main_merge_sha": "ae8b14a843ef5b6af930e9bc1621c30eaf9163f3",
+    "exp044_mainline_result": "source-pinned negative score-floor evidence preserved, no default promotion",
+    "merge_commit_both_parents": "fa9291ac86c895fdfa7555e7c622ed629d13e2bb",
+    "final_exact_checkout": "38311870b9e558e7a7ab09178cb16b6dfc082e52",
+    "final_run_id": 49385372962,
+    "final_job_ids_by_hashseed": {
+      "0": 151994882562,
+      "123": 151994883047
+    },
+    "conclusion": "success",
+    "python_version": "3.11.18",
+    "per_hashseed": {
+      "exp040_unicode_and_public_parity": 4,
+      "exp040_independent_receipt_audit": 7,
+      "context_regressions": 34,
+      "exp039_ordered_beam": 8,
+      "exp042_compact_context": 8,
+      "exp044_negative_receipt_audit": 13
+    },
+    "tests_per_hashseed": 74,
+    "tests_total": 148,
+    "reviewed_research_directories": 50,
+    "archived_baseline_timing_remeasured": false,
+    "temporary_workflow_removed_after_success": true,
+    "model_promoted": false
+  }
+}
