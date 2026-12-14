@@ -246,7 +246,7 @@ def audit(path):
 
 
 def main():
-    rows=[audit(HERE/f"receipt_050_seed{seed}.json")
+    rows=[audit(HERE/f"receipt_WSD010_seed{seed}.json")
           for seed in ("0","123")]
     if rows[0]!=rows[1]:
         raise ValueError("Original seed runs produced different predictions")
