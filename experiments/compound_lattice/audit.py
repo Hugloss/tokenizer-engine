@@ -13,7 +13,7 @@ from fixture import make_fixture
 ROOT=Path(__file__).parent
 SOURCE_COMMIT='e252ed735fcbd8bf2be6077f206147307d63ae79'
 RAW_SHA256='2ed4a04702fd5054da688e9abe11115a6b2ceaa92892116c4c5dda4a3c10972f'
-ARCHIVE_SHA256='365c1f98120285b91730d1546376d289a2b7d623873c2817aa27d3146056e290'
+ARCHIVE_SHA256='707830a5c417555419f516ada598e0dc402dc582c5e0a90a7bda4f55d05d1497'
 SOURCE_SHA256={
  'src/tokenizer_engine/compounds.py':'f45edcbbe9c2b42e419c48aafc98958de8b639ac7bc7e97f666026f96fc361f5',
  'experiments/compound_lattice/benchmark.py':'9f869016c6ec1001659ac4a692aa2d9be1e7979eeb91a70baa16b71c923f47fc',
@@ -109,18 +109,42 @@ def verify_document(doc:dict)->dict:
     return summary
 
 
-def audit(path:Path=ROOT/'receipt_008.json.xz') -> dict:
+def unpacked_receipt(path:Path=ROOT/'receipt_008.packed.json.xz') -> dict:
     compressed=path.read_bytes()
     if hashlib.sha256(compressed).hexdigest()!=ARCHIVE_SHA256:
         raise ValueError('compressed evidence digest mismatch')
-    raw=lzma.decompress(compressed)
-    if hashlib.sha256(raw).hexdigest()!=RAW_SHA256:
-        raise ValueError('original evidence digest mismatch')
+    packed=json.loads(lzma.decompress(compressed),
+                      parse_constant=lambda k:(_ for _ in ()).throw(ValueError('nonfinite JSON')))
+    if packed.get('schema')!='exp008-packed/v1':
+        raise ValueError('wrong packed evidence schema')
+    doc=packed['meta']
+    predicted=packed['predictions']
+    _,splits=make_fixture()
+    expected_rows=[(arm,split,row) for arm in ARMS
+                   for split,rows in splits.items() for row in rows]
+    if len(predicted)!=len(expected_rows):
+        raise ValueError('incomplete packed prediction grid')
+    doc['per_row']=[]
+    for (arm,split,row),item in zip(expected_rows,predicted):
+        if not isinstance(item,list) or len(item)!=5:
+            raise ValueError('invalid packed prediction fields')
+        cuts,lemmas,status,score,round_trip=item
+        doc['per_row'].append({
+          'arm':arm,'split':split,'source_id':row.source_id,'group':row.group,
+          'word':row.word,'gold_cuts':row.cuts,'gold_lexemes':row.lexemes,
+          'pred_cuts':cuts,'pred_lexemes':lemmas,'status':status,
+          'score':score,'round_trip':round_trip})
+    reconstructed=json.dumps(doc,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()+b'\n'
+    if hashlib.sha256(reconstructed).hexdigest()!=RAW_SHA256:
+        raise ValueError('reconstructed original raw receipt digest mismatch')
+    return doc
+
+
+def audit(path:Path=ROOT/'receipt_008.packed.json.xz') -> dict:
     for rel,expected in SOURCE_SHA256.items():
         if hashlib.sha256((ROOT.parents[1]/rel).read_bytes()).hexdigest()!=expected:
             raise ValueError('frozen implementation/source digest mismatch')
-    doc=json.loads(raw,parse_constant=lambda k:(_ for _ in ()).throw(ValueError('nonfinite JSON')))
-    return verify_document(doc)
+    return verify_document(unpacked_receipt(path))
 
 
 if __name__=='__main__':
