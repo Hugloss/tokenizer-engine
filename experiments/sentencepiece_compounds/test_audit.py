@@ -32,7 +32,7 @@ class AuditTests(unittest.TestCase):
         for mutation in ("missing","duplicate"):
             d=copy.deepcopy(self.doc)
             if mutation=="missing":d["results"].pop()
-            else:d["results"][0]["kind"]=d["results"][1]["kind"]
+            else:d["results"][0]["policy"]=d["results"][1]["policy"]
             with self.subTest(mutation=mutation),self.assertRaisesRegex(ValueError,"fit"):
                 verify_document(d)
 
