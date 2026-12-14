@@ -1,0 +1,49 @@
+name: EXP022 temporary focused source-only verification
+
+on:
+  push:
+    branches:
+      - research/source-only-lexical-exp022
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run exact focused tests with two CPU cores and two hash seeds
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Selected two CPU cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tests -p test_lexical_source.py -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tests -p test_lexical_source.py -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/source_only_lexical -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/source_only_lexical -p 'test_*.py' -v
+      - name: Perform paired frozen source-only component benchmark
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/source_only_lexical/benchmark.py \
+            --source-commit c6bc7daab60e1b6cdec7c2796b66ad321930d32f \
+            --output /tmp/exp022-clean-receipt.json
+          python - <<'PY'
+          import base64, hashlib, pathlib
+          original = pathlib.Path("/tmp/exp022-clean-receipt.json").read_bytes()
+          print("EXP022_RECEIPT_RAW_SHA256=" + hashlib.sha256(original).hexdigest())
+          packed = base64.b64encode(original).decode("ascii")
+          for start in range(0, len(packed), 1000):
+              print(f"EXP022_RECEIPT_{start//1000:03d}=" + packed[start:start+1000])
+          PY
