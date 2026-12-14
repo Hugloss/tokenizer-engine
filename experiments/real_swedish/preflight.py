@@ -229,6 +229,45 @@ def certify(words: tuple[ReviewedWord, ...], aliases: tuple[ReviewedAlias, ...] 
                       counts)
 
 
+def certify_shared_text_exposure(audit: SplitAudit, surfaces: tuple[str, ...]) -> str:
+    """Require *exactly* the certified training surfaces for all fair baselines.
+
+    Return a train-text manifest digest; not a source download checksum.
+    No test/validation text may sneak into unsupervised tokenizer fitting.
+    """
+    if not isinstance(surfaces, tuple):
+        raise ValueError("shared training text inventory must be immutable")
+    expected = {_nfc(w.surface) for w in audit.cohorts["train"]}
+    for surface in surfaces:
+        if not isinstance(surface, str) or not surface:
+            raise ValueError("invalid training word")
+        if _nfc(surface) != surface:
+            raise ValueError("training surfaces must match approved NFC spellings")
+    if len(surfaces) != len(expected) or set(surfaces) != expected:
+        raise ValueError("training text has missing, duplicated or non-train surfaces")
+    data = json.dumps(sorted(expected), ensure_ascii=False,
+                      separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def certify_training_teacher_ids(audit: SplitAudit, teacher_ids: tuple[str, ...]) -> dict[str, int]:
+    """Student auxiliary supervision may only use certified train word IDs.
+
+    Allows teacher abstentions; a privileged inference teacher is an entirely
+    separate analysis and must not be passed through this training-only gate.
+    """
+    if not isinstance(teacher_ids, tuple) or len(set(teacher_ids)) != len(teacher_ids):
+        raise ValueError("teacher IDs must be a unique immutable tuple")
+    source_to_surface = {source: word.source_id for word in audit.cohorts["train"]
+                         for source in word.duplicate_ids}
+    if any(source_id not in source_to_surface for source_id in teacher_ids):
+        raise ValueError("teacher exposure includes validation/test/excluded/unknown word")
+    covered_surfaces = {source_to_surface[source_id] for source_id in teacher_ids}
+    return {"train_surfaces": len(audit.cohorts["train"]),
+            "teacher_observed_surfaces": len(covered_surfaces),
+            "teacher_abstained_surfaces": len(audit.cohorts["train"]) - len(covered_surfaces)}
+
+
 def _word_score(gold: tuple[int, ...], pred: tuple[int, ...] | None) -> tuple[float, int, int, int]:
     if pred is None:
         return 0., 0, 0, len(gold)  # abstention is a scored failure
