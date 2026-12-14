@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 class OrdinalReceiptAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bundle = json.loads((HERE / "RECEIPTS_040.json").read_text())
+        cls.bundle = json.loads((HERE / "receipt_040.json").read_text())
 
     def test_exact_pinned_original_two_seed_success(self):
         result = audit_original()
