@@ -1,0 +1,42 @@
+{
+  "build_seconds": 0.0769026779998967,
+  "checksums": {
+    "indexed": 7500,
+    "scan": 7500
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "estimated_build_break_even_queries": 3091.924055382539,
+  "fixture_sha256": "d60c56682dc90f9ad0b5cc6c07d058a4747d7275f5f99ea7d83f72ba796218d0",
+  "hit_count": 7500,
+  "kind": "fictional_lookup_component_microbenchmark",
+  "lexicon_sha256": "6e5aab4619ad75b4d9d9e0662c75a19448402396bfc53a0e00bdfc54779a644b",
+  "median_indexed_s": 0.010976319999826956,
+  "median_scan_s": 0.2596974289999707,
+  "python": "3.13.5",
+  "queries": 10000,
+  "repeats": 5,
+  "seeds": 12033,
+  "senses": 1500,
+  "source_sha256": "14590a7302067555e532109f9a251423ecac1d0d59314452b52dfa4d4bc202cb",
+  "speedup_scan_over_indexed": 23.659790257943,
+  "study": "WSD003-L",
+  "timings_s": {
+    "indexed": [
+      0.010976319999826956,
+      0.010351185999752488,
+      0.009492622999459854,
+      0.011332521999975143,
+      0.011182541999914974
+    ],
+    "scan": [
+      0.2596974289999707,
+      0.2508636430002298,
+      0.2597583050001049,
+      0.25477255799978593,
+      0.2646659729998646
+    ]
+  }
+}
