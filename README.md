@@ -327,3 +327,58 @@ incidental pre-renumber observations) are preserved and independently
 audited. [API guide](docs/COMPACT_CONTEXT_REUSE.md),
 [full results](experiments/compact_context/RESULTS_042.md) and
 [component benchmark entry](docs/COMPONENT_BENCHMARK_EXP042.md).
+
+## Complete codec routing once per repeated word (EXP043)
+
+`CompiledStreamingRouteBatch` composes the existing EXP033
+`PreparedStreamingBatch` with EXP023's byte-exact `CompiledRouteDepths`
+**once per distinct exact word**, retaining complete original public
+candidate, ID and known-whole-word decision evidence at k=1/3/8/16.
+`route_at(position, depth)` and `route_for_word(word, depth)`
+expose the same immutable output for duplicates without rescanning
+the lexical source or re-calling the encoder/decoder. The original APIs
+and default behavior are unchanged; codec state remains caller-owned.
+
+An exact-GitHub, two-seed, 2-core paired experiment measured a
+**genuine SentencePiece BPE 0.2.1 codec** trained on authored fictional
+forms: **2.643–2.721× sparse, 1.181–1.182× dense, 2.630–2.641×
+Unicode and 2.795–2.802× unknown** cold repeated-word speedups.
+The **all-unique BPE control regressed to 0.943×** in one seed, and
+two separately trained model-file SHA hashes differed despite identical
+training input/route outputs; neither limitation is suppressed.
+The **280 original timing samples and 3,264 exact public route
+comparisons** are preserved with source/model fingerprints and an
+independent auditor. This is **opt-in codec component** reuse, not
+learned Swedish morphology, new model quality or vLLM throughput.
+[API guide](docs/BATCH_CODEC_ROUTE_REUSE.md),
+[full EXP043 results](experiments/batch_codec_routes/RESULTS_043.md) and
+[component benchmark ledger](docs/COMPONENT_BENCHMARK_EXP043.md).
+
+## Explicit cross-document vocabulary reuse for repeated context pairs (EXP045)
+
+For **many pair comparisons involving the same two immutable EXP042
+document sources**, the new opt-in `tokenizer_engine.compact_source_pair`
+module compiles their common vocabulary once and exposes it publicly
+through `CompiledCompactSourcePair.common_vocabulary`. Its
+`.compare(left, right)` reuses that source-level evidence alongside
+the exact per-mention missing-type sets to produce **all nine original
+WSD006 features**, matching the unchanged public EXP042 comparator.
+The two original source **object identities** are checked; a matching
+SHA fingerprint alone is not used to authorize reuse.
+
+The frozen original two-core Python 3.11 experiment (two independent
+hash seeds, nine paired rounds each) demonstrated **5.10–5.42×**
+improvement on a synthetic 256-cross-document-pair × four-consumer
+workload, including pair compilation in the cold arms. Both required
+cold-batch acceptance gates passed and **512/512** exact full feature
+vectors matched per seed. **One-off comparisons regressed to
+0.959–0.964×** and therefore retain the direct default. All **108
+original raw timing observations**, source hashes, negative controls
+and independent mutation-audited receipts remain preserved.
+
+This is source-specific feature-component performance only. No
+trained tokenizer, real Swedish sense accuracy, language-model loss,
+peak-memory or production inference claim follows.
+[Public API guide](docs/COMPACT_SOURCE_PAIR_REUSE.md),
+[full EXP045 results](experiments/compact_source_pair/RESULTS_045.md),
+[component ledger](docs/COMPONENT_BENCHMARK_EXP045.md).
