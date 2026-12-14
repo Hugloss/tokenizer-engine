@@ -1,0 +1,32 @@
+name: EXP037 indexed context extraction benchmark (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp037-indexed-mention-contexts
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Existing contextual source regression checks
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: EXP037 exact source-once and annotation tests
+        run: python -m unittest tests.test_context_document_index -v
+      - name: EXP037 frozen 128-mention two-core benchmark
+        run: python experiments/mention_source_index/benchmark.py
