@@ -1,0 +1,122 @@
+{
+  "experiment": "EXP050",
+  "status": "source_neutral_structural_isolated_pass_giant_fail",
+  "pr": 75,
+  "base_main": "3d813620c10a06d92f3c8e87422bb653d5f7a949",
+  "preregistration_commit": "bf1659d999b7783a025274d190d1fdf7d89ac1a8",
+  "measured_source_commit": "421c4615d2abd247b787fdf7b71cc7b37e09baba",
+  "original_workflow_run": 49398406007,
+  "original_workflow_conclusion": "success",
+  "python": "3.11.18",
+  "original_test_counts": {
+    "exp050_hashseed0": "10/10 PASS",
+    "exp050_hashseed123": "10/10 PASS",
+    "exp008_preflight": "29/29 PASS"
+  },
+  "source_git_blobs": {
+    "experiments/root_component_split/component_split.py": "6b577a0dffed3c80ddc7b310623dc31f25844660",
+    "experiments/root_component_split/fixture.py": "8ae51d28045c83446769975e59a67b2390005830",
+    "experiments/root_component_split/compare.py": "f3f0ae15f9fc587a0fba169efc18719887ae86fc",
+    "tests/test_root_component_split.py": "55678cedff57949c1a6dcce26775534efe51b3b2",
+    "experiments/real_swedish/preflight.py": "2ea5924d665572ce461ebed1cb514025ce899851"
+  },
+  "component_source_sha256": "1acefc0de456aff7b3a30992e729d7c02feda8eea32b0aab4052d52d93b35088",
+  "fixture_source_sha256": "a28810c99c4ba9a211cba93dc67de332f175c89d555cc49c541f4de1687ea660",
+  "historical_exp008_source_sha256": "1813bad0703871693e2d0a08f659612c08a29c12f4f8beaa8a88b2b7687ef1ba",
+  "original_receipt_sha256": "19a52f425294db7523dc63d2833f59a214e7114e8e72d72776e23b9f7e9ad76c",
+  "original_source_rows_per_arm": 360,
+  "original_and_new_input_manifests_equal": true,
+  "original_receipt_mutated": false,
+  "arms": [
+    {
+      "name": "isolated_pairs",
+      "baseline_retained": 244,
+      "connected_retained": 360,
+      "original_test_compounds": 7,
+      "connected_test_compounds": 42,
+      "connected_qualified": true,
+      "largest_component_words": 1,
+      "giant_warning": false
+    },
+    {
+      "name": "giant_chain",
+      "baseline_retained": 233,
+      "connected_retained": 360,
+      "original_test_compounds": 5,
+      "connected_test_compounds": 0,
+      "connected_qualified": false,
+      "largest_component_words": 240,
+      "giant_warning": true
+    }
+  ],
+  "independent_audit_status": "PASS: original Git-source-pinned receipt 13/13, incidental source-identical replay 6/6, no original data changed",
+  "publisher_originals_verified": false,
+  "private_data_exposed": false,
+  "measured_runtime_speedup": false,
+  "model_promoted": false,
+  "production_tokenizer_changed": false,
+  "full_optional_neural_suite": "not run",
+  "incidental_completed_runs": [
+    {
+      "checkout": "16c9f5a591db189c766be9b80c647db2f715c928",
+      "run_id": 49399143452,
+      "status": "success",
+      "kind": "unplanned_complete_source_identical_replay",
+      "receipt": "experiments/root_component_split/replay_050_01.json",
+      "receipt_sha256": "df3889e9dbf8c9569fcb64d3850630a1f38335c9f88a7531a44008ddecac4aae",
+      "deterministic_output_equal": true,
+      "pooled": false,
+      "independent_gold": false
+    }
+  ],
+  "archive_only_first_run": {
+    "run_id": 49399296299,
+    "status": "failure",
+    "cause": "independently merged EXP049 review missing in registry",
+    "orig_audit": "passed",
+    "focused_regressions": "passed"
+  },
+  "integrated_check_run": 49400224087,
+  "latest_integrated_head_before_cleanup": "f71245ce4e524dd17762accbac671787f007b934",
+  "final_integrated_test_counts": {
+    "exp050_original_receipt_and_mutations": "13/13 PASS",
+    "incidental_replay_and_mutations": "6/6 PASS",
+    "exp050_seed0": "10/10 PASS",
+    "exp050_seed123": "10/10 PASS",
+    "historical_exp008": "29/29 PASS",
+    "research_ledger": "54/54 PASS",
+    "standard_library_package": "390/390 PASS; 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "study_directories": 59,
+    "unreviewed": 0,
+    "run_id": 49400224087
+  },
+  "optional_torch_modules_not_run": [
+    "tests/test_neural.py",
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py"
+  ],
+  "temporary_workflow_deleted": true,
+  "real_swedish_gold_tested": false,
+  "original_study_salt_unmodified": true,
+  "final_combined_main_parent": "57a2b84195eed0ebfd70894d6520a14353a29432",
+  "final_combined_checkout_before_ci_removal": "cf1ebcb0557c6ef7a0ec5c68bb6dd48b5c515f18",
+  "final_combined_audit_run": 49400863734,
+  "final_combined_test_counts": {
+    "exp050_original_receipt_and_mutations": "13/13 PASS",
+    "incidental_replay_and_mutations": "6/6 PASS",
+    "exp050_hashseed0": "10/10 PASS",
+    "exp050_hashseed123": "10/10 PASS",
+    "historical_exp008": "29/29 PASS",
+    "research_ledger": "54/54 PASS",
+    "standard_library_package": "400/400 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "final_research_inventory": {
+    "study_directories": 60,
+    "unreviewed": 0,
+    "run_id": 49400863734
+  },
+  "temporary_ci_removed": true,
+  "incidental_runs_pooled": false
+}
