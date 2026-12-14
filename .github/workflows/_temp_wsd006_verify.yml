@@ -1,0 +1,25 @@
+name: Temporary WSD006 real Swedish benchmark
+on:
+  push:
+    branches: [research/wsd006-real-swedish-context-baselines]
+permissions:
+  contents: read
+jobs:
+  wsd006-source-pinned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Short standard-library tests and original Swedish source evaluation
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 --version
+          python3 -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          python3 -m unittest discover -s experiments/swewic_evaluation -p 'test_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_context_pair.py' -v
+          python3 -m experiments.swewic_prediction.run_real
