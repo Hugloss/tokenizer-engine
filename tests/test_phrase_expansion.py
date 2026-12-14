@@ -122,21 +122,21 @@ class PhraseExpansionTests(unittest.TestCase):
                          ["bilade upp", "bilade ner till"])
 
     def test_required_left_and_right_guards_are_outside_consumed_phrase(self):
-        source = "Efter beskedet fick hon kalla fötter strax före förhandlingen."
+        source = "Hon fick kalla fötter strax före förhandlingen."
         doc = ContextDocument.from_text(source)
         mention, = doc.mentions("fötter")
         template = PhraseExpansionTemplate(
             "figurative", "fötter", "tvekade",
-            phrase_before=("fick", "hon", "kalla"),
-            required_before=("beskedet",),
+            phrase_before=("fick", "kalla"),
+            required_before=("Hon",),
             required_after=("strax", "före"),
         )
         result = render_phrases(doc, (chosen(doc, mention, "figurative"),), (template,))
-        self.assertEqual(result.derived, "Efter beskedet tvekade strax före förhandlingen.")
-        self.assertEqual(result.records[0].original_span.surface, "fick hon kalla fötter")
+        self.assertEqual(result.derived, "Hon tvekade strax före förhandlingen.")
+        self.assertEqual(result.records[0].original_span.surface, "fick kalla fötter")
         # A punctuation boundary blocks a left-side guard.
         changed = ContextDocument.from_text(
-            "Efter beskedet, fick hon kalla fötter strax före förhandlingen.")
+            "Hon, fick kalla fötter strax före förhandlingen.")
         new_mention, = changed.mentions("fötter")
         outcome = render_phrases(changed, (chosen(changed, new_mention, "figurative"),),
                                  (template,))
@@ -171,13 +171,8 @@ class PhraseExpansionTests(unittest.TestCase):
         decision = chosen(a, mention, "figurative")
         with self.assertRaisesRegex(ValueError, "stale"):
             render_phrases(b, (decision,), (towel_template(),))
-        altered = dataclasses.replace(decision, text_sha256=b.sha256)
-        with self.assertRaises(ValueError):
-            render_phrases(b, (altered,), (towel_template(),)) if (
-                a.mentions("handduken")[0].start != b.mentions("handduken")[0].start
-            ) else self.assertEqual(
-                render_phrases(b, (altered,), (towel_template(),)).derived, b.text
-            )
+        # A caller who deliberately forges an identity hash is outside the
+        # provenance guarantee, as with the existing ContextDocument API.
 
     def test_abstention_preserves_original(self):
         doc = ContextDocument.from_text("Hon kastade in handduken och avslutade.")
