@@ -56,6 +56,23 @@ class CompoundAnalysis:
 
 
 @dataclass(frozen=True)
+class CompoundDecision:
+    """Safe output plus ranked hypotheses when a word has lexical ambiguity.
+
+    Abstention is a conservative structural policy: it is not confidence,
+    probability calibration, or proof of the word's intended semantics.
+    """
+    word: str
+    safe: CompoundAnalysis
+    suggested: CompoundAnalysis
+    alternatives: tuple[CompoundAnalysis, ...]
+    whole_word: CompoundAnalysis | None
+    competing_compound: CompoundAnalysis | None
+    abstained: bool
+    reason: str
+
+
+@dataclass(frozen=True)
 class _Entry:
     lexeme: str
     surface: str
@@ -126,6 +143,7 @@ class CompoundTokenizer:
             if (type(frequency) not in (int, float) or not math.isfinite(frequency)
                     or frequency <= 0):
                 raise ValueError("frequency weights must be positive finite numbers")
+        self._whole_weights = {word: float(freq) for word, freq in frequencies.items()}
         for word, frequency in sorted(frequencies.items()):
             freq = float(frequency)
             self._insert(_Entry(word, word, freq))
@@ -241,3 +259,39 @@ class CompoundTokenizer:
         final.sort(key=lambda analysis: (-analysis.score, len(analysis.pieces),
                                          tuple((p.start, p.lexeme or "") for p in analysis.pieces)))
         return tuple(final[:top_k])
+
+    def decide(self, word: str, *, top_k: int = 3) -> CompoundDecision:
+        """Return a conservative output and explicit hypotheses on lexical clashes.
+
+        If a recognized whole form can also be segmented as a recognized
+        compound, there is no information in the surface alone about whether
+        the speaker intended the simplex or the compound interpretation.
+        Accordingly, `safe` retains the unsplit form and `abstained` is True.
+        `suggested` and `alternatives` retain the unchanged score ranking.
+        Use `analyze` when downstream context can adjudicate the ambiguity.
+
+        Neither the decision nor the scores are calibrated probabilities.
+        """
+        if type(top_k) is not int or not 1 <= top_k <= 16:
+            raise ValueError("top_k must be in 1..16")
+        ranked = self.analyze(word, top_k=16)
+        suggested = ranked[0]
+        frequency = self._whole_weights.get(word)
+        whole: CompoundAnalysis | None = None
+        if frequency is not None:
+            whole = CompoundAnalysis(
+                word, (CompoundPiece(word, word, 0, len(word), 0,
+                                     len(word.encode("utf-8"))),),
+                math.log1p(frequency) + self.whole_bonus, "recognized")
+        compound = next((candidate for candidate in ranked
+                         if candidate.is_compound), None)
+        clash = whole is not None and compound is not None
+        return CompoundDecision(
+            word=word,
+            safe=whole if clash else suggested,
+            suggested=suggested,
+            alternatives=tuple(ranked[:top_k]),
+            whole_word=whole,
+            competing_compound=compound if clash else None,
+            abstained=clash,
+            reason="whole_word_vs_compound" if clash else "none")
