@@ -1,0 +1,346 @@
+{
+  "arms": [
+    {
+      "all_full_public_results_equal": true,
+      "atomic_evaluations": 96,
+      "examined_updates": 96,
+      "fixture_sha256": "cbd49273c0d40d62acd4be4c89f6a9083ea568ee09188cb1090d6436a63e920b",
+      "incremental_speedup": 1.002165185384216,
+      "lexicon_size": 8,
+      "median_floor_ns": 1916695,
+      "median_ordered_ns": 1920845,
+      "name": "sparse_mixed",
+      "raw_pairs": [
+        {
+          "floor_ns": 2012375,
+          "iteration": 0,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 2002864,
+          "pair_sha256": "1e13beae0240d7217e0d6167455ce81edcefb9e9253bc3aa88b312ec40e28d8f"
+        },
+        {
+          "floor_ns": 1932676,
+          "iteration": 1,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 1973729,
+          "pair_sha256": "f65ca456f7f1356880a24f842dd4d512d0c87fba80d5fd1ced2329abd51fc315"
+        },
+        {
+          "floor_ns": 1923659,
+          "iteration": 2,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 1910338,
+          "pair_sha256": "658f0c55892b04e8c832d805c3dd22a94b84276556a8d1fb6cbcdd5b3d4000e1"
+        },
+        {
+          "floor_ns": 1906032,
+          "iteration": 3,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 1920845,
+          "pair_sha256": "40b6aa430b372839bf56a6249ca2e46e6255aaca670d90414b1c526e42ef0c90"
+        },
+        {
+          "floor_ns": 1916695,
+          "iteration": 4,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 1899791,
+          "pair_sha256": "f2d5e827ee88aef54c4ae8699c2c8511b929ae8645e4190503178b221e22f700"
+        },
+        {
+          "floor_ns": 1930931,
+          "iteration": 5,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 1919773,
+          "pair_sha256": "c04c0562b881e98755a9ff99c21de2cfc7c2b152963f822815558e5d79e2c4c2"
+        },
+        {
+          "floor_ns": 1886486,
+          "iteration": 6,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 1942252,
+          "pair_sha256": "4d417251d3d7e5855ae6fa81bcc98b518d9574b33eabf8c522c5450cc8b7e872"
+        },
+        {
+          "floor_ns": 1850662,
+          "iteration": 7,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 1887912,
+          "pair_sha256": "d09b6e22ad7f5f12a255a84173c2a5d0fcc79548993d49271d98014be091257d"
+        },
+        {
+          "floor_ns": 1913841,
+          "iteration": 8,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 1941750,
+          "pair_sha256": "4ff89aad6b98e3b16583675cefbacba9e541da3f6fab98d1e5cb30a07dbe909f"
+        }
+      ],
+      "representative_key_calls": {
+        "ordered": 5,
+        "ordered_score_floor": 5
+      },
+      "source_edges": 96,
+      "words": 64
+    },
+    {
+      "all_full_public_results_equal": true,
+      "atomic_evaluations": 4724,
+      "examined_updates": 80559,
+      "fixture_sha256": "4d42d6820f58fa32ecbb120001224585b464fbb7785054919918f8beba3ba198",
+      "incremental_speedup": 1.0297826042304514,
+      "lexicon_size": 4,
+      "median_floor_ns": 196690120,
+      "median_ordered_ns": 202548064,
+      "name": "dense_repeated",
+      "raw_pairs": [
+        {
+          "floor_ns": 203313332,
+          "iteration": 0,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 202548064,
+          "pair_sha256": "0849d4ec9f86eee4e5f7998c64541474bdad04dd05377019c967f27bd828faf4"
+        },
+        {
+          "floor_ns": 193223013,
+          "iteration": 1,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 204097076,
+          "pair_sha256": "4bc491208362dda52ca5135e53faf9f5f7a974dfc586e552f98c2cddc6bfd6ea"
+        },
+        {
+          "floor_ns": 203707263,
+          "iteration": 2,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 200790097,
+          "pair_sha256": "45a2a9e4973af126049133215d3c3bb6b6590450fcda812c28d383d905523b2d"
+        },
+        {
+          "floor_ns": 196690120,
+          "iteration": 3,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 204491451,
+          "pair_sha256": "da4e6e3ced4d91db0cf35a0dcc75ff820f32b0239da81d1716f2ab32552e99ea"
+        },
+        {
+          "floor_ns": 197916894,
+          "iteration": 4,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 198989250,
+          "pair_sha256": "005e3c836555decda3cee9b04311b989263e4de7f0ebe6feb0a25385296c13ff"
+        },
+        {
+          "floor_ns": 192384215,
+          "iteration": 5,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 203160254,
+          "pair_sha256": "b29ebc2c3789017f126f90a98de27957668104515c131ba9aaef5c87a63d9218"
+        },
+        {
+          "floor_ns": 195873801,
+          "iteration": 6,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 197802534,
+          "pair_sha256": "be4759afc64c8712e1b5798cb2fffef67fce7ff385c70ae0a83280c50e5fceca"
+        },
+        {
+          "floor_ns": 192763425,
+          "iteration": 7,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 206134921,
+          "pair_sha256": "b6d04cc62a5c0e6639986874f0c7f39b86a787d7f7d0929db829351cf92155d7"
+        },
+        {
+          "floor_ns": 199264347,
+          "iteration": 8,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 199021784,
+          "pair_sha256": "52f82dfb49f0d04f97d9233f1320ebddc01ab4c9c510d6599e3352cae6c765bb"
+        }
+      ],
+      "representative_key_calls": {
+        "ordered": 970,
+        "ordered_score_floor": 849
+      },
+      "source_edges": 4724,
+      "words": 64
+    },
+    {
+      "all_full_public_results_equal": true,
+      "atomic_evaluations": 512,
+      "examined_updates": 512,
+      "fixture_sha256": "146460db333d75f6dba804dea48e8b59bcce2643462e47ec703d4a46b2746602",
+      "incremental_speedup": 0.9905487171738213,
+      "lexicon_size": 160,
+      "median_floor_ns": 6293643,
+      "median_ordered_ns": 6234160,
+      "name": "distinct_negative",
+      "raw_pairs": [
+        {
+          "floor_ns": 6325512,
+          "iteration": 0,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 6157016,
+          "pair_sha256": "8fc1c1cc94c19f98ec05b07f87e8db2cdfee43ec5df28013e1b6f982dde0049b"
+        },
+        {
+          "floor_ns": 6386651,
+          "iteration": 1,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 6279135,
+          "pair_sha256": "33bec5632a9e7b912a7b6dd67c921b805a54abaa375a08765089f229eb8a7a05"
+        },
+        {
+          "floor_ns": 6266948,
+          "iteration": 2,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 6306446,
+          "pair_sha256": "74b0685d7ef65b0f826e76d00259b5340a8a8fbc174df3d37e584b6f9f3cbf66"
+        },
+        {
+          "floor_ns": 6203379,
+          "iteration": 3,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 6192928,
+          "pair_sha256": "ebb73569b03fa540bac1831da1a2b61f157d9c3da4b5c4148576b805370c1174"
+        },
+        {
+          "floor_ns": 6305123,
+          "iteration": 4,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 6141728,
+          "pair_sha256": "ed8f9de0a07a363be5edeb4fa34cc5a0dcabc84e0377ae9f1ef5453fbe1654c8"
+        },
+        {
+          "floor_ns": 6292843,
+          "iteration": 5,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 6284839,
+          "pair_sha256": "d6765b6622d47fc9bae213883e88f53b25d845953dae2621a0ccec1f6687e81b"
+        },
+        {
+          "floor_ns": 6293643,
+          "iteration": 6,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 6259259,
+          "pair_sha256": "9a7c961ee3e1bc997e69a27aad9541be37bdb16946e8a909dd945d60092b9727"
+        },
+        {
+          "floor_ns": 6265713,
+          "iteration": 7,
+          "order": [
+            "ordered_score_floor",
+            "ordered"
+          ],
+          "ordered_ns": 6200890,
+          "pair_sha256": "3ca6e5327d62d6cfee99e93b192f95a311d6f0a41382c53ab437e7d36b5f0e09"
+        },
+        {
+          "floor_ns": 6316483,
+          "iteration": 8,
+          "order": [
+            "ordered",
+            "ordered_score_floor"
+          ],
+          "ordered_ns": 6234160,
+          "pair_sha256": "59e7950f28328e40c7822800820c8e6bd4f49b051374190bfc55bfa86f3a4b8d"
+        }
+      ],
+      "representative_key_calls": {
+        "ordered": 10,
+        "ordered_score_floor": 10
+      },
+      "source_edges": 512,
+      "words": 64
+    }
+  ],
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "experiment": "EXP044",
+  "hashseed": "0",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "rounds": 9,
+  "seed": 44044,
+  "source": {
+    "benchmark_sha256": "9e4a147d7c0597c10535e8cf284d92859c3dd18daf0498f0d7b13bcf6e55be5e",
+    "fixture_source_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110"
+  },
+  "source_commit": "b1c3f8d5cedc30a5e897e0235e835a04751c29bf"
+}
