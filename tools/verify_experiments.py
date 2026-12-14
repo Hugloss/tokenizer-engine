@@ -58,10 +58,15 @@ def plan_test(repo: Path, study: str) -> TestPlan:
     if not directory.is_dir() or directory.is_symlink():
         raise ValueError('unknown experiment directory')
     tests = tuple(directory.glob('test_*.py'))
+    if any(t.is_symlink() or not t.is_file() or
+           not t.resolve(strict=True).is_relative_to(root) for t in tests):
+        raise ValueError('symlinked or non-local test file forbidden')
     if not tests:
         fallback = PACKAGE_TEST_FALLBACK.get(study)
         target = root / fallback if fallback else None
-        if target is None or not target.is_file() or target.is_symlink():
+        if (target is None or not target.is_file() or target.is_symlink() or
+                not target.resolve(strict=True).is_relative_to(root) or
+                target.parent.is_symlink()):
             raise ValueError('experiment has no focused test files')
         return TestPlan(study, (sys.executable,'-m','unittest','discover',
                                  '-s',str(target.parent),'-p',target.name,'-v'),
