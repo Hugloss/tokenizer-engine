@@ -1,0 +1,56 @@
+{
+  "experiment": "EXP039",
+  "status": "source_verified_original_synthetic_dense_gain_with_sparse_regressions",
+  "pr": 56,
+  "base_main": "3af075605244a93d1dfdce8e7aab855af235bef9",
+  "protocol_commit": "7a36edfcb53b24bf294e68c21f29c87e002e5d36",
+  "timed_source_commit": "0118d2a8d93259b5df171be5420d811cc8f41082",
+  "original_workflow_run": 49382950716,
+  "original_run_conclusion": "success",
+  "python": "3.11.18",
+  "hashseed": "0",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "checks": {
+    "exp039_seed0": "8/8 PASS",
+    "exp039_seed123": "8/8 PASS",
+    "exp018_math": "16/16 PASS",
+    "exp034_atomic": "7/7 PASS",
+    "public_parity": "all 192 words and 27 paired rounds"
+  },
+  "receipt_sha256": "9786e58833876f9fae44e9a103bb778c1af7b3ddbdbb510e402bb7f1dbcca172",
+  "source": {
+    "benchmark_sha256": "eb5bdb0e12fdb6ea3a5a3667bebbcec50cfe46795a0afcbca49554a744a65f3f",
+    "fixture_source_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110"
+  },
+  "original_timing_pairs": 27,
+  "original_receipt_mutated": false,
+  "dense_speedup": 4.740585563875879,
+  "sparse_speedup": 0.9634406407340448,
+  "distinct_speedup": 0.9690250663187716,
+  "model_promoted": false,
+  "default_changed": false,
+  "independent_audit_status": "PASS: original source/receipt checked, 13/13 corruption controls; no new timed samples",
+  "full_repo_optional_neural_suite": "not run",
+  "original_exp018_strict_historical_audit": "not run on changed source; source identity retained",
+  "independent_audit_run": 49383476993,
+  "integrated_head_before_workflow_removal": "c9723d93c34b12d66f0adc7191af05b1a7b57721",
+  "audit_test_counts": {
+    "exp039_hashseed0": 8,
+    "exp039_hashseed123": 8,
+    "exp018_math": 16,
+    "exp034_atomic": 7,
+    "exp039_original_receipt_and_corruptions": 13,
+    "research_ledger": 43
+  },
+  "research_ledger": {
+    "directories": 47,
+    "unreviewed": 0,
+    "run_id": 49383476993
+  },
+  "temporary_workflow_deleted": true,
+  "source_verified_original_receipt": true,
+  "performance_promotion": "ordered opt-in only, reference default retained"
+}

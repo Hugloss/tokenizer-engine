@@ -1,0 +1,349 @@
+{
+  "arms": [
+    {
+      "all_full_public_results_equal": true,
+      "atomic_evaluations": 96,
+      "examined_updates": 96,
+      "fixture_sha256": "cbd49273c0d40d62acd4be4c89f6a9083ea568ee09188cb1090d6436a63e920b",
+      "lexicon_size": 8,
+      "median_ordered_ns": 2057640,
+      "median_reference_ns": 1982414,
+      "name": "sparse_mixed",
+      "public_identity_sha256": "0e9947d44126cf51d2621c04f30a79d72ea73220763f429e309d2ef4b29a147d",
+      "raw_pairs": [
+        {
+          "iteration": 0,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 2157302,
+          "pair_sha256": "3a00d2758066972b81dc56af72d3b31388f29aca463b1a2972f9e3ec5001256c",
+          "reference_ns": 2027490
+        },
+        {
+          "iteration": 1,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 2069560,
+          "pair_sha256": "25642cb71458ab06bfe7b6d09da71b326418b77005fb133826664e30d844220e",
+          "reference_ns": 2004615
+        },
+        {
+          "iteration": 2,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 2057640,
+          "pair_sha256": "68dee27074b17be384cbb4ecf5f616f77edd1422fe2e6547dbfeb1947c363f1d",
+          "reference_ns": 1972157
+        },
+        {
+          "iteration": 3,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 2065189,
+          "pair_sha256": "df65a977faf83c72ae4317e87d7c5a6f46d85cc80ada264bd81a9016e96ec84c",
+          "reference_ns": 1982414
+        },
+        {
+          "iteration": 4,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 2039629,
+          "pair_sha256": "0c440b3556089d30c7bcb7cd0e57948594aa41b83e19307209a33e02dc8c6508",
+          "reference_ns": 2000923
+        },
+        {
+          "iteration": 5,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 2049940,
+          "pair_sha256": "13d4410bce397eaabe5de649047241eb3f138e4685e9a1e5f82ae2f354714a9e",
+          "reference_ns": 1959319
+        },
+        {
+          "iteration": 6,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 2048961,
+          "pair_sha256": "7e95b6ed12c491bb902cd45fb1619761885231f297ddaaa5b959a6ee45d6907c",
+          "reference_ns": 1964467
+        },
+        {
+          "iteration": 7,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 2041517,
+          "pair_sha256": "a5796c6ac110005d2842f7741e327f0eef118f7ed75285c4ed788e9dbdd1d54d",
+          "reference_ns": 1959996
+        },
+        {
+          "iteration": 8,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 2062896,
+          "pair_sha256": "b936a241a82e3e0a3cfd4f282f06c076e3d7822c8dbc2b04adc19725601c3952",
+          "reference_ns": 2023362
+        }
+      ],
+      "relative_speedup": 0.9634406407340448,
+      "representative_key_calls": {
+        "ordered": 5,
+        "reference": 4
+      },
+      "source_edges": 96,
+      "words": 64
+    },
+    {
+      "all_full_public_results_equal": true,
+      "atomic_evaluations": 4724,
+      "examined_updates": 80559,
+      "fixture_sha256": "4d42d6820f58fa32ecbb120001224585b464fbb7785054919918f8beba3ba198",
+      "lexicon_size": 4,
+      "median_ordered_ns": 205778336,
+      "median_reference_ns": 975509809,
+      "name": "dense_repeated",
+      "public_identity_sha256": "92997dbfee059620d09ce521132ed56f2b1d64342410db5540b7e63f72d82666",
+      "raw_pairs": [
+        {
+          "iteration": 0,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 207641694,
+          "pair_sha256": "0a3812f640616a71e405379ddf36a1250e19ec7aa81ed689968799db29efc278",
+          "reference_ns": 972718058
+        },
+        {
+          "iteration": 1,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 203571270,
+          "pair_sha256": "2b760889e012621de282979b6539f5e2b2d546a80f89cdf8a078e13970b010da",
+          "reference_ns": 975509809
+        },
+        {
+          "iteration": 2,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 206463765,
+          "pair_sha256": "ab4e3e4f5724c1696dfa1100213db91dc5c68d145c1d78affe5a8f1447e0341b",
+          "reference_ns": 976815184
+        },
+        {
+          "iteration": 3,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 204628633,
+          "pair_sha256": "f4fc6d4ce6adfdb1ca73087f1aaae5629056845509af6b6fe1fe5c4a372f15d0",
+          "reference_ns": 976676911
+        },
+        {
+          "iteration": 4,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 206366919,
+          "pair_sha256": "552ab28d2de8d063159945833ce340d6b1b127b98f3e60c29363d21749e6e352",
+          "reference_ns": 969292894
+        },
+        {
+          "iteration": 5,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 203902915,
+          "pair_sha256": "a104f08dcfe0d06b3c1326a7d158f56e974ad8f5cce9eeed7c20c6488d385278",
+          "reference_ns": 981976849
+        },
+        {
+          "iteration": 6,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 205778336,
+          "pair_sha256": "2b5e21ad126ee53d21322de6b9fe4b54ff3945bbe298f40d53a5dd6e8c0c9343",
+          "reference_ns": 965995320
+        },
+        {
+          "iteration": 7,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 202928446,
+          "pair_sha256": "e965e26a300d87e4ebc57f54bb1518d6825eff4cfaf3a13f45eb73d3d7816e3e",
+          "reference_ns": 972324428
+        },
+        {
+          "iteration": 8,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 206034368,
+          "pair_sha256": "f2bc20aa375dd3de7c5ec7328ccd8565cab96b82ff1876677183e29071941f4b",
+          "reference_ns": 988120730
+        }
+      ],
+      "relative_speedup": 4.740585563875879,
+      "representative_key_calls": {
+        "ordered": 970,
+        "reference": 11659
+      },
+      "source_edges": 4724,
+      "words": 64
+    },
+    {
+      "all_full_public_results_equal": true,
+      "atomic_evaluations": 512,
+      "examined_updates": 512,
+      "fixture_sha256": "146460db333d75f6dba804dea48e8b59bcce2643462e47ec703d4a46b2746602",
+      "lexicon_size": 160,
+      "median_ordered_ns": 6546035,
+      "median_reference_ns": 6343272,
+      "name": "distinct_negative",
+      "public_identity_sha256": "b581cfb0f5f2ba1dd97eb7a5ddbde026c2af743e6c010f8deb7d0664469ba15b",
+      "raw_pairs": [
+        {
+          "iteration": 0,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 6505624,
+          "pair_sha256": "87b00641fac8e390b1c2122296250fceac1a84e82a7894b206b96e9438c115e2",
+          "reference_ns": 6343272
+        },
+        {
+          "iteration": 1,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 6509481,
+          "pair_sha256": "46d4839ce8ae983c6c36d4d50e0988beaf2f60aa7cae5cea5329df99b4fd7a36",
+          "reference_ns": 6372469
+        },
+        {
+          "iteration": 2,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 6547626,
+          "pair_sha256": "4df34a94de179635fdb7a8332f383280265ac0d3e548c1d9053ae949d4dac82e",
+          "reference_ns": 6324660
+        },
+        {
+          "iteration": 3,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 6523420,
+          "pair_sha256": "624c0e62a070013717b6ed8080513fcb06a61cfb30249576ee72bd931bc79030",
+          "reference_ns": 6652644
+        },
+        {
+          "iteration": 4,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 6516633,
+          "pair_sha256": "7a5914cf641bae84a04752ff14cf5ddc6ce3a930287e5726134c015deb8d2479",
+          "reference_ns": 6330034
+        },
+        {
+          "iteration": 5,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 6546035,
+          "pair_sha256": "8f5cf971d1be5af5c9d860cb3938159ced41a8576b1cdab836e8ce81eba82665",
+          "reference_ns": 6336048
+        },
+        {
+          "iteration": 6,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 6556723,
+          "pair_sha256": "43e0bfca25e99ebbee559592bab524a366bea08c84cfd4a78c6578b12145f646",
+          "reference_ns": 6395955
+        },
+        {
+          "iteration": 7,
+          "order": [
+            "ordered",
+            "reference"
+          ],
+          "ordered_ns": 6595412,
+          "pair_sha256": "4311ea8e300dd3e7d20ab518ad13414d649a4536d0ecc0a54479a461424ade78",
+          "reference_ns": 6447478
+        },
+        {
+          "iteration": 8,
+          "order": [
+            "reference",
+            "ordered"
+          ],
+          "ordered_ns": 6564838,
+          "pair_sha256": "1550202d5c6865f26d6a4c188f38c5a439cd8cc6204ca54e7bce2b6881750077",
+          "reference_ns": 6321093
+        }
+      ],
+      "relative_speedup": 0.9690250663187716,
+      "representative_key_calls": {
+        "ordered": 10,
+        "reference": 9
+      },
+      "source_edges": 512,
+      "words": 64
+    }
+  ],
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "experiment": "EXP039",
+  "hashseed": "0",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "rounds": 9,
+  "seed": 39039,
+  "source": {
+    "benchmark_sha256": "eb5bdb0e12fdb6ea3a5a3667bebbcec50cfe46795a0afcbca49554a744a65f3f",
+    "fixture_source_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110"
+  },
+  "source_commit": "0118d2a8d93259b5df171be5420d811cc8f41082"
+}

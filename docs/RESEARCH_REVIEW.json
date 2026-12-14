@@ -127,6 +127,13 @@
       "model_promoted": false,
       "takeaway": "Per-occurrence evidence fusion distinguishes authored ambiguous Swedish uses with abstention."
     },
+    "experiments/exact_beam_insertion": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/exact_beam_insertion/RESULTS_039.md",
+      "limitation": "One synthetic 64-word-per-arm Python 3.11.18, 2-CPU, nine-pair study. Sparse 0.9634x and distinct-frequency 0.9690x regress beyond 3%; only dense repeated paths improve 4.7406x. No observed real Swedish generalization, trained tokenizer efficiency, causal LM inference, memory or model-quality improvement. Original default not promoted.",
+      "model_promoted": false,
+      "takeaway": "EXP039's opt-in exact-dyadic ordered candidate beams cache original _rank_key comparisons with bisect_right and preserve all source/score/offset and work counters. Dense 64-word full compilation improved 4.7406x with 11,659->970 key calls on the representative dense word, but sparse and distinct negative controls regress. Complete 27-pair original receipt, source pins and corruption audit archived."
+    },
     "experiments/finite_state_byte_dp": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/finite_state_byte_dp/RESULTS_013.md",
@@ -175,6 +182,13 @@
       "limitation": "Synthetic SentencePiece comparison; not generative language-model quality.",
       "model_promoted": false,
       "takeaway": "Marker-free constituent training preserves bytes but loses whole-word token efficiency."
+    },
+    "experiments/mention_source_index": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/mention_source_index/RESULTS_037.md",
+      "limitation": "The original 128-mention synthetic two-seed component study excluded initial ContextDocument parsing and did not label true senses. It regressed badly when indexing only one mention (0.3562x/0.2975x), despite large repeated-mention batch gains. No real Swedish sense correctness, tokenizer output, full LM inference or memory guarantee.",
+      "model_promoted": false,
+      "takeaway": "EXP037's optional CompiledMentionSource reuses one original ContextDocument.words walk for 128 mentions. Two original 2-core hash-seed jobs measured 10.5881x/7.5893x warm and 8.7276x/6.2548x cold 128-mention batch gains; the original single-mention path remains default. 108 original raw timing observations and 128 full public equalities per job are preserved."
     },
     "experiments/one_shot_routes": {
       "assessment": "tradeoff_synthetic",
@@ -308,6 +322,13 @@
       "takeaway": "An independently preregistered WSD006 family trained train-only window-IDF cosine and seven-feature logistic models on original SweWiC 2.0 pair labels. On the exact 999-case clean test, window cosine scored 542/999 (54.25%), same-surface 519/999 and logistic 531/999, versus a 499/999 always-different baseline. Complete original 1,500 development/test predictions were independently source-audited and numerically replayed, retaining source/fit/prediction identity and a strict byte/object comparison failure limited to JSON arrays versus in-memory interval tuples.",
       "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
       "model_promoted": false
+    },
+    "experiments/utf8_offset_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/utf8_offset_reuse/RESULTS_038.md",
+      "limitation": "The preregistered >1.05x 4-class, 2-seed default-adoption gate failed in both multibyte-heavy arms (1.0417x/1.0430x). Both byte-led candidates remain experiment-local, with unchanged production ContextDocument/word_spans source. The 216 observations are fictional component construction timings, not production memory, Swedish WSD or causal LM benefits.",
+      "model_promoted": false,
+      "takeaway": "EXP038 independently measured reuse of already validated UTF-8 bytes for source coordinates and optional redundant-validation removal. ASCII, Swedish and mixed authored text classes improved ~1.08-1.12x in two seeds; heavy multibyte failed the prespecified threshold. Preserve all original two-seed raw receipts and leave defaults unchanged."
     }
   }
 }
