@@ -61,8 +61,35 @@
     "root_cause": "EXP042 independently merged without curated study-review entry. All requested focused tests passed; read-only --require-reviewed inventory failed. Added source-qualified EXP042 positive/cold-negative review and reran exact same full gate.",
     "resolution": "Original source and timing receipts unchanged; joined research inventory then passed both seeds."
   },
-  "post_run_cleanup": "Temporary .github/workflows/exp040-integrated-verify.yml removed; no recurring hosted job. Workflow deletion and this manifest are post-success administrative changes; no new performance numbers claimed.",
+  "post_run_cleanup": "All temporary EXP040 workflows removed from final branch. The final manifest itself is an administrative update after the completed 2-seed success and does not claim a new timed run.",
   "default_changed": false,
   "model_promoted": false,
-  "limitations": "Only original authored source-constructor benchmark on two-core Python 3.11 CI. No default constructor patch, source rights assumption, measured memory, real Swedish sense correctness, learned token counts, causal LM or vLLM throughput claims."
+  "limitations": "Only original authored source-constructor benchmark on two-core Python 3.11 CI. No default constructor patch, source rights assumption, measured memory, real Swedish sense correctness, learned token counts, causal LM or vLLM throughput claims.",
+  "additional_mainline_qualification": {
+    "latest_integrated_main_merge_sha": "ae8b14a843ef5b6af930e9bc1621c30eaf9163f3",
+    "exp044_mainline_result": "source-pinned negative score-floor evidence preserved, no default promotion",
+    "merge_commit_both_parents": "fa9291ac86c895fdfa7555e7c622ed629d13e2bb",
+    "final_exact_checkout": "38311870b9e558e7a7ab09178cb16b6dfc082e52",
+    "final_run_id": 49385372962,
+    "final_job_ids_by_hashseed": {
+      "0": 151994882562,
+      "123": 151994883047
+    },
+    "conclusion": "success",
+    "python_version": "3.11.18",
+    "per_hashseed": {
+      "exp040_unicode_and_public_parity": 4,
+      "exp040_independent_receipt_audit": 7,
+      "context_regressions": 34,
+      "exp039_ordered_beam": 8,
+      "exp042_compact_context": 8,
+      "exp044_negative_receipt_audit": 13
+    },
+    "tests_per_hashseed": 74,
+    "tests_total": 148,
+    "reviewed_research_directories": 50,
+    "archived_baseline_timing_remeasured": false,
+    "temporary_workflow_removed_after_success": true,
+    "model_promoted": false
+  }
 }
