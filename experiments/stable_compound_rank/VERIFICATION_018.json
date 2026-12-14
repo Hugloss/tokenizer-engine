@@ -1,0 +1,108 @@
+{
+  "experiment": "018",
+  "frozen_source_commit": "3dae02fed68d59818138afd56a2fc2efe9f6a8b0",
+  "incomplete_attempts": [
+    {
+      "completed_arms": 2,
+      "completed_receipt": false,
+      "reason": "execution environment time limit"
+    },
+    {
+      "completed_arms": 2,
+      "completed_receipt": false,
+      "reason": "execution environment time limit"
+    }
+  ],
+  "limitations": [
+    "Benchmark compares two different numerical score semantics and is not end-to-end tokenizer model performance.",
+    "New method is exact over rounded binary64 atomic scores, not exact real mathematical logarithms.",
+    "Synthetic source strings; no rights-qualified natural Swedish evaluation.",
+    "Two incomplete runs remain separate and do not enter completed timing arithmetic.",
+    "No controlled peak-memory or full repository suite qualification."
+  ],
+  "measured_batch_medians": {
+    "dense_ties": {
+      "exact_ns": 1807005082,
+      "legacy_ns": 1848248265,
+      "speedup": 1.0228240547914518,
+      "verdict": "slight improvement"
+    },
+    "medium_ab": {
+      "exact_ns": 32721391,
+      "legacy_ns": 31658339,
+      "speedup": 0.9675120168332697,
+      "verdict": "regression"
+    },
+    "sparse_swedish_style": {
+      "exact_ns": 1923206,
+      "legacy_ns": 1322625,
+      "speedup": 0.6877188403114383,
+      "verdict": "regression"
+    }
+  },
+  "protocol_commit": "edc9b6c74cf406e0edb1eb47eadb1ed5002d5912",
+  "qualification": {
+    "completed_benchmark_arms": 3,
+    "full_repo_tests_run": false,
+    "git_checkout_locally_cloned": false,
+    "heavy_hosted_actions_used": false,
+    "independent_exhaustive_oracle_fictional_words": 128,
+    "models_fitted": 0,
+    "paired_timing_records": 27,
+    "paired_timing_rounds_per_arm": 9,
+    "real_swedish_gold_evaluations": 0,
+    "source_file_sha256_git_blob_identity_checked": true,
+    "words_per_arm": 64
+  },
+  "receipt": {
+    "archive_bytes": 1904,
+    "archive_git_blob": "551536ad2afeecd138bbc0243790865f43ea4e5a",
+    "archive_path": "experiments/stable_compound_rank/receipt_018.json.xz",
+    "archive_sha256": "c3949e4214546d309aa3c07e262cc7e15aa3fc991ba996bd3695ab5575e19ccc",
+    "raw_json_bytes": 8212,
+    "raw_json_sha256": "f5bed918f47a46d787504bd092f592fc2e230335093c75958cba32cecef6abf1"
+  },
+  "review_date_utc": "2026-12-14",
+  "runtime": {
+    "arch": "two CPU cores, local Linux, no GPU",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_benchmark": "0",
+    "python": "3.13.5"
+  },
+  "source_blobs": {
+    "experiments/stable_compound_rank/audit.py": "960400cdca2364b1beaeb3c5711c0b5ec9670c4d",
+    "experiments/stable_compound_rank/benchmark.py": "9bd96fe97d81f9995f748605ba4731c90eff6769",
+    "experiments/stable_compound_rank/test_audit.py": "1846e44a5e176ea6aaf4a15e64cbebded16eea76",
+    "experiments/stable_compound_rank/test_benchmark.py": "140041a499a77db63e67e58f5b3a2e623257118a",
+    "experiments/stable_compound_rank/test_stable_rank.py": "ea429f38a333fc8590b33a880fdb08ddacb50e66",
+    "src/tokenizer_engine/compounds.py": "10665561cf759d9224713dfd9abd4969324b8cbd",
+    "src/tokenizer_engine/stable_compound_rank.py": "acfbdec77b910e29684a37d1fcb92294300b1c08",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033"
+  },
+  "status": "completed_verified_synthetic_component_no_model_promotion",
+  "tests": {
+    "command": "PYTHONPATH=src:experiments/stable_compound_rank PYTHONHASHSEED=<seed> taskset -c 0,1 python -m unittest discover -s experiments/stable_compound_rank -p 'test_*.py' -q",
+    "runs": [
+      {
+        "audit": "PASS",
+        "errors": 0,
+        "failures": 0,
+        "hash_seed": "0",
+        "skips": 0,
+        "tests": 27
+      },
+      {
+        "audit": "PASS",
+        "errors": 0,
+        "failures": 0,
+        "hash_seed": "123",
+        "skips": 0,
+        "tests": 27
+      }
+    ],
+    "scope": "frozen benchmark and current exact source snapshots only"
+  }
+}
