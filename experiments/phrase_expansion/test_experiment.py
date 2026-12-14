@@ -1,4 +1,4 @@
-"""Independent experiment-local EXP050 checks; no learning from test labels."""
+"""Independent experiment-local WSD009 checks; no learning from test labels."""
 
 import unittest
 
