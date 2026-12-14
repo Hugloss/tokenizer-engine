@@ -10,6 +10,8 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[2]
 RECEIPT = Path(__file__).with_name("receipt.json")
+# Independent Git blob pin catches single-pair tampering even if medians agree.
+EXPECTED_RECEIPT_BLOB = "8e60f39912a7b809948a67885d19d93b1e4f8729"
 
 
 def git_blob_sha(path):
@@ -59,6 +61,8 @@ def audit_data(data, *, check_source=True):
 
 
 def audit_receipt(path=RECEIPT):
+    if git_blob_sha(path) != EXPECTED_RECEIPT_BLOB:
+        raise ValueError("receipt identity does not match frozen original")
     return audit_data(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
