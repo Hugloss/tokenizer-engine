@@ -1,0 +1,34 @@
+name: EXP034 temporary exact-checkout qualification
+
+on:
+  push:
+    branches:
+      - research/exp034-atomic-score-reuse
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: EXP034 exact-output, source-count and negative controls (two hash seeds)
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_atomic_score_reuse.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_atomic_score_reuse.py' -v
+      - name: EXP018 original mathematical and receipt tests
+        run: |
+          PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_*.py' -v
+      - name: EXP034 paired, two-CPU full-compiler timings
+        run: |
+          PYTHONHASHSEED=0 python experiments/stable_score_reuse/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp034-receipt.json
+          echo EXP034_JSON_START
+          cat /tmp/exp034-receipt.json
+          echo EXP034_JSON_END
