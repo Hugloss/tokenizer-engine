@@ -104,8 +104,8 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
             raise ValueError(f"invalid {key} budget")
     if type(reuse_atomic_scores) is not bool:
         raise TypeError("reuse_atomic_scores must be a plain bool")
-    if type(beam_strategy) is not str or beam_strategy not in ("reference", "ordered", "ordered_score_floor"):
-        raise ValueError("beam_strategy must be reference, ordered or ordered_score_floor")
+    if type(beam_strategy) is not str or beam_strategy not in ("reference", "ordered"):
+        raise ValueError("beam_strategy must be reference or ordered")
     if len(word) > splitter.max_word_length:
         raise ValueError("word exceeds configured length limit")
     original = encode_utf8(word)
@@ -163,8 +163,7 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
     # EXP039 opt-in: cache exact original path ordering keys only while the
     # state beam is live. A separate dictionary avoids changing the public
     # source graph and leaves the historical reference DP untouched.
-    ordered = beam_strategy != "reference"
-    score_floor = beam_strategy == "ordered_score_floor"
+    ordered = beam_strategy == "ordered"
     rank_keys: dict[tuple[int, int], list[tuple]] = (
         {(0, 0): [_rank_key((0, ()))]} if ordered else {}
     )
@@ -188,18 +187,8 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                         value -= linker_units
                     if edge.edit:
                         value -= edit_units
-                    state = (edge.end, count + 1)
-                    if score_floor:
-                        incumbent = states.get(state)
-                        # EXP044: the primary exact key is descending score.
-                        # A strictly lower exact score cannot enter a full
-                        # ordered beam. EQUAL scores must still compare the
-                        # complete original tie key and preserve stable order.
-                        # Work/budget accounting above is not bypassed.
-                        if (incumbent is not None and len(incumbent) == max_k
-                                and value < incumbent[-1][0]):
-                            continue
                     candidate = (value, path + (edge,))
+                    state = (edge.end, count + 1)
                     bucket = states.setdefault(state, [])
                     if ordered:
                         # Python sort is stable: equal keys must land AFTER

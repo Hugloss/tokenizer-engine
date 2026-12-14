@@ -1,0 +1,39 @@
+{
+  "experiment": "EXP044",
+  "status": "negative_frozen_incremental_gate_failed",
+  "pr": 61,
+  "preregistered_commit": "2886781fde7e03f7e7d9cf7b2d027bc9187521d2",
+  "measured_checkout": "b1c3f8d5cedc30a5e897e0235e835a04751c29bf",
+  "original_workflow_run": 49384143887,
+  "original_workflow_conclusion": "success",
+  "python": "3.11.18",
+  "hashseed": "0",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "original_test_counts": {
+    "exp044_seed0": "9/9 PASS",
+    "exp044_seed123": "9/9 PASS",
+    "exp039": "8/8 PASS",
+    "exp018_math": "16/16 PASS",
+    "exp034_atomic": "7/7 PASS"
+  },
+  "original_source_git_blobs": {
+    "experimental_stable_compound_rank": "ed40786122f0b48943f038985fba7bca339b30fb",
+    "experimental_tests": "407fba8854bc6601e7b8129ad4ea64ac8760f428",
+    "experiment_benchmark": "cf00a1abaed42ba98c61e43e920aac35dfaa0039",
+    "restored_production_stable_rank": "86a05d9db92c28f72b9bdc442fdf3c1895f794aa"
+  },
+  "receipt_sha256": "3393c30d8be7651fa524a276b34f9e2ddb7df01c22beac278492bde5211151d4",
+  "original_raw_pairs": 27,
+  "original_receipt_mutated": false,
+  "dense_incremental_speedup": 1.0297826042304514,
+  "threshold": 1.05,
+  "threshold_passed": false,
+  "production_candidate_promoted": false,
+  "model_promoted": false,
+  "independent_audit_status": "pending standalone receipt-source audit",
+  "historical_production_candidate": "original measured code and tests retained byte-for-byte in experiment archive",
+  "full_optional_neural_suite": "not run"
+}

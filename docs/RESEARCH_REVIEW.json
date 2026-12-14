@@ -134,6 +134,13 @@
       "model_promoted": false,
       "takeaway": "EXP039's opt-in exact-dyadic ordered candidate beams cache original _rank_key comparisons with bisect_right and preserve all source/score/offset and work counters. Dense 64-word full compilation improved 4.7406x with 11,659->970 key calls on the representative dense word, but sparse and distinct negative controls regress. Complete 27-pair original receipt, source pins and corruption audit archived."
     },
+    "experiments/exact_score_floor": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/exact_score_floor/RESULTS_044.md",
+      "limitation": "The original 2-core Python 3.11.18 nine-pair synthetic cohort found only 1.0298x incremental dense gain versus already-opt-in EXP039 ordered beams, below preregistered 1.05x adoption threshold; distinct-frequency source regressed to 0.9905x. The source candidate was reverted; original code/tests and all 27 original timings are archived. No real Swedish, trained tokenizer or LM performance claim.",
+      "model_promoted": false,
+      "takeaway": "EXP044 correctly rejects strictly worse exact candidate scores from full ordered beams before path-key allocation, saving key calls 970->849 on the representative dense word, but cold full compiler gain was only 2.98%. Preserve original evidence; do not promote new API or change reference/ordered defaults."
+    },
     "experiments/finite_state_byte_dp": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/finite_state_byte_dp/RESULTS_013.md",
