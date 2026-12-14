@@ -241,10 +241,10 @@
     },
     "experiments/phrase_expansion": {
       "assessment": "provisional_synthetic",
-      "evidence": "experiments/phrase_expansion/RESULTS_050.md",
+      "evidence": "experiments/phrase_expansion/RESULTS_WSD009.md",
       "limitation": "Author-supplied ground-truth-like sense evidence and explicitly reviewed exact word guards only. No trained predictor, real Swedish reference corpus, source-disjoint evaluation, sense accuracy, synonym or metaphor precision estimate, compound-boundary F1, tokenizer compression, or LLM-inference effect has been observed. The one-word WSD001 renderer is unchanged.",
       "model_promoted": false,
-      "takeaway": "EXP050 adds opt-in full-phrase rewrite support for idioms and metaphors without silently replacing only a head word. Source SHA, exact Unicode/UTF-8 offsets, punctuation and neighbor guards, conflicts, overlap checks and immutable compiled template evidence are public, with negative contexts retained. Exact-source two-core CI verified 274/274 executed tests across hash seeds 0 and 123, including 28 EXP050-specific executions and independent historical regressions. Only conditional, authored phrase-rewrite correctness is established."
+      "takeaway": "WSD009 adds opt-in full-phrase rewrite support for idioms and metaphors without silently replacing only a head word. Source SHA, exact Unicode/UTF-8 offsets, punctuation and neighbor guards, conflicts, overlap checks and immutable compiled template evidence are public, with negative contexts retained. Exact-source two-core CI verified 274/274 executed tests across hash seeds 0 and 123, including 28 WSD009-specific executions and independent historical regressions. Only conditional, authored phrase-rewrite correctness is established."
     },
     "experiments/policy_lattice_reuse": {
       "assessment": "positive_component_synthetic",
