@@ -1,0 +1,43 @@
+name: Research original seed/plural receipt ownership regression (temporary)
+on:
+  push:
+    branches:
+      - fix/research-ledger-seeded-receipts
+permissions:
+  contents: read
+jobs:
+  verify-source-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ["0", "123"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run existing and new research family isolation tests
+        env:
+          PYTHONPATH: tools:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+      - name: Verify live source inventory and exact original receipts
+        env:
+          PYTHONPATH: tools:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python tools/research_ledger.py --require-reviewed
+          python - <<'PY'
+          from pathlib import Path
+          from tools.research_ledger import scan_experiments
+          studies={x.key:x for x in scan_experiments(Path('.'))}
+          for name in ('batch_codec_routes','compact_context','context_intersection'):
+              record=studies['experiments/'+name]
+              assert 'original_receipt_not_committed' not in record.evidence_gaps,(name,record.evidence_gaps)
+              assert record.evidence_families[0].receipts, name
+              assert not record.unassigned_receipts, (name,record.unassigned_receipts)
+              print(name,record.evidence_families[0].receipts)
+          PY
