@@ -193,3 +193,24 @@ new token savings, learned tokenizer quality, language-model loss or
 production inference. The concurrent EXP039 exact-beam experiment is
 independent; the administrative study-ID correction is explicit in the
 original protocol and research receipts.
+
+## EXP047 — Source-coordinate crossover down to empty and single-word inputs
+
+[Separate fixed protocol](../experiments/source_offset_crossover/PROTOCOL_047.md),
+[complete original source/receipt results](../experiments/source_offset_crossover/RESULTS_047.md)
+and [component ledger](COMPONENT_BENCHMARK_EXP047.md) follow EXP040
+with **eight newly authored** empty-to-long Unicode source classes.
+The experimental ordinal UTF-8 byte-width loop passed all **16/16**
+independent frozen length-class gates under two hash seeds; every
+byte offset and full source index matched, with **288** full-loop
+nanosecond timings and an independent corruption auditor.
+
+This is not a license to rewrite EXP040's or EXP038's original measured
+results. Near-neutral empty/single-character observations do not prove
+a statistically significant improvement for tiny sources. Repeated
+construction of the same text warms caches, and the synthetic
+source does not measure real Swedish classification, compound
+segmentation, memory, tokenizer learning or production LLM latency.
+Promotion of the default `ContextDocument` requires a separate small
+patch and an **independent legacy encoding oracle**, not equality with
+a second implementation of the same ordinal formula.
