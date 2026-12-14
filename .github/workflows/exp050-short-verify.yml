@@ -1,0 +1,31 @@
+name: EXP050 temporary exact-checkout source-neutral root split audit
+
+on:
+  push:
+    branches:
+      - research/exp050-connected-root-holdout
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: EXP050 immutable component and Unicode/giant support controls (two hash seeds)
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_root_component_split.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_root_component_split.py' -v
+      - name: Preserve original EXP008 source-neutral/root-disjoint checks unchanged
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/real_swedish -p 'test_preflight.py' -v
+      - name: Freeze exact source identity and both authored comparison arms
+        run: |
+          PYTHONHASHSEED=0 python experiments/root_component_split/compare.py --source-commit "$GITHUB_SHA" --output /tmp/exp050_original.json
