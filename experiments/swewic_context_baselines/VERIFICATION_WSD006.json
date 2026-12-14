@@ -140,5 +140,56 @@
     "original_receipt_audit_replayed": true,
     "temporary_workflows_removed": true,
     "full_repo_optional_neural_suite_ran": false
+  },
+  "latest_main_sync_and_exp023_preservation": {
+    "merged_upstream_main": "9f20a3b45ffb80dbf16206657210ca53965ee943",
+    "preserved_exp023_implementation_and_receipts": true,
+    "clean_checkout_run": {
+      "run_id": 49309371989,
+      "job_id": 151722464593,
+      "status": "PASS",
+      "python": "3.13.18",
+      "two_cpu_affinity": [
+        0,
+        1
+      ],
+      "hash_seed_0": {
+        "catalog_tests": 50,
+        "failed": 0,
+        "skips": 0
+      },
+      "hash_seed_123": {
+        "catalog_tests": 50,
+        "failed": 0,
+        "skips": 0
+      },
+      "inventory": {
+        "reviewed_studies": 29,
+        "evidence_families": 31,
+        "unreviewed": 0,
+        "wsd006_assessment": "real_pairwise_provisional",
+        "model_promoted": false
+      },
+      "actual_suites_each_seed": {
+        "experiment_tests": 15,
+        "public_api_tests": 6,
+        "skips": 0
+      },
+      "independent_source_blob_and_original_receipt_audit_passed": true
+    },
+    "concurrent_study": {
+      "pr": 37,
+      "study": "experiments/swewic_prediction",
+      "parallel_frozen_wsd006_id": true,
+      "source_overlap": false,
+      "head_to_head_comparison_frozen": false,
+      "cross_reference_pr_comment_id": 7702394709
+    },
+    "temporary_workflow_removed": true,
+    "limitations": [
+      "Do not claim independent head-to-head significance between two WSD006 branches.",
+      "Do not rewrite historical protocol numbers or mix trained model assessments.",
+      "No new test-set tuning performed after finding parallel PR."
+    ]
   }
 }
