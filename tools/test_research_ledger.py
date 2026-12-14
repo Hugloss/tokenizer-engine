@@ -276,7 +276,7 @@ class LedgerTests(unittest.TestCase):
                 self.assertNotIn('no_experiment_tests_found',record.evidence_gaps)
                 from verify_experiments import plans_from_record
                 plans=plans_from_record(root,record)
-                self.assertEqual([x.study for x in plans],[name+'@public'])
+                self.assertEqual([x.study for x in plans],[name])
 
     def test_public_fallback_requires_real_existing_file(self):
         directory=study(self.root,'compact_context','042')
