@@ -1,0 +1,143 @@
+"""Run selected local experiment tests in independent, two-core processes.
+
+Does not train models or download resources on import. The default CLI only
+prints commands; even a complete test PASS cannot establish publisher rights.
+"""
+
+from argparse import ArgumentParser
+from dataclasses import dataclass, asdict
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+from research_ledger import STUDY, scan_experiments
+
+# Extra modules are consulted only when their experiment is explicitly selected.
+# Generic fixture/audit imports must NOT search all experiment directories.
+DEPENDENCIES = {
+    'compiled_byte_matching': ('finite_state_byte_dp', 'causal_byte_accounting'),
+    'finite_state_byte_dp': ('causal_byte_accounting',),
+    'root_connectivity': ('real_swedish',),
+    'marker_free_compounds': ('compound_lattice',),
+    'sentencepiece_compounds': ('compound_lattice',),
+}
+UNITS = re.compile(r'Ran\s+(\d+)\s+tests?\s+in\s+', re.IGNORECASE)
+SKIPS = re.compile(r'\bskipped\s*=\s*(\d+)\b')
+
+
+@dataclass(frozen=True)
+class TestPlan:
+    study: str
+    command: tuple[str, ...]
+    pythonpath: tuple[str, ...]
+    root: str
+
+
+@dataclass(frozen=True)
+class TestReceipt:
+    study: str
+    status: str  # PASS, PARTIAL, FAIL, TIMEOUT; no status for unexecuted plans
+    discovered_tests: int
+    skips: int
+    returncode: int | None
+    affinity: tuple[int, ...]
+    stdout_tail: str
+    stderr_tail: str
+
+
+def plan_test(repo: Path, study: str) -> TestPlan:
+    """Export the precise import order/command; no module import or fitting."""
+    if type(study) is not str or not re.fullmatch(r'[a-z][a-z0-9_]*', study):
+        raise ValueError('invalid study name')
+    root = repo.resolve(strict=True)
+    directory = root / 'experiments' / study
+    if not directory.is_dir() or directory.is_symlink():
+        raise ValueError('unknown experiment directory')
+    tests = tuple(directory.glob('test_*.py'))
+    if not tests:
+        raise ValueError('experiment has no focused test files')
+    imports = [directory]
+    for dependency in DEPENDENCIES.get(study, ()):
+        extra = root / 'experiments' / dependency
+        if not extra.is_dir() or extra.is_symlink():
+            raise ValueError(f'missing explicit dependency: {dependency}')
+        imports.append(extra)
+    imports.append(root / 'src')
+    return TestPlan(study, (sys.executable,'-m','unittest','discover',
+                             '-s',str(directory),'-p','test_*.py','-v'),
+                    tuple(str(x) for x in imports), str(root))
+
+
+def execute_plan(plan: TestPlan, *, hash_seed: str = '0', timeout: int = 120,
+                 affinity: tuple[int, ...] | None = None) -> TestReceipt:
+    """Refuse to call zero tests or skipped tests a complete pass."""
+    if type(timeout) is not int or not 1 <= timeout <= 3600:
+        raise ValueError('invalid per-suite timeout')
+    if type(hash_seed) is not str or not hash_seed.isdigit():
+        raise ValueError('hash seed must be a nonnegative integer string')
+    if affinity is None:
+        available = sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else []
+        affinity = tuple(available[:2])
+    if len(affinity) != 2 or any(type(c) is not int or c < 0 for c in affinity) or affinity[0] == affinity[1]:
+        raise ValueError('exactly two distinct CPU cores required')
+    if not shutil.which('taskset'):
+        raise RuntimeError('local two-core taskset required to execute tests')
+    env = os.environ.copy()
+    env.update({'PYTHONPATH':os.pathsep.join(plan.pythonpath), 'PYTHONHASHSEED':hash_seed,
+                'PYTHONDONTWRITEBYTECODE':'1', 'OMP_NUM_THREADS':'2',
+                'OPENBLAS_NUM_THREADS':'2', 'MKL_NUM_THREADS':'2', 'NUMEXPR_NUM_THREADS':'2'})
+    cmd = ('taskset','-c',','.join(str(v) for v in affinity),*plan.command)
+    try:
+        completed = subprocess.run(cmd,cwd=plan.root,env=env,capture_output=True,
+                                   text=True,timeout=timeout,check=False)
+    except subprocess.TimeoutExpired as exc:
+        return TestReceipt(plan.study,'TIMEOUT',0,0,None,affinity,
+                           str(exc.stdout or '')[-4000:],str(exc.stderr or '')[-4000:])
+    output = completed.stdout + '\n' + completed.stderr
+    matches = UNITS.findall(output)
+    count = int(matches[-1]) if len(matches)==1 else 0
+    skips = [int(x) for x in SKIPS.findall(output)]
+    skip_count = skips[-1] if skips else 0
+    status = ('PASS' if completed.returncode==0 and count>0 and skip_count==0 else
+              'PARTIAL' if completed.returncode==0 and count>0 and skip_count>0 else 'FAIL')
+    return TestReceipt(plan.study,status,count,skip_count,completed.returncode,affinity,
+                       completed.stdout[-4000:],completed.stderr[-4000:])
+
+
+def main(argv=None):
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--repo',type=Path,default=Path(__file__).parents[1])
+    parser.add_argument('--study',action='append',default=[])
+    parser.add_argument('--run',action='store_true',help='explicitly execute selected tests locally')
+    parser.add_argument('--timeout',type=int,default=120)
+    parser.add_argument('--hash-seed',default='0')
+    parser.add_argument('--output',type=Path,default=None)
+    args=parser.parse_args(argv)
+    all_names = [Path(s.key).name for s in scan_experiments(args.repo)]
+    requested = args.study or all_names
+    if any(n not in all_names for n in requested):
+        parser.error('unknown study requested')
+    plans = [plan_test(args.repo, study) for study in requested]
+    if not args.run:
+        for p in plans:
+            print(f"DRY RUN {p.study}: PYTHONPATH={os.pathsep.join(p.pythonpath)} {' '.join(p.command)}")
+        return 0
+    results = [execute_plan(p,hash_seed=args.hash_seed,timeout=args.timeout) for p in plans]
+    if args.output is not None:
+        if args.output.exists():
+            parser.error('refuse to overwrite existing test receipt')
+        args.output.parent.mkdir(exist_ok=True,parents=True)
+        with args.output.open('x',encoding='utf-8') as fp:
+            json.dump([asdict(r) for r in results],fp,ensure_ascii=False,indent=2)
+            fp.write('\n')
+    for result in results:
+        print(f'{result.study}: {result.status}, {result.discovered_tests} tests, {result.skips} skips')
+    return 0 if all(r.status=='PASS' for r in results) else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
