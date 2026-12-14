@@ -1,0 +1,31 @@
+name: EXP027 temporary opt-in qualification
+on:
+  push:
+    branches:
+      - perf/exp027-bounded-ranking-buckets
+permissions:
+  contents: read
+jobs:
+  verify-exp027-opt-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Opt-in, default, and historical routing regression tests
+        run: |
+          python -m unittest discover -s tests -p 'test_bounded_ranking_buckets.py' -v
+          python -m unittest discover -s tests -p 'test_compound*.py' -v
+          python -m unittest discover -s tests -p 'test_lexeme_weight_reuse.py' -v
+      - name: Original-vs-opt-in two-core exact-parity benchmark
+        run: python experiments/bounded_ranking_buckets/benchmark.py
