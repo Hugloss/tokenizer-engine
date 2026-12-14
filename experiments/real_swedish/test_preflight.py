@@ -1,11 +1,10 @@
 """Offline synthetic-only controls for EXP008 source-neutral audit."""
 
 from dataclasses import replace
-import json
 import unittest
 
-from preflight import (ReviewedAlias, ReviewedWord, certify, family_bucket,
-                       family_map, paired_bootstrap_delta, score)
+from preflight import (ReviewedAlias, ReviewedWord, byte_offsets_for_gaps,
+                       certify, family_bucket, family_map, paired_bootstrap_delta, score)
 
 
 def word(k, text, roots, cuts, form="compound"):
@@ -115,6 +114,17 @@ class FamilySplitTests(unittest.TestCase):
         aliases = tuple(ReviewedAlias(r[i],r[i+1],f"review{i}") for i in range(len(r)-1))
         families = family_map(ws, aliases)
         self.assertEqual(len(set(families.values())), 1)
+
+    def test_unicode_codepoint_gaps_to_byte_offsets(self):
+        from tokenizer_engine.utf8 import decode_utf8, encode_utf8
+        for text, cuts, expected in (("räksmörgås", (3,), (4,)),
+                                     ("🐎katt", (1,), (4,)),
+                                     ("a\x00b", (2,), (2,))):
+            with self.subTest(text=repr(text)):
+                self.assertEqual(byte_offsets_for_gaps(text, cuts), expected)
+                self.assertEqual(decode_utf8(encode_utf8(text).ids), text)
+        with self.assertRaises(ValueError):
+            byte_offsets_for_gaps("a\u0308b", (1,))
 
     def test_strict_min_support_gate_not_faked(self):
         a = root_in("test")
