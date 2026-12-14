@@ -427,6 +427,13 @@
       "limitation": "The preregistered >1.05x 4-class, 2-seed default-adoption gate failed in both multibyte-heavy arms (1.0417x/1.0430x). Both byte-led candidates remain experiment-local, with unchanged production ContextDocument/word_spans source. The 216 observations are fictional component construction timings, not production memory, Swedish WSD or causal LM benefits.",
       "model_promoted": false,
       "takeaway": "EXP038 independently measured reuse of already validated UTF-8 bytes for source coordinates and optional redundant-validation removal. ASCII, Swedish and mixed authored text classes improved ~1.08-1.12x in two seeds; heavy multibyte failed the prespecified threshold. Preserve all original two-seed raw receipts and leave defaults unchanged."
+    },
+    "experiments/wsd010_public_transfer": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/wsd010_public_transfer/RESULTS_WSD012.md",
+      "limitation": "BENCH046 is a previously public, first-party editorial challenge visible during WSD010 rule development; this is not a blinded, rights-qualified or source-disjoint semantic holdout. Only 14/56 original focus cases have exact reviewed WSD010 cue forms and all 42 unsupported cases abstain. Full 56-case exact meaning/abstention score was 19/56 versus 10/56 always abstain; answerable coverage was only 9/46, two supported digital-file/idiom cases abstained with low support. The 9/9 selected-case correctness is too small and selective for a real-language precision claim. No new classifier, rules, model training, causal LM or vLLM throughput.",
+      "model_promoted": false,
+      "takeaway": "WSD012 freezes the preexisting BENCH046 56-case source and unchanged 29-rule WSD010 inventory, evaluates every exact focus occurrence with only text/focus/index input and score-only gold, and independently audits all original predictions and failures under hash seeds 0/123. The original source-anchored WSD010 cue adapter selected nine of 46 answerable cases correctly, abstained on all ten ambiguity controls, correctly scored 12/14 covered forms, and left 42 unseen word forms untouched. The nonblind full-denominator gap remains visible rather than tuning against public labels."
     }
   }
 }
