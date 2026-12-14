@@ -1,0 +1,82 @@
+{
+  "study": "EXP036",
+  "protocol_path": "experiments/context_intersection/PROTOCOL_036.md",
+  "original_identifier": "EXP035",
+  "original_identifier_collision": "Independent streaming-batch study in PR #52 already used EXP035; rename committed without changing preregistered protocol. Original checkout retained.",
+  "original_protocol_commit": "33d70406c3153a7bf5c4808b1e1e52bd11c62dc4",
+  "initial_pre_rename_run": {
+    "run_id": 49371374222,
+    "commit": "13e77025f456a9d53ff249651f82b704b8aa3103",
+    "archive": "experiments/context_intersection/PRE_RENAME_036.json",
+    "rounds": 9,
+    "scenario_count": 3,
+    "original_observations": 162,
+    "not_used_in_official_gate": true
+  },
+  "official_run": {
+    "run_id": 49371723927,
+    "commit": "0d9de8dd370b7413945fb3c6029753f38a2c735b",
+    "archive": "experiments/context_intersection/RECEIPTS_036.json",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "original_observations": 162,
+    "exact_parity_per_seed": 512,
+    "gates": {
+      "warm_native_over_membership_minimum": 1.05,
+      "warm_seed0": 1.4683280701153694,
+      "warm_seed123": 1.4513500593747508,
+      "cold_including_build_native_over_original_minimum": 1.05,
+      "cold_including_build_seed0": 1.5786201999081335,
+      "cold_including_build_seed123": 1.5450481916161845,
+      "warm_gate_passed_both": true,
+      "build_gate_passed_both": true
+    },
+    "negative_control": {
+      "oneoff_original_over_native_seed0": 0.85185127454631,
+      "oneoff_original_over_native_seed123": 0.8161768519652732,
+      "result": "Regression for one-off comparisons under both seeds; do not make compiled opt-in default."
+    }
+  },
+  "public_change": "Replace EXP032 Python set-membership generator with CPython frozenset intersection; four source-derived sets remain exposed, but temporary intersection set may be allocated. No source scanning or default WSD comparator changed.",
+  "promoted_source_sha": "e685e932032d217277a7bff7fe7d444ce341594c",
+  "independent_auditor": "experiments/context_intersection/audit.py",
+  "historical_exp032_still_audited": true,
+  "preliminary_final_run": {
+    "run_id": 49372278385,
+    "status": "success",
+    "two_hash_seeds": true,
+    "tests_per_seed": {
+      "context": 27,
+      "exp036_parity": 5,
+      "exp036_receipt_audit": 9,
+      "exp032_historical_audit": 11,
+      "research_infrastructure": 57
+    }
+  },
+  "caveats": [
+    "Synthetic feature-component benchmark only",
+    "No real Swedish or semantic validation",
+    "No full-model tokenizer quality claim",
+    "No heap or production peak-memory measurement",
+    "No default caching"
+  ],
+  "final_qualification_run": {
+    "run_id": 49372444068,
+    "status": "success",
+    "checked_source_commit": "0bb2b4c88308f4d11bc03689f526ad200254e05f",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "tests_per_seed": {
+      "context": 27,
+      "exp036_parity": 5,
+      "exp036_receipt_audit": 9,
+      "exp032_historical_audit": 11,
+      "research_infrastructure": 57
+    },
+    "failures": 0
+  }
+}

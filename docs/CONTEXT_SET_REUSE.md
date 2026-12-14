@@ -49,8 +49,17 @@ library cannot authenticate.
 
 Do not automatically compile a mention for a one-off comparison:
 construction can cost more than the set conversions it saves.
-Performance is input-dependent; consult [EXP032's frozen protocol](../experiments/context_set_reuse/PROTOCOL_032.md)
-and committed receipts before claiming a benefit.
+Performance is input-dependent. The **historical** [EXP032
+protocol](../experiments/context_set_reuse/PROTOCOL_032.md) and original
+receipts benchmarked the prior Python membership-counting implementation,
+which is preserved in that original exact-checkout commit. The current
+[EXP036 optimization](CONTEXT_INTERSECTION_EXP036.md) now counts Jaccard
+intersections via native frozenset operations. It still reuses all four
+source-derived sets, but **allocates a small temporary intersection** per
+Jaccard feature; it does not promise zero allocation per comparison.
+That second optimization has its own [two-seed exact-checkout
+results](../experiments/context_intersection/RESULTS_036.md) and a
+remaining one-off regression.
 
 Neither feature-vector parity nor latency improvement proves improved
 Swedish word-sense disambiguation, compound segmentation, generative model
