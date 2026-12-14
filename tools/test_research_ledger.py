@@ -184,6 +184,21 @@ class LedgerTests(unittest.TestCase):
             scan_experiments(self.root)
 
 
+
+    def test_exp012_primary_is_preserved_when_wsd001_is_also_in_directory(self):
+        p = study(self.root, 'contextual_senses', '012')
+        (p / 'WSD001_PROTOCOL.md').write_text('secondary frozen WSD protocol\n')
+        (p / 'WSD001_RESULTS.md').write_text('secondary WSD outcome\n')
+        review(self.root, {
+            'experiments/contextual_senses': meta('contextual_senses', '012')
+        })
+        result = inventory(self.root)
+        primary, = result['records']
+        self.assertEqual(primary['study_id'], 'EXP012')
+        self.assertEqual(primary['protocol'], 'experiments/contextual_senses/PROTOCOL_012.md')
+        self.assertEqual(primary['result'], 'experiments/contextual_senses/RESULTS_012.md')
+        self.assertEqual(result['unreviewed'], ())
+
     def test_wsd003_frozen_primary_naming_and_secondary_lookup_protocol(self):
         p = study(self.root, 'sense_lexicon', 'WSD003')
         (p / 'PROTOCOL_WSD003.md').rename(p / 'WSD003_PROTOCOL.md')
