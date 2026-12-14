@@ -13,8 +13,9 @@ The following unrelated studies intentionally retain their already committed num
 | EXP008 | [`real_swedish`](../experiments/real_swedish/) and [`compound_lattice`](../experiments/compound_lattice/) | The former is a **blocked real-source preflight**; the latter is a **completed synthetic lexical analyzer experiment**. |
 | EXP010 | [`root_connectivity`](../experiments/root_connectivity/) and [`sentencepiece_compounds`](../experiments/sentencepiece_compounds/) | Mathematical root-partition feasibility is not a SentencePiece training result. |
 | EXP011 | [`causal_byte_accounting`](../experiments/causal_byte_accounting/) and [`marker_free_compounds`](../experiments/marker_free_compounds/) | Exact probability accounting is not the same question as tokenizer fertility. |
+| EXP012 | [`contextual_senses`](../experiments/contextual_senses/) and [`hybrid_compounds`](../experiments/hybrid_compounds/) | Word-sense selection and subword token-count efficiency are distinct goals. |
 
-The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID.
+The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID. Some newer experiments use a separate `WSD###` namespace; the navigator parses both `PROTOCOL_012.md` and `PROTOCOL_WSD002.md` without forcing them into the same numeric numbering system.
 
 ## Reviewed evidence and limitations
 
@@ -31,8 +32,10 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [root_connectivity](../experiments/root_connectivity/RESULTS_010.md) | Mathematical control | Root sharing can make fully disjoint multiway holdouts infeasible; word-level independent bootstrap may be invalid. |
 | [sentencepiece_compounds](../experiments/sentencepiece_compounds/RESULTS_010.md) | Negative synthetic | Explicit separator markers increase held-out token count; actual Unigram vocabulary sizes differ. |
 | [marker_free_compounds](../experiments/marker_free_compounds/RESULTS_011.md) | Negative synthetic | Component-only training often loses whole-word merges despite reversible marker-free decoding. |
+| [hybrid_compounds](../experiments/hybrid_compounds/RESULTS_012.md) | Mixed synthetic | BPE512 has a small 198→191 token-count gain with hybrid training and adaptive routing; BPE384 regresses and Unigram capacities differ. |
 | [causal_byte_accounting](../experiments/causal_byte_accounting/RESULTS_011.md) | Mathematical control | A selected token path's likelihood differs from the marginal probability of the decoded byte string. |
 | [contextual_senses](../experiments/contextual_senses/RESULTS_012.md) | Mixed synthetic | Per-occurrence contextual evidence routes and abstains on hand-authored ambiguities; out-of-pattern uses remain missed. |
+| [learned_sense_gate](../experiments/learned_sense_gate/RESULTS_WSD002.md) | Mixed fictional-numerical **WSD002** | Learned evidence-family weights raise acceptance but fail the observed-error target on IID test and distribution shift; no real sense-model promotion. |
 | [finite_state_byte_dp](../experiments/finite_state_byte_dp/RESULTS_013.md) | Positive synthetic component | Exact byte-string probability computed by finite-state DP while reusing lexical edges; not a general transformer speedup. |
 | [compound_multiroute](../experiments/compound_multiroute/RESULTS_014.md) | **Provisional synthetic** | One lexical decision reused in multiple reversible ID routes; top-8 offers **no saving** beyond top-1 in the experiment; original receipt **not** in GitHub and local source differs. |
 | [compiled_byte_matching](../experiments/compiled_byte_matching/RESULTS_015.md) | Positive synthetic component | Explicit reusable immutable vocabulary trie speeds repeated large-vocab byte-path matching, but **regresses at eight tokens**; not an LM inference speedup. |
@@ -47,6 +50,7 @@ The source-driven scanner identifies missing receipt/verification files, not pro
 - `compound_multiroute`: original full performance receipt and standalone verification file not committed; complete clean-source replay remains outstanding.
 - `compound_snapshots`: raw timed receipts and standalone verification file not committed; one case uses package-level `tests/test_compound_snapshot.py` rather than an experiment-local test.
 - `contextual_senses`: standalone verification file not present; its report describes an independent auditor and locally run tests.
+- `learned_sense_gate`: the numerical WSD002 shift experiment fails its risk target on IID and shifted tests; a model-selection receipt cannot be interpreted as a linguistic correctness guarantee.
 
 The real Swedish data gate is **not** bypassed by any of these synthetic achievements: [data-index issue #446](https://github.com/Hugloss/data-index/issues/446) and [data-acquisition issue #562](https://github.com/Hugloss/data-acquisition/issues/562) require source identity, original bytes, rights and annotation verification before real-word training. Unqualified original data and proprietary training rows must remain out of Git.
 
