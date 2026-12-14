@@ -169,6 +169,13 @@
       "model_promoted": false,
       "takeaway": "Reusing immutable lexical source edges and score atoms across policies cuts repeated rescans: 1.630x sparse, 3.237x medium and 10.080x dense warm component speedups; first-build cost matters."
     },
+    "experiments/prepared_lexical_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/prepared_lexical_reuse/RESULTS_031.md",
+      "limitation": "The full old two-pass vs new one-pass comparison measures fictional lexical CPU component work only; the original snapshot-only control is cheaper and does not provide source diagnostics. A structurally valid but externally forged ranked tuple cannot be authenticated without trusted provenance. No real Swedish morphology, WSD, causal LM or production inference gain.",
+      "model_promoted": false,
+      "takeaway": "One lexical source scan builds public StreamingAnalysisEvidence and an exactly identical original conservative CompoundSnapshot; shared source-independent decision factory also eliminates duplicate EXP028 preparation logic. Exact matched-work speedups 1.380x–1.977x, 440 full public equality checks, 456 saved physical source-position callbacks, complete negative controls retained."
+    },
     "experiments/real_codec_routing": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/real_codec_routing/RESULTS_021.md",

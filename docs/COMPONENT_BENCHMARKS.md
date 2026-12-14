@@ -285,3 +285,35 @@ Original 5-workload identity unchanged. This is a task-neutral CPU
 component observation, **not** training, real Swedish segmentation or
 generative-model performance. Default analyzer unchanged and opt-in
 does not permit a source-data rights assumption.
+
+## EXP031 — Original complete snapshot plus source diagnostics, compiled once
+
+[Source-pinned protocol](../experiments/prepared_lexical_reuse/PROTOCOL_031.md),
+[full original results](../experiments/prepared_lexical_reuse/RESULTS_031.md),
+[complete 108-sample receipt](../experiments/prepared_lexical_reuse/receipt_031.json),
+[independent receipt auditor](../experiments/prepared_lexical_reuse/audit.py)
+and [consumer API](PREPARED_LEXICAL_REUSE.md).
+
+| Equal-functionality lexical evidence workload | Two-pass complete | One-pass complete | Two-pass / one-pass | Original source calls |
+| --- | ---: | ---: | ---: | ---: |
+| Sparse fictional forms | 3.257 ms | 2.031 ms | **1.604×** | 322→161 |
+| Dense fictional forms | 32.028 ms | 16.198 ms | **1.977×** | 96→48 |
+| Unicode fictional forms | 2.520 ms | 1.554 ms | **1.621×** | 238→119 |
+| Unknown fictional forms | 0.868 ms | 0.629 ms | **1.380×** | 256→128 |
+
+The **third one-pass original snapshot-only control** does not provide
+source-work diagnostics and is intentionally less functional. It is
+cheaper than the new API for sparse/Unicode/unknown, and nearly equal
+for dense. Do **not** claim a matched-functionality speedup over it.
+The full two-pass comparison saves **456 actual source-position callbacks**
+and preserves **440 exact complete original snapshot/depth-slice
+equalities**. Nine rotated 3-arm rounds per cohort on two CPU cores,
+Python 3.11.18, hash seed0, historical fictional source fixture pinned.
+All raw observations and negative control arms retained.
+
+The public snapshot-from-analyses factory cannot prove an externally
+forged ranked tuple came from a particular tokenizer without rescanning,
+so callers must pass trusted full-width results. No real Swedish
+morphology, trained tokenizer, generative inference, task classification
+or causal LM quality is implied. Original default and ranking algorithms
+are unchanged.
