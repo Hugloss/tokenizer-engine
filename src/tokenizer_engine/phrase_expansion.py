@@ -26,6 +26,15 @@ def _word(value: str) -> None:
         raise ValueError("phrase words require valid Unicode scalars") from exc
 
 
+def _identifier(value: str) -> None:
+    if type(value) is not str or not value or value != value.strip():
+        raise ValueError("sense and source identifiers must be nonempty strings")
+    try:
+        value.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as exc:
+        raise ValueError("invalid Unicode identifier") from exc
+
+
 def _phrase(value: str) -> None:
     if (type(value) is not str or not value or value != value.strip()
             or any(ord(char) < 32 or ord(char) == 127 for char in value)):
@@ -59,9 +68,9 @@ class PhraseExpansionTemplate:
 def _validate_template(template: PhraseExpansionTemplate) -> None:
     if not isinstance(template, PhraseExpansionTemplate):
         raise TypeError("expected PhraseExpansionTemplate")
-    _word(template.sense_id)
+    _identifier(template.sense_id)
     _word(template.focus_surface)
-    _word(template.source)
+    _identifier(template.source)
     _phrase(template.replacement)
     for name in ("phrase_before", "phrase_after", "required_before", "required_after"):
         sequence = getattr(template, name)
