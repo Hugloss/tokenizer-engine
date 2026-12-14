@@ -143,6 +143,16 @@ A source-pinned, two-core real SweWiC 2.0 study trained a fixed pairwise context
 
 [EXP024](experiments/competitive_codec_routes/RESULTS_024.md) measures six actual SentencePiece BPE/Unigram codecs using the frozen synthetic EXP012 train/validation/test fixture. The public original-decoder-verified `route_decision` at k1 exactly matches EXP012's adaptive held-out counts; the BPE512 hybrid within-model saving is **194→191 tokens** (three accepted compounds) and k16 adds no gain. However, the **complete one-shot lexical preparation plus routing** is **~13–16× slower than ordinary codec-only** on the 93-word synthetic test. Pre-prepared four-depth compiled routing still improves **1.48–1.58×**. No API/default is changed, and there are no real Swedish or generative LM quality claims. See [consumer workflow](docs/COMPETITIVE_CODEC_ROUTING.md).
 
+## Immutable lexical score-term reuse (EXP026)
+
+`CompoundTokenizer.lexeme_log_weights` exposes the tokenizer's **read-only,
+construction-time** `lexeme → math.log1p(frequency)` evidence. The original
+compound DP reuses these exact float terms across all linker/edit surfaces and
+path extensions instead of recomputing logarithms. The original scorer,
+ranker, conservative ambiguity policy, public result types and default routing
+contracts are unchanged. This is a scoped, measured **CPU component** change,
+not a new tokenizer architecture or quality improvement. See the [API guide](docs/LEXEME_LOG_REUSE.md).
+
 ## Existing shallow one-shot routing path (EXP025)
 
 [EXP025](experiments/one_shot_routes/RESULTS_025.md) finds no need for a new API: when only one k=1 or k=3 lexical route is requested, existing `route_word(..., top_k=k)` avoids `prepare_compound()`'s eager top16 ranking. On the historical 93-word synthetic SentencePiece fixture, the direct route matched **744 complete public k1/k3 outputs** and improved one-shot routing latency **1.172–1.195×** at k1. **But it still cost ~14–17× ordinary encode+decode.** The direct vs prepared-depth equivalence is **not proven for all ambiguous tie cases**. Repeated consumers should retain explicit snapshot/compiled routing only after profiling; no default changes. [Usage guide](docs/ONE_SHOT_ROUTE_COST.md).
