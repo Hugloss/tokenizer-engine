@@ -88,6 +88,44 @@
       },
       "raw_receipt_and_source_sha256_audit": "PASS; all 3 x 9 raw timing pairs, negative outcome statements and frozen source hashes verified",
       "temporary_workflow_deleted": true
+    },
+    "synchronized_main_validation": {
+      "run_id": 49297511507,
+      "job_id": 151680753862,
+      "head_commit": "3587eb157f591bbf81154e58c9fa83005030ea22",
+      "conclusion": "success",
+      "integrated_main_sha": "a6cec76275d17f22b27e89610fb12c03a62a2bcf",
+      "main_contains": "EXP018 stable_compound_rank merged while EXP019 was being reviewed",
+      "hash_seeds": [
+        0,
+        123
+      ],
+      "tools_tests_per_seed": 40,
+      "EXP018_focused_tests_per_seed": 27,
+      "EXP019_experiment_audit_tests_per_seed": 9,
+      "EXP019_public_api_tests_per_seed": 9,
+      "tests_per_seed": 85,
+      "total_test_executions": 170,
+      "failures": 0,
+      "skips": 0,
+      "inventory": {
+        "directories": 21,
+        "evidence_families": 23,
+        "unreviewed": 0,
+        "primary_evidence_gaps_EXP018": 0,
+        "primary_evidence_gaps_EXP019": 0,
+        "historical_numeric_collisions": [
+          "008",
+          "010",
+          "011",
+          "012"
+        ]
+      },
+      "independent_original_receipt_audits": [
+        "EXP018 archived xz original",
+        "EXP019 all 27 raw paired timing observations"
+      ],
+      "temporary_workflow_deleted": true
     }
   },
   "benchmark_summary": {
@@ -140,6 +178,7 @@
     "Prior experiments' negative findings are not amended or reconciled in this cycle.",
     "Temporary branch-only GitHub Actions workflow was deleted after success; it is not part of merged main.",
     "Receipt source SHA256 pins original router, splitter, snapshot, new session and benchmark code; documentation and navigator edits after the run do not change these files.",
-    "A second exact-source temporary GitHub checkout run qualified the updated 20-study/22-family ledger and official 40+9+9 per-seed suites; the workflow was then deleted to avoid recurring CI usage."
+    "A second exact-source temporary GitHub checkout run qualified the updated 20-study/22-family ledger and official 40+9+9 per-seed suites; the workflow was then deleted to avoid recurring CI usage.",
+    "A third exact-checkout run after merging concurrent EXP018 into the PR checked 170 combined test executions across two hash seeds, both original independent receipt auditors, and the 21-directory/23-family inventory; new temporary workflow deleted."
   ]
 }
