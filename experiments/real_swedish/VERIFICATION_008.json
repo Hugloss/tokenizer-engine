@@ -3,7 +3,7 @@
   "status": "preflight_only_no_original_data_no_fits",
   "date_utc": "2026-12-14",
   "base_main_commit": "bd189378c9972351d9ec1d3f9538244b7a243bdd",
-  "tested_branch_commit": "815f08e5dff9e39d22a02a7bf3c90b4574dd08dd",
+  "tested_branch_commit": "07fb830597597f946a165dc0d2f313578196d74f",
   "source_verified_by_git_blob_identity": true,
   "source_files": {
     "experiments/real_swedish/preflight.py": {
@@ -11,8 +11,8 @@
       "git_blob": "2ea5924d665572ce461ebed1cb514025ce899851"
     },
     "experiments/real_swedish/test_preflight.py": {
-      "sha256": "27c37bdb850911e7e182a03754b7df68a6913398579521d759bce87bfdf8dfd1",
-      "git_blob": "db18a7e3fc623dc60b4533171d3119a3fdb60275"
+      "sha256": "be0f44272dff701f3ba05436f9e79d8bb07721bc371eb7329fe5f10dc977ec9e",
+      "git_blob": "ad7081e45c567783da38e313ff3c2b6d499a9f83"
     },
     "src/tokenizer_engine/utf8.py": {
       "sha256": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
@@ -30,20 +30,20 @@
     "runs": [
       {
         "hash_seed": "0",
-        "tests": 27,
+        "tests": 29,
         "failures": 0,
         "errors": 0,
         "skips": 0
       },
       {
         "hash_seed": "123",
-        "tests": 27,
+        "tests": 29,
         "failures": 0,
         "errors": 0,
         "skips": 0
       }
     ],
-    "method": "taskset -c 0,1; exact GitHub blob-matched UTF-8 codec and EXP008 files; authored fictional root IDs only"
+    "method": "taskset -c 0,1; exact GitHub blob-matched UTF-8 codec and EXP008 files; authored fictional root IDs; includes 12 seeded 80-word partition batches and 32 exhaustive small-gap combinations"
   },
   "limitations": {
     "real_corpus_bytes_acquired": false,
