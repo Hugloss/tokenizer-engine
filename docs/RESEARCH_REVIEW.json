@@ -148,6 +148,13 @@
       "model_promoted": false,
       "takeaway": "EXP032 introduces opt-in immutable CompiledContextSets to expose four reusable source-backed context frozensets, alongside compare_compiled_contexts. Four reused consumers sometimes gain modest warm performance, but cold construction and one-off comparisons regress; exact nine-feature WSD006 vectors are preserved, no default promotion."
     },
+    "experiments/contextual_frames": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/contextual_frames/RESULTS_WSD008.md",
+      "limitation": "Only nine first-party authored behavioral WSD008 frame controls plus 39 compatibility tests; no independently source-disjoint Swedish semantic test, licensed original corpus, natural compound gold or calibrated synonym accuracy. A one-family matched frame cannot pass WSD001's normal two-source-family requirement without an explicit weaker opt-in policy. No real-world semantic accuracy, trained model, causal LM or production throughput result. Original functional CI verified 48/48 checks, not a heldout score.",
+      "model_promoted": false,
+      "takeaway": "WSD008 exposes immutable caller-reviewed source-bound context frames with bounded gapped before/after anchors, positive and negative contextual cues, exact original Unicode/UTF-8 spans, optional safe-compound-lexeme constraints, family collapse and conflict abstention. It retains WSD003 direct-only approved synonyms and original WSD001 conservative fusion. Original exact-checkout focused GitHub run #49398050350 passed 48/48 authored and compatibility tests; no default semantic model promotion."
+    },
     "experiments/contextual_senses": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/contextual_senses/RESULTS_012.md",
