@@ -10,6 +10,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Python 3.11 version and focused standard-library tests
         env:
           PYTHONPATH: src:.
@@ -21,3 +24,4 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_sense_fusion.py' -v
           python3 -m unittest discover -s tests -p 'test_selection_bridge.py' -v
           python3 -m unittest discover -s tests -p 'test_sense_lexicon.py' -v
+          python3 experiments/context_reuse/benchmark.py
