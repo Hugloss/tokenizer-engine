@@ -17,6 +17,7 @@ ROOT=Path(__file__).parent
 EXP=ROOT.parent
 sys.path.insert(0,str(EXP/"compound_lattice"))
 from fixture import make_fixture
+sys.path.remove(str(EXP/"compound_lattice"))
 
 SOURCE_COMMIT="13253d66b6f0bb499896dd8dd8c2458d470bf203"
 RAW_SHA256="c8add10410b5a14fa5f3f19dd2945ba2635a598977dcb6a7f230db6daf1ea4bb"
