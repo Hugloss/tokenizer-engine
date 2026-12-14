@@ -87,6 +87,16 @@ class SenseLexicon:
     provenance fields are caller-declared and do not certify legal rights.
     """
 
+    __slots__ = (
+        "senses", "forms", "edges", "expansions", "sense_index", "surface_index",
+        "relation_index", "_expansion_index", "source_sha256", "inventory", "_sealed",
+    )
+
+    def __setattr__(self, name: str, value: object) -> None:
+        if getattr(self, "_sealed", False):
+            raise AttributeError("SenseLexicon is immutable after construction")
+        object.__setattr__(self, name, value)
+
     def __init__(self,
                  senses: Iterable[SenseRecord],
                  forms: Iterable[SurfaceForm],
@@ -201,6 +211,7 @@ class SenseLexicon:
             len(self.senses), len(self.forms), len(self.surface_index),
             len(self.edges), sum(x.kind == "synonym" for x in self.edges),
             len(self.expansions))
+        self._sealed = True
 
     def lookup(self, surface: str, *, pos: str | None = None) -> tuple[SenseRecord, ...]:
         """Exact Unicode surface lookup; never assume one meaning is correct."""
