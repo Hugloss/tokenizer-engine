@@ -12,12 +12,19 @@ from pathlib import Path
 import re
 from typing import Any
 
+# Existing experiments may have their focused tests in the package-level suite.
+# Explicit mapping, not a heuristic claim that similarly named tests cover an experiment.
+PACKAGE_TEST_FALLBACK = {
+    'compound_snapshots': 'tests/test_compound_snapshot.py',
+}
+
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3})\.md$')
 RESULT = re.compile(r'^RESULTS_(\d{3})\.md$')
 STUDY = re.compile(r'^experiments/[a-z][a-z0-9_]*$')
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
+    'provisional_synthetic',
 })
 
 
@@ -78,6 +85,13 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
         receipts = tuple(p for p in files if Path(p).name.startswith('receipt_')
                          and (p.endswith('.xz') or p.endswith('.json')))
         tests = tuple(p for p in files if Path(p).name.startswith('test_') and p.endswith('.py'))
+        package_suite = PACKAGE_TEST_FALLBACK.get(study_dir.name)
+        if package_suite:
+            target = base / package_suite
+            if target.is_symlink():
+                raise ValueError(f'{key}: symlinked public package test')
+            if target.is_file():
+                tests += (package_suite,)
         auditors = tuple(p for p in files if Path(p).name in ('audit.py', 'summarize.py'))
         gaps = []
         status = 'documented_experiment' if results else 'protocol_preflight_only'
