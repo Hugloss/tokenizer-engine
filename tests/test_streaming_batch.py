@@ -33,7 +33,7 @@ LEXICON = {
 class StreamingBatchTests(unittest.TestCase):
     def test_exact_snapshot_rank_and_decision_and_identity_for_duplicates(self):
         forms = ("foobar", "snöväg", "foobar", "nonsens", "", "snöväg",
-                 "🐎", "arbetsplats", "nonsens", "å\\x00🐎")
+                 "🐎", "arbetsplats", "nonsens", "å\x00🐎")
         original = CompoundTokenizer(LEXICON)
         splitter = ObservedStreaming(LEXICON)
         batch = prepare_streaming_batch(splitter, iter(forms))
@@ -82,7 +82,7 @@ class StreamingBatchTests(unittest.TestCase):
         self.assertEqual(splitter.source_calls, [])
 
     def test_unicode_normalization_is_not_silently_applied(self):
-        forms = ("å", "a\\u030a", "Å", "å", "a\\u030a")
+        forms = ("å", "a\u030a", "Å", "å", "a\u030a")
         batch = prepare_streaming_batch(StreamingCompoundTokenizer({}), forms)
         self.assertEqual(batch.unique_count, 3)
         self.assertNotEqual(batch.at(0).snapshot.word_sha256,
@@ -134,7 +134,7 @@ class StreamingBatchTests(unittest.TestCase):
             prepare_streaming_batch(StreamingCompoundTokenizer({}), ["a"],
                                     max_occurrences=True)
         with self.assertRaises(ValueError):
-            prepare_streaming_batch(StreamingCompoundTokenizer({}), ["\\ud800"])
+            prepare_streaming_batch(StreamingCompoundTokenizer({}), ["\ud800"])
 
     def test_reject_inconsistent_external_batch_replacement(self):
         batch = prepare_streaming_batch(StreamingCompoundTokenizer(LEXICON),
