@@ -1,0 +1,58 @@
+name: Temporary verified research inventory after WSD004 merge
+
+on:
+  push:
+    branches:
+      - fix/research-inventory-context-exp022
+
+permissions:
+  contents: read
+
+jobs:
+  verify-catalog-current-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay catalog and execute all three affected test suites on two CPU cores
+        env:
+          PYTHONPATH: tools:src
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tools -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tools -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python tools/research_ledger.py --json --require-reviewed > /tmp/research-inventory.json
+          python - <<'PY'
+          import json
+          with open('/tmp/research-inventory.json') as f: r=json.load(f)
+          assert r['study_count']==26, r['study_count']
+          assert r['evidence_family_count']==28, r['evidence_family_count']
+          assert r['unreviewed']==[], r['unreviewed']
+          x={row['key']:row for row in r['records']}
+          for k in ('experiments/context_reuse','experiments/source_only_lexical',
+                    'experiments/reliability_guard'):
+              assert x[k]['review'] is not None, k
+          ctx=x['experiments/context_reuse']
+          assert ctx['protocol']=='experiments/context_reuse/PROTOCOL.md'
+          assert ctx['evidence_families'][0]['receipts']==['experiments/context_reuse/receipt.json']
+          assert 'verification_record_not_found' in ctx['evidence_gaps']
+          assert 'tests/test_context_reuse.py' in ctx['tests']
+          assert 'tests/test_lexical_source.py' in x['experiments/source_only_lexical']['tests']
+          wsd=x['experiments/reliability_guard']
+          assert wsd['study_id']=='WSD004'
+          assert 'tests/test_reliability_guard.py' in wsd['tests']
+          assert 'verification_record_not_found' in wsd['evidence_gaps']
+          print(json.dumps({'studies':r['study_count'],'families':r['evidence_family_count'],
+                            'unreviewed':r['unreviewed'],
+                            'context_gaps':ctx['evidence_gaps'],
+                            'wsd004_gaps':wsd['evidence_gaps']},sort_keys=True))
+          PY
+          PYTHONHASHSEED=0 taskset -c "$CORES" python tools/verify_experiments.py \
+            --study context_reuse --study source_only_lexical --study reliability_guard \
+            --run --hash-seed 0 --timeout 120
