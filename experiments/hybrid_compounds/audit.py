@@ -27,6 +27,7 @@ spec.loader.exec_module(shared)
 
 SOURCE_COMMIT="2c56d855baaef83ef9c473083d1ad61e18c2d3ca"
 RAW_SHA256="9bce600c2e23f77785f7ddeba0708fc9acb906117ee41be32587ff243c1d54ad"
+RAW_BYTES=1380384  # independently reconstructed from frozen packed receipt
 PACK_SHA256="0c60508f6c1f06aa5e11fd70f0e9feece4d70edd5b1039a65b4367c420d1c572"
 SOURCES={
  "experiments/compound_lattice/fixture.py":"3eb694f4f1a9a0230986efd0181d08eb65bca6488adb2e448136aabd17822246",
@@ -75,6 +76,8 @@ def unpacked_receipt(path=ROOT/"receipt_012.packed.json.xz"):
         r.update(dict(zip(FIELDS,vals)))
         d["per_row"].append(r)
     original=json.dumps(d,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()+b"\n"
+    if len(original)!=RAW_BYTES:
+        raise ValueError("original JSON byte length mismatch")
     if hashlib.sha256(original).hexdigest()!=RAW_SHA256:
         raise ValueError("original receipt reconstruction digest mismatch")
     return d
