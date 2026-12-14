@@ -1,6 +1,8 @@
 # EXP040 — Ordinal UTF-8 width arithmetic for original source coordinates
 
-**Administrative renumbering:** This protocol was first committed under EXP039 at `0319086813a233c0ac87e6c833a136660a89bf1c`, before discovery that independent concurrent PR #56 already reserved EXP039. Only the study identifier and filename changed here; fixtures, metrics, thresholds, and code plan are identical. The initial local Python 3.13 pilot remains disclosed.\n\n**Predeclared for the first exact-checkout Python 3.11 two-core qualification.** Parent: `3af075605244a93d1dfdce8e7aab855af235bef9` (merged EXP038). Prototype arithmetic was explored separately under Python 3.13 before this repository protocol was committed; those noisy exploratory observations are **not** controlled evidence and must never be treated as a blind preregistration. The original source constructor and EXP038 artifacts remain untouched.
+**Administrative renumbering:** This protocol was first committed under EXP039 at `0319086813a233c0ac87e6c833a136660a89bf1c`, before discovery that independent concurrent PR #56 already reserved EXP039. Only the study identifier and filename changed here; fixtures, metrics, thresholds, and code plan are identical. The initial local Python 3.13 pilot remains disclosed.
+
+**Predeclared for the first exact-checkout Python 3.11 two-core qualification.** Parent: `3af075605244a93d1dfdce8e7aab855af235bef9` (merged EXP038). Prototype arithmetic was explored separately under Python 3.13 before this repository protocol was committed; those noisy exploratory observations are **not** controlled evidence and must never be treated as a blind preregistration. The original source constructor and EXP038 artifacts remain untouched.
 
 ## Question
 
