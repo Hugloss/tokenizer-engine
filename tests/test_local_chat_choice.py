@@ -135,6 +135,17 @@ class LocalChoiceRunnerTests(unittest.TestCase):
             self.assertIn('failed:',err.getvalue())
             self.assertNotIn('example.invalid',err.getvalue())
 
+    def test_programmatic_nonpublic_cohort_rejected_before_network(self):
+        with PUBLIC_CASES.open(encoding='utf-8') as source:
+            public = load_cases(source)
+        changed = list(public)
+        changed[0] = dict(changed[0], text='HEMLIG FRÅGA: ' + changed[0]['text'])
+        with fake_server() as (origin, seen):
+            with self.assertRaisesRegex(ValueError, 'authored public'):
+                bench.predict_all_public(tuple(changed), model='synthetic',
+                                         endpoint=bench.local_chat_endpoint(origin))
+            self.assertEqual(seen, [])
+
     def test_no_overwriting_existing_receipts(self):
         with tempfile.TemporaryDirectory() as work:
             path=Path(work)/'receipt.jsonl'

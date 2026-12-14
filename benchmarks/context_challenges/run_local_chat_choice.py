@@ -120,10 +120,20 @@ def choose_for_public_case(opener, endpoint: str, model: str, case: dict, *,
     return parse_choice_reply(raw, {choice['id'] for choice in case['options']})
 
 
+def _require_frozen_public_cohort(cases: tuple[dict, ...]) -> None:
+    # Defense in depth: even a direct library call must not upload private text.
+    # Re-read only the small public fixture; this is not in the per-case loop.
+    with PUBLIC_CASES.open(encoding='utf-8') as source:
+        canonical = load_cases(source)
+    if type(cases) is not tuple or cases != canonical:
+        raise ValueError('only the exact authored public benchmark can be sent')
+
+
 def predict_all_public(cases: tuple[dict, ...], *, model: str, endpoint: str,
                        timeout: float = 15, max_tokens: int = 96,
                        disable_thinking: bool = False, api_key: str | None = None):
-    # All rows are from the fixed authored PUBLIC file. No caller-supplied path.
+    # Reject accidental programmatic use with any non-public sample before HTTP.
+    _require_frozen_public_cohort(cases)
     require_loopback_chat_endpoint(endpoint)
     opener = request.build_opener(request.ProxyHandler({}), NoRedirect())
     predictions = {}
