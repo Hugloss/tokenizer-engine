@@ -1,0 +1,30 @@
+name: Production UTF8 offset integrated regression (temporary)
+on:
+  push:
+    branches:
+      - perf/qualified-utf8-ordinal-coordinates
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['0','123']
+    env:
+      PYTHONHASHSEED: ${{ matrix.seed }}
+      PYTHONPATH: 'src:.'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Production independent original encoding oracle
+        run: python -m unittest discover -s tests -p test_context_document_original_encoding.py -v
+      - name: Historical EXP040/EXP047 source plus exact original receipts
+        run: python -m unittest discover -s tests -p test_ordinal_utf8_offsets.py -v && python -m unittest discover -s tests -p test_source_offset_crossover.py -v && python -m unittest discover -s experiments/ordinal_utf8_offsets -p test_audit.py -v && python -m unittest discover -s experiments/source_offset_crossover -p test_audit.py -v
+      - name: All current original context tests and new public challenge tests
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v && python -m unittest discover -s tests -p test_lexical_source.py -v && python -m unittest discover -s tests -p test_context_challenge_benchmark.py -v
+      - name: Merged EXP046 original ranking algorithm regression
+        run: python -m unittest discover -s tests -p test_incremental_rank_keys.py -v
+      - name: Joined research inventory no unknown experimental directories
+        run: python tools/research_ledger.py --require-reviewed
