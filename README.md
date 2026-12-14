@@ -43,6 +43,17 @@ The routing model uses an additive gap score with a combinatorially corrected pr
 
 Both modules require the optional PyTorch dependency; they are not loaded by importing `tokenizer_engine` itself. These encoders are noncausal and are not pretrained tokenizers.
 
+## Component representations (EXP005 research)
+
+The opt-in `tokenizer_engine.components` module provides two task-neutral primitives:
+
+- `pool_components(features, mask, boundaries, max_components=4)` returns mean features for **every** externally supplied observed contiguous component, their lengths, validity mask and counts. Its outputs are differentiable with respect to input features, not observed boundary decisions.
+- `paired_component_contrastive(left, right, temperature=0.2)` returns symmetric InfoNCE for independently reviewed training-only same-component pairs in different contexts. A pair batch must use distinct component identities across rows; the function cannot verify semantic equivalence, identities or dataset splits by itself.
+
+Unlike probabilistic `segment_pool`, this operation does **not** infer a boundary; research experiments can supply oracle construction boundaries, and real consumers must provide or learn their own. This is not a discrete learned-vocabulary or causal generative tokenizer.
+
+[Experiment 005 protocol](experiments/component_semantics/PROTOCOL_005.md) and [completed synthetic results](experiments/component_semantics/RESULTS_005.md) compare global, first/last and all-component representations plus positive/shuffled component supervision. All models saturate the easy cued both-unseen holdout; the opaque holdout does not show semantic generalization. The experiment is **negative evidence**, not a model release.
+
 ## Verify
 
 ```bash
