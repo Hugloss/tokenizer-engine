@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "study": "EXP027",
+  "baseline_commit": "39767b5cb24be22bf0c4b0438ef42d885e1c68d0",
+  "final_qualification_source_commit": "5efc4521322b27b1cda0df52b2b3f6cd92e873b2",
+  "exact_checkout": "GitHub Actions actions/checkout@v4 fetch-depth=0",
+  "verification_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49321642503",
+  "verification_status": "success",
+  "python": "3.11.18",
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "hash_seeds": [
+    "0",
+    "123"
+  ],
+  "test_groups_per_seed": {
+    "opt_in_api": 8,
+    "compound_and_route": 38,
+    "exp026_compatibility": 7,
+    "exp027_auditor_and_mutation": 10,
+    "total": 63
+  },
+  "total_test_executions": 126,
+  "original_benchmark_runs": [
+    {
+      "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49320302603",
+      "commit": "f54bfb9beab91c63a6864ad5f3dc338761192421",
+      "variant": "failed_default_candidate",
+      "dense_speedup": 6.086003618247108,
+      "success": true,
+      "default_promoted": false
+    },
+    {
+      "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49320908279",
+      "commit": "fccfa268414086ea590a3f6cdbc8ea8b1c5b3bd4",
+      "variant": "explicit_opt_in",
+      "dense_speedup": 6.071970569009861,
+      "success": true,
+      "default_source_unchanged": true
+    }
+  ],
+  "raw_individual_timing_samples": 180,
+  "paired_rounds": 90,
+  "exact_public_output_comparisons": 2192,
+  "original_receipts_independently_accepted": 2,
+  "inventoried_reviewed_studies": 33,
+  "inventoried_evidence_families": 35,
+  "model_promoted": false,
+  "default_optimization_promoted": false,
+  "opt_in_public_api": "tokenizer_engine.bounded_compounds.BoundedCompoundTokenizer",
+  "default_compounds_source_identical_to_parent": true,
+  "temporary_workflows_removed": true,
+  "limitations": "Synthetic lexical DP component-only timings. Sparse, Unicode, and unknown workloads regressed. No real Swedish segmentation, generative-model loss, vLLM throughput or external neural tests."
+}

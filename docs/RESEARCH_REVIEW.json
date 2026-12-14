@@ -1,6 +1,13 @@
 {
   "schema_version": 1,
   "studies": {
+    "experiments/bounded_ranking_buckets": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/bounded_ranking_buckets/RESULTS_027.md",
+      "limitation": "Two two-core frozen authored synthetic tests only; default-candidate sparse/unknown/Unicode regressions, opt-in also regresses on those cohorts. Exact lexical parity does not qualify real Swedish morphology, learned sense routing or causal model quality.",
+      "model_promoted": false,
+      "takeaway": "EXP027's stable bounded DP insertion improves dense authored competing-path analysis 6.086x and 6.072x with 2,192 exact public outputs, but fails the default-adoption guard. Retain the source-identical default and expose only an opt-in BoundedCompoundTokenizer."
+    },
     "experiments/causal_byte_accounting": {
       "assessment": "mathematical_control",
       "evidence": "experiments/causal_byte_accounting/RESULTS_011.md",

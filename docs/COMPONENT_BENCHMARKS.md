@@ -168,3 +168,32 @@ Both k1 and k3 public direct routes match **all 744 full prepared-route comparis
 | Cold tokenizer construction | **0.898×** | **0.908×** | Regression |
 
 **Decision: DO NOT PROMOTE the eager cache.** The final default DP and original lexical scores remain unchanged; only `lexeme_log_weights`, a **lazy, explicitly requested and caller-visible** scoring-evidence view, is added without default constructor overhead. No real corpus, SentencePiece latency, generative loss, classifier or vLLM result is implied.
+
+## EXP027 — Opt-in exact bounded-key lexical ranking, 6× dense component win
+
+[Predeclared original protocol](../experiments/bounded_ranking_buckets/PROTOCOL_027.md),
+[followup amendment](../experiments/bounded_ranking_buckets/AMENDMENT_027_01.md),
+[complete results](../experiments/bounded_ranking_buckets/RESULTS_027.md),
+[default-deployment failure receipt](../experiments/bounded_ranking_buckets/receipt_027_default_candidate.json),
+[explicit opt-in receipt](../experiments/bounded_ranking_buckets/receipt_027_opt_in.json),
+[independent original-source auditor](../experiments/bounded_ranking_buckets/audit.py)
+and [consumer API](BOUNDED_RANKING_BUCKETS.md). Original `CompoundTokenizer`
+default analyzer stays exactly at the parent commit; the explicit
+`BoundedCompoundTokenizer` subclass owns the bounded sorted candidate path
+algorithm with unchanged binary64 scoring and stable tie rank.
+
+| Synthetic workload | Default candidate vs original | Opt-in subclass vs original | Decision |
+| --- | ---: | ---: | --- |
+| Sparse decisions | **0.965×** | **0.947×** | Regression, default rejected |
+| Dense ambiguous decisions | **6.086×** | **6.072×** | Reproducible **opt-in** 6× |
+| Unicode analyses | **0.945×** | **0.940×** | Regression |
+| Unknown-word decisions | **0.968×** | **0.970×** | Regression |
+| Cold tokenizer construction | **0.988×** | **1.001×** | Neutral |
+
+Each exact checkout ran 45 alternating paired rounds (90 individual
+samples), with 2 CPU affinity cores, Python 3.11.18, frozen authored fixture
+and 1,096 complete analyzed/decision output comparisons. **The preregistered
+default promotion was rejected** because sparse and unknown regressions
+exceeded 3%. The amended opt-in uses no hidden global cache, and all
+negative evidence is kept. Synthetic lexical DP timings do not establish
+real Swedish compound accuracy, vLLM throughput or causal LM loss.
