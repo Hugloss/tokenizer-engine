@@ -81,6 +81,22 @@ class ReceiptAuditorTests(unittest.TestCase):
         result = audit(self.original)
         self.assertEqual(len(result), 3)
 
+    def test_independent_unplanned_replay_passes(self):
+        replay = json.loads((HERE / "receipt_032_replay1.json").read_text())
+        result = audit(replay)
+        self.assertEqual(set(result), {
+            "warm_four", "build_included_four", "one_off_pair"
+        })
+        self.assertNotEqual(
+            replay["raw_timing_sha256"], self.original["raw_timing_sha256"]
+        )
+        self.assertEqual(
+            replay["source_sha256"], self.original["source_sha256"]
+        )
+        self.assertEqual(
+            replay["reference_sha256"], self.original["reference_sha256"]
+        )
+
     def test_mutated_timing_fails(self):
         x = copy.deepcopy(self.original)
         x["runs"]["warm_four"]["candidate_ns"][0] += 1
