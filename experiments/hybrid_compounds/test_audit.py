@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit import ROOT,RAW_BYTES,RAW_SHA256,audit,unpacked_receipt,verify_document
+from audit import ROOT,RAW_BYTES,RAW_SHA256,audit,route_decomposition,unpacked_receipt,verify_document
 
 
 class AuditTests(unittest.TestCase):
@@ -43,6 +43,20 @@ class AuditTests(unittest.TestCase):
                 self.assertEqual(len(rows),93)
                 totals.append(sum(r["tokens"] for r in rows))
             self.assertEqual(tuple(totals),values)
+
+    def test_public_decomposition_rejects_bad_rows(self):
+        totals=route_decomposition(self.doc)
+        self.assertEqual(totals["bpe_512"]["raw_adaptive"],194)
+        self.assertEqual(totals["bpe_384"]["hybrid_whole"],222)
+        with self.assertRaises(ValueError):
+            route_decomposition(self.doc, split="train")
+        d=copy.deepcopy(self.doc)
+        row=next(x for x in d["per_row"] if x["split"]=="test"
+                 and x["family"]=="bpe" and x["cap"]==512
+                 and x["policy"]=="raw" and x["mode"]=="adaptive")
+        row["source_id"]="forged"
+        with self.assertRaises(ValueError):
+            route_decomposition(d)
 
     def test_archive_byte_corruption_rejected(self):
         with tempfile.TemporaryDirectory() as dirname:
