@@ -17,16 +17,39 @@ from typing import Any
 PACKAGE_TEST_FALLBACK = {
     'compound_snapshots': 'tests/test_compound_snapshot.py',
     'compound_workflow': 'tests/test_compound_workflow.py',
+    'sense_lexicon': 'tests/test_sense_lexicon.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
 RESULT = re.compile(r'^RESULTS_(\d{3}|WSD\d{3})\.md$')
+# WSD003 froze the inverse WSD-prefixed naming convention before merging.
+# Neither naming convention may be silently renamed after its experiment.
+PROTOCOL_WSD_FIRST = re.compile(r'^(WSD\d{3})_PROTOCOL\.md$')
+RESULT_WSD_FIRST = re.compile(r'^(WSD\d{3})_RESULTS\.md$')
 STUDY = re.compile(r'^experiments/[a-z][a-z0-9_]*$')
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
     'provisional_synthetic',
 })
+
+
+def primary_identity(filename: str, kind: str) -> str | None:
+    """Recognize a possible primary evidence filename under either convention.
+
+    The scanner prioritizes the older convention when two independent source
+    families coexist in one directory (EXP012 plus WSD001). This helper never
+    classifies component-specific LOOKUP_PROTOCOL_WSD003.md as primary.
+    """
+    if kind not in ('protocol', 'result'):
+        raise ValueError('kind must be protocol or result')
+    patterns = ((PROTOCOL, PROTOCOL_WSD_FIRST) if kind == 'protocol'
+                else (RESULT, RESULT_WSD_FIRST))
+    for pattern in patterns:
+        match = pattern.fullmatch(filename)
+        if match:
+            return match.group(1)
+    return None
 
 
 @dataclass(frozen=True)
@@ -74,13 +97,28 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
             raise ValueError('noncanonical experiment directory name')
         files = _files_in(study_dir, base)
         top_level = tuple(p for p in files if Path(p).parent.as_posix() == key)
-        protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
-        if len(protocols) != 1:
+        # Existing EXP012 contextual_senses also has the later WSD001 study's
+        # protocol/results in the same directory. Keep the historical primary
+        # identity instead of treating both source families as duplicate primaries.
+        classic_protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
+        inverted_protocols = tuple(p for p in top_level if PROTOCOL_WSD_FIRST.fullmatch(Path(p).name))
+        protocols = classic_protocols or inverted_protocols
+        if (len(protocols) != 1 or
+                (classic_protocols and any(
+                    primary_identity(Path(p).name, 'protocol') ==
+                    primary_identity(Path(protocols[0]).name, 'protocol')
+                    for p in inverted_protocols))):
             raise ValueError(f'{key}: expected one numbered frozen protocol')
-        suffix = PROTOCOL.fullmatch(Path(protocols[0]).name).group(1)
+        suffix = primary_identity(Path(protocols[0]).name, 'protocol')
         study_id = f'EXP{suffix}' if suffix.isdigit() else suffix
-        results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
-        if len(results) > 1 or (results and RESULT.fullmatch(Path(results[0]).name).group(1) != suffix):
+        classic_results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
+        inverted_results = tuple(p for p in top_level if RESULT_WSD_FIRST.fullmatch(Path(p).name))
+        results = classic_results if classic_protocols else inverted_results
+        other_results = inverted_results if classic_protocols else classic_results
+        if (len(results) > 1 or
+                (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
+                any(primary_identity(Path(p).name, 'result') == suffix
+                    for p in other_results)):
             raise ValueError(f'{key}: mismatched or multiple result identities')
         verification = tuple(p for p in files if Path(p).name.lower().startswith('verification_')
                              and p.endswith('.json'))
@@ -175,6 +213,9 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
             raise ValueError(f'{key}: cannot treat preregistration as a completed result')
         if known[key].derived_status == 'documented_experiment' and judgment['assessment'] == 'source_preflight_only':
             raise ValueError(f'{key}: completed result mislabelled as preflight')
+        expected_evidence = known[key].result or known[key].protocol
+        if judgment['evidence'] != expected_evidence:
+            raise ValueError(f'{key}: curated evidence must reference its frozen primary result or preflight protocol')
         evidence = root / judgment['evidence']
         if (evidence.is_symlink() or not evidence.is_file() or
                 not evidence.resolve(strict=True).is_relative_to(root)):
