@@ -90,3 +90,21 @@ distinct-frequency **1.0268×**. All its 27 original paired observations,
 source identities and output digests are retained. The official original
 1.8880× result, 0.9636× sparse regression and frozen acceptance decision
 are unchanged; **no pooled medians or posthoc cohort selection**.
+
+## Final exact-checkout qualification and cleanup
+
+[Combined latest-main verification #49387817819](https://github.com/Hugloss/tokenizer-engine/actions/runs/49387817819)
+**SUCCEEDED** on the exact Git checkout after reconciling all completed
+independent EXP040/043/045/047 and source-only quality work. Original
+receipt and corruption tests **14/14**, separate incidental replay **8/8**,
+EXP046 seed-0/123 tests **10/10 each**, EXP039 **8/8**, EXP034 **7/7**,
+EXP018 math **16/16**, research inventory tests **50/50**, and the
+standard-library package suite **304/304** with **zero failures, errors or
+skips**. The research navigator identified **54/54 reviewed study
+directories**. Three named optional PyTorch-only test modules were
+**not executed** on the lightweight runner, not misreported as passing.
+
+This independent final run performed **no new timing trials**, used the
+original archived 27+27 measurements unchanged, and verified source
+Git blobs and public results. The temporary branch-only GitHub Actions
+workflow was deleted **after** success; no recurring hosted CI added.
