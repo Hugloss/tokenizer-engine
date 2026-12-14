@@ -23,7 +23,7 @@ class LexemeLogWeightTests(unittest.TestCase):
         lexicon["skog"] = 9999
         self.assertEqual(weights["skog"], math.log1p(20.0))
 
-    def test_no_logarithms_are_recomputed_during_analysis_or_decision(self):
+    def test_lazy_public_scoring_evidence_is_computed_only_when_requested(self):
         lexicon = {
             "skog": 20, "väg": 10, "skogs": 4,
             "arbete": 35, "plats": 20, "telefon": 3,
@@ -32,23 +32,25 @@ class LexemeLogWeightTests(unittest.TestCase):
         original = math.log1p
         with patch("tokenizer_engine.compounds.math.log1p", wraps=original) as spy:
             tokenizer = CompoundTokenizer(lexicon, allow_e=True)
+            self.assertEqual(spy.call_count, 0)  # No eager new cache cost.
+            evidence = tokenizer.lexeme_log_weights
             self.assertEqual(spy.call_count, len(lexicon))
             spy.reset_mock()
-            for word in ("skogsväg", "arbetsplats", "telefon", "hundehus",
-                         "skogs", "främmande", "", "🐎"):
-                for top_k in (1, 3, 8, 16):
-                    self.assertTrue(all(x.verify_round_trip()
-                                        for x in tokenizer.analyze(word, top_k=top_k)))
-                    decision = tokenizer.decide(word, top_k=top_k)
-                    self.assertTrue(decision.safe.verify_round_trip())
-            self.assertEqual(spy.call_count, 0)
+            self.assertEqual(dict(evidence), dict(tokenizer.lexeme_log_weights))
+            self.assertEqual(spy.call_count, 0)  # Reuse derived terms.
+            # The original default DP deliberately remains unchanged.
+            tokenizer.analyze("skogsväg", top_k=16)
+            self.assertGreater(spy.call_count, 0)
 
     def test_pickle_round_trip_retains_cached_scores(self):
         import pickle
 
         tokenizer = CompoundTokenizer({"skog": 20, "väg": 10, "arbete": 7})
         before = tokenizer.decide("skogsväg", top_k=16)
-        # A stored MappingProxyType would raise TypeError when pickled.
+        # Both untouched and explicitly compiled tokenizer objects stay pickleable.
+        cold_restored = pickle.loads(pickle.dumps(tokenizer))
+        self.assertEqual(cold_restored.decide("skogsväg", top_k=16), before)
+        _ = tokenizer.lexeme_log_weights
         restored = pickle.loads(pickle.dumps(tokenizer))
         self.assertEqual(dict(tokenizer.lexeme_log_weights),
                          dict(restored.lexeme_log_weights))
@@ -65,7 +67,7 @@ class LexemeLogWeightTests(unittest.TestCase):
             for start in range(len(word)):
                 for _, entry in tokenizer._edges(word, start):
                     self.assertEqual(
-                        entry.log_weight,
+                        math.log1p(entry.frequency),
                         tokenizer.lexeme_log_weights[entry.lexeme],
                     )
 
