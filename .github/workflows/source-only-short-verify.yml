@@ -1,0 +1,43 @@
+name: Source-only scoring-work parity qualification (temporary)
+
+on:
+  push:
+    branches:
+      - quality/source-only-score-work-parity
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Corrected lexical source contracts under two deterministic hash seeds
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_lexical_source.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_lexical_source.py' -v
+      - name: All standard-library package tests, excluding three explicit PyTorch-dependent modules
+        run: |
+          PYTHONHASHSEED=0 python - <<'PY'
+          import pathlib, sys, unittest
+          sys.path.insert(0,"tests")
+          torch_only = {"test_neural.py","test_components.py","test_legacy_algorithms.py"}
+          selected = sorted(p.stem for p in pathlib.Path("tests").glob("test_*.py")
+                            if p.name not in torch_only)
+          print("EXCLUDED OPTIONAL TORCH TEST MODULES:",sorted(torch_only),flush=True)
+          print("STANDARD-LIBRARY MODULES SELECTED:",len(selected),flush=True)
+          suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n)
+                                     for n in selected)
+          result = unittest.TextTestRunner(verbosity=1).run(suite)
+          print("TESTS:",result.testsRun,"FAILURES:",len(result.failures),
+                "ERRORS:",len(result.errors),"SKIPS:",len(result.skipped))
+          if not result.wasSuccessful() or result.testsRun == 0:
+              raise SystemExit(1)
+          PY
