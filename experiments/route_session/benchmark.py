@@ -171,6 +171,9 @@ def scenario(entries, *, label: str, cpu_work: int, depth_count: int):
         "decisions_per_arm": len(selected) * depth_count,
         "preflight": control, "timings": observations,
         "median_direct_ns": d, "median_reuse_ns": r,
+        "observations_sha256": hashlib.sha256(
+            json.dumps(observations, sort_keys=True,
+                       separators=(",", ":")).encode("utf-8")).hexdigest(),
         "median_speedup": d / r,
         "improved": r < d,
     }
