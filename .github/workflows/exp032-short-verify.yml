@@ -24,5 +24,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_context*.py' -v
       - name: New EXP032 exact reuse tests
         run: python -m unittest discover -s tests -p 'test_context_sets.py' -v
-      - name: Frozen two-core benchmark and machine-readable raw receipt
-        run: python experiments/context_set_reuse/benchmark.py
+      - name: Independently audit both archived receipts and mutation controls
+        run: python -m unittest experiments.context_set_reuse.audit -v
+      - name: Existing research ledger and evidence verification
+        run: python -m unittest tools.test_research_ledger tools.test_verify_experiments -v
