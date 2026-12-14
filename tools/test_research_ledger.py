@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from research_ledger import inventory, main, numeric_collisions, primary_identity, read_review, scan_experiments
+from research_ledger import (derive_evidence_families, inventory, main, numeric_collisions,
+                             primary_identity, read_review, scan_experiments)
 
 
 def study(root, name, number, *, results=True, receipt=True, verification=True):
@@ -261,6 +262,99 @@ class LedgerTests(unittest.TestCase):
         self.assertIsNone(primary_identity('WSD003_PROTOCOL.md', 'result'))
         with self.assertRaises(ValueError):
             primary_identity('WSD003_PROTOCOL.md', 'unknown')
+
+
+    def test_primary_wsd003_and_component_receipt_have_separate_evidence_gaps(self):
+        p = study(self.root, 'sense_lexicon', 'WSD003',
+                  receipt=False, verification=False)
+        (p / 'PROTOCOL_WSD003.md').rename(p / 'WSD003_PROTOCOL.md')
+        (p / 'RESULTS_WSD003.md').rename(p / 'WSD003_RESULTS.md')
+        (p / 'LOOKUP_PROTOCOL_WSD003.md').write_text('frozen lookup protocol\n')
+        (p / 'LOOKUP_RESULTS_WSD003.md').write_text('measured component only\n')
+        (p / 'receipt_lookup_WSD003.json').write_text('{"toy": true}\n')
+        (p / 'audit_lookup.py').write_text('"""toy receipt auditor"""\n')
+        review(self.root, {
+            'experiments/sense_lexicon':dict(
+                meta('sense_lexicon', 'WSD003'),
+                evidence='experiments/sense_lexicon/WSD003_RESULTS.md',
+                assessment='positive_component_synthetic')
+        })
+        result = inventory(self.root)
+        self.assertEqual((result['study_count'], result['evidence_family_count']), (1, 2))
+        rec, = result['records']
+        parent, lookup = rec['evidence_families']
+        self.assertEqual((parent['identity'], parent['role']), ('WSD003', 'primary'))
+        self.assertEqual((lookup['identity'], lookup['role']),
+                         ('WSD003:LOOKUP', 'component_benchmark'))
+        self.assertEqual(parent['receipts'], ())
+        self.assertIn('original_receipt_not_committed', rec['evidence_gaps'])
+        self.assertIn('original_receipt_not_committed', parent['evidence_gaps'])
+        self.assertEqual(lookup['receipts'],
+                         ('experiments/sense_lexicon/receipt_lookup_WSD003.json',))
+        self.assertIn('experiments/sense_lexicon/audit_lookup.py', lookup['auditors'])
+        self.assertEqual(rec['receipts'], lookup['receipts'])  # legacy aggregate retained
+        self.assertEqual(rec['unassigned_receipts'], ())
+
+    def test_secondary_wsd001_is_discoverable_but_has_no_primary_receipt(self):
+        p = study(self.root, 'contextual_senses', '012')
+        (p / 'WSD001_PROTOCOL.md').write_text('independent source protocol\n')
+        (p / 'WSD001_RESULTS.md').write_text('secondary outcome\n')
+        review(self.root, {'experiments/contextual_senses':
+                           meta('contextual_senses', '012')})
+        out = inventory(self.root)
+        self.assertEqual((out['study_count'], out['evidence_family_count']), (1, 2))
+        main_study, subordinate = out['records'][0]['evidence_families']
+        self.assertEqual((main_study['identity'], main_study['role']),
+                         ('EXP012', 'primary'))
+        self.assertEqual((subordinate['identity'], subordinate['role']),
+                         ('WSD001', 'secondary_study'))
+        self.assertEqual(main_study['receipts'],
+                         ('experiments/contextual_senses/receipt_012.json.xz',))
+        self.assertEqual(subordinate['receipts'], ())
+        self.assertIn('original_receipt_not_committed', subordinate['evidence_gaps'])
+        self.assertNotIn('original_receipt_not_committed',
+                         out['records'][0]['evidence_gaps'])
+
+    def test_unknown_receipts_and_verification_are_explicitly_unassigned(self):
+        p = study(self.root, 'alpha', '011')
+        (p / 'receipt_unknown_011.json').write_text('{}\n')
+        (p / 'verification_unknown_011.json').write_text('{}\n')
+        review(self.root, {'experiments/alpha':meta('alpha', '011')})
+        r, = inventory(self.root)['records']
+        self.assertEqual(r['unassigned_receipts'],
+                         ('experiments/alpha/receipt_unknown_011.json',))
+        self.assertEqual(r['unassigned_verification'],
+                         ('experiments/alpha/verification_unknown_011.json',))
+
+    def test_component_requires_matching_protocol_and_parent_family(self):
+        p = study(self.root, 'alpha', '011')
+        (p / 'LOOKUP_RESULTS_011.md').write_text('unmatched result\n')
+        with self.assertRaisesRegex(ValueError, 'component results without'):
+            scan_experiments(self.root)
+        (p / 'LOOKUP_RESULTS_011.md').unlink()
+        (p / 'LOOKUP_PROTOCOL_019.md').write_text('orphan component protocol\n')
+        with self.assertRaisesRegex(ValueError, 'absent study family'):
+            scan_experiments(self.root)
+        (p / 'LOOKUP_PROTOCOL_019.md').unlink()
+        (p / 'LOOKUP_PROTOCOL_011.md').write_text('component protocol\n')
+        (p / 'LOOKUP_RESULTS_011.md').write_text('component results\n')
+        (p / 'receipt_lookup_011.json').write_text('{}\n')
+        groups = scan_experiments(self.root)[0].evidence_families
+        self.assertEqual([x.identity for x in groups], ['EXP011', 'EXP011:LOOKUP'])
+
+    def test_pure_grouping_reuses_discovered_paths_without_source_scan(self):
+        p = study(self.root, 'alpha', '011')
+        scanned = scan_experiments(self.root)[0]
+        all_paths = tuple(x.relative_to(self.root).as_posix()
+                          for x in sorted(p.rglob('*')) if x.is_file())
+        from unittest.mock import patch
+        with patch.object(Path, 'rglob',
+                          side_effect=AssertionError('second source walk')):
+            replay = derive_evidence_families(scanned.protocol, all_paths)
+        self.assertEqual(replay, scanned.evidence_families)
+        with self.assertRaisesRegex(ValueError, 'cross-study'):
+            derive_evidence_families(scanned.protocol,
+                                     all_paths + ('experiments/foreign/receipt_011.json',))
 
 
 if __name__ == '__main__':
