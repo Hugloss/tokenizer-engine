@@ -43,6 +43,13 @@
       "model_promoted": false,
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
+    "experiments/compact_context": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/compact_context/RESULTS_042.md",
+      "limitation": "The frozen 2,880-word fictional same-document source and 128-mention/256-pair benchmark do not establish natural Swedish sense prediction, compound-boundary quality, causal LM loss, throughput or peak RSS memory. Cold one-mention preparation regressed to 0.9219x/0.9165x across two seeds, and the 540 incidental pre-renumber observations must not be pooled with 108 official preregistered timings. The renamed EXP042 is distinct from independently numbered EXP039 studies.",
+      "model_promoted": false,
+      "takeaway": "EXP042's explicit compact vocabulary/count index preserves all nine WSD006 contextual features and source/Unicode/UTF-8 offsets without eager per-mention full-token tuple copying. On two seed-qualified 2-core jobs, cold 128-mention+256-pair feature preparation improved 2.9446x and 2.8200x; warm 3.5110x and 3.3675x. The original source and previous default APIs remain unchanged, while cold-one regressions prohibit default adoption. All 108 official raw timings and 540 separate incidental observations are retained."
+    },
     "experiments/competitive_codec_routes": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/competitive_codec_routes/RESULTS_024.md",
