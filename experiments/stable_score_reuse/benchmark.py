@@ -36,7 +36,7 @@ def cohorts():
         {"aa": 7, "aaa": 11, "aaaa": 11, "aaaaa": 13},
         max_parts=6, max_word_length=128,
     )
-    dense_words = tuple("a" * (18 + ((i * 7) % 7)) for i in range(64))
+    dense_words = tuple("a" * (18 + ((i * 5) % 7)) for i in range(64))
     distinct_model = CompoundTokenizer(
         {f"x{i:03d}": i + 1.25 for i in range(160)},
         max_parts=8, max_word_length=128,
