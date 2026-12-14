@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "review_date": "2026-12-14",
+  "base_main_sha": "44a57032fb61707772b46bfe57bb2af64328d8b9",
+  "reviewed_branch_tree_sha": "f245caf87c6d3f76d19d8c720b3796fb3d5c3610",
+  "scope": "Source-tree correctness, evidence/URL reconciliation and independent authored SYNTHETIC code-path tests; no byte-exact full GitHub checkout, full historical suite or real-data tokenizer fit",
+  "github_tree_audit": {
+    "source": "GitHub connector API full PR-branch tree; actual checked-in paths and frozen filenames, no historical experiment text replay",
+    "studies_in_tree": 19,
+    "studies_in_review": 19,
+    "unreviewed": 0,
+    "primary_result_or_preflight_evidence_mismatches": 0,
+    "original_secondary_contextual_senses_protocol": "experiments/contextual_senses/WSD001_PROTOCOL.md",
+    "original_primary_contextual_senses_protocol": "experiments/contextual_senses/PROTOCOL_012.md",
+    "wsd003_primary": "experiments/sense_lexicon/WSD003_PROTOCOL.md",
+    "wsd003_secondary_benchmark": "experiments/sense_lexicon/LOOKUP_PROTOCOL_WSD003.md",
+    "numeric_exp_collisions": [
+      "008",
+      "010",
+      "011",
+      "012"
+    ],
+    "atlas_and_component_benchmark_links_checked": 35,
+    "broken_local_links": 0,
+    "curated_evidence_targets_missing": 0,
+    "models_promoted": 0,
+    "known_studies_missing_standalone_verification_record": 6
+  },
+  "synthetic_tests": {
+    "source": "/mnt/data/tokenizer_review/tools/test_cycle_019.py against independently reconstructed Python modules and authored temporary file trees; these are not byte-identical GitHub source snapshots",
+    "python": "3.13.5",
+    "cpu_cores": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "runs": [
+      {
+        "hash_seed": "0",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "hash_seed": "123",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      }
+    ],
+    "structural_fixture": {
+      "studies": 19,
+      "planned_suites": 20,
+      "unreviewed": 0,
+      "numeric_exp_collisions": [
+        "008",
+        "010",
+        "011",
+        "012"
+      ]
+    }
+  },
+  "source_git_blobs": {
+    "tools/research_ledger.py": "1a3fce708f282e398fb90a5e2f2896351f2ea646",
+    "tools/verify_experiments.py": "e19437303e107f45cfe6c1f4bc58b3808403f244",
+    "tools/test_research_ledger.py": "dc7d3d7ee9435944843f81c3731255bdd508a9a8",
+    "tools/test_verify_experiments.py": "409cb160404cdcc42fdbca67f14769471ae648ea",
+    "docs/RESEARCH_REVIEW.json": "c9604cfc32b64c5f1e5a6451ad9cd67e7ce68444",
+    "docs/RESEARCH_ATLAS.md": "615345be42dd80f2c0a618df5d16419d500b41eb"
+  },
+  "limits": [
+    "No exact complete GitHub checkout was obtained locally; the 19 tests are independently authored synthetic checks and do not qualify the actual committed official suite.",
+    "Official tools/test_research_ledger.py and tools/test_verify_experiments.py tests were added and reviewed but not executed from byte-identical GitHub source.",
+    "GitHub reports no combined status checks or pull_request workflow runs for this PR head.",
+    "Original published WSD003 83 focused local test claims are preserved from PR #21; this cycle did not independently repeat those tests.",
+    "No original CoDeRooMor bytes, copyright/rights certification, real Swedish sense accuracy or real-data training.",
+    "Raw timing source receipts for older experiments remain missing; WSD002 unsafe distribution-shift evidence remains negative.",
+    "No new measured speedup was produced in this cycle; existing 23.6598x lookup benchmark is a separate synthetic WSD003 component result."
+  ]
+}
