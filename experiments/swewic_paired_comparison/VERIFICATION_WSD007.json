@@ -1,0 +1,75 @@
+{
+  "study": "WSD007",
+  "scope": "post_hoc_exploratory_after_both_wsd006_headline_scores_seen",
+  "original_repository_main": "2da947d332163d4883c23708a8301a70a8752746",
+  "preregistration_protocol_commit": "bd91fd2288cb7722955a1c809bc96b8769c21eff",
+  "original_measured_source_head": "2e417c70945db7c80ca32b3fca030e39b2009a24",
+  "original_source_blob_pins": {
+    "experiments/swewic_paired_comparison/PROTOCOL_WSD007.md": "65d4a70bd0a02aa4be2858c2750c1808d6bec4e2",
+    "src/tokenizer_engine/paired_binary_eval.py": "f99300010c653db7c65fd52f5a6b79970d66aac3",
+    "experiments/swewic_paired_comparison/evaluate.py": "d766e8a2b2fde4bd1913154a9927eeb20180b76d",
+    "experiments/swewic_paired_comparison/audit.py": "81c9d64e2e17a8b0f8ab1bfb7ed20d2d16fb6a72",
+    "tests/test_paired_binary_eval.py": "05b5339dc58d94d5061946b24c92db54ef0a82c0"
+  },
+  "original_publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+  "original_wsd006_first_model_sha256": "7dda619dd0dce38723c48e3c89f58b4d62ce7c7090c251a922a268b509d13d9e",
+  "original_wsd006_first_receipt_sha256": "e8653301b3ee265e0b72b3a3333901101d2d2d6d08a847cd97fc22e0d718d811",
+  "original_wsd006_second_receipt_git_blob": "48853d8ce9e9c8472708f6a50b03a8f39e4b9593",
+  "original_pairing_run": {
+    "run_id": 49322231725,
+    "job_id": 151768412293,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed": "0",
+    "publisher_source_downloaded_and_validated": true,
+    "source_member_parses_per_split": 1,
+    "first_model_train_only_frozen_fit_reproduced": true,
+    "no_new_model_selection": true,
+    "public_api_tests_per_seed0_and_123": {
+      "passed": 10,
+      "failed": 0,
+      "skips": 0
+    },
+    "experiment_source_gate_tests_per_seed0_and_123": {
+      "passed": 4,
+      "failed": 0,
+      "skips": 0
+    },
+    "raw_receipt_bytes": 2074,
+    "raw_receipt_sha256": "e2713ea3286fa0ae5e0ee6780eb04d2a09869f38aa8fe3574ffad6ddae34feaa"
+  },
+  "original_failed_control": {
+    "run_id": 49321997344,
+    "conclusion": "failure",
+    "cause": "seed123 source-gate test invoked seed0-only runner without explicit local environment",
+    "real_publisher_analysis_executed": false,
+    "corrected_without_modifying_model_source": true
+  },
+  "result": {
+    "clean_999": true,
+    "first_correct": 538,
+    "second_correct": 542,
+    "both_correct": 359,
+    "both_wrong": 278,
+    "first_only_correct": 179,
+    "second_only_correct": 183,
+    "net_second_gain": 4,
+    "paired_exact_two_sided_p": 0.8747397248974316,
+    "unseen_model_superiority_claim": false,
+    "oracle_label_leaking_upper_bound_correct": 721
+  },
+  "independent_receipt_audit": "pending separate clean checkout",
+  "rights_and_limits": [
+    "Only paired binary same/different Swedish senses, not per-occurrence lexical IDs",
+    "Both headline test scores were known before WSD007: post hoc",
+    "Exact-pair-clean is not lemma or source-domain disjoint",
+    "No generated model weights/publisher sentences in Git",
+    "No measured performance speedup from new public snapshot index",
+    "No generative-language-model quality claim"
+  ],
+  "historical_exp027_source_preserved": true
+}
