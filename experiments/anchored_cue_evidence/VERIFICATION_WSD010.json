@@ -93,5 +93,25 @@
     "reviewed_experiment_directories": 60,
     "temporary_ci_workflow_removed": true,
     "limitations": "Not full optional-neural dependency suite or independent semantic accuracy test"
+  },
+  "final_post_root_reconciliation": {
+    "run_id": 49401704643,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49401704643",
+    "conclusion": "success",
+    "sha": "a1324f66ad2c03bb0be0d0e9a263b63572dac40d",
+    "source_main_before_reconciliation": "78083066e0fcfc42264d426b39ba856d2ac8bffe",
+    "focused_test_executions": "288/288 across hash seeds 0 and 123",
+    "reviewed_study_directories": 61,
+    "distinct_merged_studies": {
+      "experiments/root_component_split": "EXP050",
+      "experiments/anchored_cue_evidence": "WSD010",
+      "experiments/contextual_frames": "WSD008",
+      "experiments/phrase_expansion": "WSD009",
+      "experiments/semantic_alignment": "WSD011"
+    },
+    "original_44_case_predictions_unmodified": true,
+    "original_negative_cases_preserved": true,
+    "temporary_ci_workflow_removed": true,
+    "scope": "Original exact-source deterministic engineering and first-party authored controlled semantic cases, no independent generalization claim."
   }
 }
