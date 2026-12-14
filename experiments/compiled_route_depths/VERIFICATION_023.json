@@ -1,0 +1,55 @@
+{
+  "experiment": "EXP023",
+  "status": "first_exact_checkout_run_complete_no_model_promotion",
+  "source_run_head": "5a0ef863254c6ebec06c254384ca7089bad6e5b6",
+  "original_run_id": 49307384308,
+  "original_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49307384308",
+  "job_id": 151715399903,
+  "preregistered_protocol_commit": "020f8f9ba6b68d2e890dafeeb70a8edc595bdf3b",
+  "python": "3.11.18",
+  "sentencepiece": "0.2.1",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "hashseed": "0",
+  "focused_tests": [
+    {
+      "suite": "tests/test_compiled_route_depths.py",
+      "passed": 9
+    },
+    {
+      "suite": "tests/test_compound_routing.py",
+      "passed": 11
+    },
+    {
+      "suite": "tests/test_route_session.py",
+      "passed": 9
+    },
+    {
+      "suite": "experiments/compiled_route_depths/test_audit.py",
+      "passed": 11
+    }
+  ],
+  "original_independent_audit": "PASS",
+  "original_complete_timing_rounds": 36,
+  "original_individual_timed_arm_observations": 90,
+  "selected_compound_routes": 0,
+  "full_repository_suite": "not executed",
+  "prior_failures": [
+    {
+      "run_id": 49307185997,
+      "reason": "new test incorrectly expected TypeError for invalid bool/nonint ID; unchanged router raises ValueError; test corrected"
+    },
+    {
+      "run_id": 49307284108,
+      "reason": "40/40 tests passed; run ended at optional protobuf import missing; temporary runner dependency added"
+    }
+  ],
+  "limits": [
+    "Synthetic authored data only.",
+    "No natural Swedish segmentation, LM loss, or vLLM throughput.",
+    "High depth upfront can fail when low depth alone would succeed.",
+    "Cold one-shot request loses nearly half throughput."
+  ]
+}
