@@ -140,8 +140,49 @@ class SourceSchemaTests(unittest.TestCase):
                                               "Vi bilade till Paris.", label=False)])
         with self.assertRaisesRegex(ValueError, "reuse"):
             audit_splits(duplicate, expected_counts=expected)
+        flagged = audit_splits(duplicate, expected_counts=expected,
+                               allow_known_overlap=True)
+        self.assertEqual(flagged.exact_pair_overlap["train__dev"], 1)
+        self.assertEqual(flagged.conflicting_shared_labels, 1)
+        self.assertFalse(flagged.unrestricted_test_qualified)
+        self.assertEqual(flagged.clean_test_case_ids, ("test:1",))
+        with self.assertRaises(TypeError):
+            flagged.exact_pair_overlap["x"] = 2
         with self.assertRaises(ValueError):
             audit_splits({"test": data["test"]}, expected_counts=expected)
+
+    def test_symmetric_reversed_pair_detected_across_splits(self):
+        first = "Vi bilade till Åbo."
+        second = "Vi bilade till Paris."
+        sources = {
+            "train": read("train", [pair(first, second, label=True)]),
+            "dev": read("dev", [pair(second, first, label=True)]),
+            "test": read("test", [pair("Hon bilade ner.", "Han bilade till Sverige.",
+                                       label=False)]),
+        }
+        expected = {"train": (1, 1), "dev": (1, 1), "test": (1, 0)}
+        with self.assertRaisesRegex(ValueError, "train__dev=1"):
+            audit_splits(sources, expected_counts=expected)
+        report = audit_splits(sources, expected_counts=expected,
+                              allow_known_overlap=True)
+        self.assertEqual(report.swapped_pair_overlap["train__dev"], 1)
+        self.assertEqual(report.exact_pair_overlap["train__dev"], 1)
+        self.assertEqual(report.conflicting_shared_labels, 0)
+        self.assertEqual(report.clean_test_case_ids, ("test:1",))
+
+    def test_within_split_duplicates_preserved_for_audit(self):
+        item = pair("Vi bilade till Åbo.", "Vi bilade till Paris.")
+        sources = {
+            "train": read("train", [item, item]),
+            "dev": read("dev", [pair("Hon bilade ner.",
+                                    "Han bilade till Sverige.", label=False)]),
+            "test": read("test", [pair("De bilade upp golvet.",
+                                      "Åsa bilade nedåt.", label=False)]),
+        }
+        expected = {"train": (2, 2), "dev": (1, 0), "test": (1, 0)}
+        report = audit_splits(sources, expected_counts=expected)
+        self.assertEqual(report.within_split_repeats["train"], 1)
+        self.assertTrue(report.unrestricted_test_qualified)
 
     def test_empty_source_rejected_and_no_fabricated_publisher_sha(self):
         with self.assertRaisesRegex(ValueError, "empty"):
