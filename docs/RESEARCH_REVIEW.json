@@ -50,6 +50,13 @@
       "model_promoted": false,
       "takeaway": "One immutable compound decision can serve several top-k consumers without rescanning; single-request overhead regressed."
     },
+    "experiments/compound_workflow": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/compound_workflow/RESULTS_017.md",
+      "limitation": "Only constructed codec integration; older dependency files in the local test snapshot did not match GitHub exactly, no standalone receipt or full-suite qualification.",
+      "model_promoted": false,
+      "takeaway": "One frozen compound snapshot supports multiple ranked-depth and decoder consumers without repeated lexical dynamic programming in authored integration tests."
+    },
     "experiments/contextual_senses": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/contextual_senses/RESULTS_012.md",
