@@ -7,6 +7,7 @@ decode(IDs)->text pair. Such encoders are not automatically causal LMs.
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from itertools import islice
 from typing import TypeAlias
 
 from .compounds import CompoundAnalysis, CompoundDecision, CompoundTokenizer
@@ -90,7 +91,7 @@ def route_decision(
         if isinstance(result, (str, bytes)):
             raise TypeError("encoder returned characters, not integer IDs")
         try:
-            ids = tuple(result)
+            ids = tuple(islice(iter(result), max_token_ids + 1))
         except TypeError as exc:
             raise TypeError("encoder must return iterable integer IDs") from exc
         if any(type(token_id) is not int or token_id < 0 for token_id in ids):
