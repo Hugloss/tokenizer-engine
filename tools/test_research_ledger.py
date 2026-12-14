@@ -188,11 +188,11 @@ class LedgerTests(unittest.TestCase):
         p = study(self.root, 'sense_lexicon', 'WSD003')
         (p / 'PROTOCOL_WSD003.md').rename(p / 'WSD003_PROTOCOL.md')
         (p / 'RESULTS_WSD003.md').rename(p / 'WSD003_RESULTS.md')
-        (p / 'LOOKUP_PROTOCOL_WSD003.md').write_text('separately frozen component benchmark\\n')
-        (p / 'LOOKUP_RESULTS_WSD003.md').write_text('synthetic lookup results only\\n')
+        (p / 'LOOKUP_PROTOCOL_WSD003.md').write_text('separately frozen component benchmark\n')
+        (p / 'LOOKUP_RESULTS_WSD003.md').write_text('synthetic lookup results only\n')
         public = self.root / 'tests' / 'test_sense_lexicon.py'
         public.parent.mkdir()
-        public.write_text('import unittest\\n')
+        public.write_text('import unittest\n')
         row = dict(meta('sense_lexicon', 'WSD003'),
                    evidence='experiments/sense_lexicon/WSD003_RESULTS.md',
                    assessment='positive_component_synthetic')
@@ -211,17 +211,17 @@ class LedgerTests(unittest.TestCase):
         p = study(self.root, 'sense_lexicon', 'WSD003')
         (p / 'PROTOCOL_WSD003.md').rename(p / 'WSD003_PROTOCOL.md')
         (p / 'RESULTS_WSD003.md').rename(p / 'WSD004_RESULTS.md')
-        (p / 'LOOKUP_PROTOCOL_WSD003.md').write_text('secondary only\\n')
+        (p / 'LOOKUP_PROTOCOL_WSD003.md').write_text('secondary only\n')
         with self.assertRaisesRegex(ValueError, 'mismatched'):
             scan_experiments(self.root)
         (p / 'WSD004_RESULTS.md').rename(p / 'WSD003_RESULTS.md')
-        (p / 'PROTOCOL_WSD003.md').write_text('duplicate alternate primary\\n')
+        (p / 'PROTOCOL_WSD003.md').write_text('duplicate alternate primary\n')
         with self.assertRaisesRegex(ValueError, 'one numbered'):
             scan_experiments(self.root)
 
     def test_unrelated_markdown_cannot_impersonate_frozen_primary_result(self):
         p = study(self.root, 'alpha', '011')
-        (p / 'README.md').write_text('positive-looking but unrelated research\\n')
+        (p / 'README.md').write_text('positive-looking but unrelated research\n')
         row = dict(meta('alpha', '011'), evidence='experiments/alpha/README.md')
         review(self.root, {'experiments/alpha': row})
         with self.assertRaisesRegex(ValueError, 'frozen primary'):
@@ -229,7 +229,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_preflight_review_must_link_its_exact_protocol(self):
         p = study(self.root, 'alpha', '008', results=False)
-        (p / 'README.md').write_text('not a protocol\\n')
+        (p / 'README.md').write_text('not a protocol\n')
         row = dict(meta('alpha', '008', preflight=True),
                    evidence='experiments/alpha/README.md')
         review(self.root, {'experiments/alpha': row})
