@@ -274,6 +274,13 @@
       "model_promoted": false,
       "takeaway": "WSD004's opt-in fixed provenance/family-conflict veto reuses derived evidence without refitting WSD002. The original source-identified 300-case receipt preserves both ordinary accuracy regressions and shifted selective-risk tradeoffs."
     },
+    "experiments/root_component_split": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/root_component_split/RESULTS_050.md",
+      "limitation": "Purely authored 240 two-root toy compounds plus 120 root controls, not CoDeRooMor, Swedish gold or tokenizer training. The isolated fixture's 360/360 source retention and test compound count 42 satisfy the precommitted 25/10 toy gate, but a 240-word giant connected component leaves zero test/validation compounds and fails the >50% giant guard. Graph construction uses all reviewed root labels transductively for partitioning; it does not prove a valid independently labelled real-source corpus or improved model quality. Original publisher bytes and rights remain unverified.",
+      "model_promoted": false,
+      "takeaway": "EXP050 offers source-neutral opt-in connected root co-occurrence component splitting with explicit immutable graph evidence and original EXP008-compatible SplitAudit. The original independently hashed-root method excluded 116/360 toy rows and retained only 7 test compounds, while component grouping kept 360/360 with 42 test compounds and zero root overlap. The giant-chain negative retained all rows yet failed strict evaluation, preventing a false data-retention success claim."
+    },
     "experiments/root_connectivity": {
       "assessment": "mathematical_control",
       "evidence": "experiments/root_connectivity/RESULTS_010.md",
