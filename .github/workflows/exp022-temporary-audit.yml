@@ -1,0 +1,30 @@
+name: EXP022 temporary independent receipt audit
+
+on:
+  push:
+    branches:
+      - research/source-only-lexical-exp022
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay original source/receipt independently with two hash seeds
+        env:
+          PYTHONPATH: src:experiments/source_only_lexical
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Audit cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/source_only_lexical/audit.py
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/source_only_lexical -p test_audit.py -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/source_only_lexical -p test_audit.py -v
