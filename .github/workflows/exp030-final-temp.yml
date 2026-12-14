@@ -1,0 +1,71 @@
+name: EXP030 temporary final exact combined-source qualification
+on:
+  push:
+    branches:
+      - research/exp030-streaming-bucket-promotion
+permissions:
+  contents: read
+jobs:
+  qualify-exp030:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify combined prior research and two-parent exact source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENTS=$(git rev-list --parents -n1 HEAD^)
+          echo "Combined original/source parents: $PARENTS"
+          python - <<'PY'
+          import subprocess
+          merged=subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip()
+          assert len(subprocess.check_output(["git","show","-s","--format=%P",merged],text=True).split())==2
+          PY
+      - name: Run existing and new public controls on two CPUs and two hash seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          CORES=$(python -c 'import os; a=sorted(os.sched_getaffinity(0)); assert len(a)>=2; print(",".join(map(str,a[:2])))')
+          echo "Two CPU cores: $CORES"
+          for SEED in 0 123; do
+            export PYTHONHASHSEED=$SEED
+            echo "=== PYTHONHASHSEED=$SEED ==="
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_streaming_compounds.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_compound*.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_bounded_ranking_buckets.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_adaptive_compounds.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_adaptive_prepared.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_lexeme_weight_reuse.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_binary_gold_reuse.py' -v
+            taskset -c "$CORES" python -m unittest discover -s experiments/streaming_bucket_promotion -p 'test_audit.py' -v
+          done
+      - name: Independent source-hash audit of all original receipts and research ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=0 python experiments/streaming_bucket_promotion/audit.py
+          PYTHONHASHSEED=0 python tools/research_ledger.py --json --require-reviewed > /tmp/exp030-ledger.json
+          python - <<'PY'
+          import json
+          v=json.load(open('/tmp/exp030-ledger.json'))
+          keys={x['key'] for x in v['records']}
+          for k in ('experiments/streaming_bucket_promotion',
+                    'experiments/adaptive_compound_ranking',
+                    'experiments/binary_gold_reuse'):
+              assert k in keys, k
+          assert not v['unreviewed'],v['unreviewed']
+          print('Reviewed studies:',v['study_count'])
+          print('Evidence families:',v['evidence_family_count'])
+          print('Original EXP028/EXP029 and amended EXP030 evidence retained')
+          PY
