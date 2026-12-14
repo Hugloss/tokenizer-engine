@@ -9,7 +9,7 @@ from tokenizer_engine.learned_gate import (
     fit_family_model, tune_validation,
 )
 from tokenizer_engine.sense_router import EvidenceSignal
-from fixture import SENSES, FAMILIES, cases
+from experiments.learned_sense_gate.fixture import SENSES, FAMILIES, cases
 
 
 def rows(split):
