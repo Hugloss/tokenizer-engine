@@ -112,3 +112,18 @@ Source-build-only observations were **1.974003→0.998548 ms** (sparse), **32.85
 Actual SentencePiece C++ callbacks; models trained only on synthetic forms, not externally licensed Swedish data. Exactly two CPU cores, Python3.11.18, SentencePiece0.2.1, nine rotated paired/triplet rounds per cell. Public route/candidate parity **1,252/1,252** per codec; physical encoder calls **3,724→931** and decoder calls **1,252→313**. All selected whole-word paths, so this is routing **component latency** only; no lexical boundary accuracy, real compound token savings or LM gain. Compile only for repeated unchanged-word/codec consumers; no default modification.
 
 **EXP023 additional original timing receipts:** [#49307487722](../experiments/compiled_route_depths/receipt_023.replay_49307487722.json), [#49307741167](../experiments/compiled_route_depths/receipt_023.replay_49307741167.json), [#49307863067](../experiments/compiled_route_depths/receipt_023.replay_49307863067.json), [#49307926179](../experiments/compiled_route_depths/receipt_023.replay_49307926179.json), [#49307961210](../experiments/compiled_route_depths/receipt_023.replay_49307961210.json). Across six completed runs, all 12 repeated-depth codec results pass the **>1.05×** gate, all 12 cold codec results regress, and 216 raw triplet/pair rounds (540 individual arm samples) are retained. The model's path-insensitive protobuf fingerprint matches per codec across runs; serialized raw hashes differ. Evidence is synthetic, opt-in and not natural-language or LM quality.
+
+## EXP024 — Actual accepted BPE compound routes, with complete cold latency
+
+This measures the *same* original EXP012 synthetic 122/98/93 word fixture, six actual SentencePiece BPE/Unigram raw/hybrid models, [preregistered protocol](../experiments/competitive_codec_routes/PROTOCOL_024.md), [complete results](../experiments/competitive_codec_routes/RESULTS_024.md), [full original lossless XZ receipt](../experiments/competitive_codec_routes/receipt_024.json.xz) and [independent auditor](../experiments/competitive_codec_routes/audit.py). No model promoted. The explicit k1 public router accepts **3–4 BPE compound candidates** and exactly reproduces EXP012's adaptive token totals; k16 adds **zero** savings on all six models. Unigram has zero accepted routes and unequal actual raw/hybrid vocabulary allocations.
+
+| Actual codec / synthetic test (93 words) | Whole tokens | Safe routed tokens | Actual accepted | Full one-shot vs codec-only cost | Prepared 4-depth compiled gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BPE384 raw | 215 | 211 | 4 | 12.95× slower | **1.484×** |
+| BPE384 hybrid | 222 | 218 | 4 | 14.36× slower | **1.547×** |
+| BPE512 raw | 198 | 194 | 4 | 12.92× slower | **1.531×** |
+| BPE512 hybrid | 194 | 191 | 3 | 13.11× slower | **1.579×** |
+| Unigram512 raw (379 pieces) | 338 | 338 | 0 | 15.41× slower | **1.522×** |
+| Unigram512 hybrid (371 pieces) | 336 | 336 | 0 | 15.52× slower | **1.509×** |
+
+Benchmark exactly 2 CPUs and 9 alternating pairs per model×mode: **108 complete timing pairs**, 1,146 per-word model observations, 4,584 compiled/direct-depth parity checks. Initial lexical work is included in one-shot cost but excluded equally from both pre-prepared four-depth arms. This is an experimental **engineering tradeoff** and historical synthetic token-count replay, not real Swedish morphology, validated semantics, throughput at vLLM scale or causal LM bits-per-byte.
