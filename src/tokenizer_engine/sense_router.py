@@ -53,8 +53,15 @@ class ContextDocument:
     def from_text(cls, text: str) -> "ContextDocument":
         raw = _utf8(text)
         offsets = [0]
+        byte_pos = 0
+        # The strict _utf8() call above has already rejected invalid scalars.
+        # UTF-8 width depends only on the Unicode codepoint range.
         for char in text:
-            offsets.append(offsets[-1] + len(char.encode("utf-8")))
+            codepoint = ord(char)
+            byte_pos += (1 if codepoint < 0x80 else
+                         2 if codepoint < 0x800 else
+                         3 if codepoint < 0x10000 else 4)
+            offsets.append(byte_pos)
         words = word_spans(text)
         by_surface: dict[str, list[TextSpan]] = {}
         for span in words:
