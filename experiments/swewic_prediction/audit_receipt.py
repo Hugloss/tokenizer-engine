@@ -150,6 +150,8 @@ def audit_data(receipt, *, check_source=True):
                 [r["case_id"] for r in rows] ==
                 [f"{split}:{i}" for i in range(1,count+1)],
                 "missing or reordered source case")
+        require(all(type(r["gold_same"]) is bool for r in rows),
+                "malformed source gold label")
         require(sum(r["gold_same"] for r in rows) == positive,
                 "source gold label balance")
         for r in rows:
