@@ -139,3 +139,24 @@ The repository-wide package checks remain separately documented by the root [AGE
 Freeze hypotheses and exact source identities **before** fitting. Record data edition/rights, train/validation/test isolation, budgets, seeds, complete negative results, path/byte-offset reversibility and exact receipts. Use new unique EXP numbers when possible, but preserve historical collisions exactly. Add a **new directory-keyed review** only after reading its protocol, results and limitations. A new experiment appears as `unreviewed` until then; don't silently classify it based only on filenames.
 
 Reuse expensive derived structures **explicitly** (compound decisions, frozen compound snapshots, codec-bound route sessions, byte-prefix matchers and finite-state probability tables); expose original inputs and intermediate states for independent review. Benchmark cold build cost, warm repeated reuse and regressions separately. Treat expected non-worsening minima within a policy as mathematical inequalities, not proof of superior learning. If an experiment needs additional linguistic knowledge or causal autoregressive context, treat that as a separate identified source of information, not something a pooling architecture can invent.
+
+## EXP040 — Full original-document byte offsets, source arithmetic study
+
+[Research protocol](../experiments/ordinal_utf8_offsets/PROTOCOL_040.md),
+[canonical results](../experiments/ordinal_utf8_offsets/RESULTS_040.md)
+and [component ledger](COMPONENT_BENCHMARK_EXP040.md) compare the current
+`ContextDocument.from_text` to an experimental, source-identical
+UTF-8 length recurrence using `ord(char)` rather than encoding each
+character again. Four frozen authored source cohorts, two independent
+hash seeds and complete original fields passed with 1.0753–1.1640×
+full-constructor gains; **all 144 original timing values** and the
+separate historical pre-renumber record are retained. The independent
+auditor pins code/source/job/raw identities.
+
+The ordinal variant is different from **EXP038's failed multibyte
+byte-lead scan**. Do not retroactively label that study successful.
+This is constructor engineering, not real Swedish semantic understanding,
+new token savings, learned tokenizer quality, language-model loss or
+production inference. The concurrent EXP039 exact-beam experiment is
+independent; the administrative study-ID correction is explicit in the
+original protocol and research receipts.
