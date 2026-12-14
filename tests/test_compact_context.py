@@ -1,4 +1,4 @@
-"""EXP039 compact document evidence: independent parity and source isolation."""
+"""EXP042 compact document evidence: independent parity and source isolation."""
 from dataclasses import FrozenInstanceError, replace
 from itertools import product
 import math
