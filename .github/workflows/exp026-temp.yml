@@ -1,0 +1,31 @@
+name: EXP026 temporary exact-checkout qualification
+on:
+  push:
+    branches:
+      - perf/exp026-lexeme-log-reuse
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-exp026:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Public cached-weight and exact routing regression controls
+        run: |
+          python -m unittest discover -s tests -p 'test_lexeme_weight_reuse.py' -v
+          python -m unittest discover -s tests -p 'test_compound*.py' -v
+      - name: Pinned old-versus-new parity and 2-core paired measurements
+        run: python experiments/lexeme_weight_reuse/benchmark.py
