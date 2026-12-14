@@ -13,16 +13,21 @@ performance, not a trained predictor, and not a speed experiment.
 - Original source JSONL SHA-256:
   51ef2b9ef5f9eb12e095cc2e037889168948bf1aac292c5f3727c024f6b9d689.
 - Implementation source: benchmarks/semantic_choices/benchmark.py.
-- Verification: [GitHub Actions run 49399182481](https://github.com/Hugloss/tokenizer-engine/actions/runs/49399182481),
+- First verification: [GitHub Actions 49399182481](https://github.com/Hugloss/tokenizer-engine/actions/runs/49399182481),
   head 4f80dfc22a822f545c701ae51faebc21bae97126,
-  **SUCCESS**, Python 3.11 Ubuntu.
+  **SUCCESS** (28/28 tests).
+- After source-hash pinning, independent clean-checkout verification:
+  [GitHub Actions 49399536776](https://github.com/Hugloss/tokenizer-engine/actions/runs/49399536776),
+  code-tested head 0a869b4eba843c27f10192bab5e44b1eb2182400,
+  **SUCCESS** (29/29 tests), Python 3.11 Ubuntu.
 - Focused invocation: python -m pip install . && python -m unittest
   tests.test_semantic_choices tests.test_context_challenge_benchmark
   tests.test_contextual_frames -v.
-- Focused tests: **28/28 PASS**; **10** new SEM001 tests, **9**
+- Final focused tests: **29/29 PASS**; **11** new SEM001 tests, **9**
   earlier public contextual challenge tests, **9** WSD008 contextual-frame
   regression tests. Tests include source corruption, missing/duplicate IDs,
-  Unicode codepoint/UTF-8 offsets, underspecified controls and exact metrics.
+  Unicode codepoint/UTF-8 offsets, underspecified controls, exact metrics,
+  and edits that preserve all counts but change the frozen source identity.
 - CLI source validation and all three baseline scorecards executed successfully
   in the same original run; no source download, model fit or inference.
 
@@ -56,7 +61,9 @@ That is only an **arithmetic test of the scorer**. It is not a predictor,
 not a semantic capability benchmark and not a reported language-model
 accuracy result.
 
-The checksum-bearing scorecard emits *exact and macro accuracy*, accuracy on
+The published source SHA-256 is additionally **pinned in executable code**:
+any altered case corpus is rejected even when all row counts and gold-label
+balances are unchanged. The checksum-bearing scorecard emits *exact and macro accuracy*, accuracy on
 the 30 answerable cases, selected precision, balanced A/B accuracy, clear
 coverage, correct abstention on 6 underspecified examples, incorrect
 confident selections and contrast-group consistency. Missing, forged and
