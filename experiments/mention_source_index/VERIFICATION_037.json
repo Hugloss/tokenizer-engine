@@ -1,0 +1,78 @@
+{
+  "study": "EXP037",
+  "status": "Qualified opt-in source-context preparation for many mentions; unchanged original direct default",
+  "frozen_protocol": "experiments/mention_source_index/PROTOCOL_037.md",
+  "base_main_sha": "abf3fda5f17c739592ac91cde38b23aa5384b211",
+  "exact_benchmark_run": {
+    "run_id": 49373267260,
+    "source_commit": "9b8f401e59cc2af41cb05202b24b7f76ea28715e",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "words": 2112,
+    "mentions": 128,
+    "exact_full_results_per_seed": 128,
+    "raw_timing_samples": 108,
+    "source_pin": "experiments/mention_source_index/RECEIPTS_037.json"
+  },
+  "preregistered_cold_many_gate": {
+    "threshold": 1.05,
+    "seed0": 8.727609907194086,
+    "seed123": 6.254787967949226,
+    "both_passed": true
+  },
+  "warm_many_ratios": {
+    "seed0": 10.588117088267532,
+    "seed123": 7.5892692279455
+  },
+  "negative_oneoff_control": {
+    "seed0": 0.3561744402211881,
+    "seed123": 0.29750596594787293,
+    "interpretation": "Compiling the source for one mention is substantially slower; do not make index construction default or implicit."
+  },
+  "tested_api": [
+    "tokenizer_engine.context_document_index.CompiledMentionSource",
+    "tokenizer_engine.context_document_index.compile_mention_source",
+    "CompiledMentionSource.prepare",
+    "word_starts",
+    "word_ends",
+    "folded_words",
+    "source_sha256",
+    "document"
+  ],
+  "final_verification_run": {
+    "run_id": 49373692787,
+    "commit": "84f4862407742dfaae668e893a8f03b376464e3d",
+    "status": "success",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "tests_per_seed": {
+      "context_including_new": 34,
+      "exp037_original_receipt_audit": 9,
+      "exp032_original_receipt_audit": 11,
+      "exp036_original_receipt_audit": 9,
+      "research_infrastructure": 57
+    }
+  },
+  "unchanged_defaults": [
+    "ContextDocument.from_text",
+    "prepare_mention_context",
+    "compare_prepared_contexts",
+    "compare_compiled_contexts"
+  ],
+  "caveats": [
+    "Actual full_tokens tuple still copied per mention",
+    "Synthetic source feature benchmark only",
+    "Original document extraction cost excluded equally",
+    "No real Swedish accuracy evidence",
+    "No LM inference or token compression claim",
+    "No production heap memory benchmark"
+  ]
+}
