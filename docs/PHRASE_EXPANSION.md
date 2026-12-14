@@ -1,12 +1,12 @@
 # EXP050 — Whole-phrase meaning expansion with original-text guards
 
-The historical WSD001 \`render_approved\` replaces **only the focused word**. This is appropriate for independently reviewed one-word paraphrases but cannot safely rewrite an idiom such as \`kastade in handduken\`: substituting just \`handduken\` produces \`kastade in gav upp\`. Some metaphors similarly require consuming prepositions or surrounding words for grammatical output.
+The historical WSD001 `render_approved` replaces **only the focused word**. This is appropriate for independently reviewed one-word paraphrases but cannot safely rewrite an idiom such as `kastade in handduken`: substituting just `handduken` produces `kastade in gav upp`. Some metaphors similarly require consuming prepositions or surrounding words for grammatical output.
 
-\`tokenizer_engine.phrase_expansion\` provides an **opt-in** renderer that can replace the full reviewed phrase. It does **not** infer a word sense, detect idioms automatically, create synonym dictionaries, parse dependencies, or certify semantic equivalence. The caller supplies an independently selected \`RoutedDecision\` and reviewed \`PhraseExpansionTemplate\` declarations.
+`tokenizer_engine.phrase_expansion` provides an **opt-in** renderer that can replace the full reviewed phrase. It does **not** infer a word sense, detect idioms automatically, create synonym dictionaries, parse dependencies, or certify semantic equivalence. The caller supplies an independently selected `RoutedDecision` and reviewed `PhraseExpansionTemplate` declarations.
 
 ## Example: distinguish two occurrences
 
-\`\`\`python
+```python
 from tokenizer_engine.phrase_expansion import (
     PhraseExpansionTemplate, CompiledPhraseTemplates, render_phrases,
 )
@@ -40,13 +40,13 @@ assert result.original == document.text
 assert result.derived == "Hon gav upp och avslutade projektet."
 assert result.records[0].original_span.surface == "kastade in handduken"
 assert result.records[0].applied
-\`\`\`
+```
 
 ## Explicit phrase semantics
 
-\`phrase_before\` and \`phrase_after\` are ordered **consumed original words**, with the focused word between them. The replacement covers that complete span, not merely the head word. \`required_before\` and \`required_after\` are **matching-only guards** on words immediately outside the consumed span. All four sequences use exact, case-sensitive original word surfaces (including Swedish å/ä/ö), with whitespace-only gaps; punctuation breaks the match. Missing guards keep the original text, even when an external sense predictor supplied an incorrect meaning.
+`phrase_before` and `phrase_after` are ordered **consumed original words**, with the focused word between them. The replacement covers that complete span, not merely the head word. `required_before` and `required_after` are **matching-only guards** on words immediately outside the consumed span. All four sequences use exact, case-sensitive original word surfaces (including Swedish å/ä/ö), with whitespace-only gaps; punctuation breaks the match. Missing guards keep the original text, even when an external sense predictor supplied an incorrect meaning.
 
-Every phrase is anchored to an existing, whole-word \`ContextDocument\` mention and a source-hashed \`RoutedDecision\`. The output is a **separate derived string**; the original reversible UTF-8 bytes and source index remain unchanged. \`PhraseRewriteRecord\` exposes the anchor, consumed original span, applied/rejected reason, template source and old/new Unicode and UTF-8 byte coordinates. \`CompiledPhraseTemplates\` publishes immutable, source-fingerprinted exact-sense indexes; a consumer can reuse it without hidden rescans of the whole template source. No global cache is introduced.
+Every phrase is anchored to an existing, whole-word `ContextDocument` mention and a source-hashed `RoutedDecision`. The output is a **separate derived string**; the original reversible UTF-8 bytes and source index remain unchanged. `PhraseRewriteRecord` exposes the anchor, consumed original span, applied/rejected reason, template source and old/new Unicode and UTF-8 byte coordinates. `CompiledPhraseTemplates` publishes immutable, source-fingerprinted exact-sense indexes; a consumer can reuse it without hidden rescans of the whole template source. No global cache is introduced.
 
 Abstentions, unmatched templates and mutually conflicting matching templates retain the original. Overlapping phrase replacements and repeated anchors raise rather than silently choose a winner. Replacing a full idiom does **not** imply that its reviewer-approved paraphrase fits every possible context: guards are conservative surface checks, not a syntax parser. A context model must still learn when to choose or abstain.
 
