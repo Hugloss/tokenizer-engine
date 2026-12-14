@@ -16,3 +16,7 @@ The existing research inventory requires `PROTOCOL_(NNN|WSDNNN).md` and `RESULTS
 6. Add negative controls for mixed WSD protocol filenames, misnamed result files, symlink/path escape, unrelated evidence, and record reuse; run two hash seeds on two CPU cores where runnable. Preserve unsuccessful checks verbatim.
 
 No external data, training, model refits or GitHub Actions. Any existing WSD003 source/receipt/test files remain unchanged. This is provenance and verification engineering, not a measured model/tokenizer speedup.
+
+## Post-implementation review finding (not part of initial freeze)
+
+The full GitHub tree revealed a second incompatible layout: `contextual_senses` contains frozen `PROTOCOL_012.md` and `WSD001_PROTOCOL.md` plus both corresponding result files. A naive union of both filename conventions would declare two conflicting primary protocols. The fix gives the original classic filename precedence when both study families coexist, while rejecting a *duplicate identity* expressed in both conventions. Secondary WSD evidence remains in its original files; it is not renamed, promoted or erased. A new synthetic regression control and current-tree structural replay cover this case.
