@@ -1,0 +1,706 @@
+{
+  "study": "EXP049",
+  "kind": "preregistered-exact-checkout-negative",
+  "run_id": 49388850402,
+  "checkout": "8efa69aea54a2570be76943e33a3e825ea11bbb1",
+  "receipts": [
+    {
+      "job_id": 152007199123,
+      "receipt": {
+        "checkout": "8efa69aea54a2570be76943e33a3e825ea11bbb1",
+        "clause_count": 768,
+        "cohorts": {
+          "no_loss": {
+            "left_missing_total": 0,
+            "left_shared_missing_total": 0,
+            "parity_sha256": "d1c74015c55240e15e926708c15ce8b396c5e1ef8fd2977d597a940cece45044",
+            "parity_vectors": 512,
+            "right_missing_total": 0,
+            "right_shared_missing_total": 0
+          },
+          "shared_loss": {
+            "left_missing_total": 128,
+            "left_shared_missing_total": 128,
+            "parity_sha256": "4d9ecd5c2aefcf887b2146662ffbc4544d4e5f7771fc098d76d7a68b7738e0d7",
+            "parity_vectors": 512,
+            "right_missing_total": 128,
+            "right_shared_missing_total": 128
+          },
+          "unique_loss": {
+            "left_missing_total": 64,
+            "left_shared_missing_total": 0,
+            "parity_sha256": "6fae4d88069ce9145e11025efc9c59ad938ac2d22202b4ddd4ff1b867541dc89",
+            "parity_vectors": 512,
+            "right_missing_total": 64,
+            "right_shared_missing_total": 0
+          }
+        },
+        "common_vocab_types": 769,
+        "cpus": [
+          0,
+          1
+        ],
+        "families": [
+          "unique_loss",
+          "shared_loss",
+          "no_loss"
+        ],
+        "files_sha256": {
+          "experiments/compact_source_pair/benchmark.py": "03cf059c8aa49991cfa2a0ec6d5c9d6ad031ec62f017798b4fa6e075ca5e6b6c",
+          "experiments/projected_source_pair/benchmark.py": "ee06a1fe917d4c4dcbb64a6a9d2c1bc603fef02b86fcddd46e51df370a1e8c0b",
+          "src/tokenizer_engine/compact_context.py": "d688b6f61fca0970dcd120ead06bf60b60f6bb9f0de2710c078d61bfbe313271",
+          "src/tokenizer_engine/compact_source_pair.py": "b2542e433845cf284bcf155f1ad27538e298be532542aba183cbb0f8f02bc5a1",
+          "src/tokenizer_engine/projected_source_pair.py": "647a439a74ef3a77f6b6203db73eebc7c1b573b9f388bfff97042484d9cd5c50"
+        },
+        "fixture_sha256": "8d9d0dbe02b65f85a1ac07c23ba031fa66fb83f2445693da0636078054ca6c77",
+        "hashseed": "0",
+        "mentions_per_source": 128,
+        "original_raw_observations": 162,
+        "pairs": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "43da9974b5b84bd65c807425cc035cea55bd3ad0751ec411aa0f1cd1cc88c349",
+        "scenarios": [
+          "warm_256",
+          "cold_256",
+          "cold_one"
+        ],
+        "source_a_sha256": "94f67d90873ae0fca3fb10471bbcaa24d5322c90498d2431062d667e8edff195",
+        "source_b_sha256": "798650119879864779dff04aea6201e8c37903513350e379c90d04168e165a17",
+        "source_vocab_left": 1539,
+        "source_vocab_right": 1538,
+        "study": "EXP049",
+        "timings": {
+          "no_loss:cold_256": {
+            "median_ns": {
+              "original": 1330707,
+              "projected": 1703398
+            },
+            "original_over_projected": 0.7812073279409745,
+            "raw_ns": {
+              "original": [
+                1339333,
+                1327100,
+                1330707,
+                1329895,
+                1319656,
+                1328101,
+                1333442,
+                1332541,
+                1336638
+              ],
+              "projected": [
+                1703398,
+                1706294,
+                1701075,
+                1703779,
+                1691507,
+                1706865,
+                1693480,
+                1719490,
+                1695223
+              ]
+            }
+          },
+          "no_loss:cold_one": {
+            "median_ns": {
+              "original": 5550,
+              "projected": 8646
+            },
+            "original_over_projected": 0.6419153365718251,
+            "raw_ns": {
+              "original": [
+                6012,
+                5902,
+                5380,
+                5550,
+                5430,
+                5791,
+                5501,
+                5862,
+                5491
+              ],
+              "projected": [
+                9108,
+                8887,
+                8626,
+                8186,
+                8516,
+                8266,
+                8646,
+                19036,
+                8797
+              ]
+            }
+          },
+          "no_loss:warm_256": {
+            "median_ns": {
+              "original": 1314436,
+              "projected": 1286593
+            },
+            "original_over_projected": 1.021640876329966,
+            "raw_ns": {
+              "original": [
+                1312052,
+                1325236,
+                1327751,
+                1314206,
+                1315608,
+                1314436,
+                1308855,
+                1300550,
+                1319396
+              ],
+              "projected": [
+                1304648,
+                1459470,
+                1300009,
+                1283799,
+                1284350,
+                1293617,
+                1283077,
+                1286593,
+                1286344
+              ]
+            }
+          },
+          "shared_loss:cold_256": {
+            "median_ns": {
+              "original": 1399617,
+              "projected": 1735880
+            },
+            "original_over_projected": 0.8062867248888173,
+            "raw_ns": {
+              "original": [
+                1399617,
+                1404847,
+                1383677,
+                1381954,
+                1385750,
+                1399696,
+                1384057,
+                1508622,
+                1447778
+              ],
+              "projected": [
+                1742853,
+                1725510,
+                1769794,
+                1735880,
+                1720752,
+                1730820,
+                1724629,
+                1742953,
+                1768091
+              ]
+            }
+          },
+          "shared_loss:cold_one": {
+            "median_ns": {
+              "original": 5761,
+              "projected": 8957
+            },
+            "original_over_projected": 0.6431841018198058,
+            "raw_ns": {
+              "original": [
+                6201,
+                6463,
+                5911,
+                5731,
+                5711,
+                5771,
+                5501,
+                5761,
+                5660
+              ],
+              "projected": [
+                9608,
+                9518,
+                9147,
+                8887,
+                8927,
+                8756,
+                8827,
+                9688,
+                8957
+              ]
+            }
+          },
+          "shared_loss:warm_256": {
+            "median_ns": {
+              "original": 1362447,
+              "projected": 1317031
+            },
+            "original_over_projected": 1.0344836226330283,
+            "raw_ns": {
+              "original": [
+                1367817,
+                1361134,
+                1356035,
+                1365974,
+                1366925,
+                1378857,
+                1358089,
+                1362447,
+                1354471
+              ],
+              "projected": [
+                1314196,
+                1317812,
+                1338622,
+                1311010,
+                1307443,
+                1306300,
+                1317031,
+                1334123,
+                1322812
+              ]
+            }
+          },
+          "unique_loss:cold_256": {
+            "median_ns": {
+              "original": 1317802,
+              "projected": 1687649
+            },
+            "original_over_projected": 0.7808507574738586,
+            "raw_ns": {
+              "original": [
+                1323553,
+                1326860,
+                1308114,
+                1317802,
+                1306030,
+                1321179,
+                1313935,
+                1322721,
+                1310358
+              ],
+              "projected": [
+                1838393,
+                1694553,
+                1690144,
+                1679544,
+                1685816,
+                1683621,
+                1722054,
+                1687649,
+                1686466
+              ]
+            }
+          },
+          "unique_loss:cold_one": {
+            "median_ns": {
+              "original": 5691,
+              "projected": 8817
+            },
+            "original_over_projected": 0.645457638652603,
+            "raw_ns": {
+              "original": [
+                5992,
+                5992,
+                5611,
+                6593,
+                5791,
+                5691,
+                5500,
+                5611,
+                5420
+              ],
+              "projected": [
+                9268,
+                8817,
+                8977,
+                8516,
+                9668,
+                8987,
+                8627,
+                8315,
+                8576
+              ]
+            }
+          },
+          "unique_loss:warm_256": {
+            "median_ns": {
+              "original": 1330887,
+              "projected": 1302814
+            },
+            "original_over_projected": 1.0215479723122411,
+            "raw_ns": {
+              "original": [
+                1337179,
+                1341396,
+                1332730,
+                1329514,
+                1329724,
+                1321239,
+                1330887,
+                1345795,
+                1324044
+              ],
+              "projected": [
+                1302814,
+                1298857,
+                1305649,
+                1309988,
+                1313024,
+                1297915,
+                1301292,
+                1305649,
+                1295601
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "job_id": 152007198678,
+      "receipt": {
+        "checkout": "8efa69aea54a2570be76943e33a3e825ea11bbb1",
+        "clause_count": 768,
+        "cohorts": {
+          "no_loss": {
+            "left_missing_total": 0,
+            "left_shared_missing_total": 0,
+            "parity_sha256": "d1c74015c55240e15e926708c15ce8b396c5e1ef8fd2977d597a940cece45044",
+            "parity_vectors": 512,
+            "right_missing_total": 0,
+            "right_shared_missing_total": 0
+          },
+          "shared_loss": {
+            "left_missing_total": 128,
+            "left_shared_missing_total": 128,
+            "parity_sha256": "4d9ecd5c2aefcf887b2146662ffbc4544d4e5f7771fc098d76d7a68b7738e0d7",
+            "parity_vectors": 512,
+            "right_missing_total": 128,
+            "right_shared_missing_total": 128
+          },
+          "unique_loss": {
+            "left_missing_total": 64,
+            "left_shared_missing_total": 0,
+            "parity_sha256": "6fae4d88069ce9145e11025efc9c59ad938ac2d22202b4ddd4ff1b867541dc89",
+            "parity_vectors": 512,
+            "right_missing_total": 64,
+            "right_shared_missing_total": 0
+          }
+        },
+        "common_vocab_types": 769,
+        "cpus": [
+          0,
+          1
+        ],
+        "families": [
+          "unique_loss",
+          "shared_loss",
+          "no_loss"
+        ],
+        "files_sha256": {
+          "experiments/compact_source_pair/benchmark.py": "03cf059c8aa49991cfa2a0ec6d5c9d6ad031ec62f017798b4fa6e075ca5e6b6c",
+          "experiments/projected_source_pair/benchmark.py": "ee06a1fe917d4c4dcbb64a6a9d2c1bc603fef02b86fcddd46e51df370a1e8c0b",
+          "src/tokenizer_engine/compact_context.py": "d688b6f61fca0970dcd120ead06bf60b60f6bb9f0de2710c078d61bfbe313271",
+          "src/tokenizer_engine/compact_source_pair.py": "b2542e433845cf284bcf155f1ad27538e298be532542aba183cbb0f8f02bc5a1",
+          "src/tokenizer_engine/projected_source_pair.py": "647a439a74ef3a77f6b6203db73eebc7c1b573b9f388bfff97042484d9cd5c50"
+        },
+        "fixture_sha256": "8d9d0dbe02b65f85a1ac07c23ba031fa66fb83f2445693da0636078054ca6c77",
+        "hashseed": "123",
+        "mentions_per_source": 128,
+        "original_raw_observations": 162,
+        "pairs": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "cd3c27b9959442f1b64ade8b6032eb2b3e576eb39fe351d5696ce6ae48891b61",
+        "scenarios": [
+          "warm_256",
+          "cold_256",
+          "cold_one"
+        ],
+        "source_a_sha256": "94f67d90873ae0fca3fb10471bbcaa24d5322c90498d2431062d667e8edff195",
+        "source_b_sha256": "798650119879864779dff04aea6201e8c37903513350e379c90d04168e165a17",
+        "source_vocab_left": 1539,
+        "source_vocab_right": 1538,
+        "study": "EXP049",
+        "timings": {
+          "no_loss:cold_256": {
+            "median_ns": {
+              "original": 1179560,
+              "projected": 1460236
+            },
+            "original_over_projected": 0.807787234392249,
+            "raw_ns": {
+              "original": [
+                1233311,
+                1178323,
+                1179699,
+                1237414,
+                1202225,
+                1179560,
+                1161005,
+                1098218,
+                1073472
+              ],
+              "projected": [
+                1561652,
+                1456203,
+                1525418,
+                1501424,
+                1448076,
+                1445837,
+                1469027,
+                1455290,
+                1460236
+              ]
+            }
+          },
+          "no_loss:cold_one": {
+            "median_ns": {
+              "original": 4412,
+              "projected": 6945
+            },
+            "original_over_projected": 0.635277177825774,
+            "raw_ns": {
+              "original": [
+                4764,
+                4543,
+                4144,
+                4412,
+                4279,
+                4497,
+                4484,
+                4398,
+                4400
+              ],
+              "projected": [
+                6984,
+                7204,
+                7028,
+                6853,
+                7154,
+                6807,
+                6945,
+                6724,
+                6628
+              ]
+            }
+          },
+          "no_loss:warm_256": {
+            "median_ns": {
+              "original": 1180473,
+              "projected": 1194075
+            },
+            "original_over_projected": 0.9886087557314239,
+            "raw_ns": {
+              "original": [
+                1180473,
+                1154848,
+                1185260,
+                1195030,
+                1196466,
+                1192716,
+                1168259,
+                1068493,
+                1078768
+              ],
+              "projected": [
+                1210935,
+                1180404,
+                1177849,
+                1194075,
+                1207138,
+                1217326,
+                1184676,
+                1070962,
+                1204403
+              ]
+            }
+          },
+          "shared_loss:cold_256": {
+            "median_ns": {
+              "original": 1302259,
+              "projected": 1615574
+            },
+            "original_over_projected": 0.8060658317105871,
+            "raw_ns": {
+              "original": [
+                1314521,
+                1343126,
+                1283929,
+                1320493,
+                1302259,
+                1298438,
+                1205135,
+                1304341,
+                1281597
+              ],
+              "projected": [
+                1731941,
+                2360782,
+                1632707,
+                1604112,
+                1631352,
+                1581060,
+                1504048,
+                1597536,
+                1615574
+              ]
+            }
+          },
+          "shared_loss:cold_one": {
+            "median_ns": {
+              "original": 4683,
+              "projected": 7599
+            },
+            "original_over_projected": 0.616265298065535,
+            "raw_ns": {
+              "original": [
+                5287,
+                5416,
+                5138,
+                4604,
+                4557,
+                4683,
+                4527,
+                4684,
+                4647
+              ],
+              "projected": [
+                8168,
+                7768,
+                7599,
+                7358,
+                7966,
+                7391,
+                7221,
+                7290,
+                8003
+              ]
+            }
+          },
+          "shared_loss:warm_256": {
+            "median_ns": {
+              "original": 1210032,
+              "projected": 1227791
+            },
+            "original_over_projected": 0.9855358118767771,
+            "raw_ns": {
+              "original": [
+                1286806,
+                1113301,
+                1160089,
+                1200701,
+                1180474,
+                1210032,
+                1283998,
+                1286279,
+                1288591
+              ],
+              "projected": [
+                1279003,
+                1227791,
+                1178190,
+                1154264,
+                1221151,
+                1160078,
+                1255491,
+                1253504,
+                1264300
+              ]
+            }
+          },
+          "unique_loss:cold_256": {
+            "median_ns": {
+              "original": 1227507,
+              "projected": 1537031
+            },
+            "original_over_projected": 0.7986221488050664,
+            "raw_ns": {
+              "original": [
+                1261091,
+                1242726,
+                1227507,
+                1196493,
+                1226282,
+                1324659,
+                1297313,
+                1212300,
+                1172705
+              ],
+              "projected": [
+                1561966,
+                1523642,
+                1500062,
+                1418953,
+                1571146,
+                1537031,
+                1633389,
+                1540963,
+                1474975
+              ]
+            }
+          },
+          "unique_loss:cold_one": {
+            "median_ns": {
+              "original": 4386,
+              "projected": 7115
+            },
+            "original_over_projected": 0.6164441321152495,
+            "raw_ns": {
+              "original": [
+                4453,
+                4508,
+                4507,
+                5835,
+                4327,
+                4386,
+                4226,
+                4329,
+                4349
+              ],
+              "projected": [
+                7285,
+                7012,
+                6724,
+                7256,
+                7889,
+                7263,
+                7115,
+                6466,
+                6696
+              ]
+            }
+          },
+          "unique_loss:warm_256": {
+            "median_ns": {
+              "original": 1152614,
+              "projected": 1139134
+            },
+            "original_over_projected": 1.0118335507499556,
+            "raw_ns": {
+              "original": [
+                1246513,
+                1155296,
+                1110541,
+                1069264,
+                1067675,
+                1171819,
+                1146659,
+                1152614,
+                1166209
+              ],
+              "projected": [
+                1250623,
+                1205190,
+                1063673,
+                1046801,
+                1150292,
+                1169071,
+                1137266,
+                1136355,
+                1139134
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
