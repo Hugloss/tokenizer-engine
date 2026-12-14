@@ -1,4 +1,4 @@
-"""EXP039 strict two-core A/B paired benchmark for compact context evidence.
+"""EXP042 strict two-core A/B paired benchmark for compact context evidence.
 
 Run:
   PYTHONHASHSEED=0|123 PYTHONPATH=src:. python experiments/compact_context/benchmark.py
@@ -209,7 +209,7 @@ def execute():
         "src/tokenizer_engine/context_features.py",
     )
     receipt={
-        "study":"EXP039","protocol":1,
+        "study":"EXP042","protocol":1,
         "checkout":os.environ.get("GITHUB_SHA","unverified-local"),
         "python":platform.python_version(),"hashseed":hashseed,
         "cpus":list(cpus),"word_count":index.word_count,
@@ -235,5 +235,5 @@ def execute():
 
 
 if __name__=="__main__":
-    print("EXP039_RECEIPT_JSON="+canonical(execute()).decode("utf-8"),
+    print("EXP042_RECEIPT_JSON="+canonical(execute()).decode("utf-8"),
           flush=True)
