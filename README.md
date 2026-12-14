@@ -275,3 +275,24 @@ retained as failures rather than performance measurements.
 [full EXP033 results](experiments/streaming_batch_reuse/RESULTS_033.md),
 [complete raw receipt](experiments/streaming_batch_reuse/receipt_033.json)
 and [component ledger](docs/COMPONENT_BENCHMARK_EXP033.md).
+
+## When does repeated-word batch preparation pay for itself? (EXP035)
+
+EXP035 measures **cold, equal-work** preparation over exactly the same
+self-authored sparse/dense lexicons with 1, 2, 3, 4 and 8 repeats of
+each input word. The first tested ratio exceeding **1.05× in both families**
+was **2 occurrences per distinct word** (1.745× sparse, 2.062× dense);
+8 repeats delivered 4.758×/8.210× on these isolated component workloads.
+However, the sparse all-unique workload **regressed to 0.952×**, and a
+weak-repeat group (16 distinct words, one extra duplicate) was just 1.029×.
+This is **not** a universal two-repeat threshold.
+
+The original GitHub-checkout 2-CPU experiment preserves **154 individual
+timing observations** and **718 exact full snapshot/k3 equalities**. Six
+separate cold `tracemalloc` Python allocation probes are recorded but are
+**not** process RSS or a production-memory result. Keep EXP033 batch reuse
+explicitly opt-in; do not install a hidden shared cache or automatic
+strategy switch on these synthetic measurements alone.
+[Complete EXP035 results](experiments/batch_crossover/RESULTS_035.md),
+[original raw receipt](experiments/batch_crossover/receipt_035.json)
+and [separate component ledger](docs/COMPONENT_BENCHMARK_EXP035.md).
