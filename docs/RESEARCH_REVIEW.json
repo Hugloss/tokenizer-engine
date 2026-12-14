@@ -217,6 +217,13 @@
       "model_promoted": false,
       "takeaway": "WSD005 acquired and audited the real SweWiC 2.0 publisher ZIP with 5,986 original annotated Swedish context pairs and explicit original train/dev/test member checksums; source-readiness results are independently preserved in RESULTS_SOURCE_WSD005.md, not a fictional semantic training result.",
       "limitation": "This is Level 1 source qualification, not Level 2 learned Swedish sense accuracy. One identical original pair dev:4/test:455 requires a 999-pair exact-pair-clean cohort (997 router-compatible); the original 1,000-case inventory remains. Forty-seven focus occurrences are not whole-word-router compatible. Literal pairwise same/different labels are not per-occurrence sense IDs. Rights require publisher attribution and CC BY-SA 4.0 for the complete dataset. No training predictions, licensed sentence bytes or model weights are in Git."
+    },
+    "experiments/swewic_prediction": {
+      "assessment": "real_pairwise_provisional",
+      "evidence": "experiments/swewic_prediction/RESULTS_WSD006.md",
+      "takeaway": "An independently preregistered WSD006 family trained train-only window-IDF cosine and seven-feature logistic models on original SweWiC 2.0 pair labels. On the exact 999-case clean test, window cosine scored 542/999 (54.25%), same-surface 519/999 and logistic 531/999, versus a 499/999 always-different baseline. Complete original 1,500 development/test predictions were independently source-audited and numerically replayed, retaining source/fit/prediction identity and a strict byte/object comparison failure limited to JSON arrays versus in-memory interval tuples.",
+      "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
+      "model_promoted": false
     }
   }
 }
