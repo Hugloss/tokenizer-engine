@@ -27,6 +27,10 @@ jobs:
         run: |
           PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_stable_rank.py' -v
           PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_atomic_score_reuse.py' -v
-      - name: EXP039 two-core original nine-pair benchmark (original receipt unchanged)
+      - name: Independently audit original completed receipt (no new timing)
         run: |
-          PYTHONHASHSEED=0 python experiments/exact_beam_insertion/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp039-original.json
+          PYTHONHASHSEED=0 PYTHONPATH=src:. python -m unittest discover -s experiments/exact_beam_insertion -p 'test_audit.py' -v
+      - name: Confirm 47 experiment studies reviewed with no unreviewed research
+        run: |
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+          PYTHONHASHSEED=0 PYTHONPATH=src:. python -m unittest discover -s tools -p 'test_research_ledger.py' -v
