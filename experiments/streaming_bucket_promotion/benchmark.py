@@ -8,6 +8,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import random
 from pathlib import Path
 import statistics
 import subprocess
@@ -69,12 +70,30 @@ def scenarios():
         ("medium_overlap_decide", medium_lexicon, medium_words, "decide", 3, 5),
         ("shallow_sparse_analyze", sparse_lexicon, shallow_words, "analyze", 1, 4),
     )
-    return helpers, base + extra
+    # Independent new post-failure stress cohort; fixed before this run
+    # in AMENDMENT_030_02, never used to choose the first promotion threshold.
+    rng = random.Random(30031)
+    holdout_vocab = {}
+    for size in (2, 3, 4, 5):
+        for _ in range(14):
+            surface = "".join(rng.choices("abå", k=size))
+            holdout_vocab[surface] = 1 + len(holdout_vocab) % 31
+    for surface in ("aa", "aaa", "aaaa", "aab", "aba", "baa",
+                    "bb", "bba", "åa", "aå", "åå", "åab", "abå"):
+        holdout_vocab[surface] = 1 + len(holdout_vocab) % 31
+    holdout_words = tuple(
+        "".join(rng.choices("abå", k=rng.choice((8, 10, 12, 14))))
+        for _ in range(72)
+    ) * 2
+    holdout = (("holdout_overlap_decide", holdout_vocab,
+                holdout_words, "decide", 3, 5),)
+    return helpers, base + extra + holdout
 
 
 def fixture_hashes(grid):
     historic = grid[:5]
-    extra = grid[5:]
+    extra = grid[5:7]
+    holdout = grid[7:]
     def _sha(rows):
         raw = json.dumps([
             [name, lexicon, words, operation, top_k, max_parts]
@@ -83,7 +102,8 @@ def fixture_hashes(grid):
         return hashlib.sha256(raw).hexdigest()
     if _sha(historic) != HISTORIC_SHA:
         raise RuntimeError("Original authored fixture changed")
-    return {"historic": HISTORIC_SHA, "additional": _sha(extra)}
+    return {"historic": HISTORIC_SHA,
+            "additional": _sha(extra), "independent_holdout": _sha(holdout)}
 
 
 def source_identities():
@@ -114,6 +134,7 @@ def metrics(rows):
         "shallow_vs_original": ratio("shallow_sparse_analyze", "original", "streaming"),
         "cold_vs_original": ratio("cold_construct", "original", "streaming"),
         "medium_vs_original": ratio("medium_overlap_decide", "original", "streaming"),
+        "holdout_vs_original": ratio("holdout_overlap_decide", "original", "streaming"),
     }
 
 
@@ -123,7 +144,8 @@ def guard(values):
         and values["dense_fraction_of_bounded_speed"] >= 0.90
         and all(values[k] >= 0.97 for k in (
             "sparse_vs_original", "unicode_vs_original", "unknown_vs_original",
-            "shallow_vs_original", "cold_vs_original"
+            "shallow_vs_original", "cold_vs_original",
+            "holdout_vs_original"
         ))
     )
 
@@ -135,7 +157,7 @@ def run():
         raise RuntimeError("EXP030 requires PYTHONHASHSEED=0")
     checksums = source_identities()
     receipt = {
-        "study": "EXP030", "baseline_commit": BASELINE,
+        "study": "EXP030", "variant": "promotion4", "baseline_commit": BASELINE,
         "candidate_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
@@ -143,7 +165,7 @@ def run():
         "fixture_sha256": fixture_hashes(grid),
         "hash_seed": "0", "python": sys.version.split()[0],
         "affinity_cores": cores, "rounds": 9,
-        "promotion": {"min_bucket_size": 8, "min_top_k": 8},
+        "promotion": {"min_bucket_size": 4, "min_top_k": 4},
         "scenarios": [],
     }
     for name, lexicon, words, operation, top_k, max_parts in grid:
@@ -158,7 +180,8 @@ def run():
         if default_streaming != default_bounded:
             raise AssertionError("Full parity coverage mismatched references")
         repeats = (4 if name in ("dense_decide", "cold_construct")
-                   else 3 if name == "medium_overlap_decide" else 10)
+                   else 3 if name in ("medium_overlap_decide",
+                                      "holdout_overlap_decide") else 10)
         for key in ("original", "bounded", "streaming"):
             helpers.time_one(ARMS[key], lexicon, words, operation,
                              top_k, max_parts, 1)
