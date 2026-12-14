@@ -97,3 +97,17 @@ answer. A veto can also reduce coverage dramatically. Treat all errors and
 abstentions from the frozen [WSD004 experiment](../experiments/reliability_guard/PROTOCOL_WSD004.md)
 as diagnostic data, not a deployed language model. No real Swedish corpus or
 third-party lexical data is shipped.
+
+## Completed frozen evaluation
+
+The [WSD004 results](../experiments/reliability_guard/RESULTS_WSD004.md)
+and [complete per-case receipt](../experiments/reliability_guard/receipt_WSD004.json)
+retain all 300 ordinary/shifted pseudo-evidence cases and an independent
+tamper-detecting auditor.
+
+**Important negative result:** ordinary-test selected error **worsened from
+18.1% to 19.2%** and coverage fell from 55.3% to 17.3%.
+The constructed shifted-test selected error improved from 54.5% to 13.0%,
+but coverage fell from 44.0% to 15.3%; the guarded shift's 95% Wilson
+upper error bound is approximately **32.1%**, not a 15% guarantee.
+No statistically valid Swedish-language safety claim follows.
