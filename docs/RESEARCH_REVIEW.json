@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "studies": {
+    "experiments/causal_byte_accounting": {
+      "assessment": "mathematical_control",
+      "evidence": "experiments/causal_byte_accounting/RESULTS_011.md",
+      "limitation": "Toy next-token distributions only; no trained causal LM or tokenizer promotion.",
+      "model_promoted": false,
+      "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
+    },
+    "experiments/compiled_byte_matching": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/compiled_byte_matching/RESULTS_015.md",
+      "limitation": "Synthetic component timing; tiny-vocabulary regression; no total LM speedup.",
+      "model_promoted": false,
+      "takeaway": "Compiled immutable vocabulary matching reuses expensive prefix information across strings."
+    },
+    "experiments/component_semantics": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/component_semantics/RESULTS_005.md",
+      "limitation": "Oracle boundaries and fictional labels; complete original receipts not committed.",
+      "model_promoted": false,
+      "takeaway": "All-component slots and positive pairs did not reliably resolve unseen opaque synthetic components."
+    },
+    "experiments/compound_ambiguity": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/compound_ambiguity/RESULTS_009.md",
+      "limitation": "Constructed lexical collisions, not real word-sense disambiguation.",
+      "model_promoted": false,
+      "takeaway": "Conservative abstention avoids forced ambiguous splits while reducing accepted compound coverage."
+    },
+    "experiments/compound_lattice": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/compound_lattice/RESULTS_008.md",
+      "limitation": "Authored forms and lexicon; only two simple negative controls.",
+      "model_promoted": false,
+      "takeaway": "Explicit Swedish-style linking transitions improve authored compound segmentation."
+    },
+    "experiments/compound_multiroute": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/compound_multiroute/RESULTS_014.md",
+      "limitation": "Complete original receipt not committed and source subset differed byte-for-byte from GitHub; clean replay and real Swedish checks remain open.",
+      "model_promoted": false,
+      "takeaway": "Bounded alternative routing reuses lexical decisions and protects reversible token IDs; top-8 added no savings over top-1 in the fictional cohort."
+    },
+    "experiments/compound_snapshots": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/compound_snapshots/RESULTS_016.md",
+      "limitation": "Local comparisons were not from byte-exact full GitHub checkout and raw timing receipts were not committed.",
+      "model_promoted": false,
+      "takeaway": "One immutable compound decision can serve several top-k consumers without rescanning; single-request overhead regressed."
+    },
+    "experiments/compound_workflow": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/compound_workflow/RESULTS_017.md",
+      "limitation": "Only constructed codec integration; older dependency files in the local test snapshot did not match GitHub exactly, no standalone receipt or full-suite qualification.",
+      "model_promoted": false,
+      "takeaway": "One frozen compound snapshot supports multiple ranked-depth and decoder consumers without repeated lexical dynamic programming in authored integration tests."
+    },
+    "experiments/contextual_senses": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/contextual_senses/RESULTS_012.md",
+      "limitation": "Small hand-authored cases and missed out-of-pattern uses; no real sense-generalization proof.",
+      "model_promoted": false,
+      "takeaway": "Per-occurrence evidence fusion distinguishes authored ambiguous Swedish uses with abstention."
+    },
+    "experiments/finite_state_byte_dp": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/finite_state_byte_dp/RESULTS_013.md",
+      "limitation": "Finite-state causal assumption; not a general transformer or trained-LM speedup.",
+      "model_promoted": false,
+      "takeaway": "Finite-state forward dynamic programming reuses byte lattice edges and exact state transitions."
+    },
+    "experiments/hybrid_compounds": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/hybrid_compounds/RESULTS_012.md",
+      "limitation": "Only 93 related Swedish-inspired synthetic words, unmatched training line counts and unmeasured LM loss/latency; no natural corpus validation.",
+      "model_promoted": false,
+      "takeaway": "Hybrid BPE512 plus adaptive route reduces token fertility 198 to 191 on authored held-out forms; BPE384 regresses and Unigram differs in realized vocabulary."
+    },
+    "experiments/interior_identifiability": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/interior_identifiability/RESULTS_006.md",
+      "limitation": "Character TF-IDF still wins; boundary shifts are damaging.",
+      "model_promoted": false,
+      "takeaway": "Interior-dependent synthetic target benefits from full component slots under oracle boundaries."
+    },
+    "experiments/learned_boundaries": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/learned_boundaries/RESULTS_007.md",
+      "limitation": "Strong character baseline still wins downstream; no real Swedish evaluation.",
+      "model_promoted": false,
+      "takeaway": "Train-only learned boundaries recover many authored synthetic gaps without oracle test boundaries."
+    },
+    "experiments/learned_sense_gate": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/learned_sense_gate/RESULTS_WSD002.md",
+      "limitation": "Numerically generated evidence, not real Swedish word senses; unsafe expansion rate rises under distribution shift and model is not promoted.",
+      "model_promoted": false,
+      "takeaway": "Learned source-family weights increase synthetic accepted coverage but fail the preregistered observed-error budget on IID and shifted tests."
+    },
+    "experiments/marker_free_compounds": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/marker_free_compounds/RESULTS_011.md",
+      "limitation": "Synthetic SentencePiece comparison; not generative language-model quality.",
+      "model_promoted": false,
+      "takeaway": "Marker-free constituent training preserves bytes but loses whole-word token efficiency."
+    },
+    "experiments/real_swedish": {
+      "assessment": "source_preflight_only",
+      "evidence": "experiments/real_swedish/PROTOCOL_008.md",
+      "limitation": "Original CoDeRooMor bytes, schema, rights and real-data model scores not qualified.",
+      "model_promoted": false,
+      "takeaway": "Source-neutral reviewed-root split and scoring infrastructure was verified offline."
+    },
+    "experiments/root_connectivity": {
+      "assessment": "mathematical_control",
+      "evidence": "experiments/root_connectivity/RESULTS_010.md",
+      "limitation": "Fictional graphs and component clustering, not real Swedish root coverage.",
+      "model_promoted": false,
+      "takeaway": "Root-graph connectivity constrains strict holdout feasibility and independent uncertainty units."
+    },
+    "experiments/sentencepiece_compounds": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/sentencepiece_compounds/RESULTS_010.md",
+      "limitation": "Synthetic inputs; marker overhead and unequal realized Unigram vocabulary sizes.",
+      "model_promoted": false,
+      "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
+    }
+  }
+}

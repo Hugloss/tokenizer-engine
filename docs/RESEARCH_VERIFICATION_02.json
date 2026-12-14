@@ -1,0 +1,73 @@
+{
+  "limits": [
+    "Source identity checked by exact Git blob and SHA-256 against local tools/test snapshots; no complete GitHub checkout was locally available.",
+    "The structural 18-study compatibility replay uses generated file-existence placeholders, not actual original result texts or external data.",
+    "Missing receipts/standalone evidence remain missing; the source navigator reports them but does not restore them.",
+    "The CoDeRooMor original bytes, rights approval, schema and real-Swedish evaluations remain blocked at data-index #446 / data-acquisition #562.",
+    "No tokenizer model fits, deployed model claims, heavy hosted Actions, or historical experiment reruns were performed here."
+  ],
+  "numeric_exp_collisions": [
+    "008",
+    "010",
+    "011",
+    "012"
+  ],
+  "other_protocol_families": [
+    "WSD002"
+  ],
+  "review_date": "2026-12-14",
+  "reviewed_main_sha": "ee13dfc218fde59b86e21e3c378e257c444c2294",
+  "schema_version": 2,
+  "scope": "reconciled source-nav, isolated runner and synthetic structural replica only; NOT a complete Git checkout or full experiment-suite run",
+  "source_git_blobs": {
+    "docs/RESEARCH_REVIEW.json": "de5b706e96e3ab60a7360e0021d82c9b0a6f6e0c",
+    "tools/research_ledger.py": "2d5f261425eec96223888fbd551fb5230941d283",
+    "tools/test_research_ledger.py": "0644fb06437cff16425e5fe1bd59cf7a94197987",
+    "tools/test_verify_experiments.py": "b07a9f1fd21cbc32eb0de994a50e9d0ff1a4ee1b",
+    "tools/verify_experiments.py": "008ca3d67d8783e9d345b2792f541408428602ca"
+  },
+  "source_sha256": {
+    "docs/RESEARCH_REVIEW.json": "fd52ab6bca0af2a2cdfa7f7cd5666c417672b56a9cc232375bd8770d7fe424ac",
+    "tools/research_ledger.py": "b816ea1b2e9459f037a8a848769d2c828a446d81390f5920ce29713e0c6a59c8",
+    "tools/test_research_ledger.py": "56317d2c78e7ea67e6609b9fb2ac47e0932cd61952ce8ebc51e9782b5fbfbfe1",
+    "tools/test_verify_experiments.py": "711bd82108ca12ce2eb9fb7b55d9e204eecc0076e97472a3841161394d33355f",
+    "tools/verify_experiments.py": "a8c1d4d6aa3bd4297b0f192549b79e4c043511bb2b981a942f864054c1b9e6b1"
+  },
+  "studies_reviewed": 18,
+  "tests": {
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "method": "PYTHONPATH=<exact local snapshot tools> PYTHONHASHSEED=<seed> taskset -c 0,1 python -m unittest discover -s <tools snapshot> -p 'test_*.py' -q",
+    "negative_controls": [
+      "missing and conflicting EXP files",
+      "WSD protocol namespace",
+      "curated evidence path escape and symlink rejection",
+      "duplicate JSON keys",
+      "symlink test module rejection",
+      "same-name test_audit process isolation",
+      "zero tests, skips and syntax errors fail full qualification",
+      "public package suite fallback for compound_snapshots and compound_workflow",
+      "fixed two-core accounting"
+    ],
+    "python": "3.13.5",
+    "runs": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "hash_seed": "0",
+        "skips": 0,
+        "tests": 25
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "hash_seed": "123",
+        "skips": 0,
+        "tests": 25
+      }
+    ]
+  },
+  "visible_evidence_gaps": 9
+}
