@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 import re
+from types import MappingProxyType
 from typing import Mapping
 import unicodedata
 
@@ -66,9 +67,14 @@ class DatasetAudit:
     positives: Mapping[str, int]
     nonrouter_occurrences: Mapping[str, int]
     exact_focus_overlap: Mapping[str, int]
-    # Original publisher member paths and ZIP SHA remain caller provenance,
-    # not inferred by this schema-based validator.
-    level: str = "member_source_bytes_validated_not_model_accuracy"
+    exact_pair_overlap: Mapping[str, int]
+    swapped_pair_overlap: Mapping[str, int]
+    within_split_repeats: Mapping[str, int]
+    conflicting_shared_labels: int
+    clean_test_case_ids: tuple[str, ...]
+    unrestricted_test_qualified: bool
+    # Original publisher ZIP and member paths are separate source provenance.
+    level: str = "source_bytes_validated_with_leakage_diagnostics_no_model_accuracy"
 
 
 def _strict_object(pairs):
@@ -186,22 +192,38 @@ def read_jsonl(data: bytes, *, split: str, expected_sha256: str,
                          for focus in (r.first, r.second)))
 
 
-def _pair_identity(pair):
+def pair_identity(pair: WiCPair, *, symmetric: bool = True) -> str:
+    """SHA256 identity of exact original contexts and focus spans.
+
+    Binary same-sense is symmetric. The *symmetric* default canonicalizes
+    first/second order so swapped contexts cannot evade leakage checks.
+    It does not expose or normalize publisher sentences. Distinct from
+    inferred common lemmas or lexical sense identities.
+    """
+    if not isinstance(pair, WiCPair) or type(symmetric) is not bool:
+        raise ValueError("invalid source pair identity request")
     def item(focus):
         return (focus.document.text, focus.mention.start, focus.mention.end)
-    raw = json.dumps([item(pair.first), item(pair.second)],
-                     ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    entries = [item(pair.first), item(pair.second)]
+    if symmetric:
+        entries.sort()
+    raw = json.dumps(entries, ensure_ascii=False,
+                     separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
 def audit_splits(sources: Mapping[str, ReadSplit], *,
-                 expected_counts: Mapping[str, tuple[int, int]] = PUBLISHER_COUNTS
-                 ) -> DatasetAudit:
-    """Require publisher split counts and preserve cross-split leakage signals.
+                 expected_counts: Mapping[str, tuple[int, int]] = PUBLISHER_COUNTS,
+                 allow_known_overlap: bool = False) -> DatasetAudit:
+    """Pin original split counts and expose all exact overlap information.
 
-    The expected_counts override is ONLY for tiny synthetic unit tests.
-    A publisher-source audit must use PUBLISHER_COUNTS without overrides.
+    Default fails closed on cross-cohort duplicate sentence pairs.
+    `allow_known_overlap=True` is SOURCE DIAGNOSTICS ONLY and returns a
+    visibly unqualified unrestricted test status where leakage is present.
+    It must not be used to claim an unrestricted evaluation is leakage-free.
     """
+    if type(allow_known_overlap) is not bool:
+        raise ValueError("allow_known_overlap must be a plain boolean")
     if set(sources) != set(SPLITS) or set(expected_counts) != set(SPLITS):
         raise ValueError("require all three disjoint named publisher splits")
     for name in SPLITS:
@@ -210,26 +232,66 @@ def audit_splits(sources: Mapping[str, ReadSplit], *,
                 (item.size, item.positive) != tuple(expected_counts[name]) or
                 item.positive + item.negative != item.size):
             raise ValueError("unexpected source split size or label balance: " + name)
-    pair_ids = {}
-    for name in SPLITS:
-        for item in sources[name].cases:
-            digest = _pair_identity(item)
-            previous = pair_ids.setdefault(digest, name)
-            if previous != name:
-                raise ValueError("exact sentence-pair reuse across splits: " +
-                                 previous + "/" + name)
-    surface_sets = {}
-    for name in SPLITS:
-        surface_sets[name] = {f.mention.surface.casefold()
-                              for item in sources[name].cases
-                              for f in (item.first, item.second)}
-    overlaps = {}
+    # Once-derived source fingerprints can be reused by all later audits
+    # without rescanning the original text or opening publisher files again.
+    identities = {
+        name: tuple((pair_identity(item), pair_identity(item, symmetric=False),
+                     item.gold_same, item.case_id)
+                    for item in sources[name].cases)
+        for name in SPLITS
+    }
+    by_split = {
+        name: {fingerprint for fingerprint, _, _, _ in identities[name]}
+        for name in SPLITS
+    }
+    repeated = {name: len(identities[name]) - len(by_split[name])
+                for name in SPLITS}
+    overlap, swapped = {}, {}
     for a, b in (("train", "dev"), ("train", "test"), ("dev", "test")):
-        overlaps[a + "__" + b] = len(surface_sets[a] & surface_sets[b])
+        shared = by_split[a] & by_split[b]
+        key = a + "__" + b
+        overlap[key] = len(shared)
+        first_orders = {fp: {raw for canon, raw, _, _ in identities[a]
+                             if canon == fp} for fp in shared}
+        second_orders = {fp: {raw for canon, raw, _, _ in identities[b]
+                              if canon == fp} for fp in shared}
+        swapped[key] = sum(not bool(first_orders[fp] & second_orders[fp])
+                           for fp in shared)
+    labels = {}
+    for name in SPLITS:
+        for fingerprint, _, label, _ in identities[name]:
+            labels.setdefault(fingerprint, set()).add(label)
+    conflicts = sum(len(values) > 1 for values in labels.values())
+    original_test_ids = tuple(
+        case_id for fingerprint, _, _, case_id in identities["test"]
+        if fingerprint not in by_split["train"] | by_split["dev"]
+    )
+    if any(overlap.values()) and not allow_known_overlap:
+        raise ValueError("exact sentence-pair reuse across splits: " +
+                         ", ".join(key + "=" + str(value)
+                                   for key, value in overlap.items() if value))
+    surfaces = {
+        name: {focus.mention.surface.casefold()
+               for pair in sources[name].cases
+               for focus in (pair.first, pair.second)}
+        for name in SPLITS
+    }
+    focus_overlaps = {}
+    for a, b in (("train", "dev"), ("train", "test"), ("dev", "test")):
+        focus_overlaps[a + "__" + b] = len(surfaces[a] & surfaces[b])
+    # Don't confuse source-schema qualification with model correctness.
+    # All public count inventories are immutable for downstream reuse.
     return DatasetAudit(
-        source_sha256={k: sources[k].source_sha256 for k in SPLITS},
-        rows={k: sources[k].size for k in SPLITS},
-        positives={k: sources[k].positive for k in SPLITS},
-        nonrouter_occurrences={k: sources[k].nonrouter_occurrences for k in SPLITS},
-        exact_focus_overlap=overlaps,
+        source_sha256=MappingProxyType({k: sources[k].source_sha256 for k in SPLITS}),
+        rows=MappingProxyType({k: sources[k].size for k in SPLITS}),
+        positives=MappingProxyType({k: sources[k].positive for k in SPLITS}),
+        nonrouter_occurrences=MappingProxyType({
+            k: sources[k].nonrouter_occurrences for k in SPLITS}),
+        exact_focus_overlap=MappingProxyType(focus_overlaps),
+        exact_pair_overlap=MappingProxyType(overlap),
+        swapped_pair_overlap=MappingProxyType(swapped),
+        within_split_repeats=MappingProxyType(repeated),
+        conflicting_shared_labels=conflicts,
+        clean_test_case_ids=original_test_ids,
+        unrestricted_test_qualified=not any(overlap.values()) and not conflicts,
     )
