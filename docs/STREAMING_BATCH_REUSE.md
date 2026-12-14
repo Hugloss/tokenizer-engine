@@ -56,3 +56,19 @@ The all-unique cold negative control regressed to **0.953×**.
 retain both successes and the cold negative control. Do not infer language-model tokenization improvements,
 real Swedish morphological accuracy, WSD, or production performance from
 repeated-word synthetic component work.
+
+## Cold repetition crossover (EXP035)
+
+A source-pinned, independently auditable second study measures original
+synthetic sparse/dense cohorts at repeat factors 1/2/3/4/8 and a weak-repeat
+negative control. The first repeat factor above 1.05× for **both** authored
+cohorts was 2; 1× sparse regressed to 0.952×, and 16 distinct words with
+just one additional duplicate measured 1.029×. The exact-source receipt
+retains 154 original individual timings and 718 public equality comparisons.
+
+This is *not* an automatic dispatcher. Keep using the explicit prepared
+batch only when the caller's own source actually contains enough repeated
+exact strings and the one-call preparation cost is justified. Untimed
+`tracemalloc` Python allocation numbers are reported separately and are
+not proof of lower RSS.
+[Full EXP035 crossover and limitations](../experiments/batch_crossover/RESULTS_035.md).
