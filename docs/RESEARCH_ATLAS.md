@@ -1,0 +1,80 @@
+# Tokenizer-engine research atlas — evidence and reusable methods
+
+**Scope:** Index independently reviewed research *by directory*, not by EXP number. This atlas is a navigational summary for a growing experimental public library, **not an authoritative dataset catalog, source-rights attestation, publication archive, or model leaderboard**. Canonical data source metadata belongs in `Hugloss/data-index`; original source acquisition belongs in `Hugloss/data-acquisition`.
+
+The authoritative machine-readable interpretation is [RESEARCH_REVIEW.json](RESEARCH_REVIEW.json); its keys are experiment paths. The current source tree is scanned afresh by [research_ledger.py](../tools/research_ledger.py) whenever this inventory is requested. **Do not copy the numeric table below into an editable duplicate registry or silently renumber previous protocols.**
+
+## Identity collisions in the immutable research history
+
+The following unrelated studies intentionally retain their already committed numbers:
+
+| Historical ID | Distinct directories | Why it matters |
+| --- | --- | --- |
+| EXP008 | [`real_swedish`](../experiments/real_swedish/) and [`compound_lattice`](../experiments/compound_lattice/) | The former is a **blocked real-source preflight**; the latter is a **completed synthetic lexical analyzer experiment**. |
+| EXP010 | [`root_connectivity`](../experiments/root_connectivity/) and [`sentencepiece_compounds`](../experiments/sentencepiece_compounds/) | Mathematical root-partition feasibility is not a SentencePiece training result. |
+| EXP011 | [`causal_byte_accounting`](../experiments/causal_byte_accounting/) and [`marker_free_compounds`](../experiments/marker_free_compounds/) | Exact probability accounting is not the same question as tokenizer fertility. |
+
+The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID.
+
+## Reviewed evidence and limitations
+
+Each row links the **original experiment-owned evidence**. The classification is an editorial interpretation; actual numbers, SHA-256s, failures, negative controls and frozen sources remain with that experiment.
+
+| Study directory | Evidence category | Durable finding and important limitation |
+| --- | --- | --- |
+| [component_semantics](../experiments/component_semantics/RESULTS_005.md) | Negative synthetic | Component pooling/pairs do not recover unseen arbitrary opaque constituent meanings; oracle boundaries; raw receipts **not** committed. |
+| [interior_identifiability](../experiments/interior_identifiability/RESULTS_006.md) | Mixed synthetic | Interior slots help a deliberately interior-dependent construction, but strong char TF-IDF still wins. |
+| [learned_boundaries](../experiments/learned_boundaries/RESULTS_007.md) | Mixed synthetic | Test-time oracle boundaries can be replaced by a synthetic learned gap predictor; not real Swedish generalization. |
+| [real_swedish](../experiments/real_swedish/PROTOCOL_008.md) | Source preflight only | Leakage-safe split/scoring primitives; **no verified CoDeRooMor original CSV**, no real-data benchmark or promoted model. |
+| [compound_lattice](../experiments/compound_lattice/RESULTS_008.md) | Positive synthetic component | Reversible lexical lattice and linking-morpheme rules help authored compound forms; very few negative controls. |
+| [compound_ambiguity](../experiments/compound_ambiguity/RESULTS_009.md) | Synthetic risk/coverage tradeoff | Safe abstention prevents false forced splits but also loses real compound-looking positives on a constructed collision task. |
+| [root_connectivity](../experiments/root_connectivity/RESULTS_010.md) | Mathematical control | Root sharing can make fully disjoint multiway holdouts infeasible; word-level independent bootstrap may be invalid. |
+| [sentencepiece_compounds](../experiments/sentencepiece_compounds/RESULTS_010.md) | Negative synthetic | Explicit separator markers increase held-out token count; actual Unigram vocabulary sizes differ. |
+| [marker_free_compounds](../experiments/marker_free_compounds/RESULTS_011.md) | Negative synthetic | Component-only training often loses whole-word merges despite reversible marker-free decoding. |
+| [causal_byte_accounting](../experiments/causal_byte_accounting/RESULTS_011.md) | Mathematical control | A selected token path's likelihood differs from the marginal probability of the decoded byte string. |
+| [contextual_senses](../experiments/contextual_senses/RESULTS_012.md) | Mixed synthetic | Per-occurrence contextual evidence routes and abstains on hand-authored ambiguities; out-of-pattern uses remain missed. |
+| [finite_state_byte_dp](../experiments/finite_state_byte_dp/RESULTS_013.md) | Positive synthetic component | Exact byte-string probability computed by finite-state DP while reusing lexical edges; not a general transformer speedup. |
+| [compound_multiroute](../experiments/compound_multiroute/RESULTS_014.md) | **Provisional synthetic** | One lexical decision reused in multiple reversible ID routes; top-8 offers **no saving** beyond top-1 in the experiment; original receipt **not** in GitHub and local source differs. |
+| [compiled_byte_matching](../experiments/compiled_byte_matching/RESULTS_015.md) | Positive synthetic component | Explicit reusable immutable vocabulary trie speeds repeated large-vocab byte-path matching, but **regresses at eight tokens**; not an LM inference speedup. |
+| [compound_snapshots](../experiments/compound_snapshots/RESULTS_016.md) | **Provisional synthetic** | Reusing one full-width lexical snapshot helps multiple top-k consumers but **slows a one-request consumer**; raw receipts uncommitted, reconstructed-source verification. |
+
+**No experiment in this inventory demonstrates a newly promoted generative tokenizer with independently established real-Swedish improvements.** Performance numbers from different experiments, source distributions, word pools or token budgets are **not comparable** without a preregistered matched measurement.
+
+## Outstanding evidence and source gates
+
+The source-driven scanner identifies missing receipt/verification files, not proof that the contents of existing files are authentic. At the inspected `main` tree of 2026-12-14:
+- `component_semantics`: full original EXP005 raw receipts not committed.
+- `compound_multiroute`: original full performance receipt and standalone verification file not committed; complete clean-source replay remains outstanding.
+- `compound_snapshots`: raw timed receipts and standalone verification file not committed; one case uses package-level `tests/test_compound_snapshot.py` rather than an experiment-local test.
+- `contextual_senses`: standalone verification file not present; its report describes an independent auditor and locally run tests.
+
+The real Swedish data gate is **not** bypassed by any of these synthetic achievements: [data-index issue #446](https://github.com/Hugloss/data-index/issues/446) and [data-acquisition issue #562](https://github.com/Hugloss/data-acquisition/issues/562) require source identity, original bytes, rights and annotation verification before real-word training. Unqualified original data and proprietary training rows must remain out of Git.
+
+## How to explore and qualify evidence locally
+
+The inventory is read-only and has no model or network dependency:
+
+```bash
+python tools/research_ledger.py
+python tools/research_ledger.py --json
+python tools/research_ledger.py --require-reviewed   # exits 2 on a new unreviewed experiment
+```
+
+The test planner is **dry-run by default**, prints the exact per-experiment import path and command, and creates a separate subprocess for each selected suite. This specifically avoids test module collisions from names such as `test_audit.py`.
+
+```bash
+python tools/verify_experiments.py
+python tools/verify_experiments.py --study compiled_byte_matching
+python tools/verify_experiments.py --study compiled_byte_matching --run --hash-seed 0
+python tools/verify_experiments.py --study compound_snapshots --run
+```
+
+The `compound_snapshots` package-level fallback is explicit and source-checked, not a heuristic import of an arbitrary test. A completed run reports discovered test count, actual skips, exit code, bounded output and selected two-core affinity. **Any failure, zero tests or skipped tests prevents a clean PASS.** If the complete suite is requested, external optional dependencies may still be missing; failure is retained, not relabelled.
+
+The repository-wide package checks remain separately documented by the root [AGENTS.md](../AGENTS.md): `PYTHONPATH=src python -m unittest discover -s tests -v`. The current inventory checks and synthetic regression tests are **not** a substitute for running this complete suite, clean source history verification, external data audit or model training.
+
+## Adding new experimental cycles
+
+Freeze hypotheses and exact source identities **before** fitting. Record data edition/rights, train/validation/test isolation, budgets, seeds, complete negative results, path/byte-offset reversibility and exact receipts. Use new unique EXP numbers when possible, but preserve historical collisions exactly. Add a **new directory-keyed review** only after reading its protocol, results and limitations. A new experiment appears as `unreviewed` until then; don't silently classify it based only on filenames.
+
+Reuse expensive derived structures **explicitly** (compound decisions, frozen compound snapshots, byte-prefix matchers and finite-state probability tables); expose original inputs and intermediate states for independent review. Benchmark cold build cost, warm repeated reuse and regressions separately. Treat expected non-worsening minima within a policy as mathematical inequalities, not proof of superior learning. If an experiment needs additional linguistic knowledge or causal autoregressive context, treat that as a separate identified source of information, not something a pooling architecture can invent.
