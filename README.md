@@ -143,15 +143,17 @@ A source-pinned, two-core real SweWiC 2.0 study trained a fixed pairwise context
 
 [EXP024](experiments/competitive_codec_routes/RESULTS_024.md) measures six actual SentencePiece BPE/Unigram codecs using the frozen synthetic EXP012 train/validation/test fixture. The public original-decoder-verified `route_decision` at k1 exactly matches EXP012's adaptive held-out counts; the BPE512 hybrid within-model saving is **194→191 tokens** (three accepted compounds) and k16 adds no gain. However, the **complete one-shot lexical preparation plus routing** is **~13–16× slower than ordinary codec-only** on the 93-word synthetic test. Pre-prepared four-depth compiled routing still improves **1.48–1.58×**. No API/default is changed, and there are no real Swedish or generative LM quality claims. See [consumer workflow](docs/COMPETITIVE_CODEC_ROUTING.md).
 
-## Immutable lexical score-term reuse (EXP026)
+## Opt-in lexical score evidence (EXP026)
 
-`CompoundTokenizer.lexeme_log_weights` exposes the tokenizer's **read-only,
-construction-time** `lexeme → math.log1p(frequency)` evidence. The original
-compound DP reuses these exact float terms across all linker/edit surfaces and
-path extensions instead of recomputing logarithms. The original scorer,
-ranker, conservative ambiguity policy, public result types and default routing
-contracts are unchanged. This is a scoped, measured **CPU component** change,
-not a new tokenizer architecture or quality improvement. See the [API guide](docs/LEXEME_LOG_REUSE.md).
+`CompoundTokenizer.lexeme_log_weights` lazily exposes a **read-only, reusable**
+`lexeme → math.log1p(frequency)` mapping when a caller requests it. It incurs
+no new cold-construction cost, does not alter the original lexical dynamic
+program or default route results, and retains pickle compatibility.
+
+The preregistered [EXP026 tests](experiments/lexeme_weight_reuse/RESULTS_026.md)
+**rejected eager hot-path score caching**: two exact-source runs found
+<1.05× component gains and an ~10% construction regression.
+No performance promotion is justified; see the [public API guide](docs/LEXEME_LOG_REUSE.md).
 
 ## Existing shallow one-shot routing path (EXP025)
 
