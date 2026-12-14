@@ -51,3 +51,40 @@ synthetic Python 3.11 two-core source-constructor performance from
 EXP040/047; do **not** claim new held-out real Swedish WSD,
 compound segmentation, tokenizer-model quality, memory improvements
 or language-model inference throughput.
+
+## Combined-main reconciliation after EXP046 / EXP048
+
+After the initial successful production checkout, independent PRs for
+EXP046 incremental rank-key reuse and EXP048 source-pair crossover
+merged to `main`. Git-tree reconciliation combined the latest full
+mainline tree with only this PR's four production/doc/test changes;
+no concurrent tokenizer implementation was replaced. The original
+production source patch blob remains `2180a655ffcd4db8e1c8225290148e6bee80ce4d`.
+
+[**Exact combined-main two-seed run #49388369600 — SUCCESS**](https://github.com/Hugloss/tokenizer-engine/actions/runs/49388369600),
+source `a35df9f6614981dc76e70681b956bdae8501fde5`,
+CPython 3.11.18, independent hashseeds 0 and 123:
+
+| Original/merged regression family | Tests per seed |
+| --- | ---: |
+| Independent original constructor encoder | 6/6 |
+| Historical EXP040/EXP047 source tests | 8/8 |
+| Independent original EXP040/EXP047 receipt auditors | 16/16 |
+| Existing contextual regressions | 49/49 |
+| Lexical-source and authored challenge tests | 14/14 |
+| Concurrent merged EXP046 ranking regression tests | 10/10 |
+| **Total package test executions** | **103/103** |
+| Curated source-derived research inventory | **55 studies, all reviewed** |
+
+**206/206** combined-main package test executions passed across the
+two independent hashseed jobs. An initial integrated run
+[#49388247154](https://github.com/Hugloss/tokenizer-engine/actions/runs/49388247154)
+passed all focused tests but failed the inventory gate because the
+just-merged EXP048 study had no curated review entry. The added review
+is grounded in its original receipts and explicitly preserves the
+**one-cold-pair regressions** and unqualified small-source N=2
+results. No original EXP048 source/receipt/timing value was changed.
+
+The temporary combined-main workflow was removed after this success.
+The verification document update and workflow removal are strictly
+administrative; no new timed performance numbers are claimed.
