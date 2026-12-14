@@ -174,7 +174,7 @@ def main() -> None:
     verify_fixture(splits)
     fixture_hash = hashlib.sha256(json.dumps(
         {k: [asdict(r) for r in v] for k, v in splits.items()},
-        sort_keys=True, ensure_ascii=False, separators=(",",", ":")).encode()).hexdigest()
+        sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
     with threadpool_limits(limits=2):
         runs = [fit_one(arm, splits) for arm in ARMS]
     if fingerprints != {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}:
