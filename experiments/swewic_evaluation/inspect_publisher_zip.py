@@ -77,6 +77,30 @@ def verify_zip(original: bytes) -> dict:
     # audit_splits() still fails closed, while explicit source diagnostics
     # report every source row without dropping or silently relabeling cases.
     observed = audit_splits(splits, allow_known_overlap=True)
+    clean = set(observed.clean_test_case_ids)
+    router_clean = set(observed.router_eligible_clean_test_case_ids)
+    clean_positive = sum(case.gold_same for case in splits["test"].cases
+                         if case.case_id in clean)
+    router_clean_positive = sum(case.gold_same for case in splits["test"].cases
+                                if case.case_id in router_clean)
+    def focus_category(focus):
+        word = focus.mention.surface
+        if any(c.isspace() for c in word):
+            return "contains_whitespace"
+        if any(not (c.isalnum() or c == "_") for c in word):
+            return "includes_punctuation_or_symbol"
+        return "word_rule_mismatch"
+    nonrouter_categories = {
+        split: {
+            category: sum(
+                not focus.router_compatible and focus_category(focus) == category
+                for item in splits[split].cases for focus in (item.first, item.second)
+            )
+            for category in ("contains_whitespace",
+                             "includes_punctuation_or_symbol",
+                             "word_rule_mismatch")
+        } for split in MEMBERS
+    }
     return {
         "source": "SweWiC 2.0 / Bouma 2023 / DOI 10.23695/cxtk-xe95",
         "source_url": URL,
@@ -100,6 +124,15 @@ def verify_zip(original: bytes) -> dict:
         "clean_test_case_count": len(observed.clean_test_case_ids),
         "router_eligible_clean_test_count":
             len(observed.router_eligible_clean_test_case_ids),
+        "clean_test_label_counts": {
+            "same_sense": clean_positive,
+            "different_sense": len(clean) - clean_positive,
+        },
+        "router_eligible_clean_test_label_counts": {
+            "same_sense": router_clean_positive,
+            "different_sense": len(router_clean) - router_clean_positive,
+        },
+        "nonrouter_categories": nonrouter_categories,
         "router_eligible_clean_test_sha256": hashlib.sha256(json.dumps(
             observed.router_eligible_clean_test_case_ids,
             separators=(",", ":")
