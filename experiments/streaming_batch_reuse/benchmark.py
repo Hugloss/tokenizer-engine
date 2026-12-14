@@ -1,4 +1,4 @@
-"""EXP032: cold, equal-work, source-identical paired component benchmark.
+"""EXP033: cold, equal-work, source-identical paired component benchmark.
 
 Run from repository root with PYTHONHASHSEED=0 and PYTHONPATH=src.
 Print one complete raw receipt JSON line for archiving without selecting runs.
@@ -96,7 +96,7 @@ def main():
     source_hashes = {path:sha256((root/path).read_bytes()).hexdigest()
                      for path in SOURCES}
     receipt = {
-        "study":"EXP032", "baseline_commit":BASELINE,
+        "study":"EXP033", "baseline_commit":BASELINE,
         "candidate_commit":git_sha, "python":sys.version.split()[0],
         "hash_seed":os.environ["PYTHONHASHSEED"],
         "affinity_cores":cores, "rounds":ROUNDS,
@@ -150,7 +150,7 @@ def main():
         row["full_snapshot_and_k3_equalities"] for row in receipt["scenarios"]
     )
     receipt["all_original_timing_samples"]=len(receipt["scenarios"])*ROUNDS*2
-    print("EXP032_RECEIPT_BEGIN="+json.dumps(receipt,sort_keys=True))
+    print("EXP033_RECEIPT_BEGIN="+json.dumps(receipt,sort_keys=True))
     for row in receipt["scenarios"]:
         print(f'{row["name"]}: {row["cold_batch_speedup"]:.3f}x; '
               f'physical callbacks {row["direct_source_callbacks"]} -> '
