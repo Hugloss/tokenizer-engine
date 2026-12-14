@@ -1,0 +1,44 @@
+name: EXP024 temporary actual-codec compound competition
+on:
+  push:
+    branches:
+      - research/exp024-competitive-real-codec-routes
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONHASHSEED: "0"
+      PYTHONPATH: "src"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install research-only codec and model metadata parser
+        run: python -m pip install sentencepiece==0.2.1 "protobuf>=5,<7"
+      - name: Frozen historical source and independent auditor controls
+        run: |
+          python -m unittest discover -s experiments/competitive_codec_routes -p test_audit.py -v
+          python -m unittest discover -s tests -p test_compiled_route_depths.py -v
+      - name: Train six source-neutral codecs and audit all original observations
+        run: |
+          python experiments/competitive_codec_routes/benchmark.py --output /tmp/exp024.json
+          python experiments/competitive_codec_routes/audit.py /tmp/exp024.json
+          python - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, lzma
+          data = Path("/tmp/exp024.json").read_bytes()
+          packed = lzma.compress(data, preset=6)
+          print("EXP024_EVIDENCE_ORIGINAL_SHA256", hashlib.sha256(data).hexdigest())
+          print("EXP024_EVIDENCE_ORIGINAL_BYTES", len(data))
+          print("EXP024_EVIDENCE_XZ_SHA256", hashlib.sha256(packed).hexdigest())
+          print("EXP024_EVIDENCE_XZ_BYTES", len(packed))
+          print("EXP024_EVIDENCE_XZ_BASE64_START")
+          print(base64.b64encode(packed).decode("ascii"))
+          print("EXP024_EVIDENCE_XZ_BASE64_END")
+          PY
