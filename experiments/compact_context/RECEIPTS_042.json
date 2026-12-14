@@ -1,0 +1,262 @@
+{
+  "study": "EXP042",
+  "kind": "official-renumbered-preregistered-exact-checkout",
+  "run_id": 49383070747,
+  "checkout": "0ff4741d96853dd3ba2a61412601efc2c8af0be3",
+  "receipts": [
+    {
+      "job_id": 151986671129,
+      "receipt": {
+        "checkout": "0ff4741d96853dd3ba2a61412601efc2c8af0be3",
+        "cpus": [
+          0,
+          1
+        ],
+        "files_sha256": {
+          "experiments/compact_context/benchmark.py": "9d88bc4b3ed6fd6007939101ae7b48abf64883af24a164da223726b6842605aa",
+          "src/tokenizer_engine/compact_context.py": "7749971303752290f65bda52dd045110dc29b7c0e4ea41d2fc95353bfceea4b9",
+          "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+        },
+        "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+        "hashseed": "0",
+        "mentions": 128,
+        "missing_types_total": 64,
+        "nonunit_whole_jaccard": 512,
+        "pairs": 256,
+        "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+        "parity_vectors": 512,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "266aa97dfcab6fcc46739e1e219eb2e884482664cc68bd58a94b698475724bd6",
+        "runs": {
+          "cold_many": {
+            "full_over_compact": 2.9445845993073236,
+            "median_ns": {
+              "compact": 5458248,
+              "full": 16072273
+            },
+            "raw_ns": {
+              "compact": [
+                5426057,
+                5296022,
+                5488734,
+                5444542,
+                5561332,
+                5473146,
+                5458248,
+                5441266,
+                5469940
+              ],
+              "full": [
+                15878309,
+                15703920,
+                16072273,
+                16338234,
+                16599536,
+                16058357,
+                16124783,
+                16037849,
+                16076872
+              ]
+            }
+          },
+          "cold_one": {
+            "full_over_compact": 0.921920704859682,
+            "median_ns": {
+              "compact": 1270721,
+              "full": 1171504
+            },
+            "raw_ns": {
+              "compact": [
+                1243339,
+                1292481,
+                1265520,
+                1256143,
+                1275340,
+                1290628,
+                1276812,
+                1270721,
+                1251604
+              ],
+              "full": [
+                1154461,
+                1155895,
+                1149733,
+                1154631,
+                1272133,
+                1190129,
+                1171504,
+                1186371,
+                1172566
+              ]
+            }
+          },
+          "warm_many": {
+            "full_over_compact": 3.5109598652471505,
+            "median_ns": {
+              "compact": 4019210,
+              "full": 14111285
+            },
+            "raw_ns": {
+              "compact": [
+                4015703,
+                3976781,
+                4080496,
+                3995927,
+                4038046,
+                3962424,
+                4097228,
+                4019210,
+                4141611
+              ],
+              "full": [
+                14205513,
+                14097849,
+                13822642,
+                14057273,
+                13819286,
+                14156390,
+                14119892,
+                14146521,
+                14111285
+              ]
+            }
+          }
+        },
+        "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+        "study": "EXP042",
+        "unique_vocabulary_count": 776,
+        "word_count": 2880
+      }
+    },
+    {
+      "job_id": 151986671845,
+      "receipt": {
+        "checkout": "0ff4741d96853dd3ba2a61412601efc2c8af0be3",
+        "cpus": [
+          0,
+          1
+        ],
+        "files_sha256": {
+          "experiments/compact_context/benchmark.py": "9d88bc4b3ed6fd6007939101ae7b48abf64883af24a164da223726b6842605aa",
+          "src/tokenizer_engine/compact_context.py": "7749971303752290f65bda52dd045110dc29b7c0e4ea41d2fc95353bfceea4b9",
+          "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+        },
+        "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+        "hashseed": "123",
+        "mentions": 128,
+        "missing_types_total": 64,
+        "nonunit_whole_jaccard": 512,
+        "pairs": 256,
+        "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+        "parity_vectors": 512,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "74d3671509cedeabe103e1c4705031c3dc9a8e2282e18e0672863a0e97f42c05",
+        "runs": {
+          "cold_many": {
+            "full_over_compact": 2.8199603341885875,
+            "median_ns": {
+              "compact": 2908298,
+              "full": 8201285
+            },
+            "raw_ns": {
+              "compact": [
+                2908298,
+                2935300,
+                2935059,
+                2867368,
+                2896141,
+                2871274,
+                2947537,
+                2897292,
+                2934208
+              ],
+              "full": [
+                8299633,
+                8189298,
+                8185352,
+                8257991,
+                8111562,
+                8161597,
+                8201285,
+                8256818,
+                8283147
+              ]
+            }
+          },
+          "cold_one": {
+            "full_over_compact": 0.916492885330163,
+            "median_ns": {
+              "compact": 619073,
+              "full": 567376
+            },
+            "raw_ns": {
+              "compact": [
+                619073,
+                610130,
+                625683,
+                609029,
+                618603,
+                614667,
+                643199,
+                624391,
+                636359
+              ],
+              "full": [
+                566865,
+                570762,
+                556350,
+                567376,
+                565714,
+                555790,
+                593766,
+                584912,
+                568208
+              ]
+            }
+          },
+          "warm_many": {
+            "full_over_compact": 3.367513292544722,
+            "median_ns": {
+              "compact": 2243927,
+              "full": 7556454
+            },
+            "raw_ns": {
+              "compact": [
+                3641482,
+                3640592,
+                2251018,
+                2205390,
+                2243927,
+                2200092,
+                2243447,
+                2188976,
+                2247253
+              ],
+              "full": [
+                12328042,
+                9895674,
+                7346109,
+                7562883,
+                7556454,
+                7524215,
+                7490075,
+                7549924,
+                7590775
+              ]
+            }
+          }
+        },
+        "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+        "study": "EXP042",
+        "unique_vocabulary_count": 776,
+        "word_count": 2880
+      }
+    }
+  ]
+}

@@ -1,0 +1,1308 @@
+{
+  "study": "EXP042",
+  "original_label": "EXP039",
+  "kind": "pre-renumber-complete-unplanned-replays",
+  "notes": "Original complete timing runs were triggered by unrelated documentation/identifier edits before the temporary workflow was removed. Original source identities and all timings are preserved; none substitutes for official EXP042 preregistered acceptance.",
+  "runs": [
+    {
+      "run_id": 49382945174,
+      "checkout": "3a6391dbefe369dc1c9057d827eb451211717e3d",
+      "receipts": [
+        {
+          "job_id": 151986217430,
+          "receipt": {
+            "checkout": "3a6391dbefe369dc1c9057d827eb451211717e3d",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "fc22fd9a88f1bf46a90b22785b82969085c1dec759033ffdb38dccc89cabc078",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "0",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "6f403239e7e17f48d59f9fc19d87b13acc6eaca7ae4f5729f5de5fea597eceff",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.057256741887936,
+                "median_ns": {
+                  "compact": 3660844,
+                  "full": 11192140
+                },
+                "raw_ns": {
+                  "compact": [
+                    3699236,
+                    3705301,
+                    3660844,
+                    3598976,
+                    3645210,
+                    3642846,
+                    3692042,
+                    3657192,
+                    3688611
+                  ],
+                  "full": [
+                    11192140,
+                    11241658,
+                    11232477,
+                    11148876,
+                    11277750,
+                    11302139,
+                    11047007,
+                    11103783,
+                    11167765
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9166610435231309,
+                "median_ns": {
+                  "compact": 755805,
+                  "full": 692817
+                },
+                "raw_ns": {
+                  "compact": [
+                    746521,
+                    776954,
+                    748227,
+                    741324,
+                    759705,
+                    738303,
+                    779742,
+                    773987,
+                    755805
+                  ],
+                  "full": [
+                    697275,
+                    708599,
+                    699784,
+                    688412,
+                    689976,
+                    685337,
+                    703122,
+                    692817,
+                    680823
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.6367335961343707,
+                "median_ns": {
+                  "compact": 2885326,
+                  "full": 10493162
+                },
+                "raw_ns": {
+                  "compact": [
+                    2969712,
+                    2829347,
+                    2885326,
+                    2822900,
+                    2904433,
+                    2825266,
+                    2923854,
+                    2833104,
+                    2945187
+                  ],
+                  "full": [
+                    10493162,
+                    10490333,
+                    10344804,
+                    10516848,
+                    10494011,
+                    10532214,
+                    10451990,
+                    10781904,
+                    10454428
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        },
+        {
+          "job_id": 151986218054,
+          "receipt": {
+            "checkout": "3a6391dbefe369dc1c9057d827eb451211717e3d",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "fc22fd9a88f1bf46a90b22785b82969085c1dec759033ffdb38dccc89cabc078",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "123",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "5c63aeb1c8099fa89685c6f9942f14a21e0b760c2eff7d376231c0917c6c8f4e",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.053789847086138,
+                "median_ns": {
+                  "compact": 4066734,
+                  "full": 12418951
+                },
+                "raw_ns": {
+                  "compact": [
+                    4543519,
+                    4257951,
+                    4040135,
+                    3968527,
+                    4195607,
+                    3994336,
+                    4230509,
+                    4015998,
+                    4066734
+                  ],
+                  "full": [
+                    13564317,
+                    12418951,
+                    12088636,
+                    12406532,
+                    12626001,
+                    12480262,
+                    12515396,
+                    12078180,
+                    11849307
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9194106287137092,
+                "median_ns": {
+                  "compact": 862682,
+                  "full": 793159
+                },
+                "raw_ns": {
+                  "compact": [
+                    865878,
+                    870935,
+                    859438,
+                    854020,
+                    862682,
+                    843925,
+                    870955,
+                    864245,
+                    862542
+                  ],
+                  "full": [
+                    849463,
+                    792468,
+                    783875,
+                    793649,
+                    782933,
+                    805007,
+                    793159,
+                    799438,
+                    783534
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.470080042838814,
+                "median_ns": {
+                  "compact": 3607943,
+                  "full": 12519851
+                },
+                "raw_ns": {
+                  "compact": [
+                    3640914,
+                    3528916,
+                    3578139,
+                    3607943,
+                    3735485,
+                    3518990,
+                    3684849,
+                    3627954,
+                    3314164
+                  ],
+                  "full": [
+                    12447033,
+                    12232762,
+                    11984890,
+                    12519851,
+                    12631959,
+                    12889625,
+                    13083526,
+                    12620573,
+                    11897820
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49383036945,
+      "checkout": "9eafa7abb7cf049665f01e2c93e29ac7e25800be",
+      "receipts": [
+        {
+          "job_id": 151986550352,
+          "receipt": {
+            "checkout": "9eafa7abb7cf049665f01e2c93e29ac7e25800be",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "fc22fd9a88f1bf46a90b22785b82969085c1dec759033ffdb38dccc89cabc078",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "0",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "2eb9579de57ee4d0995ba8da2030dcff8a81092a2ca3f0f899b98bef06e924d4",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.0465713029876773,
+                "median_ns": {
+                  "compact": 3453586,
+                  "full": 10521596
+                },
+                "raw_ns": {
+                  "compact": [
+                    3742060,
+                    3431287,
+                    3453586,
+                    4248502,
+                    3417060,
+                    3438315,
+                    3492829,
+                    3398198,
+                    3513674
+                  ],
+                  "full": [
+                    10816721,
+                    10498112,
+                    10489915,
+                    10294781,
+                    10369019,
+                    10521596,
+                    10747741,
+                    10566111,
+                    10648061
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9262219464267246,
+                "median_ns": {
+                  "compact": 725175,
+                  "full": 671673
+                },
+                "raw_ns": {
+                  "compact": [
+                    711617,
+                    713309,
+                    717440,
+                    734253,
+                    725175,
+                    710148,
+                    747817,
+                    727260,
+                    743135
+                  ],
+                  "full": [
+                    685371,
+                    678016,
+                    670925,
+                    679085,
+                    632363,
+                    656403,
+                    636339,
+                    671673,
+                    675518
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.6630227084295517,
+                "median_ns": {
+                  "compact": 2695695,
+                  "full": 9874392
+                },
+                "raw_ns": {
+                  "compact": [
+                    2691553,
+                    2641408,
+                    2701061,
+                    2689405,
+                    2795083,
+                    2691092,
+                    2771614,
+                    2720535,
+                    2695695
+                  ],
+                  "full": [
+                    10165715,
+                    9747683,
+                    9810861,
+                    9880541,
+                    9922940,
+                    9881835,
+                    9874392,
+                    9871403,
+                    9611205
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        },
+        {
+          "job_id": 151986549611,
+          "receipt": {
+            "checkout": "9eafa7abb7cf049665f01e2c93e29ac7e25800be",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "fc22fd9a88f1bf46a90b22785b82969085c1dec759033ffdb38dccc89cabc078",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "123",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "e7548f5f58981d75dc300ebb29fe787b7b20276796aa310a2653d07afc7d5603",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.0591111697287556,
+                "median_ns": {
+                  "compact": 3010091,
+                  "full": 9208203
+                },
+                "raw_ns": {
+                  "compact": [
+                    3046426,
+                    2922248,
+                    3153288,
+                    2954818,
+                    3010091,
+                    2954929,
+                    3099957,
+                    2969350,
+                    3052876
+                  ],
+                  "full": [
+                    9208203,
+                    9078507,
+                    9335985,
+                    9380943,
+                    8856002,
+                    9089564,
+                    9309145,
+                    9861038,
+                    9110436
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9135660722015265,
+                "median_ns": {
+                  "compact": 598353,
+                  "full": 546635
+                },
+                "raw_ns": {
+                  "compact": [
+                    620627,
+                    637502,
+                    617852,
+                    597531,
+                    602328,
+                    591933,
+                    598353,
+                    597331,
+                    592974
+                  ],
+                  "full": [
+                    599285,
+                    545363,
+                    562268,
+                    552174,
+                    537561,
+                    549429,
+                    546635,
+                    543530,
+                    544952
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.6694009762995132,
+                "median_ns": {
+                  "compact": 2444127,
+                  "full": 8968482
+                },
+                "raw_ns": {
+                  "compact": [
+                    2543517,
+                    2420181,
+                    2590358,
+                    2370065,
+                    2620083,
+                    2444127,
+                    2472020,
+                    2323145,
+                    2419510
+                  ],
+                  "full": [
+                    8975712,
+                    9079328,
+                    8899267,
+                    8968482,
+                    9091126,
+                    9186691,
+                    8483300,
+                    8422597,
+                    8143446
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49383043378,
+      "checkout": "e22689dc257f9a4d1ae9d63587a6fcae04a6210d",
+      "receipts": [
+        {
+          "job_id": 151986573538,
+          "receipt": {
+            "checkout": "e22689dc257f9a4d1ae9d63587a6fcae04a6210d",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "fc22fd9a88f1bf46a90b22785b82969085c1dec759033ffdb38dccc89cabc078",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "0",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "8ed80091c7562ce3243041eb6b275ff2aa46d0aa7052e1f65d9cf3ab825afe10",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 2.896293470001926,
+                "median_ns": {
+                  "compact": 2746693,
+                  "full": 7955229
+                },
+                "raw_ns": {
+                  "compact": [
+                    2746693,
+                    2710378,
+                    2767174,
+                    2709476,
+                    2786483,
+                    2726322,
+                    2745401,
+                    2755286,
+                    3104272
+                  ],
+                  "full": [
+                    7968299,
+                    7924783,
+                    7958294,
+                    7980777,
+                    8021358,
+                    7880436,
+                    7898604,
+                    7861969,
+                    7955229
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9226771881684236,
+                "median_ns": {
+                  "compact": 586735,
+                  "full": 541367
+                },
+                "raw_ns": {
+                  "compact": [
+                    594086,
+                    586735,
+                    593535,
+                    584331,
+                    594948,
+                    582959,
+                    569589,
+                    580936,
+                    596129
+                  ],
+                  "full": [
+                    544782,
+                    541367,
+                    531091,
+                    540646,
+                    531462,
+                    549439,
+                    541586,
+                    543260,
+                    534136
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.41152770232353,
+                "median_ns": {
+                  "compact": 2122331,
+                  "full": 7240391
+                },
+                "raw_ns": {
+                  "compact": [
+                    2159036,
+                    2060137,
+                    2134229,
+                    2072897,
+                    2122331,
+                    2086957,
+                    2131245,
+                    2092917,
+                    2123283
+                  ],
+                  "full": [
+                    7206800,
+                    7239940,
+                    7271418,
+                    7330948,
+                    7261242,
+                    7232769,
+                    7197547,
+                    7247101,
+                    7240391
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        },
+        {
+          "job_id": 151986573039,
+          "receipt": {
+            "checkout": "e22689dc257f9a4d1ae9d63587a6fcae04a6210d",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "fc22fd9a88f1bf46a90b22785b82969085c1dec759033ffdb38dccc89cabc078",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "123",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "d731b3c161df8c531b5679587289139a213a78af051bda1d749dadc1565675c0",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.0556614989584796,
+                "median_ns": {
+                  "compact": 3033066,
+                  "full": 9268023
+                },
+                "raw_ns": {
+                  "compact": [
+                    3242362,
+                    2907006,
+                    2941698,
+                    2875869,
+                    3152928,
+                    3033066,
+                    3187690,
+                    3033717,
+                    2910911
+                  ],
+                  "full": [
+                    9549047,
+                    9174101,
+                    8768750,
+                    9200771,
+                    10012446,
+                    9861919,
+                    10148661,
+                    9268023,
+                    8620316
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9008281739700507,
+                "median_ns": {
+                  "compact": 597942,
+                  "full": 538643
+                },
+                "raw_ns": {
+                  "compact": [
+                    607987,
+                    585333,
+                    599805,
+                    582158,
+                    625674,
+                    597942,
+                    588167,
+                    583991,
+                    611963
+                  ],
+                  "full": [
+                    543230,
+                    550100,
+                    530160,
+                    544661,
+                    544251,
+                    534075,
+                    534637,
+                    538643,
+                    530310
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.4595058414853876,
+                "median_ns": {
+                  "compact": 2218357,
+                  "full": 7674419
+                },
+                "raw_ns": {
+                  "compact": [
+                    2247000,
+                    2167981,
+                    3180298,
+                    2198137,
+                    2218357,
+                    2139759,
+                    2531569,
+                    2107029,
+                    2246449
+                  ],
+                  "full": [
+                    7636211,
+                    7795602,
+                    7756963,
+                    7851786,
+                    7599155,
+                    7674419,
+                    7621178,
+                    7550772,
+                    7917425
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49383052733,
+      "checkout": "199d990dfb520d9075da11ecca3e566e274651b8",
+      "receipts": [
+        {
+          "job_id": 151986607488,
+          "receipt": {
+            "checkout": "199d990dfb520d9075da11ecca3e566e274651b8",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "7749971303752290f65bda52dd045110dc29b7c0e4ea41d2fc95353bfceea4b9",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "0",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "219c64d123dc48987d52d582d1cdca78341258686464028ec439c3417a905c2a",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.1082030258955196,
+                "median_ns": {
+                  "compact": 4205631,
+                  "full": 13071955
+                },
+                "raw_ns": {
+                  "compact": [
+                    4269126,
+                    4063107,
+                    4205631,
+                    4159532,
+                    4685861,
+                    4593222,
+                    4203999,
+                    4135165,
+                    5445481
+                  ],
+                  "full": [
+                    12483733,
+                    12495991,
+                    11906237,
+                    13191955,
+                    13442872,
+                    13071955,
+                    12475320,
+                    13352276,
+                    13251364
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9357007454658974,
+                "median_ns": {
+                  "compact": 1063496,
+                  "full": 995114
+                },
+                "raw_ns": {
+                  "compact": [
+                    1070827,
+                    1050676,
+                    1063216,
+                    1067813,
+                    1062965,
+                    1069835,
+                    1063496,
+                    1049364,
+                    1066751
+                  ],
+                  "full": [
+                    1013010,
+                    984137,
+                    995114,
+                    988012,
+                    996536,
+                    1015924,
+                    992700,
+                    1009525,
+                    971508
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.405956929489406,
+                "median_ns": {
+                  "compact": 3420252,
+                  "full": 11649231
+                },
+                "raw_ns": {
+                  "compact": [
+                    3199421,
+                    3018039,
+                    3540393,
+                    3301484,
+                    3609146,
+                    3514453,
+                    3475135,
+                    3420252,
+                    3413562
+                  ],
+                  "full": [
+                    11501989,
+                    10788239,
+                    11323632,
+                    11649231,
+                    11502390,
+                    12134909,
+                    11923813,
+                    11745745,
+                    11690312
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        },
+        {
+          "job_id": 151986606914,
+          "receipt": {
+            "checkout": "199d990dfb520d9075da11ecca3e566e274651b8",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "7749971303752290f65bda52dd045110dc29b7c0e4ea41d2fc95353bfceea4b9",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "123",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "0cf516329319eb75cb5afad8b7621aa6f44b6e74e27a6f01282fa3ce07d2e873",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 3.0643628360003072,
+                "median_ns": {
+                  "compact": 3721946,
+                  "full": 11405393
+                },
+                "raw_ns": {
+                  "compact": [
+                    3789832,
+                    3666876,
+                    3741780,
+                    3690585,
+                    3724928,
+                    3752379,
+                    3721946,
+                    3685647,
+                    3664577
+                  ],
+                  "full": [
+                    11994863,
+                    11468390,
+                    11422966,
+                    11264122,
+                    11257953,
+                    11405393,
+                    11188130,
+                    11547749,
+                    11358984
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9073490395294311,
+                "median_ns": {
+                  "compact": 777952,
+                  "full": 705874
+                },
+                "raw_ns": {
+                  "compact": [
+                    782945,
+                    767792,
+                    782350,
+                    774219,
+                    820781,
+                    795876,
+                    775684,
+                    777952,
+                    767673
+                  ],
+                  "full": [
+                    738965,
+                    687589,
+                    707625,
+                    703809,
+                    707770,
+                    722477,
+                    679835,
+                    705874,
+                    672399
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.6450774713160055,
+                "median_ns": {
+                  "compact": 2924889,
+                  "full": 10661447
+                },
+                "raw_ns": {
+                  "compact": [
+                    2942333,
+                    2887242,
+                    3427009,
+                    2902755,
+                    3030521,
+                    2914659,
+                    2946211,
+                    2888113,
+                    2924889
+                  ],
+                  "full": [
+                    10683654,
+                    10613807,
+                    10791364,
+                    10804358,
+                    10692433,
+                    10648283,
+                    10661447,
+                    10572346,
+                    10574465
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 49383063173,
+      "checkout": "baaff54c7cdf7b8ad48039ac8a9b3895de43985a",
+      "receipts": [
+        {
+          "job_id": 151986642626,
+          "receipt": {
+            "checkout": "baaff54c7cdf7b8ad48039ac8a9b3895de43985a",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "7749971303752290f65bda52dd045110dc29b7c0e4ea41d2fc95353bfceea4b9",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "0",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "c401df64b895f233a7faa6aa000da5591e6034031d3afa82283fac8ea919fa47",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 2.8990656953766036,
+                "median_ns": {
+                  "compact": 4006081,
+                  "full": 11613892
+                },
+                "raw_ns": {
+                  "compact": [
+                    3976196,
+                    3881713,
+                    4013222,
+                    3921013,
+                    3998280,
+                    4060674,
+                    4089308,
+                    4031380,
+                    4006081
+                  ],
+                  "full": [
+                    11774446,
+                    11324635,
+                    11752493,
+                    11421671,
+                    11279177,
+                    11778822,
+                    11613892,
+                    11725892,
+                    11463986
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9105657630764907,
+                "median_ns": {
+                  "compact": 868314,
+                  "full": 790657
+                },
+                "raw_ns": {
+                  "compact": [
+                    869226,
+                    848884,
+                    872931,
+                    856386,
+                    869306,
+                    853551,
+                    868314,
+                    863797,
+                    997279
+                  ],
+                  "full": [
+                    793892,
+                    797136,
+                    775283,
+                    790657,
+                    780972,
+                    794682,
+                    777447,
+                    788684,
+                    840381
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.4445377354614037,
+                "median_ns": {
+                  "compact": 3090687,
+                  "full": 10645988
+                },
+                "raw_ns": {
+                  "compact": [
+                    3091477,
+                    2973479,
+                    3090687,
+                    3075143,
+                    3213393,
+                    3045207,
+                    3139871,
+                    3054351,
+                    3126330
+                  ],
+                  "full": [
+                    10766360,
+                    10290180,
+                    10410402,
+                    10528100,
+                    11336603,
+                    10982137,
+                    10811529,
+                    10645988,
+                    10533999
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        },
+        {
+          "job_id": 151986643375,
+          "receipt": {
+            "checkout": "baaff54c7cdf7b8ad48039ac8a9b3895de43985a",
+            "cpus": [
+              0,
+              1
+            ],
+            "files_sha256": {
+              "experiments/compact_context/benchmark.py": "07cd82df75c03ffeb93707c683666bf12804d36b0d905d229ad30f12cee7a067",
+              "src/tokenizer_engine/compact_context.py": "7749971303752290f65bda52dd045110dc29b7c0e4ea41d2fc95353bfceea4b9",
+              "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43",
+              "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+              "src/tokenizer_engine/context_sets.py": "e50238ffdf82e7f924737e01807206ecf821b07545043fa46dafba616daa623e"
+            },
+            "fixture_sha256": "9d9878a38277bdfccf6fffaaed25476636cdbf38fefc142900f14f5d3d869bec",
+            "hashseed": "123",
+            "mentions": 128,
+            "missing_types_total": 64,
+            "nonunit_whole_jaccard": 512,
+            "pairs": 256,
+            "parity_sha256": "b5f570e081728903845a268410a6d6df2d5c47421c921758efba4a9a5eee5cdf",
+            "parity_vectors": 512,
+            "protocol": 1,
+            "python": "3.11.18",
+            "raw_timing_sha256": "c888cf3f5cf4cf8b80fc392f0ef302fb6e5e10da050e300627b587b109d8d226",
+            "runs": {
+              "cold_many": {
+                "full_over_compact": 2.9450046265396264,
+                "median_ns": {
+                  "compact": 2986033,
+                  "full": 8793881
+                },
+                "raw_ns": {
+                  "compact": [
+                    3058502,
+                    2947775,
+                    2998242,
+                    2912462,
+                    2981426,
+                    2924800,
+                    3018482,
+                    2986033,
+                    3040425
+                  ],
+                  "full": [
+                    8634171,
+                    8832690,
+                    8629994,
+                    8793881,
+                    8753731,
+                    8612538,
+                    8934373,
+                    9169448,
+                    9413766
+                  ]
+                }
+              },
+              "cold_one": {
+                "full_over_compact": 0.9199440996422247,
+                "median_ns": {
+                  "compact": 613234,
+                  "full": 564141
+                },
+                "raw_ns": {
+                  "compact": [
+                    608597,
+                    625003,
+                    621237,
+                    604511,
+                    611883,
+                    613234,
+                    607597,
+                    613796,
+                    613395
+                  ],
+                  "full": [
+                    565924,
+                    592964,
+                    566154,
+                    564141,
+                    554266,
+                    558782,
+                    563019,
+                    561186,
+                    564561
+                  ]
+                }
+              },
+              "warm_many": {
+                "full_over_compact": 3.503423440260531,
+                "median_ns": {
+                  "compact": 2290094,
+                  "full": 8023169
+                },
+                "raw_ns": {
+                  "compact": [
+                    2330935,
+                    2284535,
+                    2312247,
+                    2232427,
+                    2355702,
+                    2280429,
+                    2335542,
+                    2240378,
+                    2290094
+                  ],
+                  "full": [
+                    8081216,
+                    8107736,
+                    8042669,
+                    7889237,
+                    8016720,
+                    7994746,
+                    8042087,
+                    8023169,
+                    7808936
+                  ]
+                }
+              }
+            },
+            "source_sha256": "f73899a451089877200f1f449140afd66010df956a1a2f65d20785c9d6fc8247",
+            "study": "EXP039",
+            "unique_vocabulary_count": 776,
+            "word_count": 2880
+          }
+        }
+      ]
+    }
+  ]
+}
