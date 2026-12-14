@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "study": "EXP050",
+  "rights": "first_party_authored_synthetic_only",
+  "source_scope": "reviewed_cue_declarations_not_certified_linguistic_gold",
+  "rules": [
+    {
+      "focus": "bilade",
+      "sense_id": "drive",
+      "cue": [
+        "ner"
+      ],
+      "side": "after",
+      "within_words": 4,
+      "family": "motion",
+      "provider": "reviewed_motion",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "drive",
+      "cue": [
+        "till"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "destination",
+      "provider": "reviewed_destination",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "drive",
+      "cue": [
+        "från"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "origin",
+      "provider": "reviewed_origin",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "drive",
+      "cue": [
+        "från"
+      ],
+      "side": "before",
+      "within_words": 5,
+      "family": "origin",
+      "provider": "reviewed_origin",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "demolish",
+      "cue": [
+        "upp"
+      ],
+      "side": "after",
+      "within_words": 4,
+      "family": "demolition_particle",
+      "provider": "reviewed_demolition_particle",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "demolish",
+      "cue": [
+        "golvet"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "construction_object",
+      "provider": "reviewed_object_suffix",
+      "match": "suffix",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "demolish",
+      "cue": [
+        "betongen"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "construction_object",
+      "provider": "reviewed_concrete",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "bilade",
+      "sense_id": "demolish",
+      "cue": [
+        "väggen"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "construction_object",
+      "provider": "reviewed_wall",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "physical_key",
+      "cue": [
+        "i"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "location",
+      "provider": "reviewed_location",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "physical_key",
+      "cue": [
+        "låset"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "lock",
+      "provider": "reviewed_lock",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "physical_key",
+      "cue": [
+        "lås"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "lock",
+      "provider": "reviewed_lock",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "physical_key",
+      "cue": [
+        "dörren"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "door",
+      "provider": "reviewed_door",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "solution",
+      "cue": [
+        "till"
+      ],
+      "side": "after",
+      "within_words": 4,
+      "family": "relation",
+      "provider": "reviewed_relation",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "solution",
+      "cue": [
+        "gåtan"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "puzzle",
+      "provider": "reviewed_puzzle",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "nyckeln",
+      "sense_id": "solution",
+      "cue": [
+        "problemet"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "puzzle",
+      "provider": "reviewed_problem",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "handduken",
+      "sense_id": "give_up",
+      "cue": [
+        "kastade",
+        "in"
+      ],
+      "side": "before",
+      "within_words": 5,
+      "family": "idiom",
+      "provider": "reviewed_idiom",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "handduken",
+      "sense_id": "give_up",
+      "cue": [
+        "avslutade"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "consequence",
+      "provider": "reviewed_consequence",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "handduken",
+      "sense_id": "towel_literal",
+      "cue": [
+        "torkade"
+      ],
+      "side": "before",
+      "within_words": 5,
+      "family": "physical_action",
+      "provider": "reviewed_drying",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "handduken",
+      "sense_id": "towel_literal",
+      "cue": [
+        "i"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "place_marker",
+      "provider": "reviewed_place_marker",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "handduken",
+      "sense_id": "towel_literal",
+      "cue": [
+        "tvättkorgen"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "laundry_place",
+      "provider": "reviewed_laundry",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "handduken",
+      "sense_id": "towel_literal",
+      "cue": [
+        "tvättstugan"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "laundry_place",
+      "provider": "reviewed_laundry",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "computer_file",
+      "cue": [
+        "laddade",
+        "upp"
+      ],
+      "side": "before",
+      "within_words": 5,
+      "family": "upload",
+      "provider": "reviewed_upload",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "computer_file",
+      "cue": [
+        "molnet"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "digital_location",
+      "provider": "reviewed_cloud",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "computer_file",
+      "cue": [
+        "datorn"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "digital_location",
+      "provider": "reviewed_device",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "cultured_milk",
+      "cue": [
+        "hällde"
+      ],
+      "side": "before",
+      "within_words": 5,
+      "family": "serving",
+      "provider": "reviewed_serving",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "cultured_milk",
+      "cue": [
+        "müsli"
+      ],
+      "side": "after",
+      "within_words": 5,
+      "family": "food",
+      "provider": "reviewed_food",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "cultured_milk",
+      "cue": [
+        "frukost"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "food",
+      "provider": "reviewed_meal",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "traffic_lane",
+      "cue": [
+        "bytte"
+      ],
+      "side": "before",
+      "within_words": 5,
+      "family": "road_action",
+      "provider": "reviewed_road_action",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    },
+    {
+      "focus": "fil",
+      "sense_id": "traffic_lane",
+      "cue": [
+        "avfarten"
+      ],
+      "side": "after",
+      "within_words": 6,
+      "family": "road_context",
+      "provider": "reviewed_exit",
+      "match": "exact",
+      "strength": 1,
+      "provenance": "authored_exp050"
+    }
+  ]
+}
