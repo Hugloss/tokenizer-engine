@@ -1,0 +1,36 @@
+name: EXP033 final exact-source and independent receipt audit (temporary)
+on:
+  push:
+    branches:
+      - research/exp032-streaming-batch-reuse
+permissions:
+  contents: read
+jobs:
+  qualify-exp033:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replay new batch API and existing compound tests at two hash seeds
+        env:
+          PYTHONPATH: src
+        run: |
+          for seed in 0 17; do
+            export PYTHONHASHSEED=$seed
+            python -m unittest discover -s tests -p 'test_streaming_batch.py' -v
+            python -m unittest discover -s tests -p 'test_streaming_prepared.py' -v
+            python -m unittest discover -s tests -p 'test_streaming_compounds.py' -v
+            python -m unittest discover -s experiments/streaming_batch_reuse -p 'test_audit.py' -v
+          done
+      - name: Verify the original frozen 70 timing observations and indexed results
+        env:
+          PYTHONPATH: src
+          PYTHONHASHSEED: "0"
+        run: |
+          python experiments/streaming_batch_reuse/audit.py
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
