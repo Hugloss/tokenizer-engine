@@ -1,4 +1,4 @@
-"""EXP034: source-identical cold repeated-word crossover and allocations.
+"""EXP035: source-identical cold repeated-word crossover and allocations.
 
 A full receipt is printed on one line, including unfavorable measurements.
 No source, tokenizer model or routing behavior is changed by this experiment.
@@ -115,7 +115,7 @@ def main():
     candidate=subprocess.check_output(
         ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     receipt={
-        "study":"EXP034","baseline_commit":BASELINE,
+        "study":"EXP035","baseline_commit":BASELINE,
         "candidate_commit":candidate,"python":sys.version.split()[0],
         "hash_seed":os.environ["PYTHONHASHSEED"],
         "affinity_cores":cores,"rounds":ROUNDS,
@@ -185,7 +185,7 @@ def main():
          if ratio_by_name[f"sparse_x{factor}"]>=1.05
          and ratio_by_name[f"dense_x{factor}"]>=1.05),None
     )
-    print("EXP034_RECEIPT_BEGIN="+json.dumps(receipt,sort_keys=True))
+    print("EXP035_RECEIPT_BEGIN="+json.dumps(receipt,sort_keys=True))
     for row in receipt["scenarios"]:
         print(f'{row["name"]}: {row["cold_batch_speedup"]:.3f}x')
     print("Both-cohort descriptive crossover:",
