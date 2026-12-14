@@ -149,13 +149,19 @@ def execute():
         return sum(baseline_one() for _ in range(4))
 
     def warm_four():
-        return sum(compare_compiled_contexts(compiled[i], compiled[j]).whole_jaccard
-                   for _ in range(4) for i, j in PAIRS)
+        return sum(
+            sum(compare_compiled_contexts(compiled[i], compiled[j]).whole_jaccard
+                for i, j in PAIRS)
+            for _ in range(4)
+        )
 
     def build_included_four():
         built = tuple(compile_context_sets(p) for p in prepared)
-        return sum(compare_compiled_contexts(built[i], built[j]).whole_jaccard
-                   for _ in range(4) for i, j in PAIRS)
+        return sum(
+            sum(compare_compiled_contexts(built[i], built[j]).whole_jaccard
+                for i, j in PAIRS)
+            for _ in range(4)
+        )
 
     global expected_checksum
     expected_checksum = baseline_four()
