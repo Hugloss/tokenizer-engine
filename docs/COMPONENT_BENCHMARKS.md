@@ -97,3 +97,17 @@ The original run has **nine interleaved timing pairs per arm**, exactly CPU affi
 Source-build-only observations were **1.974003→0.998548 ms** (sparse), **32.851965→4.033524 ms** (medium) and **1792.035897→15.475603 ms** (dense): **1.98×, 8.14× and 115.8×**. These are **single build observations, not medians** and exclude downstream reranking. All 27 extra paired timings from an unplanned complete second run are kept separately and never silently pooled with the preregistered primary nine-pair results. The primary raw receipt SHA-256 is `139f85b2e1e026cec4e95479e8902a0c2a083dfaf998c08b88131693ffce0a61`.
 
 **Scope restriction:** This component optimization improves a synthetic **cold, multi-policy exact-reranking workload** by skipping an unused first top-k DP, not Swedish segmentation quality, trained BPE/Unigram, LM compression or inference. No negative cold regression appeared on the three tested arms; this is **not** a claim that one-shot or other lexicons always improve. Peak memory and full package suite are unmeasured. Keep EXP022 separate from EXP018's single-rank comparison and EXP019's codec-route cache numbers.
+
+## WSD006 — Context-feature reuse across four independent consumers
+
+**Component-only, separate from the real-Swedish prediction experiment.** This fixed authored synthetic study used 128 fictional context pairs × four consumers = **512 source pair comparisons**, Python 3.13.18, exactly two CPU affinity cores [0,1], hash seed 0, and **nine alternating timing pairs**. [Preregistered protocol](../experiments/swewic_context_baselines/PROTOCOL_WSD006.md), [complete results](../experiments/swewic_context_baselines/RESULTS_WSD006.md), [original 9-pair receipt](../experiments/swewic_context_baselines/receipt_reuse_WSD006.json), [independent auditor](../experiments/swewic_context_baselines/audit.py), [verification](../experiments/swewic_context_baselines/VERIFICATION_WSD006.json), [public API guide](CONTEXT_FEATURE_REUSE.md).
+
+| 512 fictional pair feature comparisons | Median | Improvement vs original |
+| --- | ---: | ---: |
+| Recompute original source-derived features for all four consumers | **9.806662 ms** | Reference |
+| Prepare once and explicitly reuse for four consumers, **source build included** | **4.204857 ms** | **2.3322×** |
+| Warm repeated compares, **source build excluded** | **2.410949 ms** | **4.0676×** |
+
+A separately observed **single initial source preparation** took **1.708629 ms** (one sample, not a median). No unfavorable arm was observed in this fixed repeated workload, **but one-shot and smaller inputs were not compared**, and peak heap/real-Swedish end-to-end inference cost remain unmeasured. The public immutable `PreparedMentionContext` and `compare_prepared_contexts` expose the fully derived evidence to consumers; there is no hidden global cache. Original raw receipt SHA-256 `c0f100106e512e5d50855326ef354b6a1668f16716741b157aa386bb8f94214e`, all nine source timings independently audited.
+
+**Do not interpret the component speedup as a model improvement:** WSD006's separately measured **real Swedish** clean-test pairwise logistic accuracy was **538/999 (53.85%)** versus always-same **500/999 (50.05%)**, with **exact paired p=0.1145561** (not significant at 0.05). No newly trained generative tokenizer, per-mention sense-ID model, Swedish compound-segmentation result or source/domain-disjoint evaluation has been established.
