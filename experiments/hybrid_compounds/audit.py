@@ -143,9 +143,11 @@ def route_decomposition(d: dict, split: str = "test") -> dict:
                 rows=[r for r in d["per_row"]
                       if (r["family"],r["cap"],r["policy"],r["mode"],r["split"])
                       ==(family,cap,policy,mode,split)]
-                if len(rows)!=expected_count or any(
-                        type(row["tokens"]) is not int or row["tokens"]<=0
-                        for row in rows):
+                if (len(rows)!=expected_count or
+                        {row["source_id"] for row in rows} !=
+                        {row.source_id for row in cohorts[split]} or
+                        any(type(row["tokens"]) is not int or row["tokens"]<=0
+                            for row in rows)):
                     raise ValueError("missing or invalid route observations")
                 route_totals[f"{policy}_{mode}"]=sum(row["tokens"] for row in rows)
             output[f"{family}_{cap}"]=route_totals
