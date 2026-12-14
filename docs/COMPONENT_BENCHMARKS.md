@@ -23,4 +23,6 @@ This is **not** a leaderboard of complete language models, tokenizer accuracy or
 | Rights | All word forms fictional and independently authored; no external lexical data |
 | Release status | Engineering-only benchmark; no real-language tokenizer or WSD model promotion |
 
+The source-derived provenance API exposes this as the **`WSD003:LOOKUP` evidence family**, including its own `LOOKUP_PROTOCOL_WSD003.md`, `LOOKUP_RESULTS_WSD003.md`, `receipt_lookup_WSD003.json`, and `audit_lookup.py`. These are **not** primary WSD003 experiment receipts; no source or performance numbers have been remeasured.
+
 The entry includes **full build cost**, because a cache/index that wins on repeated lookups may lose on short-lived workloads. Every new measured optimization, including an isolated arithmetic or lexical component, should have its own entry with an explicit reference baseline, hardware, corpus, protocol, raw receipt, negative controls and limits. Do not rank incompatible workloads together.
