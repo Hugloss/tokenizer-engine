@@ -1,0 +1,72 @@
+{
+  "study": "EXP049",
+  "decision": "Rejected for source package: all six original 256-comparison cold admission gates regressed; archived experiment-only candidate",
+  "protocol": "experiments/projected_source_pair/PROTOCOL_049.md",
+  "post_measurement_erratum": "experiments/projected_source_pair/AMENDMENT_049_01.md",
+  "original_protocol_commit": "2fb709389ce3a76fa8eec8466ed1b8e4a22025ec",
+  "exact_timed_run": {
+    "run_id": 49388850402,
+    "commit": "8efa69aea54a2570be76943e33a3e825ea11bbb1",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "python": "3.11.18",
+    "pinned_cpus": [
+      0,
+      1
+    ],
+    "raw_values_per_seed": 162,
+    "total_original_raw_values": 324,
+    "full_nine_vectors_per_cohort_per_seed": 512,
+    "fixture_sha256": "8d9d0dbe02b65f85a1ac07c23ba031fa66fb83f2445693da0636078054ca6c77",
+    "receipt": "experiments/projected_source_pair/RECEIPTS_049.json"
+  },
+  "failed_cold_256_speedup": {
+    "unique_loss": {
+      "seed0": 0.7808507574738586,
+      "seed123": 0.7986221488050664
+    },
+    "shared_loss": {
+      "seed0": 0.8062867248888173,
+      "seed123": 0.8060658317105871
+    },
+    "no_loss": {
+      "seed0": 0.7812073279409745,
+      "seed123": 0.807787234392249
+    }
+  },
+  "warm_neutral": "warm 256 original/projected ratios ranged 0.9855–1.0345; none above 1.05",
+  "cold_one_negative": "all six cold one-off ratios 0.616–0.645, serious regression",
+  "admission_requirement": "All three cold_256 cohorts in both original seeded runs >1.05x",
+  "admission_passed_cases": 0,
+  "admission_total_cases": 6,
+  "release_status": {
+    "public_package_change": false,
+    "default_change": false,
+    "candidate": "experiments/projected_source_pair/candidate.py",
+    "candidate_tests": "experiments/projected_source_pair/test_candidate.py",
+    "original_package_source_removed_after_failed_gate": true,
+    "historical_original_source_in_timed_commit": true
+  },
+  "final_exact_checkout": {
+    "run_id": 49389712366,
+    "commit": "d89950014447e9b26c1391c42090841a5e303c08",
+    "status": "success",
+    "two_hash_seeds": true,
+    "per_seed": {
+      "current_compact_api": 15,
+      "archived_candidate": 6,
+      "exp049_raw_tamper": 9,
+      "exp042_045_048_historical": 27,
+      "exp032_036_037_038_historical": 38,
+      "research_infrastructure": 64
+    }
+  },
+  "limitation": [
+    "Synthetic features only",
+    "Not an automatic cache",
+    "No real Swedish accuracy, model LM, peak memory or vLLM throughput claims"
+  ],
+  "temporary_workflow_removed_in_same_commit": true
+}
