@@ -1,0 +1,83 @@
+{
+  "experiment": "011",
+  "completed_at": "2026-12-14",
+  "status": "completed_mathematical_toy_diagnostic_no_model_training",
+  "protocol_commit": "e2f8dc3e12d37f672b6e93a633bf0dc3e0ed2c55",
+  "frozen_evaluated_source_commit": "17da20d5d5b6fa02d537536915c445d24670a9c8",
+  "source_sha256": {
+    "experiments/causal_byte_accounting/accounting.py": "4801a9002a4ca2bf7f11b1bce35f0395aa4ad6517ec76bc1f22cc9521459f555",
+    "experiments/causal_byte_accounting/benchmark.py": "b44b107b036ff3a2fc8e0d0c1264e6ffc793505b9c568f49d30dc9404e21a997",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "experiments/causal_byte_accounting/test_accounting.py": "f528afe448e9e1cb29469e1160b76e8810c6fd26edd1a1d30a4a30f75c9d44b5",
+    "experiments/causal_byte_accounting/audit.py": "7058bd84fecdc92dd46d6dfb7280c72e947fa58439933329c0a01e174562e650",
+    "experiments/causal_byte_accounting/test_audit.py": "013f6d4fbb2af718396eca88c3a277cbc5f845b12e17967bac248f8200c1ba22"
+  },
+  "git_blob_sha1": {
+    "experiments/causal_byte_accounting/accounting.py": "a4ecfe2fba29c52c21121469349b8f6eca0bc3f3",
+    "experiments/causal_byte_accounting/benchmark.py": "6a425f85eb18daf7abdca0df51154f28d9715ba7",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "experiments/causal_byte_accounting/test_accounting.py": "18d018a5ca1bd759da25cb39967a7719068b0c12",
+    "experiments/causal_byte_accounting/audit.py": "cdfb71a08a08f318ba0e1f900f789467be0e1ada",
+    "experiments/causal_byte_accounting/test_audit.py": "eaecde9764cebb3db39e680588c5cacda483e75e",
+    "experiments/causal_byte_accounting/receipt_011.json.xz": "33e3228b341aecd0e51cdfa4878d4d3b616d72bd"
+  },
+  "receipt": {
+    "path": "experiments/causal_byte_accounting/receipt_011.json.xz",
+    "original_json_bytes": 3366,
+    "original_sha256": "18de226d561282160f0ecfb44e0bbbb9156167aee2208eef0e438eea9452705e",
+    "packed_xz_bytes": 1168,
+    "packed_xz_sha256": "235f227e55ff9a4c29bfae02e9b2dd09445bb2e09a7b704084f23ed3d4c5f06f",
+    "losslessly_replayed": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "kind": "exact source-byte snapshots matched to GitHub commit",
+    "hosted_github_actions_invoked": false
+  },
+  "test_runs": [
+    {
+      "hash_seed": "0",
+      "focused_tests": 25,
+      "passed": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "independent_audit": "passed"
+    },
+    {
+      "hash_seed": "123",
+      "focused_tests": 25,
+      "passed": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "independent_audit": "passed"
+    }
+  ],
+  "toy_experiment": {
+    "mathematical_conditions": 6,
+    "trained_model_fits": 0,
+    "uniform_ab_canonical_probability": 0.0625,
+    "uniform_ab_exact_byte_probability": 0.078125,
+    "canonical_bpb": 2,
+    "exact_bpb": 1.839035952556319,
+    "delta_bpb": 0.1609640474436811,
+    "contexts_tested": "normalized conditional and uniform",
+    "budget_rejection": "passed"
+  },
+  "limitations": {
+    "full_repository_suite_run": false,
+    "swedish_corpus_verified": false,
+    "trained_causal_language_models": 0,
+    "tokenizer_promotions": 0,
+    "matched_capacity_tokenizer_comparison": false,
+    "validated_external_model_causality": false,
+    "original_rights_approved": false,
+    "performance_speedup_claimed": false
+  },
+  "notes": "This confirms a measurement distinction in finite synthetic token vocabularies, not better tokenization or language modelling. Reversible UTF8 byte identity preserved."
+}
