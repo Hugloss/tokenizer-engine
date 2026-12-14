@@ -19,6 +19,7 @@ from tokenizer_engine.paired_binary_eval import (
 from experiments.swewic_context_baselines.evaluate import (
     source_splits_once, CLEAN_IDS_SHA256, ROUTER_IDS_SHA256,
 )
+from experiments.swewic_context_baselines.audit import check_real as audit_first_frozen_real
 from experiments.swewic_context_baselines.model import (
     prepare_pair_observations, fit_train_and_select_dev,
     three_baseline_predictions, evaluate_cohort,
@@ -52,9 +53,11 @@ def read_verified_original():
         raise ValueError("first frozen WSD006 source receipt changed")
     if _git_blob(OTHER_RECEIPT)!=SECOND_RECEIPT_GIT_BLOB:
         raise ValueError("second frozen WSD006 receipt Git blob changed")
+    first = json.loads(raw)
+    audit_first_frozen_real(first, source_check=True)  # verifies original 8 Git blobs and scores
     if audit_other_receipt() is not True:
         raise ValueError("second WSD006 original per-case audit failed")
-    return json.loads(raw), json.loads(OTHER_RECEIPT.read_text(encoding="utf-8"))
+    return first, json.loads(OTHER_RECEIPT.read_text(encoding="utf-8"))
 
 
 def compute(original_zip: bytes) -> dict:
