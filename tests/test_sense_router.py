@@ -1,7 +1,9 @@
 """WSD001: context hashes, source-family correlation, safe expansion templates."""
 
 import dataclasses
+import random
 import unittest
+from unittest.mock import patch
 
 from tokenizer_engine.sense_fusion import SenseCandidate
 from tokenizer_engine.sense_router import (
@@ -150,6 +152,43 @@ class RouterTests(unittest.TestCase):
                   ExpansionTemplate("travel", "bilade", " x ")):
             with self.assertRaises((TypeError, ValueError)):
                 render_approved(doc, (d,), (t,))
+
+    def test_one_source_lookahead_for_many_templates(self):
+        doc = ContextDocument.from_text("Jag bilade ner till Europa.")
+        mention, = doc.mentions("bilade")
+        decision = route_evidence(doc, mention, CANDIDATES, signals("travel"))
+        templates = tuple(ExpansionTemplate("travel", "bilade", "körde bil", ("ner", "till"))
+                          for _ in range(32))
+        original = ContextDocument.following_words
+        calls = []
+        def tracked(self, target, n):
+            calls.append(n)
+            return original(self, target, n)
+        with patch.object(ContextDocument, "following_words", tracked):
+            out = render_approved(doc, (decision,), templates)
+        self.assertEqual(out.derived, "Jag körde bil ner till Europa.")
+        self.assertEqual(calls, [2])  # previously 32 identical lookups
+
+    def test_deterministic_multimention_unicode_edit_positions(self):
+        randomizer = random.Random(12001)
+        for _ in range(128):
+            prefix = "".join(randomizer.choice(("Å", "ö", "🐎", " ", "x"))
+                             for _ in range(randomizer.randint(0, 12)))
+            text = prefix + " bilade och bilade." if prefix else "bilade och bilade."
+            document = ContextDocument.from_text(text)
+            mentions = document.mentions("bilade")
+            self.assertEqual(len(mentions), 2)
+            chosen = [route_evidence(document, m, CANDIDATES, signals("travel"))
+                      for m in mentions]
+            output = render_approved(document, chosen, (
+                ExpansionTemplate("travel", "bilade", "körde bil"),))
+            self.assertEqual(output.derived, text.replace("bilade", "körde bil"))
+            for record in output.records:
+                self.assertEqual(output.derived[record.new_start:record.new_end], "körde bil")
+                self.assertEqual(output.derived.encode("utf-8")[
+                    record.new_byte_start:record.new_byte_end], "körde bil".encode("utf-8"))
+                self.assertEqual(text.encode("utf-8")[
+                    record.old_byte_start:record.old_byte_end], b"bilade")
 
     def test_empty_and_unknown_word_behaviour(self):
         empty = ContextDocument.from_text("")
