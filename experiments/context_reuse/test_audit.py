@@ -24,7 +24,7 @@ class ReceiptAuditTests(unittest.TestCase):
         # must still fail, not only the summary-statistic replay.
         with TemporaryDirectory() as temporary:
             path = Path(temporary) / "tampered.json"
-            path.write_text(json.dumps(changed, indent=2) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(changed, indent=2) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "receipt identity"):
                 audit_receipt(path)
 
