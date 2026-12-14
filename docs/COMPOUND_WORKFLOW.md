@@ -47,6 +47,35 @@ print(second.candidates, second.encoder_calls, second.decoder_calls)
 
 The example intentionally references a user-supplied `model`. Nothing is downloaded or trained here. Both callbacks must operate with one unmodified decoder and preserve original UTF-8 exactly. Some real tokenizers normalize text or attach hidden prefix state; such callbacks will be rejected when their decoded output differs from the original.
 
+## Optional same-codec reuse after profiling (EXP019)
+
+For repeated k-depth consumers of **one word and the same unchanged deterministic codec**, `RouteReuseSession` adds a second layer of explicit reuse: already encoded surface ID streams and decoded-byte verified token streams. The existing `route_decision()` remains the preferred default for cheap codecs and one-off requests.
+
+```python
+from tokenizer_engine.route_session import RouteReuseSession
+
+# `snapshot`, `word` and caller-created `model` are from the example above.
+# Build a new session whenever word, model or vocabulary changes.
+session = RouteReuseSession(
+    word,
+    encode=lambda surface: model.encode(surface, out_type=int),
+    decode=lambda ids: model.decode(ids),
+    max_cache_entries=256,
+    max_cached_ids=131072,
+)
+one = session.route(snapshot.decision_top_k(1))
+many = session.route(snapshot.decision_top_k(8))
+assert model.decode(list(many.ids)).encode("utf-8") == word.encode("utf-8")
+
+print(session.encoded_surfaces)  # read-only reusable token IDs
+print(session.decoded_ids)       # read-only verified reconstructions
+print(session.stats)             # underlying callback calls, cache hits, budgets
+```
+
+All original `CompoundTokenRoute` decision/alternative evidence and per-route logical counters remain unchanged. The *session* reports the actual underlying callback counts. It never shares state across words, codecs, threads or models, and guarantees no thread safety or semantic correctness of a possible split. Callback determinism is required for the session lifetime.
+
+On [EXP019's matched 313-word, two-CPU synthetic experiment](../experiments/route_session/RESULTS_019.md), repeated expensive-codec callbacks fell **75%**, yielding **2.269×** faster routing. **Both negative controls are preserved:** cheap repeated routing became **0.853×** baseline speed, and cold single use became **0.577×**. The expensive callback was an artificial SHA-256 workload, **not** a production tokenizer or generative model. Use direct routing unless real, same-codec repeated workloads justify this cache.
+
 ## Contracts and boundaries
 
 - **One source scan per prepared word:** `prepare_compound(splitter, word)` calls `splitter.decide(word, top_k=16)` once. `decision_top_k(k)` does no new analysis. Passing that decision to `route_decision()` does not invoke `splitter` at all. Consumers are responsible for cache invalidation when the lexicon/configuration or source text changes; `word_sha256` alone is not a lexicon or rights identity.
