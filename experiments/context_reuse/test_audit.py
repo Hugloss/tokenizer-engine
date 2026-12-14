@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.context_reuse.audit import RECEIPT, audit_data, audit_receipt
@@ -18,11 +20,13 @@ class ReceiptAuditTests(unittest.TestCase):
     def test_modified_one_timing_cannot_pass(self):
         changed = deepcopy(self.original)
         changed["measurement"]["mentions"]["second_ns"][0] += 100
-        # The median need not change, so replay must also validate the
-        # full raw pair hash in a future source-pinned audit.
-        changed["measurement"]["mentions"]["second_median_ns"] += 1
-        with self.assertRaisesRegex(ValueError, "median mismatch"):
-            audit_data(changed, check_source=False)
+        # The median can remain identical; the entire receipt byte identity
+        # must still fail, not only the summary-statistic replay.
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "tampered.json"
+            path.write_text(json.dumps(changed, indent=2) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "receipt identity"):
+                audit_receipt(path)
 
     def test_mutated_repetition_and_workload_fail(self):
         for key, value in (("seed", 22), ("templates", 1501), ("repetitions", 8)):
