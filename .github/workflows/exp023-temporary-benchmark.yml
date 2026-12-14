@@ -27,6 +27,11 @@ jobs:
           python -m unittest discover -s tests -p test_compound_routing.py -v
           python -m unittest discover -s tests -p test_route_session.py -v
           python -m unittest discover -s experiments/compiled_route_depths -p test_audit.py -v
+      - name: Verify the complete research ledger and original archived evidence
+        run: |
+          python -m unittest discover -s tools -p 'test_*.py' -v
+          python tools/research_ledger.py --require-reviewed --json | python -c 'import json,sys; v=json.load(sys.stdin); assert (v["study_count"],v["evidence_family_count"]) == (28,30); assert v["unreviewed"] == []; print("Verified 28 reviewed studies and 30 evidence families")'
+          python experiments/compiled_route_depths/audit.py experiments/compiled_route_depths/receipt_023.json
       - name: Execute actual codec experiment and independent auditor
         run: |
           python experiments/compiled_route_depths/benchmark.py --output /tmp/exp023.json
