@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
+    "experiments/competitive_codec_routes": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/competitive_codec_routes/RESULTS_024.md",
+      "limitation": "Historical 122/98/93 authored words and six small SentencePiece models, no real Swedish gold or language-model quality. Full on-demand lexical routing is ~13–16x slower than ordinary codec encode+decode; BPE384 hybrid cross-training 215→218 regresses; Unigram matched-vocab comparison invalid (379 vs 371).",
+      "model_promoted": false,
+      "takeaway": "EXP024 recovers all EXP012 adaptive token counts through the public exact decoder-safe route at k=1, confirms accepted BPE compounds but no extra k16 savings; prepared compiled 4-depth routing gains 1.48–1.58x while cold full lexical routing incurs major latency."
+    },
     "experiments/compiled_byte_matching": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/compiled_byte_matching/RESULTS_015.md",
