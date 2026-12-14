@@ -55,10 +55,18 @@ class StreamingBucketTests(unittest.TestCase):
         lexicon = {"a"*i: i+1 for i in range(2, 11)}
         streaming = StreamingCompoundTokenizer(lexicon, max_parts=6)
         original = CompoundTokenizer(lexicon, max_parts=6)
-        for k in (1, 2, 3, 7):
+        for k in (1, 2, 3):
             evidence = streaming.analyze_with_evidence("a"*14, top_k=k)
             self.assertEqual(evidence.promoted_state_count, 0)
             self.assertEqual(evidence.analyses, original.analyze("a"*14, top_k=k))
+
+    def test_early_promotion_at_four_competitors(self):
+        lexicon = {"a"*i: i+1 for i in range(2, 11)}
+        streaming = StreamingCompoundTokenizer(lexicon, max_parts=6)
+        evidence = streaming.analyze_with_evidence("a"*16, top_k=4)
+        self.assertGreater(evidence.promoted_state_count, 0)
+        self.assertEqual(evidence.analyses,
+                         CompoundTokenizer(lexicon, max_parts=6).analyze("a"*16,top_k=4))
 
     def test_source_scan_exactly_once_per_input_codepoint(self):
         streaming = Counted({"skog": 20, "väg": 15, "snö": 18})
