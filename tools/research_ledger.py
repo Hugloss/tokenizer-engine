@@ -161,6 +161,9 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
     studies = scan_experiments(repo)
     root = repo.resolve(strict=True)
     file = review_file if review_file is not None else root / 'docs' / 'RESEARCH_REVIEW.json'
+    if (file.is_symlink() or not file.is_file() or
+            not file.resolve(strict=True).is_relative_to(root)):
+        raise ValueError('review file must be a non-symlinked local repository file')
     review = read_review(file)
     known = {study.key: study for study in studies}
     unknown = tuple(sorted(set(review) - set(known)))
