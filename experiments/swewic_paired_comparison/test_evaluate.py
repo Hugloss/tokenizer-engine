@@ -2,6 +2,7 @@
 from pathlib import Path
 from unittest.mock import patch
 import json
+import os
 import tempfile
 import unittest
 
@@ -32,12 +33,14 @@ class WSD007OriginalControls(unittest.TestCase):
                 read_verified_original()
 
     def test_missing_original_publisher_bytes_fail_before_training(self):
-        with patch.object(evaluate,"source_splits_once",
-                          side_effect=ValueError("publisher source SHA mismatch")):
-            # Valid source-gated original archive is checked first; then
-            # corrupted publisher input prevents training/pairing.
-            with self.assertRaisesRegex(ValueError,"publisher source SHA mismatch"):
-                compute(b"malformed")
+        with patch.dict(os.environ, {"PYTHONHASHSEED":"0"}):
+            with patch.object(evaluate,"source_splits_once",
+                              side_effect=ValueError("publisher source SHA mismatch")):
+                # The actual replay is seed-0-only. This negative source-gate
+                # test explicitly sets its own environment under both seeds,
+                # without running training or changing the interpreter seed.
+                with self.assertRaisesRegex(ValueError,"publisher source SHA mismatch"):
+                    compute(b"malformed")
 
     def test_source_discovery_has_no_implicit_model_loading(self):
         self.assertTrue(FIRST_RECEIPT.is_file())
