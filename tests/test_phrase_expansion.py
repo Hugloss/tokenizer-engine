@@ -216,5 +216,48 @@ class PhraseExpansionTests(unittest.TestCase):
                 CompiledPhraseTemplates((template,))
 
 
+    def test_unicode_vertical_separators_never_join_idiom_words(self):
+        template = towel_template()
+        for separator in ("\\n", "\\r\\n", "\\u0085", "\\u2028", "\\u2029"):
+            with self.subTest(separator=repr(separator)):
+                doc = ContextDocument.from_text(
+                    "Hon kastade in" + separator +
+                    "handduken och avslutade projektet.")
+                mention, = doc.mentions("handduken")
+                route = chosen(doc, mention, "figurative")
+                result = render_phrases(doc, (route,), (template,))
+                self.assertEqual(result.derived, doc.text)
+                self.assertEqual(result.records[0].reason,
+                                 "no_approved_template")
+
+    def test_unicode_horizontal_spacing_remains_exact_and_reversible(self):
+        source = "Hon kastade\\u00a0in\\u00a0handduken och avslutade projektet."
+        doc = ContextDocument.from_text(source)
+        mention, = doc.mentions("handduken")
+        route = chosen(doc, mention, "figurative")
+        result = render_phrases(doc, (route,), (towel_template(),))
+        self.assertEqual(result.derived, "Hon gav upp och avslutade projektet.")
+        self.assertEqual(result.original, source)
+        record, = result.records
+        self.assertEqual(record.original_span.surface,
+                         "kastade\\u00a0in\\u00a0handduken")
+        self.assertEqual(source.encode("utf-8")[
+            record.old_byte_start:record.old_byte_end],
+            record.original_span.surface.encode("utf-8"))
+
+    def test_unicode_control_characters_in_reviewed_data_are_rejected(self):
+        base = towel_template()
+        malformed = (
+            dataclasses.replace(base, source="reviewed\\u2028split"),
+            dataclasses.replace(base, source="reviewed\\u0085split"),
+            dataclasses.replace(base, sense_id="idiom\\u2029bad"),
+            dataclasses.replace(base, replacement="gav\\u2028upp"),
+            dataclasses.replace(base, replacement="gav\\u0085upp"),
+        )
+        for template in malformed:
+            with self.subTest(template=repr(template)), self.assertRaises(ValueError):
+                CompiledPhraseTemplates((template,))
+
+
 if __name__ == "__main__":
     unittest.main()
