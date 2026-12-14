@@ -1,0 +1,52 @@
+name: Temporary verified parallel WSD006 and merged EXP026 source inventory
+on:
+  push:
+    branches:
+      - research/wsd006-real-swedish-context-baselines
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source-derived inventory and both WSD006 historical identities
+        env:
+          PYTHONPATH: tools:src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tools -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tools -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python tools/research_ledger.py --json --require-reviewed > /tmp/ledger.json
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/ledger.json'))
+          assert (r['study_count'],r['evidence_family_count'],len(r['unreviewed']))==(33,35,0),r
+          x={a['key']:a for a in r['records']}
+          collision=r['study_id_collisions'].get('WSD006')
+          assert collision == ['experiments/swewic_context_baselines','experiments/swewic_prediction'],collision
+          assert x['experiments/lexeme_weight_reuse']['review']['assessment']=='negative_synthetic'
+          assert x['experiments/swewic_prediction']['review']['assessment']=='real_pairwise_provisional'
+          assert x['experiments/swewic_prediction']['review']['model_promoted'] is False
+          assert 'experiments/one_shot_routes' in x
+          print(json.dumps({'studies':r['study_count'],'families':r['evidence_family_count'],
+                'unreviewed':r['unreviewed'],'WSD006':collision,'EXP026_negative_preserved':True},sort_keys=True))
+          PY
+      - name: Verify original source pinned WSD006 audit and focus tests
+        env:
+          PYTHONPATH: tools:src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_prediction/audit_receipt.py
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tests -p test_context_features.py -v
