@@ -329,6 +329,84 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(record.unassigned_receipts, ())
         self.assertNotIn('original_receipt_not_committed', record.evidence_gaps)
 
+    def test_historical_exact_packed_originals_restore_primary_ownership(self):
+        # Original published paths in older experiments used both packed
+        # JSON and packed compressed JSON; do not infer missing originals.
+        cases = (
+            ('compound_ambiguity', '009', '.packed.json.xz'),
+            ('marker_free_compounds', '011', '.packed.json.xz'),
+            ('hybrid_compounds', '012', '.packed.json.xz'),
+            ('learned_sense_gate', 'WSD002', '.packed.json'),
+        )
+        for name, number, extension in cases:
+            path = study(self.root, name, number,
+                         receipt=False, verification=True)
+            (path / f'receipt_{number}{extension}').write_bytes(b'original fixture')
+        records = {record.key:record for record in scan_experiments(self.root)}
+        for name, number, extension in cases:
+            with self.subTest(study=name):
+                key = f'experiments/{name}'
+                primary, = records[key].evidence_families
+                expected = f'{key}/receipt_{number}{extension}'
+                self.assertEqual(primary.receipts, (expected,))
+                self.assertIn(expected, records[key].receipts)
+                self.assertNotIn('original_receipt_not_committed',
+                                 primary.evidence_gaps)
+                self.assertEqual(records[key].unassigned_receipts, ())
+
+    def test_exact_packed_seed_receipts_stay_in_original_family(self):
+        path = study(self.root, 'alpha', '009',
+                     receipt=False, verification=True)
+        for seed in ('0', '123'):
+            (path / f'receipt_009_seed{seed}.packed.json.xz').write_bytes(
+                b'original seeded fixture')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.evidence_families[0].receipts, (
+            'experiments/alpha/receipt_009_seed0.packed.json.xz',
+            'experiments/alpha/receipt_009_seed123.packed.json.xz',
+        ))
+        self.assertNotIn('original_receipt_not_committed', record.evidence_gaps)
+        self.assertEqual(record.unassigned_receipts, ())
+
+    def test_packed_component_receipt_does_not_attest_parent(self):
+        path = study(self.root, 'alpha', '011',
+                     receipt=False, verification=True)
+        (path / 'LOOKUP_PROTOCOL_011.md').write_text('component protocol\\n')
+        (path / 'LOOKUP_RESULTS_011.md').write_text('component result\\n')
+        (path / 'receipt_lookup_011.packed.json.xz').write_bytes(
+            b'component original fixture')
+        record, = scan_experiments(self.root)
+        primary, lookup = record.evidence_families
+        self.assertEqual(primary.receipts, ())
+        self.assertIn('original_receipt_not_committed', primary.evidence_gaps)
+        self.assertEqual(lookup.identity, 'EXP011:LOOKUP')
+        self.assertEqual(lookup.receipts, (
+            'experiments/alpha/receipt_lookup_011.packed.json.xz',))
+        self.assertEqual(record.unassigned_receipts, ())
+
+    def test_packed_near_misses_cannot_claim_original_primary(self):
+        path = study(self.root, 'alpha', '011',
+                     receipt=False, verification=True)
+        for filename in (
+            'receipt_012.packed.json.xz',
+            'receipt_lookup_011.packed.json.xz',
+            'receipt_011_backup.packed.json.xz',
+            'receipt_011.packed.json.xz.bak',
+            'receipt_011.packed.json.xz.replay',
+            'receipt_011.packed.txt',
+            'receipt_011_seedX.packed.json.xz',
+            'receipt_011_seed0.packed.json.xz.bak',
+            'PRE_RENUMBER_011.json',
+            'receipt_011.replay_1.json',
+        ):
+            (path / filename).write_bytes(b'not primary original')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.evidence_families[0].receipts, ())
+        self.assertIn('original_receipt_not_committed', record.evidence_gaps)
+        self.assertNotIn('experiments/alpha/receipt_lookup_011.packed.json.xz',
+                         record.evidence_families[0].receipts)
+        self.assertTrue(record.unassigned_receipts)
+
     def test_seeded_receipts_cannot_cross_family_or_claim_missing_primary(self):
         path = study(self.root, 'alpha', '043',
                      receipt=False, verification=True)
