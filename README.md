@@ -129,6 +129,10 @@ For several score policies on one lexical source, `tokenizer_engine.policy_latti
 
 When downstream consumers will evaluate multiple numerical policies on a word's immutable lexical evidence, `tokenizer_engine.lexical_source` avoids EXP020's **unused initial top-k ranking**. It exposes `CompiledLexicalSource`, `compile_compound_lexical_source()` and `rerank_lexical_source()` without modifying historical EXP018/020 implementations. See the [API guide](docs/SOURCE_ONLY_LEXICAL.md) and [fully qualified fictional benchmark](experiments/source_only_lexical/RESULTS_022.md). The measured cold **source-build plus three-policy** component speedups are 1.18×, 1.90× and 4.35× on its three authored workloads, with all original and unplanned repeat timing observations preserved. No new Swedish-language or generative-model quality is claimed.
 
+## Compiled repeated-depth routes (EXP023)
+
+`tokenizer_engine.compiled_route_depths.compile_route_depths` builds one full byte-exact `route_decision()` and publicly exposes its immutable per-depth results, original candidates and physical callback counts for repeated same-word/same-codec k=1/3/8/16 consumers. On the [synthetic-trained real SentencePiece benchmark](experiments/compiled_route_depths/RESULTS_023.md), BPE/Unigram repeated routing improved **1.167×/1.096×**, but one-shot use regressed to **0.511×/0.480×**; all compound candidates remained dominated. Original router and all frozen studies are unchanged; **use opt-in only**. See [API guide](docs/COMPILED_ROUTE_DEPTHS.md).
+
 ## Reusable contextual evidence and first real-Swedish pair predictions (WSD006)
 
 `tokenizer_engine.context_features` exposes an immutable, inspectable `PreparedMentionContext` per source mention and `compare_prepared_contexts()` to derive a nine-element symmetric pair-feature vector **without rereading source text**; it supports exact Unicode and UTF-8 positions and does not infer a sense ID. See [public API guide](docs/CONTEXT_FEATURE_REUSE.md) and [component benchmark ledger](docs/COMPONENT_BENCHMARKS.md).

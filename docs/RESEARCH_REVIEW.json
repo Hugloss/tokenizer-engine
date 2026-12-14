@@ -15,6 +15,13 @@
       "model_promoted": false,
       "takeaway": "Compiled immutable vocabulary matching reuses expensive prefix information across strings."
     },
+    "experiments/compiled_route_depths": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/compiled_route_depths/RESULTS_023.md",
+      "limitation": "Actual SentencePiece BPE/Unigram on 313 authored forms, all compound candidates dominated; 0.511x/0.480x cold regressions. Only 40 focused tests, no real Swedish word gold, causal loss or production end-to-end inference. Full-depth eager failure differs from one-shot low depth on invalid later candidates.",
+      "model_promoted": false,
+      "takeaway": "EXP023 compiles exact full route evidence once and exposes derived k=1/3/8/16 route objects: first two-core BPE/Unigram repeated routing improved 1.167x/1.096x with all public fields equal; default off for cold use."
+    },
     "experiments/component_semantics": {
       "assessment": "negative_synthetic",
       "evidence": "experiments/component_semantics/RESULTS_005.md",

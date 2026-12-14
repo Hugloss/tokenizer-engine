@@ -21,6 +21,7 @@ PACKAGE_TEST_FALLBACK = {
     'route_session': 'tests/test_route_session.py',
     'context_reuse': 'tests/test_context_reuse.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
+    'compiled_route_depths': 'tests/test_compiled_route_depths.py',
     'reliability_guard': 'tests/test_reliability_guard.py',
     'swewic_evaluation': 'tests/test_context_pair.py',
     'swewic_context_baselines': 'tests/test_context_features.py',
