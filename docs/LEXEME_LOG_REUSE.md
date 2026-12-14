@@ -1,44 +1,47 @@
-# EXP026 — Reuse immutable lexical score terms
+# EXP026 — Optional reusable lexical score terms
 
-`CompoundTokenizer` now computes each lexeme's `math.log1p(frequency)`
-**once at construction** and shares the same binary64 term across its original
-surface, productive `-s-`/`-e-` linkers and final-e elision candidates.
+`CompoundTokenizer.lexeme_log_weights` exposes an immutable **caller-visible
+view** of the original lexeme's `math.log1p(frequency)` values. Derived
+terms are built **only on first explicit access** and stored internally as a
+plain picklable dictionary. A later access creates an inexpensive read-only
+proxy over the same retained values; no expensive logarithms are recalculated
+by the accessor.
 
-Original ranking state capacity, score addition/subtraction order, stable
-sorting, unknown fallback, known-word ambiguity protection, token stream
-verification and the original `decide(top_k=k)` internal 16-beam remain
-unchanged. No model is downloaded and no external dataset is included.
-
-## Public, reusable evidence
+The **default** `analyze` and `decide` implementations are intentionally
+unchanged. They do *not* substitute this optional mapping into the original
+dynamic-programming scoring loop.
 
 ```python
 import math
 from tokenizer_engine.compounds import CompoundTokenizer
 
 splitter = CompoundTokenizer({"skog": 20, "väg": 15})
-terms = splitter.lexeme_log_weights    # stable, read-only mapping
+# Optional: compile the original lexical score terms when a consumer needs them.
+terms = splitter.lexeme_log_weights
 assert terms["skog"] == math.log1p(20.0)
 assert dict(terms) == dict(splitter.lexeme_log_weights)
 
-# The same precomputed term is reused for surface "skog" and linked "skogs".
+# Exact Unicode/routing semantics stay under the old conservative analyzer.
 assert splitter.analyze("skogsväg")[0].verify_round_trip()
 ```
 
-Each public access returns a read-only view over construction-time lexical
-scoring evidence. It is not a language-model probability, calibrated frequency,
-surface-level posterior, permission to copy a source lexicon or automatic
-invalidator for caller-mutated private tokenizer fields. The original weights
-do not change when the caller mutates their input dictionary after construction.
+The public mapping is a read-only scoring resource, *not* a calibrated
+probability, lexical sense choice or grant of source-data rights. Access
+once and retain the view for repeated consumer-side operations. Modifying the
+original input dictionary after tokenizer initialization does not change it.
+Both cold and lazily initialized objects remain pickleable.
 
-This is primarily valuable when the same initialized tokenizer analyzes many
-words or highly ambiguous words admitting repeated partial paths. Its cold
-initialization overhead and no-match control must be measured independently.
+## Negative evidence: eager reuse was not promoted
 
-## Measuring and interpreting the change
+The [frozen protocol](../experiments/lexeme_weight_reuse/PROTOCOL_026.md)
+and [complete results](../experiments/lexeme_weight_reuse/RESULTS_026.md)
+preserve two exact-checkout, two-core runs comparing the historical per-path
+`math.log1p` work against an eager precomputed field. All 2,192 parity
+comparisons passed across two successful runs, but none of the five tested
+scenarios exceeded the frozen 1.05× speedup threshold. Constructor latency
+regressed in both attempts. The source change was **rejected** and the
+original hot-path scoring restored before merge.
 
-See [the preregistered EXP026 protocol](../experiments/lexeme_weight_reuse/PROTOCOL_026.md)
-and [complete results](../experiments/lexeme_weight_reuse/RESULTS_026.md).
-The benchmark compares the exact original implementation loaded from a pinned
-Git revision with the candidate version, across synthetic sparse, dense, Unicode,
-no-match and constructor workloads using exact output parity and two CPU cores.
-Do not infer a production speedup or a better tokenizer from this component.
+The public opt-in inspector does not claim performance benefit for standard
+compound routing; it only makes derived terms inspectable and reusable by
+explicit consumers.
