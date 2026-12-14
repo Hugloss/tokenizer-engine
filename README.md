@@ -81,6 +81,10 @@ assert analysis.verify_round_trip()
 
 [Experiment 010](experiments/sentencepiece_compounds/RESULTS_010.md) is a completed eight-fit comparison of SentencePiece BPE and Unigram with and without **predicted** lexical compound boundary markers on synthetic held-out compounds. The marker-aware variants consistently **increased token count** (by 64–86%) when markers were counted fairly, despite accurate UTF-8 round trips. Model vocabulary caps and actual sizes, archived negative controls, and independent receipt audit are preserved. SentencePiece is strictly an optional research dependency; the package root remains standard-library-only. This is **negative evidence**, not a generative tokenizer quality gain.
 
+## Marker-free compound subword experiment (EXP011)
+
+[EXP011 completed results](experiments/marker_free_compounds/RESULTS_011.md) compare *actual* SentencePiece BPE/Unigram token counts when models train on complete forms versus independently segmented constituent surfaces **without a boundary-marker token**. At inference, concatenated component ID streams decode back to the original UTF-8 bytes **without side information**. A within-model BPE control saved 5–6 held-out tokens, but the **separately component-trained** models used **more total tokens** than ordinary whole-word-trained baselines (BPE +8.8–16.7%; Unigram +88.5%). The complete negative result and 2,292 per-word observations are archived. These synthetic tests do **not** show a better generative tokenizer or causal language-model bits-per-byte.
+
 ## Verify
 
 ```bash
