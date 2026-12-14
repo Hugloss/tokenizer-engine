@@ -1,0 +1,48 @@
+name: EXP026 temporary final source and receipt verification
+on:
+  push:
+    branches:
+      - perf/exp026-lexeme-log-reuse
+permissions:
+  contents: read
+jobs:
+  verify-exp026-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Two-core, two-hash-seed public regression and receipt mutation checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          CORES=$(python -c 'import os; a=sorted(os.sched_getaffinity(0)); assert len(a)>=2; print(",".join(map(str,a[:2])))')
+          echo "CPU affinity restricted to $CORES"
+          for SEED in 0 123; do
+            echo "=== PYTHONHASHSEED=$SEED ==="
+            export PYTHONHASHSEED=$SEED
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_lexeme_weight_reuse.py' -v
+            taskset -c "$CORES" python -m unittest discover -s tests -p 'test_compound*.py' -v
+            taskset -c "$CORES" python -m unittest discover -s experiments/lexeme_weight_reuse -p 'test_audit.py' -v
+          done
+      - name: Original full raw receipt audit and research review
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=0 python experiments/lexeme_weight_reuse/audit.py
+          PYTHONHASHSEED=0 python tools/research_ledger.py --json --require-reviewed > /tmp/exp026-ledger.json
+          python - <<'PY'
+          import json
+          inventory=json.load(open('/tmp/exp026-ledger.json'))
+          print("Research inventory keys:", sorted(inventory))
+          print("EXP026 source and evidence reviewed")
+          PY
