@@ -1,4 +1,4 @@
-"""EXP050: authored phrase-level meaning and exact-source safety controls."""
+"""WSD009: authored phrase-level meaning and exact-source safety controls."""
 
 import dataclasses
 import unittest
@@ -29,7 +29,7 @@ def towel_template():
         "figurative", "handduken", "gav upp",
         phrase_before=("kastade", "in"),
         required_after=("och", "avslutade"),
-        source="authored:EXP050",
+        source="authored:WSD009",
     )
 
 
