@@ -238,7 +238,7 @@ class ContextCueTests(unittest.TestCase):
         )
         self.assertEqual(combined.chosen_sense,"drive")
         self.assertEqual(
-            {s.family for s in combined.routed.collapsed_evidence},
+            {s.source for s in combined.routed.collapsed_evidence},
             {"motion","syntax_review"},
         )
 
