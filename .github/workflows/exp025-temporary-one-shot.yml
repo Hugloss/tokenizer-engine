@@ -1,0 +1,42 @@
+name: EXP025 temporary exact-checkout one-shot codec benchmark
+on:
+  push:
+    branches:
+      - research/exp025-one-shot-route-fastpath
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONHASHSEED: "0"
+      PYTHONPATH: "src"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install research-only codec/model metadata parser
+        run: python -m pip install sentencepiece==0.2.1 "protobuf>=5,<7"
+      - name: Verify experimental receipt auditor
+        run: python -m unittest discover -s experiments/one_shot_routes -p test_audit.py -v
+      - name: Train four source-neutral models, compare five cold arms and audit original receipt
+        run: |
+          python experiments/one_shot_routes/benchmark.py --output /tmp/exp025.json
+          python experiments/one_shot_routes/audit.py /tmp/exp025.json
+          python - <<'PY'
+          import base64, hashlib, lzma
+          from pathlib import Path
+          raw=Path("/tmp/exp025.json").read_bytes()
+          packed=lzma.compress(raw,preset=6)
+          print("EXP025_RAW_SHA256",hashlib.sha256(raw).hexdigest())
+          print("EXP025_RAW_BYTES",len(raw))
+          print("EXP025_XZ_SHA256",hashlib.sha256(packed).hexdigest())
+          print("EXP025_XZ_BYTES",len(packed))
+          print("EXP025_XZ_BASE64_START")
+          print(base64.b64encode(packed).decode("ascii"))
+          print("EXP025_XZ_BASE64_END")
+          PY
