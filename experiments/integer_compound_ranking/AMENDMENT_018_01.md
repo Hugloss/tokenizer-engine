@@ -1,0 +1,9 @@
+# EXP018 amendment 01 — Precompute linker/edit integer transition contributions
+
+**Post-hoc optimization trial; frozen after baseline benchmark, before code modification.** The original EXP018 versioned integer-additive objective, independent oracle and first nine-round timing receipt remain unchanged as baseline evidence. Original local receipt `tokenizer_exp018_receipt_1.json`: SHA-256 `eebfebc07fc91a8e0be50a645c4e5552da44ff75b5750ae2b392198a193016dc`, 313 authored forms, nine paired two-core rounds. Baseline medians old float k16 **8.933056 ms**, integer compile+rank **13.570690 ms** (slower), integer rank on precompiled edges **8.265391 ms** (1.0808× faster), old float k1/3/8 **23.249609 ms** vs integer cached k1/3/8 **24.278902 ms** (slower). No first-choice differences on 313 words; old 44-character word is a documented top-k inconsistency.
+
+Question: can we avoid recomputing the integer linker/edit penalty for every candidate expansion by deriving it **once per lexical edge at compile time**, while preserving the original score and all ranking/byte outputs exactly?
+
+Trial: add immutable `LexicalEdge.integer_transition_gain = edge.integer_gain - linker_penalty(if linker) - edit_penalty(if edit)`; use this cached value in the DP. Do not alter the visible `integer_gain`, ranking objective, penalty values, explicit score metadata, default old `CompoundTokenizer`, published data or test controls. Check the original complete-path score against the independent exhaustive oracle, identical full rank on 313 + ambiguous 44-letter adversarial, byte preservation, and admission controls.
+
+Run new **nine interleaved two-core** measurements with a distinct receipt. Preserve negative results and retain a faster variant only if measured and coverage proven; no claims about real Swedish, trained tokenizer or end-to-end inference latency.
