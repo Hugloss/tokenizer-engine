@@ -1,0 +1,161 @@
+{
+  "study": "experiments/swewic_prediction",
+  "frozen_historical_id": "WSD006",
+  "evidence": "real_SweWiC_2.0_pairwise_binary_only",
+  "original_receipt_git_blob": "48853d8ce9e9c8472708f6a50b03a8f39e4b9593",
+  "original_source_commit": "fd24453d210904330d5e4d7d66e3e71d3d640b0a",
+  "original_publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+  "original_per_case_records": {
+    "development": 500,
+    "test": 1000
+  },
+  "original_cosine_clean_test_correct": 542,
+  "original_clean_test_total": 999,
+  "original_full_test_correct": 543,
+  "original_window_cosine_vs_majority_exploratory_p": 0.00040597448313884254,
+  "original_cosine_vs_logistic_exploratory_p": 0.6268656642526934,
+  "failed_strict_replay": [
+    {
+      "run_id": 49317570931,
+      "conclusion": "failure",
+      "cause": "Python object comparison of JSON-loaded list intervals versus in-memory tuple intervals"
+    },
+    {
+      "run_id": 49317780722,
+      "conclusion": "failure",
+      "cause": "Same strict Python object-representation comparison in previously queued workflow"
+    },
+    {
+      "run_id": 49318230274,
+      "conclusion": "failure",
+      "cause": "temporary workflow YAML scalar contained unquoted name with internal colon; no job ran"
+    }
+  ],
+  "diagnostic_run": {
+    "run_id": 49317781250,
+    "conclusion": "success",
+    "source_sha_identical": true,
+    "fit_sha_identical": true,
+    "all_gold_case_ids_identical": true,
+    "all_1500_probabilities_identical": true,
+    "all_arm_predictions_identical": true,
+    "only_changed_python_representation": "16 confidence interval list versus tuple fields"
+  },
+  "final_exact_numerical_replay": {
+    "run_id": 49318339813,
+    "job_id": 151754366112,
+    "conclusion": "success",
+    "python": "3.11.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "focused_tests_each_hash_seed_0_and_123": {
+      "passed": 15,
+      "skipped": 0,
+      "failed": 0
+    },
+    "independent_archived_receipt_audit": "PASS",
+    "original_publisher_reacquired_and_verified": true,
+    "exact_per_case_rows": 1500,
+    "all_non_interval_fields_exact": true,
+    "wilson_interval_fields": 16,
+    "maximum_interval_endpoint_absolute_delta": 0,
+    "comparison": "numerically identical after JSON list / Python tuple normalization; original whole-object comparison not type-identical",
+    "no_new_model_training_selection_or_test_tuning": true
+  },
+  "limits": [
+    "No natural-language sense IDs: original labels are binary pairwise same/different",
+    "Exploratory paired test against always-different baseline only; multiple predeclared arms compared",
+    "Novel clean Swedish evaluation still overlaps lemma/source domains and includes training versus test source shift",
+    "Selective confidence policy abstains on every case: no demonstrated 15% real sense error guarantee",
+    "Independent WSD006 study experiments/swewic_context_baselines uses different frozen features/protocol/receipt; no cross-study statistical superiority established",
+    "No publisher text uploaded in this qualification and no pretrained/generative tokenizer quality claim"
+  ],
+  "final_post_main_integrity": {
+    "synchronized_main_base": "73fd300d64226094a8ff850f3235cc982336c2a8",
+    "clean_checkout_run": 49319382898,
+    "clean_checkout_job_id": 151758061861,
+    "conclusion": "success",
+    "python": "3.11.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "research_tool_tests": 55,
+      "experiment_tests": 15,
+      "public_context_feature_tests": 6,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "research_tool_tests": 55,
+      "experiment_tests": 15,
+      "failures": 0,
+      "skips": 0
+    },
+    "inventory": {
+      "reviewed_studies": 32,
+      "evidence_families": 34,
+      "unreviewed": 0,
+      "full_study_collisions": {
+        "WSD006": [
+          "experiments/swewic_context_baselines",
+          "experiments/swewic_prediction"
+        ]
+      },
+      "old_EXP_collisions_unchanged": true
+    },
+    "all_original_per_case_predictions_preserved": true,
+    "all_original_source_receipts_untouched": true,
+    "merged_EXP025_persisted": true,
+    "postreview_artifacts": [
+      "docs/WSD006_PARALLEL_STUDIES.md",
+      "docs/RESEARCH_ATLAS.md",
+      "docs/RESEARCH_REVIEW.json"
+    ],
+    "temporary_ci_deleted_after_pass": true
+  },
+  "final_after_concurrent_exp026": {
+    "synced_upstream_main": "39767b5cb24be22bf0c4b0438ef42d885e1c68d0",
+    "clean_checkout": {
+      "run_id": 49320102460,
+      "job_id": 151760680408,
+      "conclusion": "success",
+      "python": "3.11.18",
+      "two_cpu_affinity": [
+        0,
+        1
+      ],
+      "hash_seed0": {
+        "tools_tests": 55,
+        "experiment_tests": 15,
+        "public_context_feature_tests": 6,
+        "skips": 0,
+        "failures": 0
+      },
+      "hash_seed123": {
+        "tools_tests": 55,
+        "experiment_tests": 15,
+        "skips": 0,
+        "failures": 0
+      },
+      "independently_audited_full_1500_row_original_receipt": true,
+      "source_scan_verified": {
+        "reviewed_studies": 33,
+        "evidence_families": 35,
+        "unreviewed": 0,
+        "full_wsd006_collision": [
+          "experiments/swewic_context_baselines",
+          "experiments/swewic_prediction"
+        ],
+        "previous_four_exp_collisions_unchanged": true
+      },
+      "exp026_original_negative_cache_result_preserved": true,
+      "exp025_original_controls_preserved": true
+    },
+    "original_model_or_receipt_changed": false,
+    "temporary_workflow_deleted": true
+  }
+}
