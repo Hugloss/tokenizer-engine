@@ -47,3 +47,36 @@ PYTHONPATH=src PYTHONHASHSEED=0 python experiments/compiled_route_depths/audit.p
 # Optional SentencePiece==0.2.1 and protobuf for a fresh fit; output must be new.
 PYTHONPATH=src PYTHONHASHSEED=0 python experiments/compiled_route_depths/benchmark.py --output /tmp/exp023-replay.json
 ```
+
+
+## Subsequent complete two-core reruns (unplanned, preserved separately)
+
+Five additional workflow executions occurred during documentation, research-inventory synchronization and exact-checkout qualification. **None was preregistered as an independent external cohort**, and they are never substituted for the frozen first benchmark. The original source SHA-256s, corpus SHA-256, full route-output SHA-256s, realized 512/332 vocabulary sizes and source-matched Python+SentencePiece environment are identical across all six successful executions.
+
+| GitHub run | Four-depth BPE | Four-depth Unigram | Cold BPE | Cold Unigram |
+| --- | ---: | ---: | ---: | ---: |
+| [#49307384308](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307384308), original | 1.167× | 1.096× | 0.511× | 0.480× |
+| [#49307487722](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307487722) | 1.193× | 1.114× | 0.536× | 0.505× |
+| [#49307741167](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307741167) | 1.188× | 1.105× | 0.527× | 0.505× |
+| [#49307863067](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307863067) | 1.185× | 1.108× | 0.517× | 0.490× |
+| [#49307926179](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307926179) | 1.266× | 1.185× | 0.595× | 0.558× |
+| [#49307961210](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307961210) | 1.163× | 1.121× | 0.536× | 0.508× |
+
+**Total six complete runs:** 216 paired/triplet rounds, 540 original per-arm timing observations. All **12 repeated-depth family results** pass the original 1.05× threshold, and all **12 cold family results** regress. Complete additional original JSONs, each with its own independent 9-round timing hashes, model hashes and byte-exact route identity digests, are retained as:
+
+- [Unplanned complete replay #49307487722](receipt_023.replay_49307487722.json)
+- [Unplanned complete replay #49307741167](receipt_023.replay_49307741167.json)
+- [Unplanned complete replay #49307863067](receipt_023.replay_49307863067.json)
+- [Unplanned complete replay #49307926179](receipt_023.replay_49307926179.json)
+- [Unplanned complete replay #49307961210](receipt_023.replay_49307961210.json)
+
+### Model identity and WSD005 provenance reconciliation
+
+The **serialized** SentencePiece model files have different SHA-256 hashes between executions because their training paths differ. To test specifically for path-only differences, the experiment also clears the trainer-protobuf `input` and `model_prefix` fields and hashes the deterministically serialized remaining protobuf. Across **all six runs**, the resulting canonical BPE and Unigram SHA-256 fingerprints were respectively:
+
+- BPE canonical: `e1d3884d904ba8d77846196150aaac8043d18d4bf9933330507e1ec099ce8ddf`
+- Unigram canonical: `3e4c46e5da7ed3dd155307b4ee570dd04928991bd3c9214a416c3ebb128f0633`
+
+This supports *path-insensitive model-byte equality for these six training results*, **not** determinism of every possible SentencePiece run. Full original raw model fingerprints remain in each receipt. The independent auditors validate receipt source identities and every timing pair; no model checkpoint is committed.
+
+An interim research-ledger check found that the EXP023 branch was based before WSD005's source-only review joined `main`. The branch was synchronized via a two-parent merge without losing WSD005's source evidence. [Run #49307961210](https://github.com/Hugloss/tokenizer-engine/actions/runs/49307961210) passed **40/40 focused routing/audit tests**, **48/48 research infrastructure tests**, strict verification of **28 reviewed study directories and 30 evidence families**, and the independent audit of the frozen original EXP023 receipt. This is a focused combined suite, not a complete PyTorch/neural package qualification.
