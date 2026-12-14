@@ -1,10 +1,12 @@
 """EXP012 source-frozen evidence corruption and adaptive-choice tests."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from audit import ROOT,audit,unpacked_receipt,verify_document
+from audit import ROOT,RAW_BYTES,RAW_SHA256,audit,unpacked_receipt,verify_document
 
 
 class AuditTests(unittest.TestCase):
@@ -19,6 +21,28 @@ class AuditTests(unittest.TestCase):
         delta=outcome.get("primary_test_deltas",outcome.get("deltas"))
         self.assertEqual(delta["bpe_512"],-7)
         self.assertEqual(delta["bpe_384"],3)
+
+    def test_original_bytes_and_complete_test_decomposition(self):
+        raw=json.dumps(self.doc,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()+b"\\n"
+        self.assertEqual(len(raw),RAW_BYTES)
+        self.assertEqual(RAW_BYTES,1380384)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),RAW_SHA256)
+        expected={
+            ("bpe",384): (215,211,222,218),
+            ("bpe",512): (198,194,194,191),
+            ("unigram",384): (338,338,336,336),
+            ("unigram",512): (338,338,336,336)}
+        for (family,cap), values in expected.items():
+            totals=[]
+            for policy,mode in (("raw","whole"),("raw","adaptive"),
+                                ("hybrid","whole"),("hybrid","adaptive")):
+                rows=[r for r in self.doc["per_row"]
+                      if r["family"]==family and r["cap"]==cap
+                      and r["policy"]==policy and r["mode"]==mode
+                      and r["split"]=="test"]
+                self.assertEqual(len(rows),93)
+                totals.append(sum(r["tokens"] for r in rows))
+            self.assertEqual(tuple(totals),values)
 
     def test_archive_byte_corruption_rejected(self):
         with tempfile.TemporaryDirectory() as dirname:
