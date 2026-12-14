@@ -69,11 +69,11 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(record['receipts'], ('experiments/context_reuse/receipt.json',))
         self.assertEqual(record['tests'], ('tests/test_context_reuse.py',))
         primary, = record['evidence_families']
-        self.assertEqual(primary.identity, 'context_reuse')
-        self.assertEqual(primary.role, 'primary')
-        self.assertEqual(primary.receipts, record['receipts'])
-        self.assertEqual(primary.auditors, ('experiments/context_reuse/audit.py',))
-        self.assertEqual(primary.evidence_gaps, ('verification_record_not_found',))
+        self.assertEqual(primary['identity'], 'context_reuse')
+        self.assertEqual(primary['role'], 'primary')
+        self.assertEqual(primary['receipts'], record['receipts'])
+        self.assertEqual(primary['auditors'], ('experiments/context_reuse/audit.py',))
+        self.assertEqual(primary['evidence_gaps'], ('verification_record_not_found',))
         self.assertEqual(record['unassigned_receipts'], ())
         from unittest.mock import patch
         files = tuple(f.relative_to(self.root).as_posix()
