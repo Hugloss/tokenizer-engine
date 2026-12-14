@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "study": "EXP026",
+  "original_baseline_commit": "73fd300d64226094a8ff850f3235cc982336c2a8",
+  "verified_candidate_commit": "c03abdd461e80b1efa47ebfec2968ae0e0ebead0",
+  "exact_checkout": "GitHub Actions actions/checkout@v4 fetch-depth=0",
+  "verification_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49319393740",
+  "verification_status": "success",
+  "python": "3.11.18",
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "hash_seeds": [
+    "0",
+    "123"
+  ],
+  "tests_per_seed": {
+    "public_scoring": 7,
+    "original_compound_and_routing": 38,
+    "receipt_mutation": 7,
+    "total": 52
+  },
+  "test_executions": 104,
+  "original_benchmark_runs": [
+    {
+      "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49318030862",
+      "commit": "a8344966af509c22dec9aad5c35867a4a448ce27",
+      "success": true
+    },
+    {
+      "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49318380295",
+      "commit": "76bdffe61c9a6bd23540722599dd1cc5221feb82",
+      "success": true
+    }
+  ],
+  "failed_intermediate_attempt": {
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49318296955",
+    "cause": "The original mappingproxy object-identity test became invalid after switching to ephemeral pickle-safe read-only proxies; corrected before final requalification.",
+    "counted_as_success": false
+  },
+  "recorded_raw_timings": 180,
+  "recorded_exact_output_comparisons": 2192,
+  "original_receipts_independently_accepted": 2,
+  "reviewer_source": "docs/RESEARCH_REVIEW.json",
+  "qualified_outcome": "Reject eager cache (<1.05x all tested component workloads, cold initialization regressions); preserve original default DP and add opt-in lazy read-only lexical terms only.",
+  "temporary_workflow_removed": true,
+  "limitations": "The short verification qualified public compounding and research auditor tests, not the optional PyTorch suite, full historic experiment reconstruction or real Swedish causal generative accuracy."
+}

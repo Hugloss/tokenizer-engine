@@ -6,6 +6,7 @@ licensing/provenance checks. Splits use the exact input Unicode codepoints.
 """
 
 from dataclasses import dataclass
+from types import MappingProxyType
 import math
 from typing import Mapping
 
@@ -153,6 +154,25 @@ class CompoundTokenizer:
                 self._insert(_Entry(word, word + "e", freq, "e"))
             if allow_drop_e_s and len(word) >= 4 and word.endswith("e"):
                 self._insert(_Entry(word, word[:-1] + "s", freq, "s", "drop_final_e_add_s"))
+
+    @property
+    def lexeme_log_weights(self) -> Mapping[str, float]:
+        """Opt-in cached, read-only log1p(frequency) per original lexeme.
+
+        The lookup table is first built only when a consumer explicitly asks
+        for derived scoring evidence. It does NOT change the default analyzer,
+        its DP costs, numeric operations, ranking, or cold initialization.
+        Returning a fresh O(1) mapping proxy keeps this object pickleable.
+        Callers may retain the view across downstream scoring operations.
+        """
+        terms = getattr(self, "_compiled_log_weights", None)
+        if terms is None:
+            terms = {
+                word: math.log1p(frequency)
+                for word, frequency in self._whole_weights.items()
+            }
+            self._compiled_log_weights = terms
+        return MappingProxyType(terms)
 
     def _insert(self, entry: _Entry) -> None:
         node = self._root

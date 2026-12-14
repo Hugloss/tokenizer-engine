@@ -120,6 +120,13 @@
       "model_promoted": false,
       "takeaway": "Learned source-family weights increase synthetic accepted coverage but fail the preregistered observed-error budget on IID and shifted tests."
     },
+    "experiments/lexeme_weight_reuse": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/lexeme_weight_reuse/RESULTS_026.md",
+      "limitation": "Two two-core Python 3.11 runs on wholly authored sparse, dense, Unicode, unknown-word and constructor workloads; no real Swedish segmentation, SentencePiece inference, causal LM loss or vLLM throughput. Candidate code was rejected after below-threshold gains and ~10% cold construction regression; opt-in inspector has no measured downstream gain.",
+      "model_promoted": false,
+      "takeaway": "Eager precomputation of log1p(frequency) preserved 2,192 exact public outputs but passed no preregistered 1.05x component threshold, so default DP was restored. Explicit consumers can still inspect lazily compiled score terms without new default work."
+    },
     "experiments/marker_free_compounds": {
       "assessment": "negative_synthetic",
       "evidence": "experiments/marker_free_compounds/RESULTS_011.md",

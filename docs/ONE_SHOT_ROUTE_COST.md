@@ -2,7 +2,7 @@
 
 **EXP025 measured an already public fast path. No new tokenizer API was needed.**
 
-For one word and only one requested rank, prefer `route_word(word, splitter, encode, decode, top_k=k)`. It calls the source lexical analyzer **once at that exact k**, then the original byte-safe `route_decision`. It does not prepare a wider k=16 snapshot and does not create any reusable session state.
+For one word and only one requested rank, prefer `route_word(word, splitter, encode, decode, top_k=k)`. It calls `splitter.decide(top_k=k)` exactly once, then the original byte-safe `route_decision`. **Important correction after EXP026 source review:** the current `decide` method always invokes `analyze(top_k=16)` for known-word collision detection before slicing its alternatives to k. The one-shot API skips eager snapshot construction, hashing and validation, **not** the full lexical 16-beam computation. It does not create reusable session state.
 
 ```python
 from tokenizer_engine.compounds import CompoundTokenizer
@@ -33,4 +33,4 @@ The **one-shot k1/k3 complete public routes matched the eager top16-subset route
 
 **Measured full one-shot cost:** Direct k1 is around **1.17–1.19× faster than eager top16 k1**; both are **~14–17× slower than ordinary C++ SentencePiece encode+decode** when lexical preparation and exact routing are counted. The model was trained solely on historical authored synthetic Swedish-inspired data. Do **not** make a production LM-quality, generative inference or semantic correctness claim from these results.
 
-**Important correctness condition:** A narrow k-beam and a sliced higher-k beam may choose different tie paths on other, especially dense ambiguous, lexicons. No system-wide parity guarantee is proven by EXP025. If exact compatibility with a previously compiled k16 result is required, use that existing snapshot and its `decision_top_k(k)` view instead of silently substituting `route_word(k)`.
+**Important correctness distinction:** The current `route_word(k)` goes through the *same internal 16-beam* as a `prepare_compound()` snapshot, so the two public decisions normally expose identical k-prefix evidence for an unchanged `CompoundTokenizer`. The snapshot performs additional full-evidence validation and may fail on malformed/overridden lexers that a one-shot call does not inspect. Direct `splitter.analyze(top_k=k)` is a **different** API; a truly narrow DP may diverge from slicing a higher-width DP on dense floating-point ties. The EXP025 receipt demonstrates parity on its authored fixture but does not benchmark or validate every caller-supplied tokenizer implementation. See EXP026 for the source-level correction; its optimization does not change `decide`'s 16-beam contract.
