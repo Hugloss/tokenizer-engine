@@ -1,0 +1,45 @@
+name: EXP043 final combined-main checkout qualification (temporary)
+on:
+  push:
+    branches:
+      - research/exp043-streaming-batch-codec-route
+permissions:
+  contents: read
+jobs:
+  qualify-combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ["0", "123"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install original exact-byte BPE dependency for receipt audit
+        run: |
+          python -m pip install --no-deps 'sentencepiece==0.2.1'
+      - name: Verify combined PR56, PR58 and EXP043 public APIs across hash seeds
+        env:
+          PYTHONPATH: src
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s tests -p 'test_compiled_route_batch.py' -v
+          python -m unittest discover -s tests -p 'test_compiled_route_depths.py' -v
+          python -m unittest discover -s tests -p 'test_streaming_batch.py' -v
+          python -m unittest discover -s tests -p 'test_streaming_prepared.py' -v
+          python -m unittest discover -s tests -p 'test_exact_beam_insertion.py' -v
+          python -m unittest discover -s tests -p 'test_compact_context.py' -v
+      - name: Independently re-audit all EXP043 original data and research inventory
+        env:
+          PYTHONPATH: src
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s experiments/batch_codec_routes -p 'test_audit.py' -v
+          python experiments/batch_codec_routes/audit.py
+          python tools/research_ledger.py --require-reviewed
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
