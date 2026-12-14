@@ -30,6 +30,10 @@ jobs:
       - name: EXP034 independent archived receipt and corruption tests
         run: |
           PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_score_reuse python -m unittest discover -s experiments/stable_score_reuse -p 'test_audit.py' -v
+      - name: Research ledger and source-only inventory admission
+        run: |
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+          PYTHONHASHSEED=0 PYTHONPATH=src:. python -m unittest discover -s tools -p 'test_research_ledger.py' -v
       - name: EXP034 paired, two-CPU full-compiler timings
         run: |
           PYTHONHASHSEED=0 python experiments/stable_score_reuse/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp034-receipt.json
