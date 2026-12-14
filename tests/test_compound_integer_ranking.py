@@ -52,6 +52,11 @@ class IntegerCompoundTests(unittest.TestCase):
                 self.assertTrue(answer.analysis.verify_round_trip())
         self.assertEqual(ranker.rank_compiled(lattice,top_k=16)[:2],
                          ranker.rank_compiled(lattice,top_k=2))
+        # Original float DP's finite-width tie ranking is *not* prefix stable;
+        # keep this negative control, never overwrite its frozen behavior.
+        historic = {k: splitter.analyze('a'*44, top_k=k)[0].boundaries
+                    for k in (1,2,3,8,16)}
+        self.assertGreater(len(set(historic.values())),1)
 
     def test_lexical_linkers_and_edit_score_formula(self):
         for lexicon,word in (({'skog':20,'väg':20},'skogsväg'),
@@ -66,6 +71,12 @@ class IntegerCompoundTests(unittest.TestCase):
                              tuple(s for s,_ in oracle[:16]))
             self.assertTrue(all(v.analysis.verify_round_trip() for v in ranked))
             self.assertEqual(lattice.byte_offsets[-1],len(word.encode('utf-8')))
+            for edges in lattice.edges:
+                for e in edges:
+                    expected = e.integer_gain
+                    expected -= ranker.profile.linker_penalty if e.linker else 0
+                    expected -= ranker.profile.edit_penalty if e.edit else 0
+                    self.assertEqual(e.integer_transition_gain,expected)
             if oracle:
                 self.assertEqual(ranked[0].integer_score,oracle[0][0])
 
