@@ -1,0 +1,97 @@
+{
+  "experiment": "EXP021",
+  "status": "completed_exact_checkout_no_model_promotion",
+  "source_commit": "14e0d3b1ee32ea6f55b12840b3f70cff740bb33b",
+  "protocol_preimplementation_commit": "9820df132f37004be52b87da01a047140da0a31e",
+  "action_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49300192246",
+  "workflow_run_id": 49300192246,
+  "workflow_job_id": 151690162617,
+  "exact_checkout": true,
+  "python": "3.11.18",
+  "sentencepiece": "0.2.1",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "hashseed": "0",
+  "focused_tests": [
+    {
+      "suite": "tests/test_route_session.py",
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "experiments/real_codec_routing/test_audit.py",
+      "passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "independent_receipt_audit": "PASS",
+  "paired_timing_observations": 36,
+  "source_roots": 37,
+  "synthetic_words": 313,
+  "model_families": [
+    "bpe",
+    "unigram"
+  ],
+  "temporary_workflow": "removed_after_final_verification",
+  "limitations": [
+    "Not a full repository test run.",
+    "No real Swedish corpus or licensed gold.",
+    "All synthetic compound candidates dominated; no accepted route savings.",
+    "No pretrained codec or causal LM/vLLM inference.",
+    "Cold-session regressions preserved."
+  ],
+  "replays": [
+    {
+      "run_id": 49300363437,
+      "receipt": "experiments/real_codec_routing/receipt_021.replay_49300363437.json",
+      "status": "PASS",
+      "pairs": 36,
+      "source_hashes_equal": true,
+      "route_digests_equal": true
+    },
+    {
+      "run_id": 49300644488,
+      "receipt": "experiments/real_codec_routing/receipt_021.replay_49300644488.json",
+      "status": "PASS",
+      "pairs": 36,
+      "source_hashes_equal": true,
+      "route_digests_equal": true
+    },
+    {
+      "run_id": 49301154696,
+      "receipt": "experiments/real_codec_routing/receipt_021.replay_49301154696.json",
+      "status": "PASS",
+      "pairs": 36,
+      "source_hashes_equal": true,
+      "route_digests_equal": true
+    }
+  ],
+  "total_archived_paired_timing_observations": 144,
+  "final_synchronized_run": {
+    "run_id": 49301154696,
+    "source_commit": "31e5145dfbf093c3c6e6395afc961fdae14d4183",
+    "research_inventory_studies": 23,
+    "research_inventory_families": 25,
+    "tools_tests_passed": 40,
+    "focused_tests_passed": 19,
+    "original_receipt_audit": "PASS"
+  },
+  "provenance_failure": {
+    "run_id": 49300798797,
+    "stage": "research-ledger integration",
+    "reason": "Feature branch lacked merged EXP020 source, while curated review referenced it",
+    "fixed_by_merge_commit": "31e5145dfbf093c3c6e6395afc961fdae14d4183"
+  },
+  "model_serialization": {
+    "byte_identical_across_replays": false,
+    "same_training_text_sha": true,
+    "same_route_signature_sha": true,
+    "cause_of_model_file_hash_difference": "not established"
+  }
+}

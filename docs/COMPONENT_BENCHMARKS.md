@@ -67,6 +67,21 @@ The initial source build for 64 words costs **2.587290 ms**, **39.567890 ms** an
 
 **Interpretation:** Savings combine avoiding lexical rescans and different bounded insertion; the experiment did not separately attribute each effect. Sparse first use is **4.57% slower**. The scorer is deliberately opt-in, not a default model change, and no data rights, real Swedish quality, generative bits-per-byte, pretrained model, or vLLM performance claim follows. Do not mix these measurements with EXP018, EXP019 or WSD003-L in a single ranked leaderboard without matched workloads.
 
+## EXP021 — Genuine SentencePiece codec crossover (negative/mixed)
+
+This entry measures the existing optional route-cache component with real SentencePiece C++ BPE/Unigram encoders, **trained only on authored synthetic data**. Unlike EXP019, no artificial SHA-256 callback inflation is used. [Pre-registered protocol](../experiments/real_codec_routing/PROTOCOL_021.md), [results](../experiments/real_codec_routing/RESULTS_021.md), [all 36 paired raw observations](../experiments/real_codec_routing/receipt_021.json), and [independent receipt auditor](../experiments/real_codec_routing/audit.py).
+
+| Real codec; 313 synthetic words | Direct | Reuse | Ratio | Decision |
+| --- | ---: | ---: | ---: | --- |
+| BPE, four ranked depths | 18.906 ms | 18.690 ms | **1.012×** | Below 1.05× success gate |
+| Unigram, four ranked depths | 17.210 ms | 18.040 ms | **0.954×** | Regressed |
+| BPE, cold single route | 4.908 ms | 8.989 ms | **0.546×** | Regressed |
+| Unigram, cold single route | 4.368 ms | 8.416 ms | **0.519×** | Regressed |
+
+Two pinned CPU cores, Python 3.11.18, SentencePiece 0.2.1, nine alternating pairs per cell; the exact-checkout [GitHub run](https://github.com/Hugloss/tokenizer-engine/actions/runs/49300192246) passed 19/19 focused tests and independently audited the benchmark receipt. Physical codec calls fall 75% in repeated cases, yet there is **no qualified wall-time gain**. All lexical alternatives were dominated and no compound route was selected. No real Swedish segmentation, generative inference throughput, or LM accuracy was measured. **Keep the default router unchanged.**
+
+**EXP021 replication (same frozen code, new paired observations):** three archived reruns [49300363437](../experiments/real_codec_routing/receipt_021.replay_49300363437.json), [49300644488](../experiments/real_codec_routing/receipt_021.replay_49300644488.json) and [49301154696](../experiments/real_codec_routing/receipt_021.replay_49301154696.json) also fail the 1.05× criterion. The four complete runs archive **144 paired observations**. All source/training-text hashes and route-output digests match; serialized SentencePiece model SHA-256s **differ**, so exact model-byte reproducibility is not claimed. A temporary inventory failure when EXP020 source was absent on the branch was repaired and rerun successfully.
+
 ## EXP022 — Avoid the unused first exact ranking before policy reuse
 
 [Pre-registered protocol](../experiments/source_only_lexical/PROTOCOL_022.md), [completed clean-checkout results](../experiments/source_only_lexical/RESULTS_022.md), [original 27-pair receipt](../experiments/source_only_lexical/receipt_022.json), [separately preserved unplanned repeat](../experiments/source_only_lexical/receipt_022_repeat1.json), [independent original receipt auditor](../experiments/source_only_lexical/audit.py), [verification source pins](../experiments/source_only_lexical/VERIFICATION_022.json), [API guide](SOURCE_ONLY_LEXICAL.md). No EXP018/020 original code or receipts changed.

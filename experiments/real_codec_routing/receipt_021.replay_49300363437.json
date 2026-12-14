@@ -1,0 +1,657 @@
+{
+  "environment": {
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hashseed": "0",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.11.18",
+    "sentencepiece": "0.2.1",
+    "timing_unit": "nanoseconds"
+  },
+  "experiment": "EXP021",
+  "limitations": [
+    "Real SentencePiece C++ codec, but trained on authored synthetic words, not Swedish gold.",
+    "Only compound-routing callback cost; does not measure vLLM throughput or causal LM loss.",
+    "Negative and cold-use scenarios retained. Do not enable caches globally."
+  ],
+  "results": [
+    {
+      "model": {
+        "family": "bpe",
+        "model_sha256": "3b301340cb40fea013b329b295bcad329d73180c81c3e671110f3d00f2ab1965",
+        "realized_vocab": 512,
+        "requested_vocab": 512,
+        "trainer_options": {
+          "add_dummy_prefix": false,
+          "bos_id": -1,
+          "byte_fallback": true,
+          "character_coverage": 1.0,
+          "eos_id": -1,
+          "hard_vocab_limit": false,
+          "input_sentence_size": 0,
+          "model_type": "bpe",
+          "normalization_rule_name": "identity",
+          "num_threads": 2,
+          "pad_id": -1,
+          "remove_extra_whitespaces": false,
+          "shuffle_input_sentence": false,
+          "vocab_size": 512
+        },
+        "training_sha256": "a80f717d97a300c7e97349146fb1f8f68e0a9df7aaf8b6f84d4b594d983f28f9"
+      },
+      "scenarios": [
+        {
+          "decisions_per_arm": 1252,
+          "improved": false,
+          "median_direct_ns": 18607739,
+          "median_reuse_ns": 18648742,
+          "median_speedup": 0.9978012994120461,
+          "name": "repeat_k1_3_8_16",
+          "passes_provisional_1_05x_gate": false,
+          "preflight": {
+            "direct": {
+              "calls": {
+                "decoder": 1252,
+                "decoder_cache_hits": 0,
+                "encoder": 3724,
+                "encoder_cache_hits": 0,
+                "logical_decoder": 1252,
+                "logical_encoder": 3724,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "chosen_exact": 1252,
+              "route_calls": 1252,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 1252
+              },
+              "signature_sha256": "6615f12d4e85aba3aa4caaba7282de05b981798c2f21e54cd1c17dccfd3bdcd1"
+            },
+            "reuse": {
+              "calls": {
+                "decoder": 313,
+                "decoder_cache_hits": 939,
+                "encoder": 931,
+                "encoder_cache_hits": 2793,
+                "logical_decoder": 1252,
+                "logical_encoder": 3724,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "chosen_exact": 1252,
+              "route_calls": 1252,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 1252
+              },
+              "signature_sha256": "6615f12d4e85aba3aa4caaba7282de05b981798c2f21e54cd1c17dccfd3bdcd1"
+            }
+          },
+          "raw_timings_sha256": "542b82d976a44543ced5be93d57b8ca470a11f92be62340c21cbe9570cbd1953",
+          "timings": [
+            {
+              "direct_ns": 18795994,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 0,
+              "reuse_ns": 18656063
+            },
+            {
+              "direct_ns": 18350281,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 1,
+              "reuse_ns": 18561620
+            },
+            {
+              "direct_ns": 18484735,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 2,
+              "reuse_ns": 18523182
+            },
+            {
+              "direct_ns": 18416031,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 3,
+              "reuse_ns": 18700450
+            },
+            {
+              "direct_ns": 18406407,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 4,
+              "reuse_ns": 18370392
+            },
+            {
+              "direct_ns": 18607739,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 5,
+              "reuse_ns": 18999491
+            },
+            {
+              "direct_ns": 18945489,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 6,
+              "reuse_ns": 18585136
+            },
+            {
+              "direct_ns": 18742783,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 7,
+              "reuse_ns": 18906711
+            },
+            {
+              "direct_ns": 18833691,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 8,
+              "reuse_ns": 18648742
+            }
+          ]
+        },
+        {
+          "decisions_per_arm": 313,
+          "improved": false,
+          "median_direct_ns": 4848632,
+          "median_reuse_ns": 8990398,
+          "median_speedup": 0.5393122751629016,
+          "name": "cold_k3",
+          "passes_provisional_1_05x_gate": false,
+          "preflight": {
+            "direct": {
+              "calls": {
+                "decoder": 313,
+                "decoder_cache_hits": 0,
+                "encoder": 931,
+                "encoder_cache_hits": 0,
+                "logical_decoder": 313,
+                "logical_encoder": 931,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "chosen_exact": 313,
+              "route_calls": 313,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 313
+              },
+              "signature_sha256": "ea435c39727b1e9bc51317fafe77e183c539ee6453ea5ad089542df2cc35567c"
+            },
+            "reuse": {
+              "calls": {
+                "decoder": 313,
+                "decoder_cache_hits": 0,
+                "encoder": 931,
+                "encoder_cache_hits": 0,
+                "logical_decoder": 313,
+                "logical_encoder": 931,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "chosen_exact": 313,
+              "route_calls": 313,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 313
+              },
+              "signature_sha256": "ea435c39727b1e9bc51317fafe77e183c539ee6453ea5ad089542df2cc35567c"
+            }
+          },
+          "raw_timings_sha256": "63441360774f556b4cd589f3eeba5fbc46d9411b5b433426ced5840c4168a1b4",
+          "timings": [
+            {
+              "direct_ns": 4864405,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 0,
+              "reuse_ns": 8944548
+            },
+            {
+              "direct_ns": 4825567,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 1,
+              "reuse_ns": 9128666
+            },
+            {
+              "direct_ns": 4909213,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 2,
+              "reuse_ns": 8990398
+            },
+            {
+              "direct_ns": 5041262,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 3,
+              "reuse_ns": 9397031
+            },
+            {
+              "direct_ns": 4911386,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 4,
+              "reuse_ns": 9038219
+            },
+            {
+              "direct_ns": 4806618,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 5,
+              "reuse_ns": 9017348
+            },
+            {
+              "direct_ns": 4818115,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 6,
+              "reuse_ns": 8954764
+            },
+            {
+              "direct_ns": 4771285,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 7,
+              "reuse_ns": 8976476
+            },
+            {
+              "direct_ns": 4848632,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 8,
+              "reuse_ns": 8961443
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": {
+        "family": "unigram",
+        "model_sha256": "28bcec6eabfaf3180c706c61873bbaa79c2f0ccb1ad366bdee8f7ccfd2ea3691",
+        "realized_vocab": 332,
+        "requested_vocab": 512,
+        "trainer_options": {
+          "add_dummy_prefix": false,
+          "bos_id": -1,
+          "byte_fallback": true,
+          "character_coverage": 1.0,
+          "eos_id": -1,
+          "hard_vocab_limit": false,
+          "input_sentence_size": 0,
+          "model_type": "unigram",
+          "normalization_rule_name": "identity",
+          "num_threads": 2,
+          "pad_id": -1,
+          "remove_extra_whitespaces": false,
+          "shuffle_input_sentence": false,
+          "vocab_size": 512
+        },
+        "training_sha256": "a80f717d97a300c7e97349146fb1f8f68e0a9df7aaf8b6f84d4b594d983f28f9"
+      },
+      "scenarios": [
+        {
+          "decisions_per_arm": 1252,
+          "improved": false,
+          "median_direct_ns": 16878262,
+          "median_reuse_ns": 18023449,
+          "median_speedup": 0.9364612733112292,
+          "name": "repeat_k1_3_8_16",
+          "passes_provisional_1_05x_gate": false,
+          "preflight": {
+            "direct": {
+              "calls": {
+                "decoder": 1252,
+                "decoder_cache_hits": 0,
+                "encoder": 3724,
+                "encoder_cache_hits": 0,
+                "logical_decoder": 1252,
+                "logical_encoder": 3724,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "chosen_exact": 1252,
+              "route_calls": 1252,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 1252
+              },
+              "signature_sha256": "7709421c94821d041b99cfe89c7bace02d5150bfebfca69c446dcbdaf4eb1483"
+            },
+            "reuse": {
+              "calls": {
+                "decoder": 313,
+                "decoder_cache_hits": 939,
+                "encoder": 931,
+                "encoder_cache_hits": 2793,
+                "logical_decoder": 1252,
+                "logical_encoder": 3724,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 1252,
+                "whole": 1252
+              },
+              "chosen_exact": 1252,
+              "route_calls": 1252,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 1252
+              },
+              "signature_sha256": "7709421c94821d041b99cfe89c7bace02d5150bfebfca69c446dcbdaf4eb1483"
+            }
+          },
+          "raw_timings_sha256": "a893ec092abdbfbd933b4b675ac8a07d7d700af4140e38ea07c039f320fcaa25",
+          "timings": [
+            {
+              "direct_ns": 16906415,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 0,
+              "reuse_ns": 17898210
+            },
+            {
+              "direct_ns": 16878262,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 1,
+              "reuse_ns": 18121887
+            },
+            {
+              "direct_ns": 16807265,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 2,
+              "reuse_ns": 17864129
+            },
+            {
+              "direct_ns": 17196381,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 3,
+              "reuse_ns": 18023449
+            },
+            {
+              "direct_ns": 16861457,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 4,
+              "reuse_ns": 18162739
+            },
+            {
+              "direct_ns": 16776349,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 5,
+              "reuse_ns": 18164752
+            },
+            {
+              "direct_ns": 16678200,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 6,
+              "reuse_ns": 17912281
+            },
+            {
+              "direct_ns": 17149842,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 7,
+              "reuse_ns": 18070820
+            },
+            {
+              "direct_ns": 17417045,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 8,
+              "reuse_ns": 17764609
+            }
+          ]
+        },
+        {
+          "decisions_per_arm": 313,
+          "improved": false,
+          "median_direct_ns": 4342759,
+          "median_reuse_ns": 8489211,
+          "median_speedup": 0.511562146352588,
+          "name": "cold_k3",
+          "passes_provisional_1_05x_gate": false,
+          "preflight": {
+            "direct": {
+              "calls": {
+                "decoder": 313,
+                "decoder_cache_hits": 0,
+                "encoder": 931,
+                "encoder_cache_hits": 0,
+                "logical_decoder": 313,
+                "logical_encoder": 931,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "chosen_exact": 313,
+              "route_calls": 313,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 313
+              },
+              "signature_sha256": "577f02711fef148655875a3df2a657efea074ffd9b0de708073d6ef41486e647"
+            },
+            "reuse": {
+              "calls": {
+                "decoder": 313,
+                "decoder_cache_hits": 0,
+                "encoder": 931,
+                "encoder_cache_hits": 0,
+                "logical_decoder": 313,
+                "logical_encoder": 931,
+                "skipped": 0
+              },
+              "candidate_outcomes": {
+                "dominated": 313,
+                "whole": 313
+              },
+              "chosen_exact": 313,
+              "route_calls": 313,
+              "saved_tokens": 0,
+              "selected": {
+                "whole": 313
+              },
+              "signature_sha256": "577f02711fef148655875a3df2a657efea074ffd9b0de708073d6ef41486e647"
+            }
+          },
+          "raw_timings_sha256": "8624a75d8e4add3456d705e3c9f05878573db4655f2f316961486ce35940f1fa",
+          "timings": [
+            {
+              "direct_ns": 4349690,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 0,
+              "reuse_ns": 8581801
+            },
+            {
+              "direct_ns": 4422218,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 1,
+              "reuse_ns": 8541530
+            },
+            {
+              "direct_ns": 4342759,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 2,
+              "reuse_ns": 8637725
+            },
+            {
+              "direct_ns": 4287365,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 3,
+              "reuse_ns": 8489211
+            },
+            {
+              "direct_ns": 4329098,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 4,
+              "reuse_ns": 8416622
+            },
+            {
+              "direct_ns": 4889854,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 5,
+              "reuse_ns": 8480588
+            },
+            {
+              "direct_ns": 4328367,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 6,
+              "reuse_ns": 8434649
+            },
+            {
+              "direct_ns": 4281837,
+              "order": [
+                "reuse",
+                "direct"
+              ],
+              "pair": 7,
+              "reuse_ns": 8935184
+            },
+            {
+              "direct_ns": 4595120,
+              "order": [
+                "direct",
+                "reuse"
+              ],
+              "pair": 8,
+              "reuse_ns": 8464063
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": {
+    "experiments/real_codec_routing/benchmark.py": "a7b1b510457ecb39882af6755196fd51d46d237698b5119b84c89e9865eeb514",
+    "experiments/route_session/benchmark.py": "254f70fe51791e1c1a632503cb4d1bad87b81c3fa45e9dc2e934c6ab9df29790",
+    "src/tokenizer_engine/compound_routing.py": "f2bd9213e32519611004a48a4d67715fba9e64242f507f56b30a6c6143e06ea0",
+    "src/tokenizer_engine/compound_snapshot.py": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+    "src/tokenizer_engine/compounds.py": "56b8bcd65fca058825880eb2861681752f351566771482ea8e0ba42c46585f66",
+    "src/tokenizer_engine/route_session.py": "053e91de4b8ed7a6d5287afc42ef2bed1960c45a9116e4fc9c9956f8f32f11fd"
+  },
+  "workload": {
+    "depths": [
+      1,
+      3,
+      8,
+      16
+    ],
+    "lexical_decisions_built_once_per_word": true,
+    "lexical_fixture": "EXP019 313 authored Swedish-inspired synthetic combinations",
+    "models_trained_on_synthetic_words_only": true,
+    "paired_rounds": 9,
+    "requested_vocab": 512,
+    "root_count": 37,
+    "training_line_count": 5045,
+    "training_repeats": 16,
+    "word_count": 313
+  }
+}
