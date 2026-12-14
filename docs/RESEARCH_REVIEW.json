@@ -44,11 +44,11 @@
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
     "experiments/compact_context": {
-      "assessment": "tradeoff_synthetic",
+      "assessment": "positive_component_synthetic",
       "evidence": "experiments/compact_context/RESULTS_042.md",
-      "limitation": "The frozen 2,880-word fictional same-document source and 128-mention/256-pair benchmark do not establish natural Swedish sense prediction, compound-boundary quality, causal LM loss, throughput or peak RSS memory. Cold one-mention preparation regressed to 0.9219x/0.9165x across two seeds, and the 540 incidental pre-renumber observations must not be pooled with 108 official preregistered timings. The renamed EXP042 is distinct from independently numbered EXP039 studies.",
+      "limitation": "The original 2-seed synthetic 768-clause/2,880-word case excluded initial ContextDocument.from_text parsing and measured exact nine-feature component comparisons, not real Swedish sense correctness. The preregistered cold-batch gain passed, but one cold mention regressed to 0.9219x/0.9165x; no default path, peak-memory, learned-tokenizer, causal LM or production vLLM gain was measured. 540 incidental pre-renumber observations stay separate from the 108 official readings.",
       "model_promoted": false,
-      "takeaway": "EXP042's explicit compact vocabulary/count index preserves all nine WSD006 contextual features and source/Unicode/UTF-8 offsets without eager per-mention full-token tuple copying. On two seed-qualified 2-core jobs, cold 128-mention+256-pair feature preparation improved 2.9446x and 2.8200x; warm 3.5110x and 3.3675x. The original source and previous default APIs remain unchanged, while cold-one regressions prohibit default adoption. All 108 official raw timings and 540 separate incidental observations are retained."
+      "takeaway": "EXP042's explicit compact vocabulary source reuses a prepared EXP037 word index and missing-type sets to avoid copying full source tokens per mention while preserving all nine WSD006 vectors; original two-seed cold 128-mention+256-comparison speedups were 2.9446x and 2.8200x, warm 3.5110x and 3.3675x, with full 512-vector parity per seed. One-off regressions preclude default admission."
     },
     "experiments/competitive_codec_routes": {
       "assessment": "tradeoff_synthetic",
@@ -147,6 +147,13 @@
       "limitation": "One synthetic 64-word-per-arm Python 3.11.18, 2-CPU, nine-pair study. Sparse 0.9634x and distinct-frequency 0.9690x regress beyond 3%; only dense repeated paths improve 4.7406x. No observed real Swedish generalization, trained tokenizer efficiency, causal LM inference, memory or model-quality improvement. Original default not promoted.",
       "model_promoted": false,
       "takeaway": "EXP039's opt-in exact-dyadic ordered candidate beams cache original _rank_key comparisons with bisect_right and preserve all source/score/offset and work counters. Dense 64-word full compilation improved 4.7406x with 11,659->970 key calls on the representative dense word, but sparse and distinct negative controls regress. Complete 27-pair original receipt, source pins and corruption audit archived."
+    },
+    "experiments/exact_score_floor": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/exact_score_floor/RESULTS_044.md",
+      "limitation": "The original 2-core Python 3.11.18 nine-pair synthetic cohort found only 1.0298x incremental dense gain versus already-opt-in EXP039 ordered beams, below preregistered 1.05x adoption threshold; distinct-frequency source regressed to 0.9905x. The source candidate was reverted; original code/tests and all 27 original timings are archived. No real Swedish, trained tokenizer or LM performance claim.",
+      "model_promoted": false,
+      "takeaway": "EXP044 correctly rejects strictly worse exact candidate scores from full ordered beams before path-key allocation, saving key calls 970->849 on the representative dense word, but cold full compiler gain was only 2.98%. Preserve original evidence; do not promote new API or change reference/ordered defaults."
     },
     "experiments/finite_state_byte_dp": {
       "assessment": "positive_component_synthetic",
