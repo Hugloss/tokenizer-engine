@@ -50,7 +50,7 @@ jobs:
           python - <<'PY'
           import json
           v=json.load(open('/tmp/combined-exp027-ledger.json'))
-          paths={r['path'] for r in v['records']}
+          paths={r['key'] for r in v['records']}
           assert 'experiments/swewic_prediction' in paths
           assert 'experiments/bounded_ranking_buckets' in paths
           assert not v['unreviewed']
