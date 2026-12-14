@@ -1,0 +1,55 @@
+name: Temporary verified EXP029 original binary cohort benchmark
+
+on:
+  push:
+    branches:
+      - research/compiled-binary-gold-cohort-exp029
+
+permissions:
+  contents: read
+
+jobs:
+  verify-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate source-only cohort parity, original SHA, abstentions, and bounded predictions
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tests -p test_binary_gold_reuse.py -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tests -p test_binary_gold_reuse.py -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tests -p test_paired_binary_eval.py -v
+      - name: Benchmark original vs source compiled cold/warm models after exact output gate
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/binary_gold_reuse/benchmark.py \
+            --source-commit 816e6300340ca434b141a98c0300f2d0e179d506 \
+            --output /tmp/exp029-original.json
+      - name: Preserve original source-free timing observations as lossless log receipt
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json
+          p=Path('/tmp/exp029-original.json')
+          raw=p.read_bytes()
+          d=json.loads(raw)
+          print("EXP029_ORIGINAL_SHA256="+hashlib.sha256(raw).hexdigest())
+          print("EXP029_ORIGINAL_BYTES="+str(len(raw)))
+          print("EXP029_SUMMARY="+json.dumps({str(a['width']):a['summary'] for a in d['arms']},sort_keys=True))
+          enc=base64.b64encode(raw).decode("ascii")
+          for offset in range(0,len(enc),1000):
+              print(f"EXP029_CHUNK_{offset//1000:03d}="+enc[offset:offset+1000])
+          PY
