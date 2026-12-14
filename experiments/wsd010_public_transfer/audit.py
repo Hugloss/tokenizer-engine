@@ -149,12 +149,12 @@ def inspect(receipt):
                 raise ValueError("Fabricated cue family not in original reviewed source")
         preds[case["id"]]=row["predicted_sense"]
     scores={
-        "abstain_all":score(cases,{c["id"]:None for c in cases}),
-        "unchanged_wsd010":score(cases,preds),
+        "abstain_all":score(cases,{c["id"]:None for c in cases},private=False),
+        "unchanged_wsd010":score(cases,preds,private=False),
         "supported_only":score(tuple(c for c in cases if c["id"] in supported),
-                               {k:v for k,v in preds.items() if k in supported}),
+                               {k:v for k,v in preds.items() if k in supported},private=False),
         "unsupported_only":score(tuple(c for c in cases if c["id"] not in supported),
-                                 {k:v for k,v in preds.items() if k not in supported}),
+                                 {k:v for k,v in preds.items() if k not in supported},private=False),
     }
     if receipt.get("scores")!=scores:
         raise ValueError("Full-denominator benchmark score was corrupted")
