@@ -1,0 +1,86 @@
+{
+  "study": "EXP038",
+  "status": "Not admitted to defaults; multibyte-heavy scenario missed preregistered 1.05x",
+  "protocol": "experiments/utf8_offset_reuse/PROTOCOL_038.md",
+  "base_main_sha": "91a61626f8bedec8141663eba5aa41812d17b6a2",
+  "original_exact_benchmark": {
+    "run_id": 49374561666,
+    "commit": "bc485d6359d8bc235543b385e4a3eedec26d5a4d",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "python": "3.11.18",
+    "classes": [
+      "ascii",
+      "swedish",
+      "multibyte",
+      "mixed"
+    ],
+    "arms": [
+      "legacy",
+      "lead",
+      "single"
+    ],
+    "rounds_per_arm": 9,
+    "original_raw_samples": 216,
+    "receipt": "experiments/utf8_offset_reuse/RECEIPTS_038.json"
+  },
+  "exact_structural_parity": {
+    "words": true,
+    "sha256": true,
+    "byte_offsets_every_codepoint": true,
+    "source_word_index": true,
+    "casefold_surface_index": true,
+    "invalid_unicode_control": true
+  },
+  "preregistered_gate": {
+    "condition": "legacy/single>1.05 on every source class under both independent seeds",
+    "threshold": 1.05,
+    "observed_ratios": {
+      "seed0": {
+        "ascii": 1.084737234682746,
+        "swedish": 1.1047837737126092,
+        "multibyte": 1.0417150047819805,
+        "mixed": 1.0948412856715573
+      },
+      "seed123": {
+        "ascii": 1.0878544241558648,
+        "swedish": 1.1200080853285328,
+        "multibyte": 1.0429859280498448,
+        "mixed": 1.0936012798704953
+      }
+    },
+    "total_cases": 8,
+    "passed_cases": 6,
+    "failed_cases": 2,
+    "default_promotion": false
+  },
+  "preserved_implementation": "Candidate methods remain under experiments/utf8_offset_reuse/candidate.py and do not modify any default package method.",
+  "current_final_audit": {
+    "run_id": 49374925314,
+    "source_commit": "352d1299158a42de384e43fca0c8fb0b2c5a6558",
+    "two_seeds": true,
+    "tests_per_seed": {
+      "exp038_candidate": 5,
+      "exp038_receipt_auditor": 9,
+      "context": 34,
+      "exp032_historical": 11,
+      "exp036_historical": 9,
+      "exp037_historical": 9,
+      "research_infrastructure": 57
+    }
+  },
+  "caveats": [
+    "Artificial source text",
+    "No source-case-adaptive implementation",
+    "No real Swedish WSD prediction improvements",
+    "No production memory or LM inference benchmark",
+    "No posthoc threshold adjustment"
+  ],
+  "next_research_if_approved": "Separate preregistered ord-width or validated-byte adaptive offset experiment, never overwrite EXP038 negative history"
+}
