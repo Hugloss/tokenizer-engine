@@ -21,6 +21,7 @@ PACKAGE_TEST_FALLBACK = {
     'route_session': 'tests/test_route_session.py',
     'context_reuse': 'tests/test_context_reuse.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
+    'reliability_guard': 'tests/test_reliability_guard.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
