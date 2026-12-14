@@ -99,10 +99,12 @@ class CompiledContextSetContracts(unittest.TestCase):
             compile_context_sets(cases[0]), compile_context_sets(cases[0])
         ).whole_jaccard, 0.0)
 
-    def test_no_source_read_or_set_construction_during_comparisons(self):
+    def test_no_source_tuple_rebuild_during_compiled_comparisons(self):
         a = compile_context_sets(prepared("Jag bilade till Europa."))
         b = compile_context_sets(prepared("Jag bilade upp golvet."))
         expected = compare_prepared_contexts(a.source, b.source)
+        # Sentinel covers constructor names in the module; native
+        # frozenset intersection may still create a temporary result.
         with patch("tokenizer_engine.context_sets.set",
                    side_effect=AssertionError("new set"), create=True), \
              patch("tokenizer_engine.context_sets.frozenset",
