@@ -231,3 +231,25 @@ remain independently auditable. **Use opt-in only**, not as a new default
 or evidence of real Swedish/generative-model quality.
 [Usage guide](docs/STREAMING_BUCKET_PROMOTION.md);
 [full positive and negative evidence](experiments/streaming_bucket_promotion/RESULTS_030.md).
+
+## Reuse full lexical decisions without scanning the source twice (EXP031)
+
+When multiple downstream consumers require both public lexical-source work
+diagnostics and a full conservative routing snapshot, call
+prepare_streaming_compound(tokenizer, word). It creates the identical
+original CompoundSnapshot and inherited known-word collision decision
+from one complete original source scan. The shared
+compile_compound_snapshot_from_analyses method builds original decisions
+from trusted, pre-ranked 16-beam evidence; EXP028's adaptive prepared
+adapter now reuses the same implementation.
+
+The exact-source, two-CPU matched-work benchmark improved **1.604×
+sparse, 1.977× dense, 1.621× Unicode and 1.380× unknown** over the
+previous two-pass workflow, with 440 exact comparisons and 456 observed
+lexical source-position callbacks avoided. The original, cheaper
+prepare_compound(snapshot-only) remains preferred for one-off callers
+who do not require diagnostics. All 108 original timing observations,
+source pins and negative controls are preserved and audited. No
+trained-language-model quality claim follows.
+[Public guide](docs/PREPARED_LEXICAL_REUSE.md) and
+[complete EXP031 results](experiments/prepared_lexical_reuse/RESULTS_031.md).
