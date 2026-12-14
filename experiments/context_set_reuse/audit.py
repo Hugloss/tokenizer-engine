@@ -97,6 +97,32 @@ class ReceiptAuditorTests(unittest.TestCase):
             replay["reference_sha256"], self.original["reference_sha256"]
         )
 
+    def test_all_other_completed_benchmark_runs_are_audited(self):
+        archive = json.loads((HERE / "REPLAYS_032.json").read_text())
+        self.assertEqual(archive["study"], "EXP032")
+        self.assertEqual(archive["kind"], "unplanned-complete-replays")
+        runs = archive["replays"]
+        self.assertEqual({row["run_id"] for row in runs}, {
+            49369967612, 49369981815, 49370192011,
+            49370201949, 49370245688,
+        })
+        self.assertEqual(len(runs), 5)
+        for row in runs:
+            with self.subTest(run=row["run_id"]):
+                receipt = row["receipt"]
+                self.assertEqual(receipt["source_sha256"],
+                                 self.original["source_sha256"])
+                self.assertEqual(receipt["reference_sha256"],
+                                 self.original["reference_sha256"])
+                self.assertEqual(len(audit(receipt)), 3)
+
+    def test_archived_replay_timing_mutation_fails(self):
+        archive = json.loads((HERE / "REPLAYS_032.json").read_text())
+        changed = copy.deepcopy(archive["replays"][0]["receipt"])
+        changed["runs"]["warm_four"]["candidate_ns"][0] += 1
+        with self.assertRaises(ValueError):
+            audit(changed)
+
     def test_mutated_timing_fails(self):
         x = copy.deepcopy(self.original)
         x["runs"]["warm_four"]["candidate_ns"][0] += 1
