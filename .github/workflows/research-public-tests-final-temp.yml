@@ -33,8 +33,8 @@ jobs:
           python tools/research_ledger.py --require-reviewed
           python - <<'PY'
           from pathlib import Path
-          from tools.research_ledger import scan_experiments
-          from tools.verify_experiments import plans_from_record
+          from research_ledger import scan_experiments
+          from verify_experiments import plans_from_record
           records={x.key:x for x in scan_experiments(Path('.'))}
           for name,test in (
               ('compact_context','tests/test_compact_context.py'),
