@@ -316,6 +316,13 @@
       "model_promoted": false,
       "takeaway": "Scoped public route sessions reuse same-word/same-codec derived ID and exact decode evidence across top-k consumers; physical encode/decode callback calls fall 75%, giving 2.2686x speedup only for the deliberately expensive synthetic codec."
     },
+    "experiments/semantic_alignment": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/semantic_alignment/RESULTS_WSD011.md",
+      "limitation": "Only first-party authored lexicon edges, author-supplied selected senses and 50 exact-checkout focused API regression tests, no independent real Swedish held-out model or semantic inference. WSD011 does not train a synonym classifier, resolve unknown senses, infer transitive equivalence or provide a real morphology/compound F1, causal LM, compression or throughput result. The original source-bounded experiment includes no separately measured performance receipt; full corpus rights and separate semantic accuracy gates remain open.",
+      "model_promoted": false,
+      "takeaway": "WSD011 adds an opt-in source- and lexicon-bound exact-sense alignment record with equivalent, different, related_not_equivalent and abstain verdicts. It accepts only directly reviewed attested synonym links or independently attested distinct senses, rejects stale/forged mentions and conflicting or unapproved relationships, and preserves original text. The 50/50 authored correctness tests pass; no learned accuracy is inferred."
+    },
     "experiments/sense_lexicon": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/sense_lexicon/WSD003_RESULTS.md",
