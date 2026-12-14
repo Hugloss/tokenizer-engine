@@ -116,5 +116,46 @@
       "docs/RESEARCH_REVIEW.json"
     ],
     "temporary_ci_deleted_after_pass": true
+  },
+  "final_after_concurrent_exp026": {
+    "synced_upstream_main": "39767b5cb24be22bf0c4b0438ef42d885e1c68d0",
+    "clean_checkout": {
+      "run_id": 49320102460,
+      "job_id": 151760680408,
+      "conclusion": "success",
+      "python": "3.11.18",
+      "two_cpu_affinity": [
+        0,
+        1
+      ],
+      "hash_seed0": {
+        "tools_tests": 55,
+        "experiment_tests": 15,
+        "public_context_feature_tests": 6,
+        "skips": 0,
+        "failures": 0
+      },
+      "hash_seed123": {
+        "tools_tests": 55,
+        "experiment_tests": 15,
+        "skips": 0,
+        "failures": 0
+      },
+      "independently_audited_full_1500_row_original_receipt": true,
+      "source_scan_verified": {
+        "reviewed_studies": 33,
+        "evidence_families": 35,
+        "unreviewed": 0,
+        "full_wsd006_collision": [
+          "experiments/swewic_context_baselines",
+          "experiments/swewic_prediction"
+        ],
+        "previous_four_exp_collisions_unchanged": true
+      },
+      "exp026_original_negative_cache_result_preserved": true,
+      "exp025_original_controls_preserved": true
+    },
+    "original_model_or_receipt_changed": false,
+    "temporary_workflow_deleted": true
   }
 }
