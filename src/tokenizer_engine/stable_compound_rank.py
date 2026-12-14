@@ -5,6 +5,7 @@ logarithms. Caller-owned source lattice and ranking contain no hidden cache.
 Existing CompoundTokenizer.analyze/decide semantics are never replaced.
 """
 
+from bisect import bisect_right
 from dataclasses import dataclass
 import math
 
@@ -85,7 +86,8 @@ def _as_float(score_units: int) -> float:
 def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                                  max_k: int = 16, max_edges: int = 50000,
                                  max_updates: int = 1000000,
-                                 reuse_atomic_scores: bool = False) -> CompiledStableCompoundRanking:
+                                 reuse_atomic_scores: bool = False,
+                                 beam_strategy: str = "reference") -> CompiledStableCompoundRanking:
     """Compile a word once; exact-additive top-k is a prefix of one frozen list.
 
     A caller may use all public source_edges, score_units and byte_offsets
@@ -102,6 +104,8 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
             raise ValueError(f"invalid {key} budget")
     if type(reuse_atomic_scores) is not bool:
         raise TypeError("reuse_atomic_scores must be a plain bool")
+    if type(beam_strategy) is not str or beam_strategy not in ("reference", "ordered"):
+        raise ValueError("beam_strategy must be reference or ordered")
     if len(word) > splitter.max_word_length:
         raise ValueError("word exceeds configured length limit")
     original = encode_utf8(word)
@@ -156,6 +160,13 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
     states: dict[tuple[int,int], list[tuple[int, tuple[StableCompoundEdge, ...]]]] = {
         (0, 0): [(0, ())]
     }
+    # EXP039 opt-in: cache exact original path ordering keys only while the
+    # state beam is live. A separate dictionary avoids changing the public
+    # source graph and leaves the historical reference DP untouched.
+    ordered = beam_strategy == "ordered"
+    rank_keys: dict[tuple[int, int], list[tuple]] = (
+        {(0, 0): [_rank_key((0, ()))]} if ordered else {}
+    )
     updates = 0
     for pos in range(n):
         for count in range(splitter.max_parts):
@@ -177,10 +188,26 @@ def compile_stable_compound_rank(splitter: CompoundTokenizer, word: str, *,
                     if edge.edit:
                         value -= edit_units
                     candidate = (value, path + (edge,))
-                    bucket = states.setdefault((edge.end, count + 1), [])
-                    bucket.append(candidate)
-                    bucket.sort(key=_rank_key)
-                    del bucket[max_k:]
+                    state = (edge.end, count + 1)
+                    bucket = states.setdefault(state, [])
+                    if ordered:
+                        # Python sort is stable: equal keys must land AFTER
+                        # previous equally ranked entries, including at a full
+                        # beam boundary. The original source candidate and the
+                        # exact score are never altered by this bookkeeping.
+                        keys = rank_keys.setdefault(state, [])
+                        candidate_key = _rank_key(candidate)
+                        insertion = bisect_right(keys, candidate_key)
+                        if insertion < max_k:
+                            bucket.insert(insertion, candidate)
+                            keys.insert(insertion, candidate_key)
+                            if len(bucket) > max_k:
+                                bucket.pop()
+                                keys.pop()
+                    else:
+                        bucket.append(candidate)
+                        bucket.sort(key=_rank_key)
+                        del bucket[max_k:]
 
     complete = [p for count in range(1, splitter.max_parts + 1)
                 for p in states.get((n, count), ())]
