@@ -23,4 +23,4 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_context_pair.py' -v
           python3 -m unittest discover -s tests -p 'test_sense_router.py' -v
           python3 -m unittest discover -s tests -p 'test_reliability_guard.py' -v
-          python3 -m experiments.swewic_evaluation.inspect_publisher_zip --download
+          python3 -m experiments.swewic_evaluation.diagnose_source_schema
