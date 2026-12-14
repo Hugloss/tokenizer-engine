@@ -8,6 +8,7 @@ import lzma
 from pathlib import Path
 
 from benchmark import canonical, run
+from pack import create, unpack_choices, ARM_SPLITS
 from fixture import SENSES, SEED, SIZE, cases
 
 
@@ -82,8 +83,42 @@ def verify(receipt: bytes, *, base64_encoded: bool = False) -> dict:
             "learned_shift_unsafe": payload["metrics"]["learned_family"]["shift"]["unsafe"]}
 
 
+def verify_packed(source: bytes) -> dict:
+    """Audit packed per-row projection by regenerating the exact original.
+
+    This is a replay-dependent compact archive, not a standalone copy of the
+    241,565-byte original JSON. The original SHA is independently frozen.
+    """
+    if len(source) > 8000 or hashlib.sha256(source).hexdigest() != (
+            "07afd60f3d7f0e470d0139e4943e74f2348d30bb5e610b9be28d4ab202dc8af0"):
+        raise ValueError("packed receipt SHA-256 mismatch")
+    try:
+        packed = json.loads(source)
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise ValueError("invalid packed receipt") from exc
+    if canonical(packed) != source or packed.get("study") != "WSD002-packed-replay-v1":
+        raise ValueError("packed receipt noncanonical")
+    fresh = run()
+    if packed.get("original_json_sha256") != hashlib.sha256(canonical(fresh)).hexdigest():
+        raise ValueError("original JSON digest mismatch")
+    for arm, split in ARM_SPLITS:
+        rows = [r for r in fresh["rows"] if r["arm"] == arm and r["split"] == split]
+        unit = packed["rows"][f"{arm}:{split}"]
+        if unpack_choices(unit["choices_2bit_base64"], len(rows)) != tuple(r["choice"] for r in rows):
+            raise ValueError("packed per-row predictions differ")
+        check = hashlib.sha256(canonical([[r["case_id"], r["scores"]] for r in rows])).hexdigest()
+        if unit["score_sha256"] != check:
+            raise ValueError("packed per-row score digest differs")
+    if canonical(create()) != source:
+        raise ValueError("packed receipt differs from regenerated projection")
+    compressed = lzma.compress(canonical(fresh), preset=6, format=lzma.FORMAT_XZ)
+    return verify(compressed)
+
+
 def audit(path):
     contents = Path(path).read_bytes()
+    if str(path).endswith(".packed.json"):
+        return verify_packed(contents)
     return verify(contents, base64_encoded=str(path).endswith(".b64"))
 
 
