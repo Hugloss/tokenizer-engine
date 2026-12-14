@@ -135,12 +135,15 @@ def execute():
     if hashseed not in SEEDS:
         raise RuntimeError("frozen hash seeds required: 0 or 123")
     cases=fixed_cases()
-    references={name:{
-        "text_sha256":hashlib.sha256(text.encode("utf-8")).hexdigest(),
-        "codepoints":parity(text)[0],
-        "word_count":parity(text)[1],
-        "document_digest":parity(text)[2],
-    } for name,text in cases.items()}
+    references={}
+    for name,text in cases.items():
+        count,words,digest=parity(text)
+        references[name]={
+            "text_sha256":hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "codepoints":count,
+            "word_count":words,
+            "document_digest":digest,
+        }
     runs={}
     for name,text in cases.items():
         def legacy():
