@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/batch_crossover": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/batch_crossover/RESULTS_035.md",
+      "limitation": "One fixed authored synthetic sparse/dense corpus and seven paired 2-core timing rounds per 11 cohorts; sparse all-unique regressed to 0.952x and weak 16-unique + 1-duplicate was below threshold at 1.029x. Single untimed tracemalloc peaks are not RSS or production memory, and observed twofold crossover is not a validated default-admission rule. No real Swedish corpus, true repeat distribution, WSD, learned vocabulary or causal LM/vLLM throughput claims.",
+      "model_promoted": false,
+      "takeaway": "EXP035 freezes 154 original nanosecond timing samples and 718 exact public comparisons while varying repeat factors 1/2/3/4/8 with exact callback counts. Batch preparation first exceeded 1.05x in both synthetic families at factor 2 (sparse 1.745x, dense 2.062x); at factor 8 sparse 4.758x, dense 8.210x, but sparse unique regressed 0.952x. Keep EXP033 caller-owned opt-in, no global cache or default change."
+    },
     "experiments/binary_gold_reuse": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/binary_gold_reuse/RESULTS_029.md",
@@ -238,6 +245,13 @@
       "limitation": "Exact integer accumulation of already-rounded binary64 contributions is not exact logarithm optimization or real Swedish morphology. Small synthetic workloads regress at 0.688x sparse and 0.968x medium; dense-only 1.023x gain is modest. No full clean checkout, trained tokenizer or LM result.",
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
+    },
+    "experiments/streaming_batch_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/streaming_batch_reuse/RESULTS_033.md",
+      "limitation": "Only self-authored cold, exact-surface word repetition; fourfold repetition is constructed, not production coverage. All-unique first-use regressed to 0.953x, no peak heap measurements, natural Swedish morphology, WSD, learned vocabulary, real codec, causal LM or vLLM throughput. Two fixture-admission preflight runs failed before timing and are documented.",
+      "model_promoted": false,
+      "takeaway": "EXP033 opt-in caller-owned PreparedStreamingBatch compiles each exact word once, consumes original input only once, and reuses public full conservative snapshots and k3 decisions. In the 2-CPU 70-sample source-pinned benchmark four repeated cohorts gain 2.514x–3.944x with 408 exact public parity checks and 75% fewer source callbacks; all-unique workload regresses 0.953x. Original default and EXP031 one-shot are unchanged."
     },
     "experiments/stable_score_reuse": {
       "assessment": "tradeoff_synthetic",

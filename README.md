@@ -253,3 +253,46 @@ source pins and negative controls are preserved and audited. No
 trained-language-model quality claim follows.
 [Public guide](docs/PREPARED_LEXICAL_REUSE.md) and
 [complete EXP031 results](experiments/prepared_lexical_reuse/RESULTS_031.md).
+
+## Explicit batch reuse of repeated exact lexical evidence (EXP033)
+
+When a caller supplies the same word surface many times,
+`prepare_streaming_batch(tokenizer, words)` consumes the **original input
+iterable once**, prepares full EXP031 lexical evidence **once per distinct
+exact string**, and preserves every original occurrence via immutable
+`PreparedStreamingBatch.at(position)` and `.for_word(word)` access.
+No process-global cache, silent Unicode normalization, second source scan
+on reads, or change to the original tokenizer and streaming ranker.
+
+The frozen source-pinned, two-CPU repeated-word synthetic cohorts improved
+**3.075× sparse, 3.944× dense, 2.980× Unicode and 2.514× unknown**,
+with **408 exact public-output comparisons** and 70 original raw timing
+observations. The required **all-unique control regressed to 0.953×**;
+so this is an **explicit opt-in**, not a new default or real-language
+accuracy claim. The first two invalid synthetic-vocabulary preflights are
+retained as failures rather than performance measurements.
+[API guide](docs/STREAMING_BATCH_REUSE.md),
+[full EXP033 results](experiments/streaming_batch_reuse/RESULTS_033.md),
+[complete raw receipt](experiments/streaming_batch_reuse/receipt_033.json)
+and [component ledger](docs/COMPONENT_BENCHMARK_EXP033.md).
+
+## When does repeated-word batch preparation pay for itself? (EXP035)
+
+EXP035 measures **cold, equal-work** preparation over exactly the same
+self-authored sparse/dense lexicons with 1, 2, 3, 4 and 8 repeats of
+each input word. The first tested ratio exceeding **1.05× in both families**
+was **2 occurrences per distinct word** (1.745× sparse, 2.062× dense);
+8 repeats delivered 4.758×/8.210× on these isolated component workloads.
+However, the sparse all-unique workload **regressed to 0.952×**, and a
+weak-repeat group (16 distinct words, one extra duplicate) was just 1.029×.
+This is **not** a universal two-repeat threshold.
+
+The original GitHub-checkout 2-CPU experiment preserves **154 individual
+timing observations** and **718 exact full snapshot/k3 equalities**. Six
+separate cold `tracemalloc` Python allocation probes are recorded but are
+**not** process RSS or a production-memory result. Keep EXP033 batch reuse
+explicitly opt-in; do not install a hidden shared cache or automatic
+strategy switch on these synthetic measurements alone.
+[Complete EXP035 results](experiments/batch_crossover/RESULTS_035.md),
+[original raw receipt](experiments/batch_crossover/receipt_035.json)
+and [separate component ledger](docs/COMPONENT_BENCHMARK_EXP035.md).
