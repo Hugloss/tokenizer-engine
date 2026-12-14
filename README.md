@@ -399,6 +399,38 @@ unchanged. See [WSD008 usage and limitations](docs/CONTEXTUAL_FRAMES.md),
 [frozen protocol](experiments/contextual_frames/PROTOCOL_WSD008.md), and
 [authored regression tests](tests/test_contextual_frames.py).
 
+## SEM001 — Accuracy-first compound, metaphor and synonym scorecard
+
+The independently scored, first-party authored [SEM001 Swedish meaning-choice
+benchmark](docs/SEMANTIC_ACCURACY_BENCHMARK.md) fixes 36 public examples:
+12 compound interpretations, 12 literal/figurative contrasts, and
+12 context-sensitive word-sense/paraphrase choices. Each category contains
+five A, five B and two required abstentions. The CLI reports per-phenomenon
+and macro exact accuracy, clear-case coverage, selective precision, unsafe
+confident errors, abstention-control accuracy and contrast-group consistency.
+
+Static label-free references score **15/36 (41.67%)** for always A and
+always B, or **6/36 (16.67%)** for abstain-all. These are authored diagnostic
+baselines, *not* Swedish heldout model measurements. No trained predictor
+is bundled. See the [frozen protocol](benchmarks/semantic_choices/PROTOCOL_SEM001.md)
+and [original results](benchmarks/semantic_choices/RESULTS_SEM001.md).
+
+## WSD011 — Audited contextual sense alignment
+
+The optional `tokenizer_engine.semantic_alignment.compare_selected_senses()`
+combines already selected, exact-original source-bound senses with the
+reviewed WSD003 `SenseLexicon` to distinguish **identical/direct synonyms**,
+**different senses of the same lemma**, **related but non-interchangeable**
+words, and **abstention** when independent evidence is missing. It never
+infers synonym transitive closure or rewrites original text.
+
+All **50 focused regression tests passed** in the
+[original verification](https://github.com/Hugloss/tokenizer-engine/actions/runs/49400236059).
+These test first-party authored lexicon safety—not real Swedish semantic
+prediction accuracy. See [API documentation](docs/SEMANTIC_ALIGNMENT.md),
+[protocol](experiments/semantic_alignment/PROTOCOL_WSD011.md) and
+[results](experiments/semantic_alignment/RESULTS_WSD011.md).
+
 ## WSD010 — Per-occurrence reviewed cue evidence
 
 The opt-in `tokenizer_engine.contextual_cues` module turns explicitly
