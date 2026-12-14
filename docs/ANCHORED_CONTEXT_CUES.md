@@ -111,7 +111,9 @@ Read the [frozen protocol](../experiments/anchored_cue_evidence/PROTOCOL_WSD010.
 [original seed-0 receipt](../experiments/anchored_cue_evidence/receipt_WSD010_seed0.json),
 [seed-123 receipt](../experiments/anchored_cue_evidence/receipt_WSD010_seed123.json)
 and [independent source/score auditor](../experiments/anchored_cue_evidence/audit.py).
-See [the administrative ID amendment](../experiments/anchored_cue_evidence/AMENDMENT_WSD010_01.md): the original pre-evaluation EXP050 commits and exact first-run JSON receipt bytes remain preserved without retuning. This identifier correction prevents a concurrent unrelated root-graph EXP050 collision.\n\n**Do not train/tune on the BENCH046 public challenge and then call
+See [the administrative ID amendment](../experiments/anchored_cue_evidence/AMENDMENT_WSD010_01.md): the original pre-evaluation EXP050 commits and exact first-run JSON receipt bytes remain preserved without retuning. This identifier correction prevents a concurrent unrelated root-graph EXP050 collision.
+
+**Do not train/tune on the BENCH046 public challenge and then call
 its own resulting score held-out accuracy.** Private knowledge-bank
 text and answer keys are never required by this API. Natural Swedish
 word-sense, semantic generalization, calibrated uncertainty, compound
