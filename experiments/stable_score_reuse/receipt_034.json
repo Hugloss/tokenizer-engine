@@ -1,0 +1,304 @@
+{
+  "affinity": [
+    0,
+    1
+  ],
+  "arms": [
+    {
+      "default_atomic_evaluations": 96,
+      "fixture_sha256": "cbd49273c0d40d62acd4be4c89f6a9083ea568ee09188cb1090d6436a63e920b",
+      "full_result_parity": true,
+      "lexicon_size": 8,
+      "median_default_ns": 1356291,
+      "median_reuse_ns": 1365831,
+      "name": "sparse_mixed",
+      "raw_pairs": [
+        {
+          "default_ns": 1443167,
+          "iteration": 0,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 1424934
+        },
+        {
+          "default_ns": 1350014,
+          "iteration": 1,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 1358567
+        },
+        {
+          "default_ns": 1375407,
+          "iteration": 2,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 1365831
+        },
+        {
+          "default_ns": 1347250,
+          "iteration": 3,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 1355602
+        },
+        {
+          "default_ns": 1431944,
+          "iteration": 4,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 1366466
+        },
+        {
+          "default_ns": 1334568,
+          "iteration": 5,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 1341151
+        },
+        {
+          "default_ns": 1348613,
+          "iteration": 6,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 1384293
+        },
+        {
+          "default_ns": 1356291,
+          "iteration": 7,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 1345374
+        },
+        {
+          "default_ns": 1375942,
+          "iteration": 8,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 1370864
+        }
+      ],
+      "relative_speedup": 0.993015241270699,
+      "reused_atomic_evaluations": 80,
+      "source_edges": 96,
+      "words": 64
+    },
+    {
+      "default_atomic_evaluations": 4724,
+      "fixture_sha256": "4d42d6820f58fa32ecbb120001224585b464fbb7785054919918f8beba3ba198",
+      "full_result_parity": true,
+      "lexicon_size": 4,
+      "median_default_ns": 752624670,
+      "median_reuse_ns": 750264381,
+      "name": "dense_repeated",
+      "raw_pairs": [
+        {
+          "default_ns": 756562819,
+          "iteration": 0,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 753247726
+        },
+        {
+          "default_ns": 756766954,
+          "iteration": 1,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 754773284
+        },
+        {
+          "default_ns": 751571138,
+          "iteration": 2,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 750264381
+        },
+        {
+          "default_ns": 753082789,
+          "iteration": 3,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 754953641
+        },
+        {
+          "default_ns": 752633137,
+          "iteration": 4,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 744661503
+        },
+        {
+          "default_ns": 752624670,
+          "iteration": 5,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 752303761
+        },
+        {
+          "default_ns": 751180300,
+          "iteration": 6,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 747525717
+        },
+        {
+          "default_ns": 749167981,
+          "iteration": 7,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 749106678
+        },
+        {
+          "default_ns": 752184772,
+          "iteration": 8,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 749715565
+        }
+      ],
+      "relative_speedup": 1.0031459430299143,
+      "reused_atomic_evaluations": 192,
+      "source_edges": 4724,
+      "words": 64
+    },
+    {
+      "default_atomic_evaluations": 512,
+      "fixture_sha256": "146460db333d75f6dba804dea48e8b59bcce2643462e47ec703d4a46b2746602",
+      "full_result_parity": true,
+      "lexicon_size": 160,
+      "median_default_ns": 4546744,
+      "median_reuse_ns": 4582329,
+      "name": "distinct_negative",
+      "raw_pairs": [
+        {
+          "default_ns": 4515122,
+          "iteration": 0,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 4612938
+        },
+        {
+          "default_ns": 4524184,
+          "iteration": 1,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 4578482
+        },
+        {
+          "default_ns": 4552074,
+          "iteration": 2,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 4613344
+        },
+        {
+          "default_ns": 4568146,
+          "iteration": 3,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 4607079
+        },
+        {
+          "default_ns": 4546744,
+          "iteration": 4,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 4582329
+        },
+        {
+          "default_ns": 4550163,
+          "iteration": 5,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 4576337
+        },
+        {
+          "default_ns": 4496421,
+          "iteration": 6,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 4566523
+        },
+        {
+          "default_ns": 4571935,
+          "iteration": 7,
+          "order": [
+            "reuse",
+            "default"
+          ],
+          "reuse_ns": 4560516
+        },
+        {
+          "default_ns": 4510572,
+          "iteration": 8,
+          "order": [
+            "default",
+            "reuse"
+          ],
+          "reuse_ns": 4598155
+        }
+      ],
+      "relative_speedup": 0.9922342983229707,
+      "reused_atomic_evaluations": 512,
+      "source_edges": 512,
+      "words": 64
+    }
+  ],
+  "experiment": "EXP034",
+  "hashseed": "0",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "rounds": 9,
+  "script_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110",
+  "seed": 34034,
+  "source_commit": "6838d8d83e3b8f307e2819b879b293fe5f5d29f8"
+}
