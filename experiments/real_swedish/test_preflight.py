@@ -137,6 +137,14 @@ class FamilySplitTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 certify_shared_text_exposure(r, bad)
 
+    def test_fair_training_cannot_silently_normalize_unicode(self):
+        a = root_in("train")
+        raw = "ra\u0308kbåt"  # intentionally decomposed; not publisher data
+        r = certify((word("train", raw, (a,a), (4,)),))
+        self.assertEqual(len(certify_shared_text_exposure(r, (raw,))), 64)
+        with self.assertRaises(ValueError):
+            certify_shared_text_exposure(r, ("räkbåt",))
+
     def test_training_teacher_rejects_test_ids_and_records_abstentions(self):
         a, b = root_in("train"), root_in("test")
         r = certify((word("train", "blåbär", (a,a), (3,)),
