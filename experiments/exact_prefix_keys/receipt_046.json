@@ -1,0 +1,349 @@
+{
+  "arms": [
+    {
+      "atomic_evaluations": 96,
+      "examined_updates": 96,
+      "fixture_sha256": "cbd49273c0d40d62acd4be4c89f6a9083ea568ee09188cb1090d6436a63e920b",
+      "full_public_identity_equal": true,
+      "incremental_speedup": 0.963622179240941,
+      "lexicon_size": 8,
+      "median_ordered_ns": 1427878,
+      "median_prefix_ns": 1481782,
+      "name": "sparse_mixed",
+      "public_identity_sha256": "0e9947d44126cf51d2621c04f30a79d72ea73220763f429e309d2ef4b29a147d",
+      "raw_pairs": [
+        {
+          "iteration": 0,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 1469249,
+          "pair_sha256": "ec283035d5ca5e2a4db9a5b0a791896072b426693c0dfdc1689213c4f37f964a",
+          "prefix_ns": 1556431
+        },
+        {
+          "iteration": 1,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 1442156,
+          "pair_sha256": "2a8d3d7cbaeaf73e4ce243cada8c887f5ea1a50f88faf467c9e10e32213240be",
+          "prefix_ns": 1472109
+        },
+        {
+          "iteration": 2,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 1413282,
+          "pair_sha256": "71e977a69ac1318dd6fb285001ae418f1d38f6e37ec2c9cba684e96b13836322",
+          "prefix_ns": 1446666
+        },
+        {
+          "iteration": 3,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 1436307,
+          "pair_sha256": "ef5ff6044221f92fbf62c29ebd014c85cffc34e8c2ad4ff38ccce2afcb01369a",
+          "prefix_ns": 1639826
+        },
+        {
+          "iteration": 4,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 1434104,
+          "pair_sha256": "d55806e1d67c82c0c5f2e5637b10b4a38672714eb751ea02b649ac7fb7356de1",
+          "prefix_ns": 1480671
+        },
+        {
+          "iteration": 5,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 1419863,
+          "pair_sha256": "a691f537af423391fb81ebfd90a27cf986187a42a5880971c6a8988dfa3340ac",
+          "prefix_ns": 1453332
+        },
+        {
+          "iteration": 6,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 1421362,
+          "pair_sha256": "51ecad86603dd0d79992273ca194fff1d5e7a988f303b1c9980cb5df793f6832",
+          "prefix_ns": 1502776
+        },
+        {
+          "iteration": 7,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 1427878,
+          "pair_sha256": "98990889f2498a33e9091456ab8d2c1985b2015803be0022b4c637de4b250dd4",
+          "prefix_ns": 1529466
+        },
+        {
+          "iteration": 8,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 1420727,
+          "pair_sha256": "5570aeac1874d753977c582f09b2f8fa847089e192f7d8186c26b064695e4d20",
+          "prefix_ns": 1481782
+        }
+      ],
+      "representative_rank_function_calls": {
+        "ordered": 5,
+        "ordered_prefix_keys": 1
+      },
+      "source_edges": 96,
+      "words": 64
+    },
+    {
+      "atomic_evaluations": 4724,
+      "examined_updates": 80559,
+      "fixture_sha256": "4d42d6820f58fa32ecbb120001224585b464fbb7785054919918f8beba3ba198",
+      "full_public_identity_equal": true,
+      "incremental_speedup": 1.888003398037311,
+      "lexicon_size": 4,
+      "median_ordered_ns": 153309971,
+      "median_prefix_ns": 81202169,
+      "name": "dense_repeated",
+      "public_identity_sha256": "92997dbfee059620d09ce521132ed56f2b1d64342410db5540b7e63f72d82666",
+      "raw_pairs": [
+        {
+          "iteration": 0,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 153309971,
+          "pair_sha256": "6cb79ebd31e27caf5da1559f58041462c559066e256c1b00f1132599d1688b4f",
+          "prefix_ns": 82270896
+        },
+        {
+          "iteration": 1,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 154820528,
+          "pair_sha256": "9e9537e12525b9e0294c8e5fba7ff95ef5ade0636b01a343b5f654f80d23885e",
+          "prefix_ns": 81609486
+        },
+        {
+          "iteration": 2,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 151960727,
+          "pair_sha256": "2e26c44847b6cc6f1b476e74e5a362d8ec9d25cf348482c2de89e31437156d1b",
+          "prefix_ns": 81202169
+        },
+        {
+          "iteration": 3,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 154048519,
+          "pair_sha256": "d7a5f181204d9aaf178e87ef4e1c43d50ac550b418144a95b6b834a6bdcec222",
+          "prefix_ns": 80643171
+        },
+        {
+          "iteration": 4,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 152355195,
+          "pair_sha256": "b50a01f3dc1b8f753fae7efe2ed482b15541bb5e8b8dcd18312def270af72c21",
+          "prefix_ns": 81383970
+        },
+        {
+          "iteration": 5,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 155492434,
+          "pair_sha256": "d3e4c2aa35542c7787ddbf4cea30974dff6a2d7e9a9dab9801b708c40ffef201",
+          "prefix_ns": 80481904
+        },
+        {
+          "iteration": 6,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 152374446,
+          "pair_sha256": "d29ba829c53dffe34b6c7497f5cc220fdcd5e4a7d3e429871fa4b6cb2ad07911",
+          "prefix_ns": 81359412
+        },
+        {
+          "iteration": 7,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 155679403,
+          "pair_sha256": "68fe9b1a77be3522fc1501bce7ffe96f9e41cdfe350c8267a347e410fc680172",
+          "prefix_ns": 80643572
+        },
+        {
+          "iteration": 8,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 153208842,
+          "pair_sha256": "e4d4e2732df8086f4b7d174b7dbebeaac3390a49715fde05a1d76e4552a91b95",
+          "prefix_ns": 81039150
+        }
+      ],
+      "representative_rank_function_calls": {
+        "ordered": 970,
+        "ordered_prefix_keys": 42
+      },
+      "source_edges": 4724,
+      "words": 64
+    },
+    {
+      "atomic_evaluations": 512,
+      "examined_updates": 512,
+      "fixture_sha256": "146460db333d75f6dba804dea48e8b59bcce2643462e47ec703d4a46b2746602",
+      "full_public_identity_equal": true,
+      "incremental_speedup": 1.006528751621858,
+      "lexicon_size": 160,
+      "median_ordered_ns": 4677014,
+      "median_prefix_ns": 4646677,
+      "name": "distinct_negative",
+      "public_identity_sha256": "b581cfb0f5f2ba1dd97eb7a5ddbde026c2af743e6c010f8deb7d0664469ba15b",
+      "raw_pairs": [
+        {
+          "iteration": 0,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 4734623,
+          "pair_sha256": "61581472be207e822fb88a8ed2f0c39a17ef51ada547aafe07819bba663e42b6",
+          "prefix_ns": 4647148
+        },
+        {
+          "iteration": 1,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 4694708,
+          "pair_sha256": "89be54c7a9decf6620b74e894f3f30fb8e05637dc0eefa9cd63cb10f7b3581ec",
+          "prefix_ns": 4652084
+        },
+        {
+          "iteration": 2,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 4630773,
+          "pair_sha256": "15a3c440fb32604d862de7c75327abee3faccd62002a80d63e83b99055f05a3f",
+          "prefix_ns": 4610757
+        },
+        {
+          "iteration": 3,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 4677581,
+          "pair_sha256": "10f0e809aee500254c8f6be6486fbce9d9108b76573e49f076992c970911f7e4",
+          "prefix_ns": 4646677
+        },
+        {
+          "iteration": 4,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 4684504,
+          "pair_sha256": "d276ae90fb8f6bf87fb18e338112a9cb8f3c504282ba02ef90113672d94deaea",
+          "prefix_ns": 4648548
+        },
+        {
+          "iteration": 5,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 4637699,
+          "pair_sha256": "ad92fbd187f3e1984f4e311fa2d2b7e698c03032ad22bbc65871d0a9f878a7b8",
+          "prefix_ns": 4584385
+        },
+        {
+          "iteration": 6,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 4659708,
+          "pair_sha256": "73bce61ab1a78df23c5ee169fee41194d09d3d701b2bc827398e2a48b46e1d23",
+          "prefix_ns": 4775628
+        },
+        {
+          "iteration": 7,
+          "order": [
+            "ordered_prefix_keys",
+            "ordered"
+          ],
+          "ordered_ns": 4677014,
+          "pair_sha256": "b76a8f8ddb7163a44e42c7e277d565b9a33658bcfc43793c0eabe07a41230e42",
+          "prefix_ns": 4630639
+        },
+        {
+          "iteration": 8,
+          "order": [
+            "ordered",
+            "ordered_prefix_keys"
+          ],
+          "ordered_ns": 4670156,
+          "pair_sha256": "d98b7072bd71dc1968b2c58b06d6ecb02ad2937828089b79cf8ff2298a741d84",
+          "prefix_ns": 4634093
+        }
+      ],
+      "representative_rank_function_calls": {
+        "ordered": 10,
+        "ordered_prefix_keys": 1
+      },
+      "source_edges": 512,
+      "words": 64
+    }
+  ],
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "experiment": "EXP046",
+  "hashseed": "0",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "rounds": 9,
+  "seed": 46046,
+  "source": {
+    "benchmark_sha256": "7e5a2d3b94e43acd0196eaf3d03e1cc6a3b10441b12182c17f01236c745de2ca",
+    "fixture_source_sha256": "9da45086df2305ee776f8508db7b1a38365dc94fb7e47ebe842ce92ee757b110"
+  },
+  "source_commit": "0611e07c05d4080960e3904e02ab13b2ba4d7f4f"
+}
