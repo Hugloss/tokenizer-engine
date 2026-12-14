@@ -1,0 +1,120 @@
+{
+  "kind": "WSD005_real_source_readiness_no_model_predictions",
+  "source_model_predictions": false,
+  "observed_source_commit": "78d920fc082d9f876de90e1cfa5e8ad803764e74",
+  "run_id": 49305396780,
+  "job_id": 151708369724,
+  "python": "3.11.18",
+  "focused_tests_passed": 47,
+  "fixture_tests_only": 20,
+  "prior_failures": [
+    "initial_boolean_and_flat_offset_schema_rejected",
+    "real_dev_test_pair_overlap_caused_fail_closed_audit"
+  ],
+  "code_blob_sha256_ids": {
+    "source_preflight": "163ef189ea41b1d33f803621d86252fe9533e4dd",
+    "publisher_inspector": "4f469048112f644d124ac138b3b34e12a398cc1b",
+    "pairwise_api": "1a922c042f04f53ab84b3420ba2f001d5141dde8",
+    "protocol": "6b677337cba76c67a2011eee017908f91262eed9"
+  },
+  "observed": {
+    "archive_bytes": 601758,
+    "clean_test_case_count": 999,
+    "clean_test_case_ids_sha256": "647cd74723ca989e8421ef12fa768c1f8f6ce3aa843347be2826e01c3bf4ed57",
+    "clean_test_label_counts": {
+      "different_sense": 499,
+      "same_sense": 500
+    },
+    "conflicting_shared_labels": 0,
+    "documentation_sha256": "e13c5b115d7e3a143825e56cea6890df3fb70ac66c8d37c5d2714c71045a8c5c",
+    "exact_focus_overlap": {
+      "dev__test": 340,
+      "train__dev": 228,
+      "train__test": 366
+    },
+    "exact_pair_overlap": {
+      "dev__test": 1,
+      "train__dev": 0,
+      "train__test": 0
+    },
+    "member_bytes": {
+      "dev": 311230,
+      "test": 637707,
+      "train": 2229310
+    },
+    "member_sha256": {
+      "dev": "42c7bf8deee24c2aa806fc40d5054a8d47d6fc9b5a73a8331d8f1ac7e356b9e7",
+      "test": "48bad7e8309b62b78597514e31fa18c58b43834d0a709585fcf5d726299fd6e1",
+      "train": "d1fc3bcf3444d57132a11d12c065d23eb890c4cae1f3bdc241f533dbc3063ea7"
+    },
+    "members": {
+      "dev": "swewic/swewic_dev.jsonl",
+      "test": "swewic/swewic_test.jsonl",
+      "train": "swewic/swewic_train.jsonl"
+    },
+    "nonrouter_categories": {
+      "dev": {
+        "contains_whitespace": 0,
+        "includes_punctuation_or_symbol": 0,
+        "word_rule_mismatch": 0
+      },
+      "test": {
+        "contains_whitespace": 0,
+        "includes_punctuation_or_symbol": 0,
+        "word_rule_mismatch": 2
+      },
+      "train": {
+        "contains_whitespace": 0,
+        "includes_punctuation_or_symbol": 0,
+        "word_rule_mismatch": 45
+      }
+    },
+    "nonrouter_occurrences": {
+      "dev": 0,
+      "test": 2,
+      "train": 45
+    },
+    "overlap_source_row_ids": {
+      "dev__test": [
+        [
+          "dev:4",
+          "test:455"
+        ]
+      ],
+      "train__dev": [],
+      "train__test": []
+    },
+    "positives": {
+      "dev": 250,
+      "test": 500,
+      "train": 2243
+    },
+    "router_eligible_clean_test_count": 997,
+    "router_eligible_clean_test_label_counts": {
+      "different_sense": 497,
+      "same_sense": 500
+    },
+    "router_eligible_clean_test_sha256": "201ab6f642a54a925fb40b96827214b99e89aaa1cca812485a7ce671868e3e9f",
+    "rows": {
+      "dev": 500,
+      "test": 1000,
+      "train": 4486
+    },
+    "semantic_model_evaluated": false,
+    "source": "SweWiC 2.0 / Bouma 2023 / DOI 10.23695/cxtk-xe95",
+    "source_qualification": "level_1_original_bytes_and_schema_audited_with_leakage_diagnostics",
+    "source_url": "https://svn.spraakbanken.gu.se/sb-arkiv/pub/swewic/2.0/swewic.zip",
+    "swapped_pair_overlap": {
+      "dev__test": 0,
+      "train__dev": 0,
+      "train__test": 0
+    },
+    "unrestricted_test_qualified": false,
+    "within_split_repeats": {
+      "dev": 0,
+      "test": 0,
+      "train": 0
+    },
+    "zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1"
+  }
+}
