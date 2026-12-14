@@ -147,6 +147,45 @@ and [component ledger](COMPONENT_BENCHMARK_EXP043.md).
 These are reversible codec component results, **not learned real Swedish
 morphology, word-sense accuracy or causal LM/vLLM inference improvements**.
 
+## WSD010 — Conservative occurrence-local reviewed context cues
+
+[The WSD010 controlled evidence directory](../experiments/anchored_cue_evidence/)
+archives an opt-in standard-library evidence provider for exact original
+word occurrences. A caller supplies reviewable, bounded directional phrase
+cues and explicitly justified compound-suffix clues. The provider emits
+original Unicode/UTF-8 cue spans, stops at punctuation and other same-form
+focus occurrences, and delegates abstention to WSD001's unchanged
+two-family/score/margin rule. WSD008 frames supply a separate structured
+hypothesis source; WSD003 synonym edges and WSD009 complete-phrase
+rewriting do not become automatically approved through cue matching.
+
+The frozen original **29-rule/44-authored-case** comparison preserved
+**42/44** correct meaning-or-abstention outcomes with occurrence-local
+cues versus **28/44** with a deliberately weak whole-document cue
+control; repeated-word contrast cases improved from **1/16** to
+**15/16** and all **8/8** ambiguity cases abstained. Two digital-file
+examples requiring a discontinuous `laddade hon upp` cue were
+**not solved** and remain archived unaltered. Both seed-0/123 original
+source-identified outcomes agree, but these tests were designed and
+labeled by the same research author and cannot establish blinded,
+independent Swedish accuracy, safe automated synonyms or general
+metaphor comprehension. The separate public BENCH046 and BENCH050
+challenge gold labels were **not** used to train or tune this rule
+inventory. The original implementation and results were labelled
+EXP050; it was administratively renamed WSD010 after discovery of an
+independent concurrently preregistered root-disjoint EXP050 study.
+The original commits and JSON data bytes remain verifiable.
+
+[Original identifier/protocol amendment](../experiments/anchored_cue_evidence/AMENDMENT_WSD010_01.md),
+[frozen WSD010 protocol](../experiments/anchored_cue_evidence/PROTOCOL_WSD010.md),
+[full outcomes and failures](../experiments/anchored_cue_evidence/RESULTS_WSD010.md),
+[seed-0 unfiltered original receipt](../experiments/anchored_cue_evidence/receipt_WSD010_seed0.json),
+[seed-123 unfiltered original receipt](../experiments/anchored_cue_evidence/receipt_WSD010_seed123.json),
+[independent Git-source auditor](../experiments/anchored_cue_evidence/audit.py)
+and [public consumer API](ANCHORED_CONTEXT_CUES.md). No
+production/trained-model promotion follows; source rights remain the
+caller’s responsibility.
+
 ## How to explore and qualify evidence locally
 
 The inventory is read-only and has no model or network dependency:
