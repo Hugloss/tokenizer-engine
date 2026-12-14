@@ -1,0 +1,39 @@
+{
+  "experiment": "EXP025",
+  "status": "completed_initial_clean_checkout_no_model_promotion",
+  "protocol_commit": "1a1baec5c79e86c2e2611b6b522bfc46325ff69e",
+  "source_commit": "1f09a3fb4e5b2df8a7ae599127df0f5024fa8339",
+  "workflow_run_id": 49310849447,
+  "workflow_job_id": 151727670093,
+  "workflow_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49310849447",
+  "python": "3.11.18",
+  "sentencepiece": "0.2.1",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "hashseed": "0",
+  "trained_actual_codec_models": 4,
+  "model_file_policy": "ephemeral,no original weights committed",
+  "authored_test_words": 93,
+  "exact_public_route_parity_tests": 744,
+  "source_lexical_scans_per_one_shot_request": 1,
+  "whole_byte_roundtrip_verified": true,
+  "original_five_arm_rounds": 36,
+  "original_timed_arm_observations": 180,
+  "original_uncompressed_bytes": 558152,
+  "original_uncompressed_sha256": "75b4f8224010947b0973c80c6f8a371fe8f9f85e424708a3fab2b71827e6a8ca",
+  "original_xz_bytes": 6628,
+  "original_xz_sha256": "3864aa97fd5039461b6da0fb26ab1aed9dfcb9d32f874d294efc690b3972ac46",
+  "original_xz_git_blob": "72348e3417b90f42882b4db6a1bdb8da33acde1b",
+  "original_audit_status": "PASS",
+  "mutation_tests_passed": 12,
+  "mutation_tests_failures": 0,
+  "remaining_limits": [
+    "Same historical EXP008/012 authored synthetic test cohort; no independent Swedish gold.",
+    "A lower k analyzer beam and a sliced k16 beam are not proven equal for all tie-heavy lexicons.",
+    "Ordinary codec-only and full lexical route perform different functions; route is 14–17x slower in this cohort.",
+    "No trained generative LM, causal BPB, domain prediction or vLLM inference."
+  ],
+  "temporary_workflow": "pending deletion after archived full receipt independent checkout qualification"
+}
