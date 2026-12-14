@@ -53,6 +53,7 @@ Negative results, including the incorrectly labeled control and all boundary abl
 
   ```bash
   cd experiments/interior_identifiability
+  python -m pip install -r requirements.txt
   PYTHONPATH=. python -m unittest discover -s . -p 'test_*.py' -v
   python audit.py
   taskset -c 0,1 env OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 OMP_NUM_THREADS=2 \
