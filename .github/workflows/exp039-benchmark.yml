@@ -1,0 +1,32 @@
+name: EXP039 exact compact-context benchmark (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp039-compact-context-evidence
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Current contextual-feature regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: EXP039 compact source exact public/vector tests
+        run: python -m unittest discover -s tests -p 'test_compact_context.py' -v
+      - name: Frozen two-core all-vector paired benchmark
+        run: python experiments/compact_context/benchmark.py
