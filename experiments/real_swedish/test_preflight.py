@@ -1,9 +1,11 @@
 """Offline synthetic-only controls for EXP008 source-neutral audit."""
 
 from dataclasses import replace
+from itertools import combinations
+import random
 import unittest
 
-from preflight import (ReviewedAlias, ReviewedWord, byte_offsets_for_gaps,
+from preflight import (AuditedWord, ReviewedAlias, ReviewedWord, byte_offsets_for_gaps,
                        certify, certify_shared_text_exposure, certify_training_teacher_ids,
                        family_bucket, family_map, paired_bootstrap_delta, score)
 
@@ -158,6 +160,32 @@ class FamilySplitTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 certify_training_teacher_ids(r, bad)
 
+    def test_seeded_randomized_no_cross_bucket_leak_or_lost_sources(self):
+        rng = random.Random(20261214)
+        roots = [f"hypothetical-root-{i:03d}" for i in range(72)]
+        for trial in range(12):
+            rows = []
+            for i in range(80):
+                is_compound = rng.randrange(3) != 0
+                selected = (rng.choice(roots), rng.choice(roots)) if is_compound else (rng.choice(roots),)
+                surface = f"fictional_{trial:02d}_{i:04d}"
+                row = word(f"source-{trial}-{i}", surface, selected,
+                           (9,) if is_compound else (), "compound" if is_compound else "root")
+                rows.append(row)
+                if i % 23 == 0:
+                    rows.append(replace(row, source_id=f"dup-{trial}-{i}"))
+            audit = certify(tuple(rows))
+            used = sum(len(w.duplicate_ids) for cohort in audit.cohorts.values() for w in cohort)
+            self.assertEqual(used + len(audit.exclusions), len(rows))
+            for left,right in (("train", "validation"), ("train", "test"), ("validation", "test")):
+                x={root for w in audit.cohorts[left] for root in w.canonical_roots}
+                y={root for w in audit.cohorts[right] for root in w.canonical_roots}
+                self.assertFalse(x & y)
+            for cohort in audit.cohorts.values():
+                pred={w.source_id:w.boundaries for w in cohort}
+                result=score(cohort, pred)
+                self.assertEqual(result["exact_word_accuracy"], 1. if cohort else None)
+
     def test_strict_min_support_gate_not_faked(self):
         a = root_in("test")
         r = certify((word("1", "gulröd", (a,a), (3,)),))
@@ -215,6 +243,18 @@ class MetricTests(unittest.TestCase):
         r=paired_bootstrap_delta(self.rows,a,b,seed=10,repetitions=200)
         self.assertEqual(r,paired_bootstrap_delta(self.rows,a,b,seed=10,repetitions=200))
         self.assertEqual((r["delta_macro_f1"],r["ci95_low"],r["ci95_high"]),(1.,1.,1.))
+
+    def test_exhaustive_small_gap_space_against_independent_f1(self):
+        w=AuditedWord("small", "abcdef", ("root0", "root1"), (2,4), "compound", ("small",))
+        for k in range(6):
+            for predicted in combinations(range(1,6),k):
+                tp=len(set(predicted)&{2,4})
+                expected=2*tp/(len(predicted)+2)
+                actual=score((w,), {"small":predicted})
+                self.assertAlmostEqual(actual["compound_macro_f1"],expected)
+                self.assertEqual(actual["compound_tp"],tp)
+                self.assertEqual(actual["compound_fp"],len(predicted)-tp)
+                self.assertEqual(actual["compound_fn"],2-tp)
 
     def test_bootstrap_no_compounds_fails(self):
         rs=tuple(w for w in self.rows if w.formation == "root")
