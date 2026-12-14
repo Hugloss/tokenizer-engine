@@ -1,4 +1,4 @@
-"""EXP035 exact-score candidate tests without altering current public APIs."""
+"""EXP036 exact-score candidate tests without altering current public APIs."""
 from itertools import product
 import math
 import unittest
