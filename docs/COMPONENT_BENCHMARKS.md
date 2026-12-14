@@ -40,3 +40,15 @@ This is a **separate, paired, real-checkout component experiment**, not an end-t
 All 1,252 repeated routes have exactly equal selected IDs, original UTF-8 bytes and full candidate evidence between arms. Physical encoder calls decrease 3,724→931 (**−75%**); decoder calls decrease 2,504→626 (**−75%**). Session cache counters expose 2,793 encode hits and 1,878 decode hits. Median results use **nine interleaved pairs each**, with hashes of **all original observations**, not just medians. Source: a completed focused GitHub Actions run on the actual commit (Python 3.14.4, Linux, affinity [0,1]); temporary workflow was deleted after success.
 
 **Caution:** The expensive arm simulates costly codec work by repeating SHA-256, not by running SentencePiece, vLLM or a generative model. Cheap repeated use and cold one-shot use are slower. The only supported admission policy is opt-in reuse when a **single unchanged codec** repeatedly consumes an **identical source word** and measured callback costs make caching worthwhile. No real Swedish, trained tokenizer or causal LM speedup is shown. Do not rank this benchmark with WSD003-L or a full-model leaderboard.
+
+## EXP018 — Exact-dyadic lexical rank reuse (concurrent merged study)
+
+The independently merged EXP018 study introduces an **opt-in** compiled lexical lattice and mathematically stable summation of already-rounded binary64 contributions, not an exact real-logarithm optimizer. Its top-k views reuse a frozen ranking; a 128-word Fraction oracle validates small synthetic examples. Both timing regressions are retained:
+
+| Synthetic lexical workload, 64 words / arm | Old float analyzer | Exact-dyadic compiler | Old ÷ exact |
+| --- | ---: | ---: | ---: |
+| Sparse | 1.323 ms | 1.923 ms | **0.688× regression** |
+| Medium | 31.658 ms | 32.721 ms | **0.968× regression** |
+| Dense ambiguous | 1,848.248 ms | 1,807.005 ms | **1.023× modest gain** |
+
+Authoritative independent [protocol](../experiments/stable_compound_rank/PROTOCOL_018.md), [results](../experiments/stable_compound_rank/RESULTS_018.md), [frozen XZ receipt](../experiments/stable_compound_rank/receipt_018.json.xz), [auditor](../experiments/stable_compound_rank/audit.py), and [API guide](STABLE_COMPOUND_RANKING.md). Python 3.13.5, exactly two CPU cores, 9 paired rounds in each of 3 experimental arms. The numerical score semantics differ by design; no improvement in real Swedish morphology, semantic disambiguation, pretrained tokenization or LM inference is established. The legacy scorer remains the default. **Do not rank EXP018, EXP019 and WSD003-L together without identical work and input controls.**
