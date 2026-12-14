@@ -148,10 +148,12 @@ class CompoundTokenizer:
         self._whole_weights = {word: float(freq) for word, freq in frequencies.items()}
         # Every lexical weight is immutable after validation. Linker/edit forms
         # reuse the same term; no path extension recomputes log1p.
-        self._lexeme_log_weights = MappingProxyType({
+        # Store only ordinary picklable dictionaries internally; callers see
+        # a read-only proxy through the public accessor.
+        self._lexeme_log_weights = {
             word: math.log1p(frequency)
             for word, frequency in self._whole_weights.items()
-        })
+        }
         for word, frequency in sorted(frequencies.items()):
             freq = float(frequency)
             log_weight = self._lexeme_log_weights[word]
@@ -171,7 +173,9 @@ class CompoundTokenizer:
         tokenizer instance. This is additive scoring evidence, not calibrated
         probabilities or permission to mutate a caller's source dictionary.
         """
-        return self._lexeme_log_weights
+        # A proxy is O(1) to construct; storing one on self would break
+        # pickling of an otherwise serializable tokenizer instance.
+        return MappingProxyType(self._lexeme_log_weights)
 
     def _insert(self, entry: _Entry) -> None:
         node = self._root
