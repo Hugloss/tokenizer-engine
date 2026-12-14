@@ -10,6 +10,28 @@ from . import benchmark
 
 HERE = Path(__file__).resolve().parent
 
+# These identities are from the ORIGINAL exact-checkout timing receipts.
+# The receipts describe historical source, not a promise that later public
+# implementations retain the same file bytes. Never compare a completed
+# historical receipt to a mutable `main` source hash.
+FROZEN_SOURCE_SHA256 = {
+    "experiments/context_set_reuse/benchmark.py":
+        "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+    "src/tokenizer_engine/context_features.py":
+        "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+    "src/tokenizer_engine/context_sets.py":
+        "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e",
+}
+FROZEN_SOURCE_COMMITS = frozenset({
+    "5d3ffd8ef7ebf31270ff5a408a92f549c4015346",
+    "1f26430786b621ebbff1acb03180321d1d2074e1",
+    "3aeadc65ba65a6f11100acf7f35eb7176f4ff4f1",
+    "09b37e1bd891c390978ab895765e9c67f381b142",
+    "a2bcc2fdca555f2abc4eeb22ae8bf5ea48362dae",
+    "a1cfbf510773c03415129d6f7fa6fecfe2622db4",
+    "457bd44b1b72dacb9560ad5bfa7dcb58ccd8abd0",
+})
+
 
 def digest(obj):
     return hashlib.sha256(benchmark.canonical(obj)).hexdigest()
@@ -24,16 +46,11 @@ def audit(receipt):
         raise ValueError("unexpected Python hash seed")
     if type(receipt.get("affinity")) is not list or len(receipt["affinity"]) != 2 or len(set(receipt["affinity"])) != 2:
         raise ValueError("two-CPU pin missing")
-    if not isinstance(receipt.get("commit"), str) or len(receipt["commit"]) != 40:
-        raise ValueError("exact commit identity missing")
-    for path in (
-        "src/tokenizer_engine/context_features.py",
-        "src/tokenizer_engine/context_sets.py",
-        "experiments/context_set_reuse/benchmark.py",
-    ):
-        expected = hashlib.sha256((benchmark.ROOT / path).read_bytes()).hexdigest()
-        if receipt.get("source_sha256", {}).get(path) != expected:
-            raise ValueError(f"source identity mismatch: {path}")
+    if receipt.get("commit") not in FROZEN_SOURCE_COMMITS:
+        raise ValueError("unrecognized historical source commit")
+    if (type(receipt.get("source_sha256")) is not dict or
+            receipt["source_sha256"] != FROZEN_SOURCE_SHA256):
+        raise ValueError("pinned historical source identities mismatch")
     if receipt.get("fixture_sha256") != digest({
         "texts": benchmark.TEXTS, "pairs": benchmark.PAIRS
     }):
@@ -160,7 +177,9 @@ class ReceiptAuditorTests(unittest.TestCase):
             audit(x)
 
     def test_hash_seed_or_commit_fails(self):
-        for key, value in (("hashseed", "1"), ("commit", "unknown")):
+        for key, value in (
+            ("hashseed", "1"), ("commit", "unknown"), ("commit", "f"*40)
+        ):
             x = copy.deepcopy(self.original)
             x[key] = value
             with self.assertRaises(ValueError):
