@@ -34,3 +34,21 @@ Across each **four-depth** model run, exact public route/candidate results and c
 **Decision:** Existing `route_decision()` stays the default. `RouteReuseSession` stays opt-in, for workloads *independently measured* to have expensive repeated callbacks. EXP019's 2.269× deliberately heavy-codec result is not representative of these cheap SentencePiece callbacks. EXP020's 10.08× benefit is a **different operation** (repeated dense lexical scoring), not comparable to this codec route benchmark.
 
 **Next separate experiment:** Compare component-trained, actual codec distributions, held-out unseen word families and competitive compound routes under a newly preregistered design. Do not select tokenizer/model hyperparameters using this frozen receipt as a test-set target. Real Swedish CoDeRooMor source bytes and rights remain unverified; its dataset catalog is owned by `data-index`.
+
+
+## Three further independent exact-checkout timing runs (all negative / below gate)
+
+The temporary verification workflow was also run successfully on commits `614880a`, `2cda94a`, and `31e5145`, preserving **three more original raw receipts**, not replacing the preregistered first run. Each replay uses the same fixed source SHA-256s, identical training-text SHA-256 and 313-word preflight, nine new timing pairs per cell, identical model *vocabulary counts*, and exact **identical per-model route-output SHA-256 digests** across all four runs. Across the four completed runs that is **144 paired timing observations**, and none of the eight warm-family comparisons exceeded the original 1.05× gate.
+
+| GitHub run | Four-depth BPE | Four-depth Unigram | Cold BPE | Cold Unigram |
+| --- | ---: | ---: | ---: | ---: |
+| [#49300192246](https://github.com/Hugloss/tokenizer-engine/actions/runs/49300192246) — frozen original | 1.012× | 0.954× | 0.546× | 0.519× |
+| [#49300363437](https://github.com/Hugloss/tokenizer-engine/actions/runs/49300363437) — [raw receipt](receipt_021.replay_49300363437.json) | 0.998× | 0.936× | 0.539× | 0.512× |
+| [#49300644488](https://github.com/Hugloss/tokenizer-engine/actions/runs/49300644488) — [raw receipt](receipt_021.replay_49300644488.json) | 0.937× | 0.863× | 0.502× | 0.466× |
+| [#49301154696](https://github.com/Hugloss/tokenizer-engine/actions/runs/49301154696) — [raw receipt](receipt_021.replay_49301154696.json) | 1.002× | 0.957× | 0.544× | 0.515× |
+
+**Model-serialization limitation:** Despite identical training text hashes, 512/332 realized vocabulary counts, source hashes and route-result digests, each run's *serialized model SHA-256* differs. These are **not byte-identical models across runs**. That does not invalidate each run's paired comparison (both arms share the same model object within the run), but the cause of distinct model-file bytes is not established; neither cross-run exact model provenance nor full model training determinism is claimed. Keep every observed model hash in its original receipt.
+
+An intermediate run [#49300798797](https://github.com/Hugloss/tokenizer-engine/actions/runs/49300798797) correctly **failed the provenance integration gate** because its feature branch referred to the newly merged EXP020 review while still lacking EXP020's source directory. The branch was synchronized with current `main` via a two-parent merge, and [#49301154696](https://github.com/Hugloss/tokenizer-engine/actions/runs/49301154696) then passed the full inventory gate: **23 reviewed studies, 25 evidence families**, 40/40 research-tool tests, 9/9 EXP019 public tests and 10/10 EXP021 auditor mutation controls. This failure and subsequent resolution are preserved.
+
+**Final supported conclusion:** The opt-in route cache works and produces reproducibly equal outputs on this synthetic fixture. It does **not** show a useful speedup for these genuinely trained SentencePiece codecs, even with 75% fewer physical callbacks. Do not silently drop either cold regressions or the differing serialized model identities.

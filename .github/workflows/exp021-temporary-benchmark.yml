@@ -30,10 +30,9 @@ jobs:
           python -m unittest discover -s tools -p 'test_*.py' -v
           python tools/research_ledger.py --require-reviewed --json | python -c 'import json,sys; x=json.load(sys.stdin); assert (x["study_count"], x["evidence_family_count"]) == (23,25); assert not x["unreviewed"]; print("Reviewed", x["study_count"], "studies and", x["evidence_family_count"], "evidence families")'
           python experiments/real_codec_routing/audit.py experiments/real_codec_routing/receipt_021.json
-      - name: Train genuine BPE and Unigram on authored data and benchmark
+      - name: Audit every archived real-codec receipt without training again
         run: |
-          python experiments/real_codec_routing/benchmark.py --output /tmp/exp021.json
-          python experiments/real_codec_routing/audit.py /tmp/exp021.json
-          echo "EXP021_RECEIPT_JSON_START"
-          cat /tmp/exp021.json
-          echo "EXP021_RECEIPT_JSON_END"
+          for receipt in experiments/real_codec_routing/receipt_021.json experiments/real_codec_routing/receipt_021.replay_*.json; do
+            echo "Auditing $receipt"
+            python experiments/real_codec_routing/audit.py "$receipt"
+          done
