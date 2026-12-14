@@ -1,0 +1,62 @@
+{
+  "experiment": "015",
+  "status": "completed_component_optimization_no_model_promotion",
+  "protocol_commit": "852d33c559c3fca4f2f9059275756a8b07816d7c",
+  "frozen_source_commit": "6495385936b70a10346fc47ce9b56674011981fd",
+  "original_receipt": {
+    "raw_json_bytes": 7936,
+    "raw_sha256": "136cb87e01b14df527e6fe146ebb68adcd8c39e328823f50052ee11b48b59b17",
+    "xz_bytes": 1980,
+    "xz_sha256": "fcec6a1bb4615d6797316d44a58808be4cf45d7b157b2866e9f3fbe8ad00e8d6",
+    "complete_lattice_comparisons": 256,
+    "paired_timing_observations": 36
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      "0",
+      "123"
+    ]
+  },
+  "local_verification": [
+    {
+      "hash_seed": "0",
+      "exp015_tests": 21,
+      "exp013_tests": 23,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "independent_audit": "pass"
+    },
+    {
+      "hash_seed": "123",
+      "exp015_tests": 21,
+      "exp013_tests": 23,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "independent_audit": "pass"
+    }
+  ],
+  "qualification": {
+    "source_blobs_matched": true,
+    "full_repo_suite_run": false,
+    "github_actions_used": false,
+    "real_language_model_benchmark": false,
+    "model_fits": 0,
+    "swedish_gold_available": false
+  },
+  "limitations": [
+    "synthetic vocabulary and target distribution",
+    "regression at 8 token IDs",
+    "no controlled peak-memory measurement",
+    "no end-to-end tokenizer/LM timing",
+    "break-even is median-based estimate",
+    "first auditor negative test exposed missing per-pair digest check and was fixed",
+    "generic experiment test module names require isolated discover processes"
+  ]
+}
