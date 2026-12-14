@@ -44,12 +44,12 @@ def workloads():
     sparse = tuple(a + b for a in left for b in right)
     sparse_vocab = {**{a: 20+i for i, a in enumerate(left)},
                     **{b: 30+i for i, b in enumerate(right)}}
-    unicode_left = ("🐎", "räv", "åska", "snö")
+    unicode_left = ("🐎🐎", "räv", "åska", "snö")
     unicode_right = ("väg", "🌟", "gång")
     unicode = tuple(a+b for a in unicode_left for b in unicode_right)
     unicode_vocab = {**{a: 15+i for i,a in enumerate(unicode_left)},
                      **{b: 17+i for i,b in enumerate(unicode_right)}}
-    dense_vocab = {"a"*i: i+1 for i in range(1, 10)}
+    dense_vocab = {"a"*i: i+1 for i in range(2, 11)}
     dense_words = tuple("a"*i for i in (12,16,20))
     absent = tuple(f"okänt{i:02}🐎" for i in range(16))
     return (
