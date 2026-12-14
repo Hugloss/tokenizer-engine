@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 
-from research_ledger import STUDY, scan_experiments
+from research_ledger import PACKAGE_TEST_FALLBACK, scan_experiments
 
 # Extra modules are consulted only when their experiment is explicitly selected.
 # Generic fixture/audit imports must NOT search all experiment directories.
@@ -59,7 +59,13 @@ def plan_test(repo: Path, study: str) -> TestPlan:
         raise ValueError('unknown experiment directory')
     tests = tuple(directory.glob('test_*.py'))
     if not tests:
-        raise ValueError('experiment has no focused test files')
+        fallback = PACKAGE_TEST_FALLBACK.get(study)
+        target = root / fallback if fallback else None
+        if target is None or not target.is_file() or target.is_symlink():
+            raise ValueError('experiment has no focused test files')
+        return TestPlan(study, (sys.executable,'-m','unittest','discover',
+                                 '-s',str(target.parent),'-p',target.name,'-v'),
+                        (str(root / 'src'),), str(root))
     imports = [directory]
     for dependency in DEPENDENCIES.get(study, ()):
         extra = root / 'experiments' / dependency
