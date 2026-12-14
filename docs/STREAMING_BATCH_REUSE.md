@@ -44,9 +44,15 @@ retaining large batches. Single-word consumers should continue using
 original full-width/UTF-8 validation. Nested evidence remains pickle
 compatible. A batch does not authenticate externally forged lexical evidence.
 
-Performance qualification: see the frozen
-[EXP033 protocol](../experiments/streaming_batch_reuse/PROTOCOL_033.md).
-The paired source-identified benchmark explicitly includes an all-unique
-negative control. Do not infer language-model tokenization improvements,
+The exact-source, two-CPU cold-batch component benchmark measured
+**3.075× sparse, 3.944× dense, 2.980× Unicode and 2.514× unknown** gains
+for fourfold repeated exact strings, with **408 exact public equalities**.
+The all-unique cold negative control regressed to **0.953×**.
+[EXP033 protocol](../experiments/streaming_batch_reuse/PROTOCOL_033.md),
+[original raw receipt](../experiments/streaming_batch_reuse/receipt_033.json),
+[complete results](../experiments/streaming_batch_reuse/RESULTS_033.md),
+[component ledger](COMPONENT_BENCHMARK_EXP033.md) and
+[independent auditor](../experiments/streaming_batch_reuse/audit.py)
+retain both successes and the cold negative control. Do not infer language-model tokenization improvements,
 real Swedish morphological accuracy, WSD, or production performance from
 repeated-word synthetic component work.
