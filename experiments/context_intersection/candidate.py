@@ -1,4 +1,4 @@
-"""EXP035 *candidate only*: C-level intersection on EXP032 compiled evidence.
+"""EXP036 *candidate only*: C-level intersection on EXP032 compiled evidence.
 
 Reuse the four public frozensets but create one tiny ephemeral intersection
 set per Jaccard feature instead of doing Python membership counting. This
