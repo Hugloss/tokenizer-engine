@@ -1,0 +1,28 @@
+name: EXP032 short exact-checkout qualification (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp032-compiled-context-sets
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: "src:."
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Focused WSD/context regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: New EXP032 exact reuse tests
+        run: python -m unittest discover -s tests -p 'test_context_sets.py' -v
+      - name: Frozen two-core benchmark and machine-readable raw receipt
+        run: python experiments/context_set_reuse/benchmark.py
