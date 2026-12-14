@@ -75,12 +75,23 @@ class AdaptiveCompoundTokenizer(CompoundTokenizer):
             prefix_bytes.append(prefix_bytes[-1] + len(char.encode("utf-8")))
         assert prefix_bytes[-1] == len(original_bytes)
 
-        outgoing = []
-        edge_count = 0
-        for position in range(n):
-            entries = self._edges(word, position)  # exactly one source scan/position
-            outgoing.append(entries)
-            edge_count += len(entries)
+        # Match the historical source traversal precisely: one _edges()
+        # callback per codepoint, with fast C-level list construction. Count
+        # only the already retained graph groups; never rescan source data.
+        outgoing = [self._edges(word, position) for position in range(n)]
+        edge_count = sum(map(len, outgoing))
+        if edge_count == 0:
+            # There cannot be a recognized path when the lexical source
+            # graph contains no edges. This is the exact original fallback.
+            unknown = CompoundAnalysis(
+                word, (CompoundPiece(word, None, 0, n, 0, len(original_bytes)),),
+                self.unknown_score, "unknown",
+            )
+            return AdaptiveAnalysisEvidence(
+                word=word, analyses=(unknown,), strategy="original",
+                source_edge_count=0, scanned_positions=n,
+                threshold=threshold, top_k=top_k,
+            )
 
         dense = (top_k >= 4 and self.max_parts >= 3
                  and edge_count >= threshold)
