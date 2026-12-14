@@ -19,15 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: EXP044 strict-floor full parity under two independent hash seeds
+      - name: Independently verify the frozen original negative receipt and source archive
         run: |
-          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_exact_score_floor.py' -v
-          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_exact_score_floor.py' -v
-      - name: EXP039 ordered and historical EXP018/EXP034 mathematical controls
+          PYTHONHASHSEED=0 PYTHONPATH=src:. python -m unittest discover -s experiments/exact_score_floor -p 'test_audit.py' -v
+      - name: Verify the restored original EXP039 ranker
         run: |
           PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_exact_beam_insertion.py' -v
-          PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_stable_rank.py' -v
-          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_atomic_score_reuse.py' -v
-      - name: EXP044 incremental paired two-core original benchmark
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_exact_beam_insertion.py' -v
+      - name: Research inventory and source-only ledger consistency
         run: |
-          PYTHONHASHSEED=0 python experiments/exact_score_floor/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp044-original.json
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+          PYTHONHASHSEED=0 PYTHONPATH=src:. python -m unittest discover -s tools -p 'test_research_ledger.py' -v
