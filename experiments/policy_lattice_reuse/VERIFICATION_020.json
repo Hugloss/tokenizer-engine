@@ -1,0 +1,122 @@
+{
+  "benchmark": {
+    "alternating_timing_pairs_per_arm": 9,
+    "conditions": [
+      {
+        "arm": "sparse_swedish_style",
+        "build_once_ns": 2587290,
+        "first_use_speedup": 0.954299411009291,
+        "fresh_ns": 5954501,
+        "reused_ns": 3652367,
+        "warm_speedup": 1.6303128902435051
+      },
+      {
+        "arm": "medium_ab",
+        "build_once_ns": 39567890,
+        "first_use_speedup": 1.432271152340386,
+        "fresh_ns": 101658417,
+        "reused_ns": 31409185,
+        "warm_speedup": 3.2365824519165334
+      },
+      {
+        "arm": "dense_ties",
+        "build_once_ns": 1838136963,
+        "first_use_speedup": 2.3059996924252824,
+        "fresh_ns": 5496152788,
+        "reused_ns": 545277400,
+        "warm_speedup": 10.079553614362158
+      }
+    ],
+    "frozen_seed": 18018,
+    "models_fitted": 0,
+    "python_hash_seed": "0",
+    "score_policies": 3,
+    "scores_matched": 576,
+    "sparse_cold_start_regression_percent": 4.5700588990709,
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "vocabulary_arms": [
+      "sparse_swedish_style",
+      "medium_ab",
+      "dense_ties"
+    ],
+    "words_per_arm": 64
+  },
+  "experiment": "020",
+  "frozen_implementation_commit": "eeac65f30447f782dae79d24de82d0989d68d584",
+  "frozen_source_sha256": {
+    "experiments/policy_lattice_reuse/benchmark.py": "bab6ad004f3bc73069b86345ef6ee97b35a6bbbd4eea6c2814b551a5814fb094",
+    "experiments/policy_lattice_reuse/stable_benchmark_source.py": "f6c56ee01d9b07e3e21d5f10176fa0a61fe6215cdbff16c8450f3645f4ce6680",
+    "experiments/policy_lattice_reuse/test_benchmark.py": "7f9a549a8a169b0fe448e75dde3f1d80d2bba8abc0d17722403367ab3355cc32",
+    "experiments/policy_lattice_reuse/test_policy_rerank.py": "9b4b503b8ef6c9938856acb6c0988cc9816648b5abd8af54538410800962c938",
+    "experiments/stable_compound_rank/benchmark.py": "bcf2352da4c77e302a4186d8aeb2e47d1662f56f830287d5d2134d956756f6cf",
+    "src/tokenizer_engine/compounds.py": "56b8bcd65fca058825880eb2861681752f351566771482ea8e0ba42c46585f66",
+    "src/tokenizer_engine/policy_lattice_rerank.py": "429b86c10fe7d78bed5ecc6b3c394890a1e19a6f9d3ce97a5196db40de3347bb",
+    "src/tokenizer_engine/stable_compound_rank.py": "bc840689009c8ddfbb3eee7506abf53e7044dba770028f3f806cd1a3e83c6c24",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8"
+  },
+  "local_verification": {
+    "audit_replay": {
+      "paired_timings": 27,
+      "policy_word_comparisons": 576,
+      "status": "PASS",
+      "words": 192
+    },
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:experiments/policy_lattice_reuse:experiments/stable_compound_rank PYTHONHASHSEED=<seed> taskset -c 0,1 python -m unittest discover -s experiments/policy_lattice_reuse -p 'test_*.py' -q",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "independent_fraction_oracle_cases": 744,
+    "kind": "exact GitHub blob-matched experiment source snapshots; NOT a complete GitHub checkout",
+    "python": "3.13.5",
+    "runs": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "python_hash_seed": "0",
+        "skips": 0,
+        "tests": 23
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "python_hash_seed": "123",
+        "skips": 0,
+        "tests": 23
+      }
+    ]
+  },
+  "negative_and_limits": [
+    "Initial independent auditor replay failed because five provisional SHA256 constants did not match the frozen source; corrected only audit constants from original benchmark receipt, without modifying original data or source.",
+    "Sparse first-use ranking is slower when source compilation is counted. Break-even is estimated from medians, not independently timed.",
+    "No full-repository qualification or hosted heavy Actions. No licensed natural Swedish original bytes, language model fitting, or end-to-end tokenizer quality claim.",
+    "The observed speed gain cannot isolate incremental insertion from avoided lexical rescans and avoided fresh logarithm computations."
+  ],
+  "new_audit": {
+    "git_blob_sha1": "61155da56c08f3f459fe119ca02c2f8eca23e27c",
+    "path": "experiments/policy_lattice_reuse/audit.py",
+    "sha256": "df41a50d716bfbd363df6cc8a36fb11dc8853bab7502a70b8e20a18a96570019"
+  },
+  "new_audit_tests": {
+    "git_blob_sha1": "9b77564d37d9c8c173f85236be49e321ee7531a0",
+    "path": "experiments/policy_lattice_reuse/test_audit.py",
+    "sha256": "1936f5dd52042e43c2dba0532abb7016ba6c433b3c8274517cf9c73795744cd8"
+  },
+  "preregistered_protocol_commit": "3531df3f454453fd882ed37a14bd7ce92b54b98f",
+  "receipt": {
+    "first_source_build_samples": 3,
+    "original_timing_pairs": 27,
+    "path": "experiments/policy_lattice_reuse/receipt_020.json.xz",
+    "raw_bytes": 10346,
+    "raw_sha256": "e57ffb71a496ec584fdce40e75fcb909a296c09b295005c9c1098bbd3ac1f96b",
+    "xz_bytes": 2276,
+    "xz_git_blob_sha1": "719a1e4d600dd1d5a7ae22f88b5e454ae241f37d",
+    "xz_sha256": "3a75043cffdc5c89b1de1ca41884cbf8ecfb4bb031a9e9727c2059d4e933f651"
+  },
+  "review_date_utc": "2026-12-14",
+  "source_experiment_018_merge_commit": "a6cec76275d17f22b27e89610fb12c03a62a2bcf",
+  "status": "verified_synthetic_component_no_model_promotion"
+}
