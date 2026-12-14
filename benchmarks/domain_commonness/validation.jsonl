@@ -1,0 +1,24 @@
+{"id":"sni-va-01","domain":"sni_activity","label":"plumbing","text":"bolaget bedriver verksamhet med rörsystem och service","phenomenon":"boilerplate","group":"sni-va-g01"}
+{"id":"sni-va-02","domain":"sni_activity","label":"painting","text":"bolaget bedriver verksamhet med fasadmålning samt service och rådgivning","phenomenon":"boilerplate","group":"sni-va-g02"}
+{"id":"sni-va-03","domain":"sni_activity","label":"freight","text":"bolaget bedriver verksamhet med godstransporter och service","phenomenon":"boilerplate","group":"sni-va-g03"}
+{"id":"sni-va-04","domain":"sni_activity","label":"bakery","text":"bolaget bedriver verksamhet med bageri och service","phenomenon":"boilerplate","group":"sni-va-g04"}
+{"id":"sni-va-05","domain":"sni_activity","label":"plumbing","text":"installation av vattenledningar","phenomenon":"explicit_evidence","group":"sni-va-g05"}
+{"id":"sni-va-06","domain":"sni_activity","label":"painting","text":"målning av fasader","phenomenon":"explicit_evidence","group":"sni-va-g06"}
+{"id":"sni-va-07","domain":"sni_activity","label":"freight","text":"transporter av gods","phenomenon":"explicit_evidence","group":"sni-va-g07"}
+{"id":"sni-va-08","domain":"sni_activity","label":"bakery","text":"bakning av bröd","phenomenon":"explicit_evidence","group":"sni-va-g08"}
+{"id":"sni-va-09","domain":"sni_activity","label":"plumbing","text":"bolaget utför vattenrörsinstallationer","phenomenon":"unseen_compound","group":"sni-va-g09"}
+{"id":"sni-va-10","domain":"sni_activity","label":"bakery","text":"ett konditori tillverkar bakverk","phenomenon":"unseen_synonym","group":"sni-va-g10"}
+{"id":"sni-va-11","domain":"sni_activity","label":null,"text":"bolaget bedriver verksamhet med","phenomenon":"underspecified","group":"sni-va-g11"}
+{"id":"sni-va-12","domain":"sni_activity","label":null,"text":"verksamhet och service","phenomenon":"underspecified","group":"sni-va-g12"}
+{"id":"parts-va-01","domain":"spare_parts","label":"bearing","text":"reservdel till maskin rullager extra","phenomenon":"boilerplate","group":"parts-va-g01"}
+{"id":"parts-va-02","domain":"spare_parts","label":"filter","text":"reservdel till maskin bränslefilter extra","phenomenon":"boilerplate","group":"parts-va-g02"}
+{"id":"parts-va-03","domain":"spare_parts","label":"seal","text":"reservdel till maskin packning för service och montering","phenomenon":"boilerplate","group":"parts-va-g03"}
+{"id":"parts-va-04","domain":"spare_parts","label":"valve","text":"reservdel till maskin backventil extra","phenomenon":"boilerplate","group":"parts-va-g04"}
+{"id":"parts-va-05","domain":"spare_parts","label":"bearing","text":"kullager för axel","phenomenon":"explicit_evidence","group":"parts-va-g05"}
+{"id":"parts-va-06","domain":"spare_parts","label":"filter","text":"oljefilter för motor","phenomenon":"explicit_evidence","group":"parts-va-g06"}
+{"id":"parts-va-07","domain":"spare_parts","label":"seal","text":"tätning runt axel","phenomenon":"explicit_evidence","group":"parts-va-g07"}
+{"id":"parts-va-08","domain":"spare_parts","label":"valve","text":"ventil för flöde","phenomenon":"explicit_evidence","group":"parts-va-g08"}
+{"id":"parts-va-09","domain":"spare_parts","label":"bearing","text":"industriellt axialkullager","phenomenon":"unseen_compound","group":"parts-va-g09"}
+{"id":"parts-va-10","domain":"spare_parts","label":"seal","text":"byt packbox vid axel","phenomenon":"unseen_synonym","group":"parts-va-g10"}
+{"id":"parts-va-11","domain":"spare_parts","label":null,"text":"reservdel till maskin","phenomenon":"underspecified","group":"parts-va-g11"}
+{"id":"parts-va-12","domain":"spare_parts","label":null,"text":"maskin kräver reservdel","phenomenon":"underspecified","group":"parts-va-g12"}
