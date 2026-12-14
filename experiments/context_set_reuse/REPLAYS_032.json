@@ -1,0 +1,557 @@
+{
+  "study": "EXP032",
+  "kind": "unplanned-complete-replays",
+  "notes": "Incidental full benchmark executions triggered by evidence-file pushes before the temporary workflow was replaced; all observations retained, never silently pooled with the preregistered primary.",
+  "replays": [
+    {
+      "run_id": 49369967612,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "3aeadc65ba65a6f11100acf7f35eb7176f4ff4f1",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "0",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "3c8f600046188f092af2a13d063b084e83a2d16fcfdeef1e9d127945002f4194",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "baseline_median_ns": 4135368,
+            "baseline_ns": [
+              4135368,
+              4093204,
+              4180607,
+              5751398,
+              4143631,
+              4295329,
+              4122048,
+              4054887,
+              4047086
+            ],
+            "baseline_over_candidate": 1.0478053155868392,
+            "candidate_median_ns": 3946695,
+            "candidate_ns": [
+              3860154,
+              3972333,
+              4016239,
+              4402730,
+              3942808,
+              3980986,
+              3876138,
+              3945122,
+              3946695
+            ]
+          },
+          "one_off_pair": {
+            "baseline_median_ns": 1026563,
+            "baseline_ns": [
+              1009748,
+              1064110,
+              1058321,
+              1031441,
+              999293,
+              1026563,
+              1004120,
+              1047245,
+              1002087
+            ],
+            "baseline_over_candidate": 0.6205129662024036,
+            "candidate_median_ns": 1654378,
+            "candidate_ns": [
+              1681969,
+              1635199,
+              1683121,
+              1646356,
+              1642439,
+              1644843,
+              1659996,
+              1654378,
+              1659105
+            ]
+          },
+          "warm_four": {
+            "baseline_median_ns": 4018101,
+            "baseline_ns": [
+              4037841,
+              4124141,
+              4018101,
+              4052674,
+              3971301,
+              4050110,
+              3972253,
+              3987696,
+              4012213
+            ],
+            "baseline_over_candidate": 1.047204324026793,
+            "candidate_median_ns": 3836979,
+            "candidate_ns": [
+              4324432,
+              4088838,
+              3875838,
+              3800255,
+              3850389,
+              3836979,
+              3794576,
+              3801126,
+              3817430
+            ]
+          }
+        },
+        "seed": 142032,
+        "source_sha256": {
+          "experiments/context_set_reuse/benchmark.py": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP032"
+      }
+    },
+    {
+      "run_id": 49369981815,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "09b37e1bd891c390978ab895765e9c67f381b142",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "0",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "aadaa85f8c5d2cb3c5ed703ca7f257ca2287477bf49bf175fc63585d4812ec26",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "baseline_median_ns": 3944648,
+            "baseline_ns": [
+              3944648,
+              3963886,
+              3885347,
+              3972744,
+              3774579,
+              4092110,
+              3881185,
+              4051464,
+              3925261
+            ],
+            "baseline_over_candidate": 1.0817239254533841,
+            "candidate_median_ns": 3646631,
+            "candidate_ns": [
+              3645667,
+              3680507,
+              3696365,
+              3631823,
+              3814934,
+              3647240,
+              3646631,
+              3584098,
+              3595644
+            ]
+          },
+          "one_off_pair": {
+            "baseline_median_ns": 1017647,
+            "baseline_ns": [
+              1028993,
+              1022031,
+              986682,
+              1017647,
+              985197,
+              1047849,
+              993426,
+              1034561,
+              994861
+            ],
+            "baseline_over_candidate": 0.6539118197970114,
+            "candidate_median_ns": 1556245,
+            "candidate_ns": [
+              1581121,
+              1539725,
+              1592663,
+              1516297,
+              1571521,
+              1498291,
+              1570507,
+              1556245,
+              1534103
+            ]
+          },
+          "warm_four": {
+            "baseline_median_ns": 3919415,
+            "baseline_ns": [
+              3931390,
+              4010703,
+              3850355,
+              3927473,
+              3844402,
+              4114532,
+              3834723,
+              3919415,
+              3823810
+            ],
+            "baseline_over_candidate": 1.1026283888729316,
+            "candidate_median_ns": 3554611,
+            "candidate_ns": [
+              3580515,
+              3581081,
+              3543238,
+              3572893,
+              3554611,
+              3544904,
+              3537490,
+              3476382,
+              3570093
+            ]
+          }
+        },
+        "seed": 142032,
+        "source_sha256": {
+          "experiments/context_set_reuse/benchmark.py": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP032"
+      }
+    },
+    {
+      "run_id": 49370192011,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "a2bcc2fdca555f2abc4eeb22ae8bf5ea48362dae",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "0",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "a5e879bb87145a53127fa81569f08a534065b93eabc3d04d29b759e7e98c12f9",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "baseline_median_ns": 5182945,
+            "baseline_ns": [
+              5197748,
+              5215627,
+              4969372,
+              5005670,
+              5052856,
+              5207825,
+              5228964,
+              5182945,
+              5041435
+            ],
+            "baseline_over_candidate": 1.0974503013626695,
+            "candidate_median_ns": 4722715,
+            "candidate_ns": [
+              4722715,
+              4722205,
+              4691753,
+              4662664,
+              4809270,
+              4750541,
+              4725593,
+              4702590,
+              4857293
+            ]
+          },
+          "one_off_pair": {
+            "baseline_median_ns": 1381499,
+            "baseline_ns": [
+              1397243,
+              1375151,
+              1299247,
+              1459992,
+              1368883,
+              1419351,
+              1313757,
+              1388866,
+              1381499
+            ],
+            "baseline_over_candidate": 0.6801738174001537,
+            "candidate_median_ns": 2031097,
+            "candidate_ns": [
+              2032985,
+              1949531,
+              2011938,
+              2050887,
+              2097390,
+              1963906,
+              2031097,
+              1985494,
+              2111754
+            ]
+          },
+          "warm_four": {
+            "baseline_median_ns": 5197332,
+            "baseline_ns": [
+              5209815,
+              5184220,
+              4981962,
+              5333794,
+              5054923,
+              6398088,
+              5075496,
+              5994461,
+              5197332
+            ],
+            "baseline_over_candidate": 1.1220690867152656,
+            "candidate_median_ns": 4631918,
+            "candidate_ns": [
+              4615178,
+              4615121,
+              4819301,
+              4710720,
+              4660349,
+              4794161,
+              4602656,
+              4558831,
+              4631918
+            ]
+          }
+        },
+        "seed": 142032,
+        "source_sha256": {
+          "experiments/context_set_reuse/benchmark.py": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP032"
+      }
+    },
+    {
+      "run_id": 49370201949,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "a1cfbf510773c03415129d6f7fa6fecfe2622db4",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "0",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "62255f8f7453d0504cf94dff9075806279e1c52e8ce07de2af38c1fd890bc446",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "baseline_median_ns": 3895751,
+            "baseline_ns": [
+              3889622,
+              3939056,
+              3934098,
+              3898695,
+              3896793,
+              3891515,
+              3895751,
+              3881160,
+              3852647
+            ],
+            "baseline_over_candidate": 1.0347838143729928,
+            "candidate_median_ns": 3764797,
+            "candidate_ns": [
+              3766520,
+              3763465,
+              3793570,
+              3751177,
+              3775653,
+              3762914,
+              3779078,
+              3756956,
+              3764797
+            ]
+          },
+          "one_off_pair": {
+            "baseline_median_ns": 977949,
+            "baseline_ns": [
+              977949,
+              988154,
+              966241,
+              1020652,
+              970257,
+              987152,
+              964509,
+              1007412,
+              966251
+            ],
+            "baseline_over_candidate": 0.6194851543852714,
+            "candidate_median_ns": 1578648,
+            "candidate_ns": [
+              1582604,
+              1556466,
+              1581763,
+              1551138,
+              1598278,
+              1578648,
+              1589304,
+              1553671,
+              1570126
+            ]
+          },
+          "warm_four": {
+            "baseline_median_ns": 3986145,
+            "baseline_ns": [
+              7453241,
+              7454282,
+              7227416,
+              3986145,
+              3868351,
+              3845226,
+              3857244,
+              4039865,
+              3879447
+            ],
+            "baseline_over_candidate": 1.0740715991147989,
+            "candidate_median_ns": 3711247,
+            "candidate_ns": [
+              7030735,
+              6993390,
+              6983175,
+              4512595,
+              3670958,
+              3649737,
+              3665921,
+              3711247,
+              3684228
+            ]
+          }
+        },
+        "seed": 142032,
+        "source_sha256": {
+          "experiments/context_set_reuse/benchmark.py": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP032"
+      }
+    },
+    {
+      "run_id": 49370245688,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "457bd44b1b72dacb9560ad5bfa7dcb58ccd8abd0",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "0",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "32aa6fa4861dab874f0b41b62c3b90c9676295e19c05ace8ad5a0ecd60260b3f",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "baseline_median_ns": 5507263,
+            "baseline_ns": [
+              5527866,
+              5584389,
+              5262313,
+              5644576,
+              5425816,
+              5507263,
+              5340803,
+              5529777,
+              5273384
+            ],
+            "baseline_over_candidate": 1.0782586103364957,
+            "candidate_median_ns": 5107553,
+            "candidate_ns": [
+              5152233,
+              5194746,
+              5107553,
+              5040093,
+              5009171,
+              5071483,
+              5268696,
+              5312842,
+              5046760
+            ]
+          },
+          "one_off_pair": {
+            "baseline_median_ns": 1420798,
+            "baseline_ns": [
+              1437976,
+              1420798,
+              1412182,
+              1452663,
+              1403304,
+              1468456,
+              1397853,
+              1431941,
+              1387457
+            ],
+            "baseline_over_candidate": 0.6709831040285017,
+            "candidate_median_ns": 2117487,
+            "candidate_ns": [
+              2110757,
+              2094016,
+              2143596,
+              2089360,
+              2152780,
+              2225874,
+              2135814,
+              2092318,
+              2117487
+            ]
+          },
+          "warm_four": {
+            "baseline_median_ns": 5443024,
+            "baseline_ns": [
+              5510896,
+              5543407,
+              5260810,
+              5560044,
+              5315264,
+              5443024,
+              5269137,
+              5489962,
+              5273573
+            ],
+            "baseline_over_candidate": 1.0912176114488532,
+            "candidate_median_ns": 4988028,
+            "candidate_ns": [
+              4967131,
+              4943154,
+              4988028,
+              5059247,
+              5052624,
+              4919497,
+              5021643,
+              4985944,
+              5392525
+            ]
+          }
+        },
+        "seed": 142032,
+        "source_sha256": {
+          "experiments/context_set_reuse/benchmark.py": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+          "src/tokenizer_engine/context_features.py": "2d3e80866d904f3b5316be081905efb10e8874dee55f28bc13631beb13459624",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP032"
+      }
+    }
+  ]
+}
