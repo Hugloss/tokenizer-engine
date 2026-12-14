@@ -71,5 +71,50 @@
     "Selective confidence policy abstains on every case: no demonstrated 15% real sense error guarantee",
     "Independent WSD006 study experiments/swewic_context_baselines uses different frozen features/protocol/receipt; no cross-study statistical superiority established",
     "No publisher text uploaded in this qualification and no pretrained/generative tokenizer quality claim"
-  ]
+  ],
+  "final_post_main_integrity": {
+    "synchronized_main_base": "73fd300d64226094a8ff850f3235cc982336c2a8",
+    "clean_checkout_run": 49319382898,
+    "clean_checkout_job_id": 151758061861,
+    "conclusion": "success",
+    "python": "3.11.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "research_tool_tests": 55,
+      "experiment_tests": 15,
+      "public_context_feature_tests": 6,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "research_tool_tests": 55,
+      "experiment_tests": 15,
+      "failures": 0,
+      "skips": 0
+    },
+    "inventory": {
+      "reviewed_studies": 32,
+      "evidence_families": 34,
+      "unreviewed": 0,
+      "full_study_collisions": {
+        "WSD006": [
+          "experiments/swewic_context_baselines",
+          "experiments/swewic_prediction"
+        ]
+      },
+      "old_EXP_collisions_unchanged": true
+    },
+    "all_original_per_case_predictions_preserved": true,
+    "all_original_source_receipts_untouched": true,
+    "merged_EXP025_persisted": true,
+    "postreview_artifacts": [
+      "docs/WSD006_PARALLEL_STUDIES.md",
+      "docs/RESEARCH_ATLAS.md",
+      "docs/RESEARCH_REVIEW.json"
+    ],
+    "temporary_ci_deleted_after_pass": true
+  }
 }
