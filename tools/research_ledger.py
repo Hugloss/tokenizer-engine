@@ -35,10 +35,11 @@ ASSESSMENTS = frozenset({
 
 
 def primary_identity(filename: str, kind: str) -> str | None:
-    """Return a frozen *primary* evidence ID under either reviewed convention.
+    """Recognize a possible primary evidence filename under either convention.
 
-    This intentionally does not select secondary component protocols such as
-    LOOKUP_PROTOCOL_WSD003.md as the study's primary frozen protocol.
+    The scanner prioritizes the older convention when two independent source
+    families coexist in one directory (EXP012 plus WSD001). This helper never
+    classifies component-specific LOOKUP_PROTOCOL_WSD003.md as primary.
     """
     if kind not in ('protocol', 'result'):
         raise ValueError('kind must be protocol or result')
