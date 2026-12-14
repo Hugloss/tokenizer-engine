@@ -152,6 +152,17 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'preregistration'):
             inventory(self.root)
 
+    def test_symlinked_or_external_review_rejected(self):
+        study(self.root,'alpha','011')
+        outside=self.root.parent/'outside-review-guard.json'
+        self.addCleanup(outside.unlink,missing_ok=True)
+        outside.write_text('{}')
+        p=review(self.root,{'experiments/alpha':meta('alpha','011')})
+        p.unlink()
+        p.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError,'non-symlinked'):
+            inventory(self.root)
+
     def test_symlinked_directory_and_file_fail_closed(self):
         good=study(self.root,'alpha','011')
         (self.root/'experiments'/'duplicate').symlink_to(good,target_is_directory=True)
