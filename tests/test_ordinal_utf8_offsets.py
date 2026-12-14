@@ -1,4 +1,4 @@
-"""EXP039 exact source parity for source-only ordinal-width construction."""
+"""EXP040 exact source parity for source-only ordinal-width construction."""
 import unittest
 
 from experiments.ordinal_utf8_offsets.candidate import from_ordinal_widths
