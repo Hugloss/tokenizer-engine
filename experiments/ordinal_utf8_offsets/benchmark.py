@@ -1,4 +1,4 @@
-"""EXP039 exact source-constructor benchmark; no default edits.
+"""EXP040 exact source-constructor benchmark; no default edits.
 
 Run on the actual repository checkout using
   PYTHONPATH=src:. PYTHONHASHSEED=0|123 python experiments/ordinal_utf8_offsets/benchmark.py
@@ -107,7 +107,7 @@ def execute():
         "src/tokenizer_engine/sense_fusion.py",
     )
     receipt = {
-        "study": "EXP039",
+        "study": "EXP040",
         "protocol": 1,
         "checkout": os.environ.get("GITHUB_SHA", "unverified-local"),
         "python": platform.python_version(),
@@ -128,4 +128,4 @@ def execute():
 
 
 if __name__ == "__main__":
-    print("EXP039_RECEIPT_JSON=" + canonical(execute()).decode("utf-8"), flush=True)
+    print("EXP040_RECEIPT_JSON=" + canonical(execute()).decode("utf-8"), flush=True)
