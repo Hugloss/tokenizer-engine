@@ -164,11 +164,7 @@ def audit_receipt(raw, *, source_root=ROOT, check_sources=True):
                     and 0<row["snapshot16_k3"]<=row["snapshot16_k1"],
                     "token monotonicity failed")
             for flag,depth in (("public_parity_k1","k1"),("public_parity_k3","k3")):
-                require(type(row.get(flag)) is bool
-                        and row[flag] is ((row["direct_"+depth]
-                                          ==row["snapshot16_"+depth])
-                                         or row[flag] is False),
-                        "malformed parity flag")
+                require(type(row.get(flag)) is bool, "malformed parity flag")
                 if row[flag]:
                     require(row["direct_"+depth]==row["snapshot16_"+depth],
                             "parity claim conflicts with token count")
