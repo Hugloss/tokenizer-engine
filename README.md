@@ -132,3 +132,9 @@ When downstream consumers will evaluate multiple numerical policies on a word's 
 ## Compiled repeated-depth routes (EXP023)
 
 `tokenizer_engine.compiled_route_depths.compile_route_depths` builds one full byte-exact `route_decision()` and publicly exposes its immutable per-depth results, original candidates and physical callback counts for repeated same-word/same-codec k=1/3/8/16 consumers. On the [synthetic-trained real SentencePiece benchmark](experiments/compiled_route_depths/RESULTS_023.md), BPE/Unigram repeated routing improved **1.167×/1.096×**, but one-shot use regressed to **0.511×/0.480×**; all compound candidates remained dominated. Original router and all frozen studies are unchanged; **use opt-in only**. See [API guide](docs/COMPILED_ROUTE_DEPTHS.md).
+
+## Reusable contextual evidence and first real-Swedish pair predictions (WSD006)
+
+`tokenizer_engine.context_features` exposes an immutable, inspectable `PreparedMentionContext` per source mention and `compare_prepared_contexts()` to derive a nine-element symmetric pair-feature vector **without rereading source text**; it supports exact Unicode and UTF-8 positions and does not infer a sense ID. See [public API guide](docs/CONTEXT_FEATURE_REUSE.md) and [component benchmark ledger](docs/COMPONENT_BENCHMARKS.md).
+
+A source-pinned, two-core real SweWiC 2.0 study trained a fixed pairwise context logistic baseline on 4,486 training-only examples and selected its threshold from 500 dev examples; the primary 999-case duplicate-excluded test reached **538/999 (53.85%)** against **500/999 (50.05%)** always-same and **514/999 (51.45%)** lexical overlap. The **paired improvement is not statistically significant** (exact p=0.1146); the work does **not** solve semantic word identities, Swedish compound segmentation or generative language-model tokenization. See the [complete positive and negative evidence](experiments/swewic_context_baselines/RESULTS_WSD006.md).
