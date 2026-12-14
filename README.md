@@ -398,3 +398,36 @@ evidence-fusion defaults and WSD003's direct-only reviewed synonym forms remain
 unchanged. See [WSD008 usage and limitations](docs/CONTEXTUAL_FRAMES.md),
 [frozen protocol](experiments/contextual_frames/PROTOCOL_WSD008.md), and
 [authored regression tests](tests/test_contextual_frames.py).
+
+## WSD010 — Per-occurrence reviewed cue evidence
+
+The opt-in `tokenizer_engine.contextual_cues` module turns explicitly
+reviewed, caller-supplied phrase, directional and compound-suffix clues
+into **source-anchored evidence for each individual occurrence** of an
+ambiguous word. It preserves exact original Unicode/UTF-8 cue spans,
+stops on punctuation and another same-form focus, then passes its
+separately declared evidence families to the **unchanged WSD001**
+conservative score/margin/abstention router. WSD008 structured context
+frames can supply additional evidence explicitly; WSD009-reviewed
+phrase rendering and WSD003 direct-only synonyms remain **separate
+approval-gated tasks**, never automatic substitutions.
+
+The original 29-rule, 44-case **first-party authored, rule-co-designed**
+controlled fixture measured **42/44** correct complete meaning/abstention
+outcomes and **15/16** repeated-occurrence cases with anchored evidence,
+versus **28/44** and **1/16** for intentionally weak whole-document cue
+matching. The new provider abstained on all **8/8** authored ambiguity
+controls but also missed **two** clear digital-file examples with
+discontinuous phrases; both remain in complete archived receipts.
+These are **not independently blinded natural Swedish accuracy
+estimates** or evidence that synonyms, metaphors or compounds are
+generally understood. No default predictor or decoder is changed.
+
+The study was originally frozen as EXP050 before a concurrent
+root-split EXP050 was discovered, then administratively named **WSD010**
+without changing the original preregistration, raw predictions or
+code hash. [Public API guide](docs/ANCHORED_CONTEXT_CUES.md),
+[study protocol](experiments/anchored_cue_evidence/PROTOCOL_WSD010.md),
+[original empirical results](experiments/anchored_cue_evidence/RESULTS_WSD010.md),
+[immutable-history amendment](experiments/anchored_cue_evidence/AMENDMENT_WSD010_01.md)
+and [independent source/score auditor](experiments/anchored_cue_evidence/audit.py).
