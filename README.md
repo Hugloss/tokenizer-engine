@@ -463,3 +463,30 @@ code hash. [Public API guide](docs/ANCHORED_CONTEXT_CUES.md),
 [original empirical results](experiments/anchored_cue_evidence/RESULTS_WSD010.md),
 [immutable-history amendment](experiments/anchored_cue_evidence/AMENDMENT_WSD010_01.md)
 and [independent source/score auditor](experiments/anchored_cue_evidence/audit.py).
+
+## WSD012 — Prior-public stress test: WSD010 has narrow cue coverage
+
+The independently frozen **WSD012** read-only study reused the **exact
+original WSD010 reviewed cue inventory without learning, changing the
+WSD001 thresholds, or seeing BENCH046 gold inside the predictor**.
+It evaluated all 56 earlier-published, first-party-authored BENCH046
+cases: only **14/56** focus words have a reviewed WSD010 rule, while
+the remaining **42/56** are explicitly unsupported and abstain.
+WSD010 scored **19/56** including abstentions versus **10/56** for an
+always-abstain baseline; supported cases were **12/14** correct, but
+answerable coverage overall was only **9/46**. All **10/10**
+underdetermined prompts abstained; two supported digital-file/idiom
+cases were missed by low support. No confidently wrong selection
+was observed in this small selected subset.
+
+The public challenge was **already visible during WSD010
+development**, so this is not blinded independent held-out accuracy.
+The finding is limited source vocabulary and low broad coverage,
+not a new Swedish comprehension model. The two successful
+hash-seed runs preserve all 56 original predictions and failures
+with a source-pinned independent auditor; no default behavioral
+change or private question-bank material was introduced.
+[Original protocol](experiments/wsd010_public_transfer/PROTOCOL_WSD012.md),
+[full negative and positive results](experiments/wsd010_public_transfer/RESULTS_WSD012.md),
+[seed-0 raw outcome](experiments/wsd010_public_transfer/receipt_WSD012_seed0.json),
+[seed-123 raw outcome](experiments/wsd010_public_transfer/receipt_WSD012_seed123.json).

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "study": "WSD012",
+  "name": "Unchanged WSD010 reviewed cue transfer onto prior-public BENCH046",
+  "source_base_main": "0d3d5d1ca82889bdb7565187cb80e87f3dd347c0",
+  "exact_original_measurement_commit": "903bcc99a01bfa7a0b1a844db4ea3e1b44cfcf31",
+  "original_run": {
+    "id": 49402599357,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49402599357",
+    "conclusion": "success",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ]
+  },
+  "BENCH046_Git_blob": "b9c96cd03bb62bb39bfebcc0175d7f2f40ac361f",
+  "original_WSD010_rules_Git_blob": "332f1a6a5b7baab97dc0df3d71d65db1d531dc88",
+  "original_prediction_SHA256": "1295006c0433184f2e9de6592c8bd712d06ed414a0fe953d371ddea654ea7f3c",
+  "case_count": 56,
+  "supported_focus_cases": 14,
+  "unsupported_cases": 42,
+  "original_scored_result": {
+    "always_abstain_correct": 10,
+    "unchanged_wsd010_correct": 19,
+    "answerable_cases": 46,
+    "answerable_selected": 9,
+    "selected_correct": 9,
+    "abstention_controls": 10,
+    "abstention_controls_correct": 10,
+    "supported_cases_correct": 12,
+    "supported_total": 14,
+    "supported_errors": [
+      "sv-fil-01",
+      "sv-handduk-01"
+    ],
+    "fully_correct_contrast_groups": 2,
+    "total_contrast_groups": 18
+  },
+  "final_qualification": {
+    "id": 49403476835,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49403476835",
+    "conclusion": "success",
+    "executed_focused_tests": 82,
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "independent_complete_receipt_audit": true,
+    "research_directories_reviewed": 62
+  },
+  "temporary_ci_removed": true,
+  "limitations": [
+    "Public BENCH046 gold was visible during prior WSD010 development, so this is not blinded independent heldout accuracy.",
+    "All 42 unsupported forms abstain rather than receiving invented senses.",
+    "Both supported answerable errors are conservative abstentions; zero observed wrong selected cases in a tiny selected set is not a precision guarantee.",
+    "No change to WSD010 implementation, WSD001 policy, publisher rights, pretrained tokenizer or any previous source receipt.",
+    "No real-natural Swedish generalization, calibrated uncertainty, causal LM loss, throughput or peak RSS memory established."
+  ],
+  "model_promoted": false
+}
