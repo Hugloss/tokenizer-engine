@@ -34,9 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIRST_RECEIPT = ROOT / "experiments/swewic_context_baselines/receipt_WSD006.json"
 MODEL_SHA = "7dda619dd0dce38723c48e3c89f58b4d62ce7c7090c251a922a268b509d13d9e"
 FIRST_RECEIPT_SHA256 = "e8653301b3ee265e0b72b3a3333901101d2d2d6d08a847cd97fc22e0d718d811"
-SECOND_RECEIPT_BLOB = "48853d8ce9e9c8472708f6a50b03a8a36f693f380024d883"
-# Correct the original Git blob identity in a single explicit declaration below.
-SECOND_RECEIPT_GIT_BLOB = "48853d8ce9e9c8472708f6a50b03a8a36f693f380024d883"
+SECOND_RECEIPT_GIT_BLOB = "48853d8ce9e9c8472708f6a50b03a8f39e4b9593"
 
 
 def _sha(data: bytes):
@@ -52,7 +50,7 @@ def read_verified_original():
     raw=FIRST_RECEIPT.read_bytes()
     if _sha(raw)!=FIRST_RECEIPT_SHA256:
         raise ValueError("first frozen WSD006 source receipt changed")
-    if _git_blob(OTHER_RECEIPT)!="48853d8ce9e9c8472708f6a50b03a8a36f693f380024d883":
+    if _git_blob(OTHER_RECEIPT)!=SECOND_RECEIPT_GIT_BLOB:
         raise ValueError("second frozen WSD006 receipt Git blob changed")
     if audit_other_receipt() is not True:
         raise ValueError("second WSD006 original per-case audit failed")
@@ -77,7 +75,9 @@ def compute(original_zip: bytes) -> dict:
         raise ValueError("original frozen first-WSD006 train/dev model parity failed")
     dev_predictions=three_baseline_predictions(model,dev)
     original_dev=evaluate_cohort(dev,dev_predictions,dev.case_ids)
-    if original_dev!=first_receipt["scores"]["development_500"]:
+    # The original JSON stores arrays; in-memory Wilson interval pairs are tuples.
+    # Compare canonical JSON-compatible values without altering any numeric score.
+    if json.loads(json.dumps(original_dev, allow_nan=False))!=first_receipt["scores"]["development_500"]:
         raise ValueError("original development only model score changed")
     # Test not parsed or prepared until the model and cutoff are fixed.
     test = prepare_pair_observations(splits["test"])
@@ -91,7 +91,7 @@ def compute(original_zip: bytes) -> dict:
             tuple(source.router_eligible_clean_test_case_ids),
     }
     for cohort,ids in views.items():
-        if evaluate_cohort(test,preds,ids)!=first_receipt["scores"][cohort]:
+        if json.loads(json.dumps(evaluate_cohort(test,preds,ids),allow_nan=False))!=first_receipt["scores"][cohort]:
             raise ValueError("original first WSD006 real score view changed: "+cohort)
     clean=views["exact_pair_clean_test_999"]
     if len(clean)!=999 or len(set(clean))!=999:
