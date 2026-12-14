@@ -95,6 +95,12 @@ For multiple consumers of the same word, call `tokenizer_engine.compound_snapsho
 
 See the [end-to-end consumer workflow](docs/COMPOUND_WORKFLOW.md), [EXP016 repeated-ranking evidence](experiments/compound_snapshots/RESULTS_016.md), [EXP017 integration controls](experiments/compound_workflow/RESULTS_017.md) and [resolved EXP012/EXP014 receipt correction](experiments/compound_multiroute/RECONCILIATION_014_02.md). EXP014 found **no incremental token savings from top-8 over top-1** on its small constructed cohort; repeated derived analyses should be reused only when multiple consumers need them. None of these synthetic findings establishes better Swedish semantics, causal LM loss or production speed.
 
+## Integer-stable compound analysis (EXP018 opt-in research)
+
+The optional standard-library-only `tokenizer_engine.compound_integer_ranking.StableCompoundRanker` offers a **separate quantized-integer lexical scoring objective** with an immutable reusable word-edge lattice, exact score sums, deterministic stable top-k ties and a one-DP `IntegerCompoundSnapshot`. Its public `ScoringProfile` exposes the compiled word/penalty arithmetic; its snapshots return `CompoundDecision` objects consumable by existing marker-free ID routing. The original float-scored `CompoundTokenizer` and frozen model receipts are unchanged.
+
+[EXP018 proof, negative experiments and timing comparisons](experiments/integer_compound_ranking/RESULTS_018.md) and [consumer API guide](docs/COMPOUND_INTEGER_RANKING.md) give the limitations. On the 313-form authored fixture, exact 12-decimal quantized scores are top-k prefix-stable and are independently enumerated for ambiguous toy cases; however, including compilation, this alternative was **slower than the existing float snapshot** (20.828 ms vs 14.244 ms median for three depths, two cores). It is **not** a production default or evidence of better real Swedish, LLM loss or inference speed.
+
 ## Verify
 
 ```bash
