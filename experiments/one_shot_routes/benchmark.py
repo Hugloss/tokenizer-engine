@@ -120,6 +120,8 @@ def summarize(records):
         "public_parity_k3":sum(r["public_parity_k3"] for r in records),
         "direct_k1_compounds":sum(r["selected"]["direct_k1"]=="compound" for r in records),
         "direct_k3_compounds":sum(r["selected"]["direct_k3"]=="compound" for r in records),
+        "snapshot16_k1_compounds":sum(r["selected"]["snapshot16_k1"]=="compound" for r in records),
+        "snapshot16_k3_compounds":sum(r["selected"]["snapshot16_k3"]=="compound" for r in records),
         "unknown_whole_tokens":sum(r["unknown_whole"] for r in records),
         "unknown_direct_tokens":sum(r["unknown_direct_k1"] for r in records),
         "groups":{group:{
@@ -155,9 +157,10 @@ def timed_rounds(rows,splitter,processor,expected):
         elapsed={}
         for arm in order:
             ns,total,selected=timed_arm(rows,splitter,processor,arm)
-            if (total,selected)!=(expected["whole_tokens"],0) if arm=="codec_only" else (
-                (total,selected)!=(expected[arm+"_tokens"],expected[
-                    "direct_k1_compounds" if arm.endswith("k1") else "direct_k3_compounds"])):
+            expected_counts = ((expected["whole_tokens"], 0) if arm == "codec_only"
+                               else (expected[arm + "_tokens"],
+                                     expected[arm + "_compounds"]))
+            if (total, selected) != expected_counts:
                 raise AssertionError("timed source-derived token counts changed")
             elapsed[arm]=ns
         observations.append({"round":i,"order":order,
