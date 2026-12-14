@@ -87,7 +87,45 @@
   "original_paired_rounds_across_completed_runs": 144,
   "individual_wall_time_samples_across_completed_runs": 432,
   "full_source_warm_benchmark_claim": false,
-  "independent_full_repeat_audit": "pending final clean checkout",
+  "independent_full_repeat_audit": {
+    "run_id": 49327684059,
+    "job_id": 151787913967,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "research_ledger_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_all_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed_123": {
+      "research_ledger_tests": 57,
+      "public_api_tests": 8,
+      "experiment_and_all_receipt_tests": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "source_inventory": {
+      "reviewed_studies": 36,
+      "evidence_families": 38,
+      "unreviewed": 0,
+      "exp029_tradeoff": true,
+      "wsd007_original_unchanged": true,
+      "concurrent_exp027_negative_controls_preserved": true
+    },
+    "original_source_shas_checked": 5,
+    "original_model_snapshots_verified": 29,
+    "separate_complete_raw_receipts_verified": 4,
+    "original_paired_timing_rounds_verified": 144,
+    "individual_wall_time_samples_retained": 432,
+    "all_one_model_cold_regressions_preserved": true,
+    "no_training_or_model_quality_claim": true
+  },
   "source_rights_or_swedish_data_used": false,
   "model_fits": 0,
   "full_optional_neural_suite_ran": false,
@@ -96,5 +134,6 @@
     "Source preparation and gold SHA validation counted fully in cold path",
     "Warm speedups exclude source compilation and are not first-use results",
     "No pretrained tokenizer, Swedish model, generative inference, publisher dataset or source-disjoint semantic result"
-  ]
+  ],
+  "temporary_ci_workflows_removed_after_verification": true
 }
