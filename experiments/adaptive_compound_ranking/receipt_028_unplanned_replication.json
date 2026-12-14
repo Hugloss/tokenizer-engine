@@ -1,0 +1,356 @@
+{
+  "admission": {
+    "min_edges": 24,
+    "min_k": 4,
+    "min_parts": 3,
+    "relative_edges_per_codepoint": 2
+  },
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "baseline_commit": "5df0f587ec788fb1938d765484b76a477e30e608",
+  "candidate_commit": "4dccf2cd913d458b7249f52081a7e61b6b83599b",
+  "fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+  "guard_metrics": {
+    "cold_vs_original": 1.0019671642876562,
+    "dense_fraction_of_bounded_speed": 1.0052608201890807,
+    "dense_speedup_vs_original": 5.929007406913974,
+    "sparse_vs_original": 0.9172609276550491,
+    "unicode_vs_original": 0.9172175355073718,
+    "unknown_vs_original": 0.8865229705768847
+  },
+  "hash_seed": "0",
+  "met_preregistered_mixed_guard": false,
+  "protocol": "experiments/adaptive_compound_ranking/PROTOCOL_028.md",
+  "python": "3.11.18",
+  "rounds": 9,
+  "scenarios": [
+    {
+      "adaptive_median_ns": 84223376,
+      "adaptive_vs_bounded": 0.9624117418423123,
+      "bounded_median_ns": 81057566,
+      "full_baseline_adaptive_parity": 480,
+      "full_baseline_bounded_parity": 480,
+      "lexemes": 13,
+      "max_parts": 4,
+      "name": "sparse_decide",
+      "operation": "decide",
+      "original_median_ns": 77254812,
+      "repetitions": 10,
+      "speedup_vs_original": 0.9172609276550491,
+      "timing_triplets_ns": [
+        {
+          "adaptive_ns": 85753363,
+          "bounded_ns": 80150456,
+          "original_ns": 77254812
+        },
+        {
+          "adaptive_ns": 83216881,
+          "bounded_ns": 81584503,
+          "original_ns": 77391949
+        },
+        {
+          "adaptive_ns": 84352468,
+          "bounded_ns": 82226175,
+          "original_ns": 79050296
+        },
+        {
+          "adaptive_ns": 84627353,
+          "bounded_ns": 80711928,
+          "original_ns": 78208408
+        },
+        {
+          "adaptive_ns": 84649074,
+          "bounded_ns": 82002866,
+          "original_ns": 77801556
+        },
+        {
+          "adaptive_ns": 84223376,
+          "bounded_ns": 81057566,
+          "original_ns": 77244463
+        },
+        {
+          "adaptive_ns": 83843164,
+          "bounded_ns": 81220731,
+          "original_ns": 76445987
+        },
+        {
+          "adaptive_ns": 83078933,
+          "bounded_ns": 80598014,
+          "original_ns": 76974688
+        },
+        {
+          "adaptive_ns": 82953628,
+          "bounded_ns": 80109520,
+          "original_ns": 76803346
+        }
+      ],
+      "top_k": 1,
+      "unique_words": 60,
+      "words": 300
+    },
+    {
+      "adaptive_median_ns": 622817143,
+      "adaptive_vs_bounded": 1.0052608201890807,
+      "bounded_median_ns": 626093672,
+      "full_baseline_adaptive_parity": 56,
+      "full_baseline_bounded_parity": 56,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_decide",
+      "operation": "decide",
+      "original_median_ns": 3692687454,
+      "repetitions": 4,
+      "speedup_vs_original": 5.929007406913974,
+      "timing_triplets_ns": [
+        {
+          "adaptive_ns": 619019589,
+          "bounded_ns": 626093672,
+          "original_ns": 3711169892
+        },
+        {
+          "adaptive_ns": 622817143,
+          "bounded_ns": 615760202,
+          "original_ns": 3679556236
+        },
+        {
+          "adaptive_ns": 626935634,
+          "bounded_ns": 622140631,
+          "original_ns": 3683532697
+        },
+        {
+          "adaptive_ns": 621713361,
+          "bounded_ns": 625195156,
+          "original_ns": 3678086270
+        },
+        {
+          "adaptive_ns": 621603946,
+          "bounded_ns": 624938386,
+          "original_ns": 3701158399
+        },
+        {
+          "adaptive_ns": 629640088,
+          "bounded_ns": 631475884,
+          "original_ns": 3750174394
+        },
+        {
+          "adaptive_ns": 633345662,
+          "bounded_ns": 632622048,
+          "original_ns": 3681586691
+        },
+        {
+          "adaptive_ns": 622762400,
+          "bounded_ns": 630610565,
+          "original_ns": 3752170322
+        },
+        {
+          "adaptive_ns": 641770058,
+          "bounded_ns": 628912790,
+          "original_ns": 3692687454
+        }
+      ],
+      "top_k": 3,
+      "unique_words": 7,
+      "words": 35
+    },
+    {
+      "adaptive_median_ns": 49316942,
+      "adaptive_vs_bounded": 0.9668700666801279,
+      "bounded_median_ns": 47683075,
+      "full_baseline_adaptive_parity": 232,
+      "full_baseline_bounded_parity": 232,
+      "lexemes": 11,
+      "max_parts": 4,
+      "name": "unicode_analyze",
+      "operation": "analyze",
+      "original_median_ns": 45234364,
+      "repetitions": 10,
+      "speedup_vs_original": 0.9172175355073718,
+      "timing_triplets_ns": [
+        {
+          "adaptive_ns": 50077835,
+          "bounded_ns": 48080319,
+          "original_ns": 45601251
+        },
+        {
+          "adaptive_ns": 49894312,
+          "bounded_ns": 48575264,
+          "original_ns": 45458944
+        },
+        {
+          "adaptive_ns": 49365573,
+          "bounded_ns": 47683075,
+          "original_ns": 45466679
+        },
+        {
+          "adaptive_ns": 49519070,
+          "bounded_ns": 48724805,
+          "original_ns": 45239214
+        },
+        {
+          "adaptive_ns": 49316942,
+          "bounded_ns": 47888390,
+          "original_ns": 44867609
+        },
+        {
+          "adaptive_ns": 49029365,
+          "bounded_ns": 47172530,
+          "original_ns": 44632819
+        },
+        {
+          "adaptive_ns": 49109264,
+          "bounded_ns": 47019675,
+          "original_ns": 45234364
+        },
+        {
+          "adaptive_ns": 48983859,
+          "bounded_ns": 46838726,
+          "original_ns": 45115882
+        },
+        {
+          "adaptive_ns": 49141904,
+          "bounded_ns": 47111335,
+          "original_ns": 45144356
+        }
+      ],
+      "top_k": 16,
+      "unique_words": 29,
+      "words": 216
+    },
+    {
+      "adaptive_median_ns": 47310218,
+      "adaptive_vs_bounded": 0.9065256262399806,
+      "bounded_median_ns": 42887925,
+      "full_baseline_adaptive_parity": 320,
+      "full_baseline_bounded_parity": 320,
+      "lexemes": 2,
+      "max_parts": 4,
+      "name": "unknown_decide",
+      "operation": "decide",
+      "original_median_ns": 41941595,
+      "repetitions": 10,
+      "speedup_vs_original": 0.8865229705768847,
+      "timing_triplets_ns": [
+        {
+          "adaptive_ns": 47310218,
+          "bounded_ns": 43218563,
+          "original_ns": 41941595
+        },
+        {
+          "adaptive_ns": 47189873,
+          "bounded_ns": 43304634,
+          "original_ns": 41742382
+        },
+        {
+          "adaptive_ns": 47295490,
+          "bounded_ns": 42887925,
+          "original_ns": 41739927
+        },
+        {
+          "adaptive_ns": 47346074,
+          "bounded_ns": 42968255,
+          "original_ns": 41831819
+        },
+        {
+          "adaptive_ns": 47552251,
+          "bounded_ns": 42917280,
+          "original_ns": 42056098
+        },
+        {
+          "adaptive_ns": 47586535,
+          "bounded_ns": 42821882,
+          "original_ns": 41999373
+        },
+        {
+          "adaptive_ns": 47058948,
+          "bounded_ns": 42564640,
+          "original_ns": 43401455
+        },
+        {
+          "adaptive_ns": 47027760,
+          "bounded_ns": 42687350,
+          "original_ns": 41445085
+        },
+        {
+          "adaptive_ns": 49826775,
+          "bounded_ns": 42171214,
+          "original_ns": 42106243
+        }
+      ],
+      "top_k": 1,
+      "unique_words": 40,
+      "words": 320
+    },
+    {
+      "adaptive_median_ns": 17901911,
+      "adaptive_vs_bounded": 1.001246347387159,
+      "bounded_median_ns": 17924223,
+      "full_baseline_adaptive_parity": 8,
+      "full_baseline_bounded_parity": 8,
+      "lexemes": 600,
+      "max_parts": 4,
+      "name": "cold_construct",
+      "operation": "construct",
+      "original_median_ns": 17937127,
+      "repetitions": 4,
+      "speedup_vs_original": 1.0019671642876562,
+      "timing_triplets_ns": [
+        {
+          "adaptive_ns": 21496596,
+          "bounded_ns": 18103267,
+          "original_ns": 18121893
+        },
+        {
+          "adaptive_ns": 17707086,
+          "bounded_ns": 17696937,
+          "original_ns": 17691888
+        },
+        {
+          "adaptive_ns": 17770164,
+          "bounded_ns": 18108968,
+          "original_ns": 20608574
+        },
+        {
+          "adaptive_ns": 17901911,
+          "bounded_ns": 17961923,
+          "original_ns": 17937127
+        },
+        {
+          "adaptive_ns": 20771520,
+          "bounded_ns": 17924223,
+          "original_ns": 17814848
+        },
+        {
+          "adaptive_ns": 17858400,
+          "bounded_ns": 17821390,
+          "original_ns": 17822944
+        },
+        {
+          "adaptive_ns": 17873067,
+          "bounded_ns": 17813997,
+          "original_ns": 20281333
+        },
+        {
+          "adaptive_ns": 17925745,
+          "bounded_ns": 17819316,
+          "original_ns": 17854993
+        },
+        {
+          "adaptive_ns": 20344490,
+          "bounded_ns": 18253189,
+          "original_ns": 17991529
+        }
+      ],
+      "top_k": 1,
+      "unique_words": 1,
+      "words": 1
+    }
+  ],
+  "source_sha256": {
+    "adaptive": "75f6b169b532c791cbf5cc70898d065c51e417ff45292e0ba5f7d42fbbbaffa6",
+    "bounded": "1cbfd0cde48a156236466aa7d022817c400954ec3b53e8833a515203e5a74642",
+    "original": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72"
+  },
+  "study": "EXP028"
+}
