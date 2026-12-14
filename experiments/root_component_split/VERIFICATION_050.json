@@ -49,7 +49,7 @@
       "giant_warning": true
     }
   ],
-  "independent_audit_status": "original auditor PASS, incidental audit and combined review gate pending",
+  "independent_audit_status": "PASS: original exact-source/receipt 13/13 and incidental source-identical replay 6/6; original frozen artifacts unchanged",
   "publisher_originals_verified": false,
   "private_data_exposed": false,
   "measured_runtime_speedup": false,
@@ -75,5 +75,29 @@
     "cause": "independently merged EXP049 review missing in registry",
     "orig_audit": "passed",
     "focused_regressions": "passed"
-  }
+  },
+  "integrated_check_run": 49400224087,
+  "latest_integrated_head_before_cleanup": "f71245ce4e524dd17762accbac671787f007b934",
+  "final_integrated_test_counts": {
+    "exp050_original_receipt_and_mutations": "13/13 PASS",
+    "incidental_replay_and_mutations": "6/6 PASS",
+    "exp050_seed0": "10/10 PASS",
+    "exp050_seed123": "10/10 PASS",
+    "historical_exp008": "29/29 PASS",
+    "research_ledger": "54/54 PASS",
+    "standard_library_package": "390/390 PASS; 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "study_directories": 59,
+    "unreviewed": 0,
+    "run_id": 49400224087
+  },
+  "optional_torch_modules_not_run": [
+    "tests/test_neural.py",
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py"
+  ],
+  "temporary_workflow_deleted": true,
+  "real_swedish_gold_tested": false,
+  "original_study_salt_unmodified": true
 }
