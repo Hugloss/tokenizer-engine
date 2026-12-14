@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/binary_gold_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/binary_gold_reuse/RESULTS_029.md",
+      "takeaway": "EXP029's opt-in CompiledBinaryGoldCohort publicly retains original case IDs, canonical ID order, gold labels and source SHA once, then builds exactly matching WSD007 public model evaluation snapshots without repeatedly validating/hashing the same gold or sorting IDs per model. The nine-pair two-core original cold results improved 1.111x, 1.387x and 1.550x for 4/8/16 fictional models. Four complete original receipts retain 144 paired rounds with independent source/parity checks and no pooled medians.",
+      "limitation": "On the 999-case fictional one-model cold workload compiled preparation regressed to 0.521x; all four original complete runs independently reproduced the regression. Warm 1.83–1.86x gains exclude source compilation and cannot be claimed for first use. No real Swedish word-sense accuracy, trained tokenizer or LM inference, source publisher rights qualification, peak heap analysis or generalizable performance guarantee. Default WSD007 API unchanged; use compiled path opt-in for repeated models only.",
+      "model_promoted": false
+    },
     "experiments/bounded_ranking_buckets": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/bounded_ranking_buckets/RESULTS_027.md",
@@ -224,6 +231,13 @@
       "limitation": "Exact integer accumulation of already-rounded binary64 contributions is not exact logarithm optimization or real Swedish morphology. Small synthetic workloads regress at 0.688x sparse and 0.968x medium; dense-only 1.023x gain is modest. No full clean checkout, trained tokenizer or LM result.",
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
+    },
+    "experiments/streaming_bucket_promotion": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/streaming_bucket_promotion/RESULTS_030.md",
+      "limitation": "All timings are authored fictional lexical CPU components, not real Swedish morphology, semantic disambiguation, classifier accuracy, causal LM loss or vLLM throughput. Original 8-path guard failed (81.4% bounded dense speed). Amended 4-path threshold was explicitly frozen only after the first result; its positive synthetic guard does not validate production defaults.",
+      "model_promoted": false,
+      "takeaway": "State-local streaming rank promotion after four competing paths achieved 5.612x dense, 1.059x sparse, 1.061x Unicode, 1.591x unknown and 1.113x independent authored overlap gains vs original, with 7,776 complete exact parity checks across both runs. The production default is unchanged and all negative original receipts are retained."
     },
     "experiments/swewic_context_baselines": {
       "assessment": "real_pairwise_provisional",

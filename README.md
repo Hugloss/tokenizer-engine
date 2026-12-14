@@ -205,3 +205,29 @@ The public [research navigator](tools/research_ledger.py) lists both original di
 New `tokenizer_engine.paired_binary_eval` exposes a public, immutable `BinaryEvaluationSnapshot` with one-pass source input, retained original case identities/gold/decision evidence, a read-only case-ID map and stable SHA-256 fingerprints. `compare_binary_evaluations()` reuses those caller-owned snapshots to report both-correct, both-wrong and model-exclusive correctness, all original abstentions and an **exact rational two-sided paired test**, without rereading source files or introducing a hidden cache. [API guide](docs/PAIRED_BINARY_EVALUATION.md).
 
 A source-pinned **exploratory post hoc** comparison of the two independently frozen WSD006 real-Swedish SweWiC models examined the **same 999 exact-pair-clean test cases**: 359 jointly correct, 278 jointly wrong, nine-feature logistic correct only on 179 and train-IDF cosine correct only on 183 (**p≈0.87474**, no established head-to-head winner). Its [complete original result](experiments/swewic_paired_comparison/RESULTS_WSD007.md) preserves the raw numerical receipt and both historical source audits. The oracle-only 721/999 possible if someone knew the true label is **not a deployable model**; the paired snapshot API itself has **no measured speedup**. No pretrained/generative tokenizer, Swedish compound-segmentation or approved synonym claim follows.
+
+## Shared binary gold/source evidence (EXP029)
+
+When **four or more model prediction streams** use the same validated original gold labels and case IDs, optional `tokenizer_engine.binary_gold_reuse` avoids repeating source-ID sorting, validation and gold hashing per model. The fully public immutable `CompiledBinaryGoldCohort` exposes original ID/gold evidence; `compile_binary_gold_cohort()` pays the initial source cost once; `prepare_predictions_for_cohort()` returns the **exact ordinary WSD007 `BinaryEvaluationSnapshot`**, including source/decision SHA-256 and exact paired results.
+
+The original synthetic **999-case, four-model cold** comparison improved **1.111×**, eight-model **1.387×**, sixteen-model **1.550×**, but **one-model cold regressed to 0.521×**. All four complete two-core runs—including original adverse observations—are archived and independently auditable. **Retain default one-model preparation** and explicitly profile reuse rather than assuming a free cache. [API guide](docs/BINARY_GOLD_COHORT_REUSE.md), [full results](experiments/binary_gold_reuse/RESULTS_029.md) and [component benchmark ledger](docs/COMPONENT_BENCHMARKS.md). No Swedish prediction improvement, pretrained generative tokenizer or LM throughput claim follows.
+
+## Opt-in streaming compound ranking — EXP030
+
+The standard-library StreamingCompoundTokenizer ranks with original stable
+sorting until a state bucket holds four competing paths, then promotes that
+bucket alone to reusable bounded-key binary insertion. It avoids a global
+word-density pass, scans lexical source exactly once and exposes inspectable
+StreamingAnalysisEvidence from that scan. The **original default stays unchanged**.
+
+The original 8-path experiment **failed** its preregistered guard despite a
+5.013× dense synthetic gain: it reached only 81.4% of bounded-only dense
+speed. A separately frozen 4-path follow-up **passed** its threshold:
+5.612× dense, 1.059× sparse, 1.061× Unicode, 1.591× unknown, 1.166×
+medium, 1.092× shallow and 1.113× independent fictional overlap
+holdout, with approximately neutral constructor cost. All 405 original
+raw timing samples and 7,776 complete public-output equality checks
+remain independently auditable. **Use opt-in only**, not as a new default
+or evidence of real Swedish/generative-model quality.
+[Usage guide](docs/STREAMING_BUCKET_PROMOTION.md);
+[full positive and negative evidence](experiments/streaming_bucket_promotion/RESULTS_030.md).
