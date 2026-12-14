@@ -1,0 +1,35 @@
+{
+  "task": "quality_immutable_root_component_plan",
+  "status": "source_qualified_accidental_mutation_guard",
+  "exact_checkout_verified": "3cb9fc2923dc8fdc6f80cfe0883767eb0363b582",
+  "merged_upstream_source": "0d3d5d1ca82889bdb7565187cb80e87f3dd347c0",
+  "current_main_at_qualification": "0d3d5d1ca82889bdb7565187cb80e87f3dd347c0",
+  "primary_workflow_run": 49402787266,
+  "earlier_workflow_run": 49402177180,
+  "primary_workflow_conclusion": "success",
+  "python": "3.11",
+  "tests": {
+    "frozen_source_hashseed0": "7/7 PASS",
+    "frozen_source_hashseed123": "7/7 PASS",
+    "original_exp050": "10/10 PASS",
+    "original_exp008": "29/29 PASS",
+    "exp050_original_receipt": "13/13 PASS",
+    "exp050_incidental_receipt": "6/6 PASS",
+    "research_ledger": "54/54 PASS",
+    "package_stdlib": "422/422 PASS; 0 failures, 0 errors, 0 skips"
+  },
+  "research_study_directories": 61,
+  "optional_neural_modules_not_run": [
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py",
+    "tests/test_neural.py"
+  ],
+  "original_exp050_blob_sha": "6b577a0dffed3c80ddc7b310623dc31f25844660",
+  "original_exp008_blob_sha": "2ea5924d665572ce461ebed16c95895c77513d60343",
+  "source_changed": false,
+  "archived_receipts_changed": false,
+  "intentional_reuses": 1,
+  "security_scope": "ordinary mutation resistance only; direct dict base-method tampering not prevented",
+  "new_model_claim": false,
+  "permanent_ci_added": false
+}
