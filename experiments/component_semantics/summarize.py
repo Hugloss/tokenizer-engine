@@ -155,6 +155,6 @@ def report(s):
 
 if __name__ == '__main__':
     s=audit(ROOT/'receipts')
-    (ROOT/'summary_005.json').write_text(json.dumps(s,sort_keys=True,ensure_ascii=True,separators=(',',':'))+'\n')
+    (ROOT/'summary_005_full.json').write_text(json.dumps(s,sort_keys=True,ensure_ascii=True,separators=(',',':'))+'\n')
     (ROOT/'RESULTS_005.md').write_text(report(s))
     print(json.dumps({'fit_count':s['fit_count'], 'source_commit':s['source_commit']}))
