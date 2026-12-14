@@ -1,0 +1,527 @@
+{
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "all_exact_comparisons": 718,
+  "all_original_timing_samples": 154,
+  "baseline_commit": "6bb28df588115dbb58e9eb1bd075b762b10cfc92",
+  "both_cohort_first_gain_factor": 2,
+  "candidate_commit": "03a841e7c0e2781228649ec728ccc74311b234f0",
+  "hash_seed": "0",
+  "python": "3.11.18",
+  "rounds": 7,
+  "scenarios": [
+    {
+      "batch_median_ns": 492138,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 0.9518021367990279,
+      "direct_median_ns": 468418,
+      "direct_source_callbacks": 112,
+      "full_snapshot_and_k3_equalities": 32,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_x1",
+      "occurrences": 16,
+      "separate_untimed_memory": {
+        "batch_peak_python_bytes": 36480,
+        "direct_peak_python_bytes": 51488
+      },
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 480187,
+          "direct_ns": 526101
+        },
+        {
+          "batch_ns": 495616,
+          "direct_ns": 471202
+        },
+        {
+          "batch_ns": 477841,
+          "direct_ns": 468418
+        },
+        {
+          "batch_ns": 492138,
+          "direct_ns": 442760
+        },
+        {
+          "batch_ns": 465084,
+          "direct_ns": 537203
+        },
+        {
+          "batch_ns": 505627,
+          "direct_ns": 447248
+        },
+        {
+          "batch_ns": 985626,
+          "direct_ns": 443963
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 515025,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 1.7445308480170865,
+      "direct_median_ns": 898477,
+      "direct_source_callbacks": 224,
+      "full_snapshot_and_k3_equalities": 64,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_x2",
+      "occurrences": 32,
+      "separate_untimed_memory": null,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 513866,
+          "direct_ns": 884247
+        },
+        {
+          "batch_ns": 515025,
+          "direct_ns": 939316
+        },
+        {
+          "batch_ns": 531989,
+          "direct_ns": 896790
+        },
+        {
+          "batch_ns": 521816,
+          "direct_ns": 929820
+        },
+        {
+          "batch_ns": 510387,
+          "direct_ns": 880119
+        },
+        {
+          "batch_ns": 537038,
+          "direct_ns": 898477
+        },
+        {
+          "batch_ns": 506177,
+          "direct_ns": 918199
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 558358,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 2.4178949706102535,
+      "direct_median_ns": 1350051,
+      "direct_source_callbacks": 336,
+      "full_snapshot_and_k3_equalities": 96,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_x3",
+      "occurrences": 48,
+      "separate_untimed_memory": null,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 567492,
+          "direct_ns": 1343840
+        },
+        {
+          "batch_ns": 552899,
+          "direct_ns": 1342238
+        },
+        {
+          "batch_ns": 556571,
+          "direct_ns": 1361753
+        },
+        {
+          "batch_ns": 555957,
+          "direct_ns": 1329882
+        },
+        {
+          "batch_ns": 574588,
+          "direct_ns": 1358041
+        },
+        {
+          "batch_ns": 562608,
+          "direct_ns": 1350051
+        },
+        {
+          "batch_ns": 558358,
+          "direct_ns": 1441378
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 601961,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 3.0304305428424767,
+      "direct_median_ns": 1824201,
+      "direct_source_callbacks": 448,
+      "full_snapshot_and_k3_equalities": 128,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_x4",
+      "occurrences": 64,
+      "separate_untimed_memory": {
+        "batch_peak_python_bytes": 47032,
+        "direct_peak_python_bytes": 168888
+      },
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 594201,
+          "direct_ns": 1768546
+        },
+        {
+          "batch_ns": 594792,
+          "direct_ns": 1798992
+        },
+        {
+          "batch_ns": 617625,
+          "direct_ns": 1815704
+        },
+        {
+          "batch_ns": 593035,
+          "direct_ns": 1824853
+        },
+        {
+          "batch_ns": 617735,
+          "direct_ns": 1863443
+        },
+        {
+          "batch_ns": 601961,
+          "direct_ns": 1824201
+        },
+        {
+          "batch_ns": 617097,
+          "direct_ns": 1846760
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 792084,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 4.758340024542852,
+      "direct_median_ns": 3769005,
+      "direct_source_callbacks": 896,
+      "full_snapshot_and_k3_equalities": 256,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_x8",
+      "occurrences": 128,
+      "separate_untimed_memory": {
+        "batch_peak_python_bytes": 61376,
+        "direct_peak_python_bytes": 327488
+      },
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 839684,
+          "direct_ns": 3797584
+        },
+        {
+          "batch_ns": 761518,
+          "direct_ns": 3660574
+        },
+        {
+          "batch_ns": 793286,
+          "direct_ns": 3755485
+        },
+        {
+          "batch_ns": 772112,
+          "direct_ns": 3743164
+        },
+        {
+          "batch_ns": 792084,
+          "direct_ns": 3844378
+        },
+        {
+          "batch_ns": 779459,
+          "direct_ns": 3769005
+        },
+        {
+          "batch_ns": 795515,
+          "direct_ns": 3781948
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 6337803,
+      "batch_source_callbacks": 48,
+      "cold_batch_speedup": 1.0270322381430916,
+      "direct_median_ns": 6509128,
+      "direct_source_callbacks": 48,
+      "full_snapshot_and_k3_equalities": 6,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_x1",
+      "occurrences": 3,
+      "separate_untimed_memory": {
+        "batch_peak_python_bytes": 760463,
+        "direct_peak_python_bytes": 767543
+      },
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 6282680,
+          "direct_ns": 6509128
+        },
+        {
+          "batch_ns": 6490089,
+          "direct_ns": 6323560
+        },
+        {
+          "batch_ns": 6315504,
+          "direct_ns": 6478400
+        },
+        {
+          "batch_ns": 6413927,
+          "direct_ns": 6395433
+        },
+        {
+          "batch_ns": 6309376,
+          "direct_ns": 6513098
+        },
+        {
+          "batch_ns": 6385080,
+          "direct_ns": 7099618
+        },
+        {
+          "batch_ns": 6337803,
+          "direct_ns": 6518662
+        }
+      ],
+      "unique_words": 3
+    },
+    {
+      "batch_median_ns": 6073363,
+      "batch_source_callbacks": 48,
+      "cold_batch_speedup": 2.062361001639454,
+      "direct_median_ns": 12525467,
+      "direct_source_callbacks": 96,
+      "full_snapshot_and_k3_equalities": 12,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_x2",
+      "occurrences": 6,
+      "separate_untimed_memory": null,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 6345383,
+          "direct_ns": 12826083
+        },
+        {
+          "batch_ns": 6152769,
+          "direct_ns": 12525467
+        },
+        {
+          "batch_ns": 6286639,
+          "direct_ns": 12457134
+        },
+        {
+          "batch_ns": 6073363,
+          "direct_ns": 12802313
+        },
+        {
+          "batch_ns": 5571941,
+          "direct_ns": 11232900
+        },
+        {
+          "batch_ns": 5461367,
+          "direct_ns": 13696708
+        },
+        {
+          "batch_ns": 5558989,
+          "direct_ns": 10973060
+        }
+      ],
+      "unique_words": 3
+    },
+    {
+      "batch_median_ns": 5519670,
+      "batch_source_callbacks": 48,
+      "cold_batch_speedup": 2.977795592852471,
+      "direct_median_ns": 16436449,
+      "direct_source_callbacks": 144,
+      "full_snapshot_and_k3_equalities": 18,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_x3",
+      "occurrences": 9,
+      "separate_untimed_memory": null,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 5531142,
+          "direct_ns": 16401602
+        },
+        {
+          "batch_ns": 5440447,
+          "direct_ns": 16436449
+        },
+        {
+          "batch_ns": 5519670,
+          "direct_ns": 16430342
+        },
+        {
+          "batch_ns": 5418595,
+          "direct_ns": 19165062
+        },
+        {
+          "batch_ns": 5524830,
+          "direct_ns": 16412761
+        },
+        {
+          "batch_ns": 5447087,
+          "direct_ns": 16481959
+        },
+        {
+          "batch_ns": 6132386,
+          "direct_ns": 16451082
+        }
+      ],
+      "unique_words": 3
+    },
+    {
+      "batch_median_ns": 5506918,
+      "batch_source_callbacks": 48,
+      "cold_batch_speedup": 4.020967444948336,
+      "direct_median_ns": 22143138,
+      "direct_source_callbacks": 192,
+      "full_snapshot_and_k3_equalities": 24,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_x4",
+      "occurrences": 12,
+      "separate_untimed_memory": {
+        "batch_peak_python_bytes": 760463,
+        "direct_peak_python_bytes": 1157008
+      },
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 5476844,
+          "direct_ns": 24091472
+        },
+        {
+          "batch_ns": 5478757,
+          "direct_ns": 21758112
+        },
+        {
+          "batch_ns": 5506918,
+          "direct_ns": 21846839
+        },
+        {
+          "batch_ns": 5433198,
+          "direct_ns": 22245305
+        },
+        {
+          "batch_ns": 8054492,
+          "direct_ns": 22054370
+        },
+        {
+          "batch_ns": 5601955,
+          "direct_ns": 22143138
+        },
+        {
+          "batch_ns": 5533185,
+          "direct_ns": 22162641
+        }
+      ],
+      "unique_words": 3
+    },
+    {
+      "batch_median_ns": 5647448,
+      "batch_source_callbacks": 48,
+      "cold_batch_speedup": 8.21040105194417,
+      "direct_median_ns": 46367813,
+      "direct_source_callbacks": 384,
+      "full_snapshot_and_k3_equalities": 48,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_x8",
+      "occurrences": 24,
+      "separate_untimed_memory": {
+        "batch_peak_python_bytes": 760463,
+        "direct_peak_python_bytes": 1300540
+      },
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 5696607,
+          "direct_ns": 43991469
+        },
+        {
+          "batch_ns": 5518845,
+          "direct_ns": 46367813
+        },
+        {
+          "batch_ns": 5647448,
+          "direct_ns": 44562562
+        },
+        {
+          "batch_ns": 5498379,
+          "direct_ns": 49979982
+        },
+        {
+          "batch_ns": 5678489,
+          "direct_ns": 48276807
+        },
+        {
+          "batch_ns": 5494942,
+          "direct_ns": 43570985
+        },
+        {
+          "batch_ns": 6675116,
+          "direct_ns": 53549840
+        }
+      ],
+      "unique_words": 3
+    },
+    {
+      "batch_median_ns": 458066,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 1.0293713133041964,
+      "direct_median_ns": 471520,
+      "direct_source_callbacks": 119,
+      "full_snapshot_and_k3_equalities": 34,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_weak_1dup",
+      "occurrences": 17,
+      "separate_untimed_memory": null,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 475554,
+          "direct_ns": 482543
+        },
+        {
+          "batch_ns": 465665,
+          "direct_ns": 462277
+        },
+        {
+          "batch_ns": 439721,
+          "direct_ns": 471520
+        },
+        {
+          "batch_ns": 458066,
+          "direct_ns": 538196
+        },
+        {
+          "batch_ns": 455967,
+          "direct_ns": 449258
+        },
+        {
+          "batch_ns": 453567,
+          "direct_ns": 482530
+        },
+        {
+          "batch_ns": 461474,
+          "direct_ns": 447716
+        }
+      ],
+      "unique_words": 16
+    }
+  ],
+  "selected_cohort_sha256": "189ac52185535154c8c342124c1e4cd92dcd3a743eb88870e2032a4480b65c20",
+  "source_sha256": {
+    "experiments/streaming_batch_reuse/benchmark.py": "e9fd8d4d0d9ab6ad3ae9c668b9173ba03f447c2df6d9cae2463fe4637abe67ee",
+    "src/tokenizer_engine/compounds.py": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "src/tokenizer_engine/streaming_batch.py": "f9cc50ce2567948efa589d134b66bd439cdb38767fda2302514b4114dcc09e15",
+    "src/tokenizer_engine/streaming_compounds.py": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b",
+    "src/tokenizer_engine/streaming_prepared.py": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e"
+  },
+  "study": "EXP035"
+}
