@@ -1,0 +1,33 @@
+# AGENTS.md — tokenizer-engine
+
+## Mission and boundaries
+
+This repository is the **public, standalone source owner** for reusable tokenization, reversible encoding, segmentation/pooling mathematics and optional task-neutral neural encoders. It is not a classification taxonomy library, private corpus, pretrained language model, data-index catalog or heavy model checkpoint warehouse.
+
+The sibling private `Hugloss/classification-engine` consumes this package through a pinned optional dependency. Never import `classification_engine` into `src/tokenizer_engine`. SNI/NACE/CPV/HS code masking, label validation, classification objectives, rights-gated source inspection and business-data privacy policy remain downstream-domain concerns.
+
+## Implementation contracts
+
+- The default root `import tokenizer_engine` must stay standard-library-only. Neural methods use an explicit PyTorch opt-in module/extra; no model downloads or training on import.
+- `utf8.encode_utf8` must retain exact text bytes, including NUL and non-Latin scripts. Its 0–255 byte IDs are not neural padding; consumers reserve 0 for padding and shift bytes by +1. Codepoint/byte offsets must not be conflated with grapheme clusters.
+- `neural.segment_pool` operates on a contiguous prefix mask and 1–4 allowed segment counts using exact additive-gap subset probabilities, a count-corrected prior and first/last expected-span pooling. Do not silently call it a fully general semi-Markov model, a discrete learned-vocabulary tokenizer or a causal decoder.
+- `legacy_pooling` preserves historically tested hard/soft two-split mathematics. It assumes zeroed padded features; leave source-faithful historical methods intact and add distinct versioned APIs for improved behavior.
+- `encoder.ResidualSequenceEncoder` is noncausal (symmetric Conv1d) and untrained. Do not claim next-byte or autoregressive suitability without an explicit future-mask test and causal architecture.
+- Keep package APIs/task dimensions independent of classification labels, fixture dictionaries and publisher data. Any changed numerical semantics requires new controls and versioned experimental receipts.
+
+## Research and evidence
+
+- Use two CPU cores and two Torch/numerical threads for comparable local benchmarks; never claim speedup when hardware affinity or timing controls differ.
+- Define experiments, exact source identities, data splits, seed budgets and loss functions **before** fitting. Preserve *all* completed negative results and failed/interrupted attempts separately. Do not tune on test cohorts.
+- Do not commit any private publisher originals, proprietary company descriptions, source IDs, secrets, trained weights or bulky raw corpora. Public dataset references and legal-use reviews belong in the established data-index/source workflow.
+- Synthetic segmentation/classification checks are not evidence of real Swedish generalization, BPE/Unigram superiority or generative language model quality. Report segmentation, downstream task accuracy, log loss, compression and model cost separately when appropriate.
+- No hosted GitHub Actions required for local experiment loops. Use local focused tests and retain exact invocations/results; never claim a test passed if it was only committed.
+
+## Local verification
+
+```bash
+python -m pip install -e '.[neural]'
+python -m unittest discover -s tests -v
+```
+
+Record whether an exact clean commit was tested, which optional dependencies were installed, and whether test suites had failures, skips or interruptions. The initial code extraction from classification-engine is recorded in [docs/EXTRACTION.md](docs/EXTRACTION.md). 

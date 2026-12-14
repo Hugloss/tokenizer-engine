@@ -1,1 +1,60 @@
 # tokenizer-engine
+
+**Experimental, independently installable tokenization and neural segmentation primitives.** Python 3.11+. The core reversible UTF-8 byte codec has no third-party dependencies; PyTorch is optional for learned pooling.
+
+This is the public, reusable owner of tokenizer algorithms extracted from `Hugloss/classification-engine` research PR #1458. The package does **not** import classification-engine, know classification labels, or include proprietary datasets or trained model weights. Classification-engine remains a downstream consumer for its own experimental classification tasks and evaluations.
+
+## Install and use
+
+```bash
+python -m pip install .
+# For neural segmentation, install the optional extra:
+python -m pip install '.[neural]'
+```
+
+```python
+from tokenizer_engine import encode_utf8, decode_utf8
+
+item = encode_utf8("räksmörgås 🐎")
+assert decode_utf8(item.ids) == "räksmörgås 🐎"
+assert item.codepoint_byte_offsets[-1] == len(item.ids)
+```
+
+Byte IDs are 0–255 (including NUL=0). Consumers using a padded neural embedding must shift byte IDs by one and reserve embedding ID 0 for padding. Offset units are UTF-8 bytes versus Unicode code points; grapheme clusters are not currently exposed. No normalization is performed; strict UTF-8 is lossless for valid Unicode scalar strings.
+
+```python
+from tokenizer_engine.neural import segment_pool, segmentation_nll
+
+result = segment_pool(features, prefix_mask, gap_logits,
+                      allowed_counts=(1, 2, 3, 4), decode=True)
+pooled = result.pooled
+count_probs = result.count_probs
+boundary_probs = result.boundary_probs
+teacher_loss = segmentation_nll(result, construction_boundary_mask)
+```
+
+The routing model uses an additive gap score with a combinatorially corrected prior over allowed segment counts. It computes exact count and boundary marginals, and expected first/last segment means without enumerating all partitions. The learned **pooled vectors are not a discrete learned-vocabulary tokenizer** and cannot be decoded into text. The UTF-8 codec *is* reversible. No generative, causal, real-Swedish or production-performance claim is made from the synthetic experiments.
+
+## Additional reusable experimental methods
+
+`tokenizer_engine.legacy_pooling` now owns the extracted `segment_weights`, `candidate_means`, and `pool` functions from the older two-part research baselines. Their behavior, including straight-through hard routing and fixed global fusion, remains available for explicitly requested compatibility comparisons. **Legacy pooling assumes contextual features are already zero at padding positions**; unlike the new variable-count engine, it does not independently mask padded feature values. For new segmentation studies, prefer the variable-count `segment_pool` API.
+
+`tokenizer_engine.encoder.ResidualSequenceEncoder` exposes the research character/byte embedding + residual convolution backbone without importing classification labels or a task-specific head. Existing frozen experiment model classes are retained only for source-faithful historical replay; new models should compose reusable encoders from this repository.
+
+Both modules require the optional PyTorch dependency; they are not loaded by importing `tokenizer_engine` itself. These encoders are noncausal and are not pretrained tokenizers.
+
+## Verify
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The optional neural tests require PyTorch. The tests include independent exhaustive enumeration, gradient checks, padding invariance, and strict Unicode round trips. Model research and evaluation datasets are not included in this library package.
+
+## Project ownership and provenance
+
+The original source modules and tests are migrated **without modifications** from the independent subpackage in the classification-engine research branch. See [the extraction manifest](docs/EXTRACTION.md) for the frozen source commit and per-file Git blob IDs. Historical classifications, sources, synthetic datasets, and benchmark receipts remain with their experiment owner; do not infer model improvements from passing package tests.
+
+The active public package source lives under `src/tokenizer_engine`. Python import name: `tokenizer_engine`; distribution name: `hugloss-tokenizer-engine` (current prerelease `0.1.0.dev0`). No PyPI release has been published by this migration.
+
+Licensed under Apache-2.0; see [LICENSE](LICENSE).

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hugloss-tokenizer-engine"
+version = "0.1.0.dev0"
+description = "Experimental reversible byte encoding and exact variable-count segmentation pooling"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+neural = ["torch>=2.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
