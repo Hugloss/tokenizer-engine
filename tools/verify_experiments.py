@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 
-from research_ledger import PACKAGE_TEST_FALLBACK, scan_experiments
+from research_ledger import PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
 
 # Extra modules are consulted only when their experiment is explicitly selected.
 # Generic fixture/audit imports must NOT search all experiment directories.
@@ -49,14 +49,82 @@ class TestReceipt:
     stderr_tail: str
 
 
+
+def plan_from_record(repo: Path, record: StudyRecord, *,
+                     public_suite: bool = False) -> TestPlan:
+    """Plan from a *previously inventoried* immutable source record.
+
+    The caller owns the scan and may reuse the same records across consumers.
+    Check file identity/containment again without redoing source discovery.
+    Public package tests can be planned independently of experiment-local tests.
+    """
+    if type(record) is not StudyRecord or type(public_suite) is not bool:
+        raise TypeError('expected StudyRecord and boolean public_suite')
+    root = repo.resolve(strict=True)
+    exp_root = root / 'experiments'
+    if not exp_root.is_dir() or exp_root.is_symlink():
+        raise ValueError('experiments root must be an ordinary local directory')
+    if not re.fullmatch(r'experiments/[a-z][a-z0-9_]*', record.key):
+        raise ValueError('invalid recorded study directory')
+    study = Path(record.key).name
+    directory = root / record.key
+    if (not directory.is_dir() or directory.is_symlink() or
+            not directory.resolve(strict=True).is_relative_to(root)):
+        raise ValueError('missing or non-local recorded experiment')
+    for relative in record.tests:
+        target = root / relative
+        if (Path(relative).is_absolute() or '..' in Path(relative).parts
+                or target.is_symlink() or not target.is_file()
+                or not target.resolve(strict=True).is_relative_to(root)):
+            raise ValueError('recorded test path missing, linked or non-local')
+    local = tuple(p for p in record.tests if Path(p).parent.as_posix() == record.key)
+    fallback = PACKAGE_TEST_FALLBACK.get(study)
+    has_public = fallback is not None and fallback in record.tests
+    if public_suite or not local:
+        if not has_public:
+            raise ValueError('record has no package-level focused tests')
+        target = root / fallback
+        if target.parent.is_symlink():
+            raise ValueError('symlinked package-level test directory')
+        name = f'{study}@public' if public_suite and local else study
+        return TestPlan(name, (sys.executable, '-m', 'unittest', 'discover',
+                              '-s', str(target.parent), '-p', target.name, '-v'),
+                        (str(root / 'src'),), str(root))
+    imports = [directory]
+    for dependency in DEPENDENCIES.get(study, ()):
+        extra = root / 'experiments' / dependency
+        if (not extra.is_dir() or extra.is_symlink() or
+                not extra.resolve(strict=True).is_relative_to(root)):
+            raise ValueError(f'missing or non-local dependency: {dependency}')
+        imports.append(extra)
+    imports.append(root / 'src')
+    return TestPlan(study, (sys.executable, '-m', 'unittest', 'discover',
+                            '-s', str(directory), '-p', 'test_*.py', '-v'),
+                    tuple(str(x) for x in imports), str(root))
+
+
+def plans_from_record(repo: Path, record: StudyRecord) -> tuple[TestPlan, ...]:
+    """Expose *all* selected suites, including both WSD003 source and API tests."""
+    first = plan_from_record(repo, record)
+    has_local = any(Path(p).parent.as_posix() == record.key for p in record.tests)
+    fallback = PACKAGE_TEST_FALLBACK.get(Path(record.key).name)
+    if has_local and fallback in record.tests:
+        return first, plan_from_record(repo, record, public_suite=True)
+    return (first,)
+
+
 def plan_test(repo: Path, study: str) -> TestPlan:
     """Export the precise import order/command; no module import or fitting."""
     if type(study) is not str or not re.fullmatch(r'[a-z][a-z0-9_]*', study):
         raise ValueError('invalid study name')
     root = repo.resolve(strict=True)
-    directory = root / 'experiments' / study
-    if not directory.is_dir() or directory.is_symlink():
-        raise ValueError('unknown experiment directory')
+    exp_root = root / 'experiments'
+    if not exp_root.is_dir() or exp_root.is_symlink():
+        raise ValueError('experiments root must be an ordinary local directory')
+    directory = exp_root / study
+    if (not directory.is_dir() or directory.is_symlink() or
+            not directory.resolve(strict=True).is_relative_to(root)):
+        raise ValueError('unknown or non-local experiment directory')
     tests = tuple(directory.glob('test_*.py'))
     if any(t.is_symlink() or not t.is_file() or
            not t.resolve(strict=True).is_relative_to(root) for t in tests):
@@ -128,11 +196,14 @@ def main(argv=None):
     parser.add_argument('--hash-seed',default='0')
     parser.add_argument('--output',type=Path,default=None)
     args=parser.parse_args(argv)
-    all_names = [Path(s.key).name for s in scan_experiments(args.repo)]
-    requested = args.study or all_names
-    if any(n not in all_names for n in requested):
+    # Scan source metadata only once, then reuse the explicit immutable records.
+    source_records = scan_experiments(args.repo)
+    by_name = {Path(s.key).name: s for s in source_records}
+    requested = args.study or list(by_name)
+    if any(n not in by_name for n in requested):
         parser.error('unknown study requested')
-    plans = [plan_test(args.repo, study) for study in requested]
+    plans = [plan for name in requested
+             for plan in plans_from_record(args.repo, by_name[name])]
     if not args.run:
         for p in plans:
             print(f"DRY RUN {p.study}: PYTHONPATH={os.pathsep.join(p.pythonpath)} {' '.join(p.command)}")
