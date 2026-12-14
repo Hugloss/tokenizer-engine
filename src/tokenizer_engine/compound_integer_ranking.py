@@ -4,7 +4,7 @@ The score is exact only for an explicitly quantized log-weight objective.
 It is not the historical floating-point EXP008 scorer or an LM probability.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
@@ -39,6 +39,7 @@ class LexicalEdge:
     linker: str
     edit: str
     integer_gain: int
+    integer_transition_gain: int  # precomputed gain minus linker/edit penalties
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,29 @@ class IntegerRankedCompound:
     analysis: CompoundAnalysis
     integer_score: int
     scale: int
+
+
+@dataclass(frozen=True)
+class IntegerCompoundSnapshot:
+    """One quantized full-rank DP retained for unlimited downstream slices.
+
+    This is an immutable result, not a global cache. Lexicon/score changes
+    require a newly compiled ranker and snapshot.
+    """
+    lattice: CompiledCompoundLattice
+    ranked: tuple[IntegerRankedCompound, ...]
+    full_decision: CompoundDecision
+
+    def rank_top_k(self, top_k: int = 1) -> tuple[IntegerRankedCompound, ...]:
+        if type(top_k) is not int or not 1 <= top_k <= 16:
+            raise ValueError('top_k must be in 1..16')
+        return self.ranked[:top_k]
+
+    def decision_top_k(self, top_k: int = 3) -> CompoundDecision:
+        if type(top_k) is not int or not 1 <= top_k <= 16:
+            raise ValueError('top_k must be in 1..16')
+        return replace(self.full_decision,
+                       alternatives=tuple(item.analysis for item in self.ranked[:top_k]))
 
 
 class StableCompoundRanker:
@@ -131,8 +155,12 @@ class StableCompoundRanker:
                 surface = word[start:end]
                 if surface != entry.surface:
                     raise ValueError('source lexical edge does not match surface')
+                transition_gain = (gain
+                    - (self.profile.linker_penalty if entry.linker else 0)
+                    - (self.profile.edit_penalty if entry.edit else 0))
                 outgoing.append(LexicalEdge(start, end, surface, entry.lexeme,
-                                            entry.linker, entry.edit, gain))
+                                            entry.linker, entry.edit, gain,
+                                            transition_gain))
                 edge_count += 1
                 if edge_count > max_edges:
                     raise ValueError('budget_exceeded: compound matching edges')
@@ -184,15 +212,11 @@ class StableCompoundRanker:
                         updates += 1
                         if updates > max_updates:
                             raise ValueError('budget_exceeded: compound DP candidates')
-                        score = old_score + edge.integer_gain
+                        score = old_score + edge.integer_transition_gain
                         if count:
                             score -= p.split_penalty
                         elif edge.end == n:
                             score += p.whole_bonus
-                        if edge.linker:
-                            score -= p.linker_penalty
-                        if edge.edit:
-                            score -= p.edit_penalty
                         bucket = states.setdefault((edge.end,count+1), [])
                         bucket.append((score, old_path + (edge,)))
                         bucket.sort(key=self._path_key)
@@ -230,11 +254,11 @@ class StableCompoundRanker:
     def rank(self, word: str, *, top_k: int = 1) -> tuple[IntegerRankedCompound, ...]:
         return self.rank_compiled(self.compile_word(word),top_k=top_k)
 
-    def decide_compiled(self, lattice: CompiledCompoundLattice, *, top_k: int = 3) -> CompoundDecision:
-        """Return existing downstream decision type, retaining original bytes."""
+    def _decision_from_ranked(self, lattice: CompiledCompoundLattice,
+                              ranked: tuple[IntegerRankedCompound, ...],
+                              *, top_k: int) -> CompoundDecision:
         if type(top_k) is not int or not 1 <= top_k <= 16:
             raise ValueError('top_k must be in 1..16')
-        ranked = self.rank_compiled(lattice,top_k=16)
         suggested = ranked[0].analysis
         word = lattice.word
         whole = None
@@ -250,3 +274,19 @@ class StableCompoundRanker:
         return CompoundDecision(word,whole if clash else suggested,suggested,
              tuple(x.analysis for x in ranked[:top_k]),whole,
              compound if clash else None,clash,'whole_word_vs_compound' if clash else 'none')
+
+    def decide_compiled(self, lattice: CompiledCompoundLattice, *, top_k: int = 3) -> CompoundDecision:
+        """Return existing downstream decision type, retaining original bytes."""
+        if type(top_k) is not int or not 1 <= top_k <= 16:
+            raise ValueError('top_k must be in 1..16')
+        return self._decision_from_ranked(lattice,self.rank_compiled(lattice,top_k=16),top_k=top_k)
+
+    def prepare_compiled(self, lattice: CompiledCompoundLattice) -> IntegerCompoundSnapshot:
+        """One integer DP for every downstream rank/decision depth."""
+        ranked = self.rank_compiled(lattice,top_k=16)
+        decision = self._decision_from_ranked(lattice,ranked,top_k=16)
+        return IntegerCompoundSnapshot(lattice,ranked,decision)
+
+    def prepare(self, word: str) -> IntegerCompoundSnapshot:
+        """Compile lexical source edges once and run full-rank integer DP once."""
+        return self.prepare_compiled(self.compile_word(word))
