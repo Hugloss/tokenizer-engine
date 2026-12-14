@@ -169,6 +169,27 @@ no-match analyses were slower, so **do not enable by default**. See the
 [complete benchmark evidence](experiments/bounded_ranking_buckets/RESULTS_027.md).
 No real Swedish or generative-model quality gain is claimed.
 
+## Experimental one-scan adaptive lexical ranking (EXP028)
+
+`AdaptiveCompoundTokenizer` selects original or bounded DP ranking from the
+lexical edge graph **already scanned once**, exposing frozen
+`AdaptiveAnalysisEvidence` with the selected strategy, complete ranked
+hypotheses and source-work counters. A separate
+`prepare_adaptive_compound` API creates a conservative
+`CompoundSnapshot` plus those counters **without re-reading the lexical
+source**, for repeated downstream consumers.
+
+**Do not enable by default.** Three independent exact-checkout three-arm
+benchmark receipts on the same fictional fixture found **5.632–6.078× dense
+component speedups**, but sparse and Unicode analyses consistently regressed
+~8–9% against the original. The empty-edge fast path improved unknown
+analysis **1.344×** in the amended run; the frozen mixed-workload guard
+failed all three runs. All **405 original timing observations and 6,576
+full-output comparisons** are retained. See [the public API guide](docs/ADAPTIVE_COMPOUND_RANKING.md),
+[full EXP028 results](experiments/adaptive_compound_ranking/RESULTS_028.md)
+and [component ledger](docs/COMPONENT_BENCHMARKS.md). No generative or
+real Swedish quality gain is claimed.
+
 ## Existing shallow one-shot routing path (EXP025)
 
 [EXP025](experiments/one_shot_routes/RESULTS_025.md) finds no need for a new API: when only one k=1 or k=3 lexical route is requested, existing `route_word(..., top_k=k)` avoids `prepare_compound()`'s eager top16 ranking. On the historical 93-word synthetic SentencePiece fixture, the direct route matched **744 complete public k1/k3 outputs** and improved one-shot routing latency **1.172–1.195×** at k1. **But it still cost ~14–17× ordinary encode+decode.** The direct vs prepared-depth equivalence is **not proven for all ambiguous tie cases**. Repeated consumers should retain explicit snapshot/compiled routing only after profiling; no default changes. [Usage guide](docs/ONE_SHOT_ROUTE_COST.md).

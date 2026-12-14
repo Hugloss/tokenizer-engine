@@ -197,3 +197,40 @@ default promotion was rejected** because sparse and unknown regressions
 exceeded 3%. The amended opt-in uses no hidden global cache, and all
 negative evidence is kept. Synthetic lexical DP timings do not establish
 real Swedish compound accuracy, vLLM throughput or causal LM loss.
+
+## EXP028 — One lexical scan with explicit adaptive ranking (negative mixed guard)
+
+See [frozen protocol](../experiments/adaptive_compound_ranking/PROTOCOL_028.md),
+[post-failure amendment](../experiments/adaptive_compound_ranking/AMENDMENT_028_01.md),
+[all original results](../experiments/adaptive_compound_ranking/RESULTS_028.md),
+[initial receipt](../experiments/adaptive_compound_ranking/receipt_028_initial.json),
+[unplanned same-source replay](../experiments/adaptive_compound_ranking/receipt_028_unplanned_replication.json),
+[amended source receipt](../experiments/adaptive_compound_ranking/receipt_028_empty_fastpath.json),
+[independent source/timing auditor](../experiments/adaptive_compound_ranking/audit.py)
+and [public reuse adapter](ADAPTIVE_COMPOUND_RANKING.md).
+
+| Original authored workload | Initial strategy | Same-source replay | Amended graph shortcut |
+| --- | ---: | ---: | ---: |
+| Dense ambiguous lexical decisions | **6.078×** | **5.929×** | **5.632×** |
+| Sparse lexical decisions | 0.911× | 0.917× | 0.913× |
+| Unicode analyses | 0.921× | 0.917× | 0.911× |
+| Unknown-word decisions | 0.886× | 0.887× | **1.344×** |
+| Cold tokenizer construction | 0.993× | 1.002× | 0.994× |
+
+All numbers are original median divided by adaptive median, not a
+model-level performance comparison. Source-pinned exact GitHub checkouts on
+**two CPU affinity cores**, Python 3.11.18, hash seed 0, same previously
+frozen EXP026/027 fictional fixture. **135 original arm observations per
+run**, 405 total, and **2,192 complete public output comparisons per run**,
+6,576 total, with every saved source SHA and raw timing independently
+audited. All three archived runs **failed the prespecified 3% sparse/Unicode
+guard**, so neither variant replaces normal `CompoundTokenizer`. The
+amended no-edge shortcut improves a specific unknown-word control but does
+not fix other regressions.
+
+`prepare_adaptive_compound` additionally derives the standard
+`CompoundSnapshot` and original collision-safe `CompoundDecision` from
+one lexical scan, exposing immutable `AdaptiveAnalysisEvidence` to other
+consumers. Its **one-scan property is a correctness/operation-count test**,
+not a measured production latency or ML quality claim. Retain all negative
+comparisons; a separate per-bucket saturation experiment is warranted.
