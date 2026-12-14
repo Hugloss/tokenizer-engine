@@ -1,0 +1,137 @@
+{
+  "kind": "synthetic_component_benchmark",
+  "timestamp_utc": "2026-12-14",
+  "source_commit": "09c3d5f2b41a2f8246f2e375c79e37fb5f9dbb1f",
+  "source_tree": "73a65c2dc1f048bbb5bd80cbf9281deee954b472",
+  "benchmark_file_blob_sha": "815e691c1f06cd26c1ff9534544254d75c0d8e6b",
+  "test_file_blob_sha": "f3a1ef05b50fcad29b64cf99bd72d4f5b5c0d022",
+  "workflow_run_id": 49300856331,
+  "workflow_job_id": 151692460733,
+  "tests": {
+    "python": "3.11.18",
+    "counts": [
+      6,
+      15,
+      9,
+      4,
+      16
+    ],
+    "total": 50,
+    "status": "passed"
+  },
+  "measurement": {
+    "cold_compiled": {
+      "first_median_ns": 4901159,
+      "first_ns": [
+        4942926,
+        4920988,
+        4899580,
+        4911289,
+        4868285,
+        4901159,
+        4821763
+      ],
+      "second_median_ns": 3109588,
+      "second_ns": [
+        3349631,
+        3070770,
+        3109588,
+        3032042,
+        3160780,
+        3210249,
+        3103277
+      ],
+      "steady_ratio_first_over_second": 1.576144170867652
+    },
+    "construction": {
+      "first_median_ns": 3153192,
+      "first_ns": [
+        3661443,
+        3157242,
+        3153192,
+        3132129,
+        3110329,
+        3150659,
+        3202110
+      ],
+      "second_median_ns": 3488537,
+      "second_ns": [
+        3527259,
+        3518833,
+        3488537,
+        3477477,
+        3517247,
+        3460665,
+        3479893
+      ],
+      "steady_ratio_first_over_second": 0.9038723109429541
+    },
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "identical_render": true,
+    "identical_scan_count": 274129,
+    "mentions": {
+      "first_median_ns": 280064593,
+      "first_ns": [
+        282867861,
+        279268906,
+        279082105,
+        280155263,
+        279079928,
+        280064593,
+        280977196
+      ],
+      "second_median_ns": 1132807,
+      "second_ns": [
+        1041383,
+        1044331,
+        1132807,
+        1123809,
+        1161864,
+        1152922,
+        1163755
+      ],
+      "steady_ratio_first_over_second": 247.2306341680445
+    },
+    "protocol": "experiments/context_reuse/PROTOCOL.md",
+    "python": "3.11.18",
+    "render_mentions": 32,
+    "renders_per_pair": 4,
+    "repetitions": 7,
+    "seed": 14030,
+    "source_occurrences": 2048,
+    "surface_queries": 1200,
+    "template_reuse": {
+      "first_median_ns": 19352248,
+      "first_ns": [
+        19506439,
+        19197726,
+        19186240,
+        19513350,
+        19352248,
+        19198501,
+        19398893
+      ],
+      "second_median_ns": 764526,
+      "second_ns": [
+        761076,
+        764526,
+        766780,
+        761359,
+        770358,
+        758220,
+        767577
+      ],
+      "steady_ratio_first_over_second": 25.31274018149808
+    },
+    "templates": 1502
+  },
+  "limitations": [
+    "fixture words and templates are fictional",
+    "single runner, paired seven repetitions",
+    "no semantic or production performance claims",
+    "index build regression preserved"
+  ]
+}
