@@ -19,6 +19,10 @@ The `EXP008` per-root hash primary protocol and this **separate exploratory EXP0
 
 For a **single connected root component**, there are no three nonempty root-disjoint partitions retaining every word: assigning any two of its roots to different partitions would exclude at least one compound/word connecting them. Chains and stars therefore produce full zero-exclusion retention but entirely in **one** partition and cannot support an ordinary train/validation/test evaluation.
 
+### Post-run protocol qualification note
+
+**Documented deviation:** The preregistered numeric assignment seed 1010 was **not applied**. The pre-run code instead used the fixed SHA-256 salt `EXP010-connected-root-v1|` with no numeric seed. The hashed cohort counts in the table are therefore **descriptive exploratory outcomes**, not the exact preregistered numeric-seed partition. The original source, raw receipt and all negative results remain frozen; see [AMENDMENT_010_01.md](AMENDMENT_010_01.md). The structural connectivity theorem and bootstrap seed 1011 are unaffected. No fully preregistered hashed cohort advantage is claimed.
+
 ## 2. Why word-level bootstrap uncertainty can be misleading
 
 24 independent fictional root clusters × 10 compounds each = 240 words, all with the same held-out split rules but *synthetically constructed* paired A-minus-B boundary-F1 results.
