@@ -253,6 +253,13 @@
       "model_promoted": false,
       "takeaway": "One lexical source scan builds public StreamingAnalysisEvidence and an exactly identical original conservative CompoundSnapshot; shared source-independent decision factory also eliminates duplicate EXP028 preparation logic. Exact matched-work speedups 1.380x–1.977x, 440 full public equality checks, 456 saved physical source-position callbacks, complete negative controls retained."
     },
+    "experiments/projected_source_pair": {
+      "assessment": "negative_synthetic",
+      "evidence": "experiments/projected_source_pair/RESULTS_049.md",
+      "limitation": "The original two-seed Python 3.11.18 source-pair projected-vocabulary study kept exact nine-field contextual feature equivalence, but all six predeclared cold 256-pair cohort×seed gates regressed to 0.7809–0.8078x. The warm arms did not reach 1.05x and every one-off control regressed (0.616–0.645x). Its original 324 timing values and a pre-timing receipt-count erratum are archived, and the proposed API was not promoted. No independent Swedish sense, morphology, learned-tokenizer, causal LM, end-to-end inference or peak-memory benefit.",
+      "model_promoted": false,
+      "takeaway": "EXP049's optional source-pair missing-vocabulary projection is mathematically exact but loses to the existing compiled EXP045 source-pair comparator on all six original cold comparisons. Retain the original EXP045 public API, record the negative component result without merging slower code, preserve every original source/receipt observation."
+    },
     "experiments/real_codec_routing": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/real_codec_routing/RESULTS_021.md",

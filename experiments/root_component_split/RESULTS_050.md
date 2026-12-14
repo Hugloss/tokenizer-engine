@@ -114,3 +114,15 @@ tokenizer quality, compound semantic understanding, shorter subword
 tokenization, language-model loss, generative inference latency or
 real Swedish boundary accuracy. Keep EXP008 and this new method as
 separate explicitly selected evaluation policies.
+
+## Additional source-identical completed run and evidence inventory repair
+
+[Amendment 01](AMENDMENT_050_01.md) records the second, incidental,
+unplanned exact-checkout run #49399143452. Its original complete
+[JSON receipt](replay_050_01.json) preserves all structural output
+counts, source hashes and negative giant outcomes. All results match
+the primary original; no source rows, model outputs or accuracy claims
+were added or pooled. The first combined archive-only CI failed on an
+unreviewed **separately merged EXP049** inventory entry after the
+EXP050 original auditors and focused tests passed. This failure is
+retained and the missing editorial review is addressed separately.
