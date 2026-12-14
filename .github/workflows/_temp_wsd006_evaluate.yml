@@ -1,0 +1,65 @@
+name: Temporary WSD006 source-pinned real Swedish baseline and feature reuse
+
+on:
+  push:
+    branches:
+      - research/swewic-context-baselines-wsd006
+
+permissions:
+  contents: read
+
+jobs:
+  verify-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify authored feature and train/dev source controls
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s tests -p test_context_features.py -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s tests -p test_context_features.py -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_context_baselines -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_context_baselines -p 'test_*.py' -v
+      - name: Execute original source-gated real Swedish baseline once
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_context_baselines/evaluate.py \
+            --download --source-commit 8bd277d7ad794b5947a07114b78469f0d686b2f9 \
+            --output /tmp/wsd006-real.json
+      - name: Execute fixed synthetic context-reuse timing, distinct from real accuracy
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_context_baselines/benchmark.py \
+            --source-commit 8bd277d7ad794b5947a07114b78469f0d686b2f9 \
+            --output /tmp/wsd006-feature-bench.json
+      - name: Lossless archive log for two original source-free receipts
+        run: |
+          python - <<'PY'
+          import base64, hashlib
+          from pathlib import Path
+          for name, path in (("REAL", "/tmp/wsd006-real.json"),
+                             ("BENCH", "/tmp/wsd006-feature-bench.json")):
+              raw = Path(path).read_bytes()
+              print(f"WSD006_{name}_SHA256=" + hashlib.sha256(raw).hexdigest())
+              print(f"WSD006_{name}_BYTES=" + str(len(raw)))
+              enc = base64.b64encode(raw).decode("ascii")
+              for offset in range(0, len(enc), 1000):
+                  print(f"WSD006_{name}_{offset//1000:03d}=" + enc[offset:offset+1000])
+          PY
