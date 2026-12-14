@@ -1,0 +1,74 @@
+name: Temporary verified WSD006 replay with bounded interval arithmetic
+on:
+  push:
+    branches:
+      - research/wsd006-real-swedish-context-baselines
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audit immutable source and 1500 stored per-case results
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_prediction/audit_receipt.py
+      - name: Original publisher data replay: exact all model fields, explicit interval tolerance
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python - <<'PY'
+          import copy, json, math
+          from pathlib import Path
+          from experiments.swewic_prediction.run_real import evaluate
+          from experiments.swewic_prediction.audit_receipt import audit_data
+          pinned=json.loads(Path("experiments/swewic_prediction/receipt_WSD006.json").read_text())
+          latest=evaluate()
+          assert audit_data(pinned)
+          expected=copy.deepcopy(pinned["original"])
+          replay=copy.deepcopy(latest)
+          source_checks={key: expected[key]==replay[key]
+                  for key in ("source_zip_sha256","source_members_sha256","fit","dev_trace","test_trace")}
+          assert all(source_checks.values()), "frozen source/fit/1500 original rows differ"
+          intervals=[]
+          for group in ("dev_metrics","test_views"):
+              if group=="dev_metrics":
+                  collections=[(expected[group],replay[group])]
+              else:
+                  assert set(expected[group])==set(replay[group])
+                  collections=[(expected[group][cohort],replay[group][cohort])
+                               for cohort in sorted(expected[group])]
+              for a,b in collections:
+                  assert set(a)==set(b), "model arm changed"
+                  for model in a:
+                      left=a[model].pop("selected_accuracy_wilson95")
+                      right=b[model].pop("selected_accuracy_wilson95")
+                      if left is None or right is None:
+                          assert left is right
+                      else:
+                          assert len(left)==len(right)==2
+                          intervals.extend(abs(x-y) for x,y in zip(left,right))
+          assert expected==replay, "non-interval aggregate or model output changed"
+          delta=max(intervals) if intervals else 0
+          assert math.isfinite(delta) and delta <= 1e-12, "Wilson numeric tolerance exceeded"
+          print("WSD006_PER_CASE_REPLAY=1500 source-gated rows exact")
+          print("WSD006_ALL_NON_INTERVAL_FIELDS=exact")
+          print("WSD006_WILSON_INTERVAL_FIELDS="+str(len(intervals)//2))
+          print("WSD006_MAX_WILSON_ABS_DELTA="+format(delta,'.17g'))
+          print("WSD006_REPLAY_QUALIFICATION=PASS bounded-derived-float, not byte-identical")
+          PY
