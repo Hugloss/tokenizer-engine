@@ -61,5 +61,22 @@
     "No full-model tokenizer quality claim",
     "No heap or production peak-memory measurement",
     "No default caching"
-  ]
+  ],
+  "final_qualification_run": {
+    "run_id": 49372444068,
+    "status": "success",
+    "checked_source_commit": "0bb2b4c88308f4d11bc03689f526ad200254e05f",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "tests_per_seed": {
+      "context": 27,
+      "exp036_parity": 5,
+      "exp036_receipt_audit": 9,
+      "exp032_historical_audit": 11,
+      "research_infrastructure": 57
+    },
+    "failures": 0
+  }
 }
