@@ -1,0 +1,36 @@
+name: EXP023 temporary exact-checkout route-depth experiment
+on:
+  push:
+    branches:
+      - research/exp023-compiled-route-depths
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONHASHSEED: "0"
+      PYTHONPATH: "src"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install research-only codec
+        run: python -m pip install sentencepiece==0.2.1
+      - name: Verify new API, existing router and independent receipt auditor
+        run: |
+          python -m unittest discover -s tests -p test_compiled_route_depths.py -v
+          python -m unittest discover -s tests -p test_compound_routing.py -v
+          python -m unittest discover -s tests -p test_route_session.py -v
+          python -m unittest discover -s experiments/compiled_route_depths -p test_audit.py -v
+      - name: Execute actual codec experiment and independent auditor
+        run: |
+          python experiments/compiled_route_depths/benchmark.py --output /tmp/exp023.json
+          python experiments/compiled_route_depths/audit.py /tmp/exp023.json
+          echo "EXP023_RECEIPT_JSON_START"
+          cat /tmp/exp023.json
+          echo "EXP023_RECEIPT_JSON_END"
