@@ -66,6 +66,19 @@ class RunnerTests(unittest.TestCase):
                          ['compiled_byte_matching','finite_state_byte_dp',
                           'causal_byte_accounting','src'])
 
+    def test_public_package_fallback_runs_only_selected_test(self):
+        path=self.root/'experiments'/'compound_snapshots'
+        path.mkdir(parents=True)
+        (self.root/'src').mkdir()
+        fallback=self.root/'tests'/'test_compound_snapshot.py'
+        fallback.parent.mkdir()
+        fallback.write_text('import unittest\nclass C(unittest.TestCase):\n def test_valid(self): self.assertTrue(True)\n')
+        plan=plan_test(self.root,'compound_snapshots')
+        self.assertEqual(Path(plan.pythonpath[0]).name,'src')
+        self.assertEqual(plan.command[-3:], ('-p','test_compound_snapshot.py','-v'))
+        result=execute_plan(plan,affinity=self._two_cpus())
+        self.assertEqual((result.status,result.discovered_tests),('PASS',1))
+
     def test_syntax_error_fails_not_qualified(self):
         create_suite(self.root,'alpha',body='import unittest\nclass C(\n')
         result=execute_plan(plan_test(self.root,'alpha'),affinity=self._two_cpus())
