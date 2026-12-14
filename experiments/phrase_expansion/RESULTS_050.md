@@ -1,15 +1,33 @@
 # EXP050 — Whole-phrase rewriting qualification record
 
-**State: implementation and public authored controls prepared; execution evidence pending.** Do not treat this report as a passed benchmark until it records a successful exact-source test run.
+**Qualification: PASS for an opt-in engineering correctness API, not a trained language model.** The original WSD001 single-word renderer, default tokenizer and historical experiment receipts remain unchanged.
 
-The opt-in `tokenizer_engine.phrase_expansion` module takes externally chosen sense decisions and reviewed exact-surface phrase declarations. The reference `render_approved` method remains unchanged; its single-focus substitution cannot replace a complete idiom, and this is why a separate API was introduced.
+## Tested exact source and execution
 
-## Expected observable contrast (not independently tested yet)
+- **Code-tested head:** `f795bd5f51a2abd58672634302aeacb39d0e40a2`
+- **GitHub Actions run:** [#49398269163](https://github.com/Hugloss/tokenizer-engine/actions/runs/49398269163), conclusion **SUCCESS**.
+- **Environment:** CPython 3.11 on Ubuntu runner, CPU affinity **0,1** (two pinned cores), independent `PYTHONHASHSEED=0` and `123`, no model downloads or training.
+- **Per seed:** 12 new public phrase API tests, 2 experiment-local controls, 69 existing sense/lexical/byte-offset/compound/reliability/challenge regression tests and 54 research-ledger tests = **137/137 passed**.
+- **Total:** **274/274 executed tests passed** across two independent hash seeds; no reported skips or failures. The source-derived research inventory was also computed without error.
+- This is a deterministic functional verification with authored fixtures, **not** an estimate of held-out meaning accuracy. No timing/speedup claim was measured.
 
-The authored illustrative sentence `Hon kastade in handduken och avslutade projektet.` should produce:
-- Existing head-only substitution: `Hon kastade in gav upp och avslutade projektet.` (grammatical failure).
-- New whole-phrase substitution with explicit selected sense and approved right guard: `Hon gav upp och avslutade projektet.` (reviewed, contextual full-phrase output).
+## Observed controlled contrasts
 
-Literal-use guard failures, ambiguous/abstained meaning, source changes, punctuation and overlapping edits are independent negative controls. Original UTF-8 text is never changed in place; resulting Unicode/byte positions remain inspectable. The exact test count and passed/failed status will be entered only from an observed execution.
+| Authored control | Reference behavior | EXP050 behavior |
+|---|---|---|
+| `Hon kastade in handduken och avslutade projektet.` | Existing focus-only renderer produces `Hon kastade in gav upp ...` when supplied the idiom sense | Whole selected, reviewed phrase becomes `Hon gav upp och avslutade projektet.` |
+| Literal `handduken i tvättkorgen` with deliberately mistaken idiom evidence | No reliable full-phrase semantic guarantee from head selection alone | Missing right guard blocks replacement |
+| Metaphor `nyckeln till gåtan` | Whole metaphor cannot be replaced by only a focused noun | Complete reviewed phrase can be replaced; literal `nyckeln till dörren` and punctuation-separated contrast stay unchanged |
+| Two `bilade` occurrences, demolition vs car journey | Head-only substitution leaves some directional phrase structure unchanged | Approved complete local phrases yield `mejslade upp` and `körde bil till` without crossing occurrence boundaries |
+| Source replacement and conflicting edits | Existing source-hash safety remains required | Stale SHA, conflicting templates, repeated anchors and overlapping consumed spans fail closed |
+| Unicode positions | Original bytes must remain reversible | Exact old/new UTF-8 byte and codepoint indexes verified, including `Åsa` and emoji |
 
-**No measured semantic model accuracy.** The fixture's declared evidence is selected by the test and cannot demonstrate learned metaphor understanding, new real Swedish compound boundaries, synonym reliability, token compression or causal LLM improvement. A separately held-out and rights-qualified evaluation is still required.
+The evidence used to select each sense is **authored/oracle-like and supplied separately**. It is not a tokenization model, parser or semantic predictor. The guards are explicit local word conditions; they do not prove an idiom is figurative in arbitrary text.
+
+## Scientific decision and limitations
+
+**Retain as opt-in.** Whole-phrase replacement is necessary for many idioms and metaphors, and the correctness tests show that the new API can express it without changing historical WSD or source bytes. Production activation would still require reviewer-approved lexical relations, trained or externally supplied context evidence and an independent selective-risk evaluation.
+
+**Not established:** learned Swedish WSD accuracy, compound-boundary F1, synonym/metaphor precision on real corpora, right-to-publish language resources, token compression, causal generative LM loss, throughput or cross-domain generalization. A future study must freeze rights-cleared original text and gold phrase spans before evaluation, separate lexemes/source families across train/dev/test and report coverage alongside error rates. Negative literal and abstention controls must remain in the denominator.
+
+The temporary CI workflow used for qualification is intended to be removed before merge. Removing only that workflow does not modify the tested source files.
