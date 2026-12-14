@@ -1,0 +1,103 @@
+{
+  "experiment": "022",
+  "status": "verified_synthetic_cold_source_component_no_model_promotion",
+  "preregistration_commit": "3c4e38ae48ea9e65d423d84cde0513b2e23e10d3",
+  "frozen_implementation_commit": "c6bc7daab60e1b6cdec7c2796b66ad321930d32f",
+  "tested_real_github_checkout": true,
+  "primary_run": {
+    "workflow_run_id": 49301086207,
+    "job_id": 151693268938,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_api_tests_each_seed": 5,
+    "frozen_192_source_576_policy_grid_tests_each_seed": 1,
+    "timing_pairs_per_arm": 9,
+    "receipt": "receipt_022.json",
+    "receipt_sha256": "139f85b2e1e026cec4e95479e8902a0c2a083dfaf998c08b88131693ffce0a61",
+    "receipt_bytes": 7830
+  },
+  "independent_audit": {
+    "workflow_run_id": 49301619546,
+    "job_id": 151695125960,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "forgery_audit_tests_each_seed": 7,
+    "policy_word_comparisons": 576,
+    "paired_timings_verified": 27,
+    "source_sha256_verified": true
+  },
+  "unplanned_repeat": {
+    "workflow_run_id": 49301378211,
+    "job_id": 151694293782,
+    "conclusion": "success",
+    "receipt": "receipt_022_repeat1.json",
+    "receipt_sha256": "998020d2b419d95c1a290f8f95a0745e5ccc0ba5319cf54f1a49cf04cbb2adae",
+    "timing_pairs_per_arm": 9,
+    "incorporated_into_primary_medians": false,
+    "independent_audit_run": false
+  },
+  "source_sha256": {
+    "experiments/policy_lattice_reuse/stable_benchmark_source.py": "f6c56ee01d9b07e3e21d5f10176fa0a61fe6215cdbff16c8450f3645f4ce6680",
+    "experiments/source_only_lexical/benchmark.py": "b6d1cef085f7e223474bd71085cb0f537bb74ad4bda07e915da59a074777c778",
+    "experiments/source_only_lexical/test_lexical_source_grid.py": "b5af53fa05d24b4d32bcccc42dbfc53f9664e6c9963aa26596a8e5d4b6ad3f1e",
+    "experiments/stable_compound_rank/benchmark.py": "bcf2352da4c77e302a4186d8aeb2e47d1662f56f830287d5d2134d956756f6cf",
+    "src/tokenizer_engine/compounds.py": "56b8bcd65fca058825880eb2861681752f351566771482ea8e0ba42c46585f66",
+    "src/tokenizer_engine/lexical_source.py": "bec0ddc32f2e330bc702541f1880afe672117c784d086b94960c1336e327ecad",
+    "src/tokenizer_engine/policy_lattice_rerank.py": "429b86c10fe7d78bed5ecc6b3c394890a1e19a6f9d3ce97a5196db40de3347bb",
+    "src/tokenizer_engine/stable_compound_rank.py": "bc840689009c8ddfbb3eee7506abf53e7044dba770028f3f806cd1a3e83c6c24",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "tests/test_lexical_source.py": "81fe86f242acb953847e5c6c7668237f2f4987464f4229b172842661c5bbe35f"
+  },
+  "benchmarks": [
+    {
+      "arm": "sparse_swedish_style",
+      "original_cold_median_ns": 5286555,
+      "new_cold_median_ns": 4467705,
+      "cold_speedup": 1.1832820206347554,
+      "first_source_build_ns": 1974003,
+      "source_only_first_build_ns": 998548,
+      "regression": false
+    },
+    {
+      "arm": "medium_ab",
+      "original_cold_median_ns": 59773430,
+      "new_cold_median_ns": 31473948,
+      "cold_speedup": 1.8991398854697223,
+      "first_source_build_ns": 32851965,
+      "source_only_first_build_ns": 4033524,
+      "regression": false
+    },
+    {
+      "arm": "dense_ties",
+      "original_cold_median_ns": 2283530552,
+      "new_cold_median_ns": 525090583,
+      "cold_speedup": 4.348831660536559,
+      "first_source_build_ns": 1792035897,
+      "source_only_first_build_ns": 15475603,
+      "regression": false
+    }
+  ],
+  "negative_and_limits": [
+    "Only fictional synthetic forms; no natural Swedish gold, real dataset rights, trained model, causal bits-per-byte or LM inference quality measurement.",
+    "Single early source-build observation per arm is not a median and is not comparable across experimental runs.",
+    "Peak Python-object memory not measured.",
+    "An unplanned complete repeat was archived separately and not silently pooled into the frozen primary results.",
+    "Full package-wide suite and optional Torch extra not executed."
+  ]
+}
