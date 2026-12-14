@@ -1,0 +1,48 @@
+{
+  "study": "EXP029",
+  "original_source_commit": "816e6300340ca434b141a98c0300f2d0e179d506",
+  "original_public_source_sha256": "a567d97d09e7994dbda4e493096baceeb20dff3096af9faf4ff980f03993c643",
+  "synthetic_only": true,
+  "repeated_timings_not_pooled": true,
+  "model_fits": 0,
+  "receipts": [
+    {
+      "role": "preregistered_original",
+      "run_id": 49325729684,
+      "job_id": 151780910114,
+      "path": "experiments/binary_gold_reuse/receipt_029.json",
+      "bytes": 11311,
+      "sha256": "1e75920e979b53896c5f3e408cff6b5375e1439c862d6ac0cee8ec6830ec55fb"
+    },
+    {
+      "role": "unplanned_complete_repeat",
+      "run_id": 49325812193,
+      "job_id": 151781189818,
+      "path": "experiments/binary_gold_reuse/receipt_029.replay_49325812193.json",
+      "bytes": 11346,
+      "sha256": "be2e219dcea5a33aedb506f9abcfbefca70a554a7af595446ffaaa01ea215a44"
+    },
+    {
+      "role": "unplanned_complete_repeat",
+      "run_id": 49326324475,
+      "job_id": 151783034017,
+      "path": "experiments/binary_gold_reuse/receipt_029.replay_49326324475.json",
+      "bytes": 11352,
+      "sha256": "836f4514df06999afd42b1ebeb642236882ed07d20bbe8140eaf3f63a21c88bd"
+    },
+    {
+      "role": "unplanned_complete_repeat",
+      "run_id": 49326379830,
+      "job_id": 151783235097,
+      "path": "experiments/binary_gold_reuse/receipt_029.replay_49326379830.json",
+      "bytes": 11330,
+      "sha256": "5e45dccc17f98a7e8acfdbdeb2be868e88ae40f53236b40bf28840309716c9c8"
+    }
+  ],
+  "negative_and_limits": [
+    "Every completed run retains the adverse 1-model cold regression; no outlier removal or pooling.",
+    "Source compilation and validation are charged fully in cold timings.",
+    "No source permission or external Swedish/LLM model data involved.",
+    "No trained generative tokenizer, source-disjoint test accuracy or real inference throughput claimed."
+  ]
+}
