@@ -56,5 +56,86 @@
     "No natural Swedish, generative LLM or WSD-quality measurement",
     "Missing context standalone verification is an explicit evidence gap, not silently qualified",
     "No renumbering of old experimental source files"
-  ]
+  ],
+  "concurrent_wsd004_merge": {
+    "baseline_main_merge_commit": "f4c4b75d6a20aa557768b41399fab26f469965ae",
+    "added_study": "experiments/reliability_guard",
+    "source_study_id": "WSD004",
+    "original_results": "experiments/reliability_guard/RESULTS_WSD004.md",
+    "original_source_preserved": true,
+    "review": "mixed_synthetic",
+    "ordinary_selected_error_baseline_percent": 18.07,
+    "ordinary_selected_error_guarded_percent": 19.23,
+    "shifted_selected_error_baseline_percent": 54.55,
+    "shifted_selected_error_guarded_percent": 13.04,
+    "shifted_guarded_coverage_percent": 15.33,
+    "shifted_selected_error_wilson_95_upper_percent": 32.13,
+    "risk_qualified": false
+  },
+  "final_post_wsd004_clean_checkout": {
+    "run_id": 49303896907,
+    "job_id": 151703097578,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "catalog_planner_tests_passed": 46,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hash_seed_123": {
+      "catalog_planner_tests_passed": 46,
+      "failed": 0,
+      "skipped": 0
+    },
+    "inventory_require_reviewed": true,
+    "reviewed_studies": 26,
+    "evidence_families": 28,
+    "unreviewed": [],
+    "context_standalone_verification_missing": true,
+    "reliability_guard_standalone_verification_missing": true,
+    "affected_experiment_suites_run": [
+      {
+        "study": "context_reuse",
+        "tests": 5,
+        "status": "PASS",
+        "skipped": 0
+      },
+      {
+        "study": "context_reuse@public",
+        "tests": 6,
+        "status": "PASS",
+        "skipped": 0
+      },
+      {
+        "study": "source_only_lexical",
+        "tests": 8,
+        "status": "PASS",
+        "skipped": 0
+      },
+      {
+        "study": "source_only_lexical@public",
+        "tests": 5,
+        "status": "PASS",
+        "skipped": 0
+      },
+      {
+        "study": "reliability_guard",
+        "tests": 7,
+        "status": "PASS",
+        "skipped": 0
+      },
+      {
+        "study": "reliability_guard@public",
+        "tests": 12,
+        "status": "PASS",
+        "skipped": 0
+      }
+    ],
+    "total_selected_experiment_tests_passed": 43,
+    "complete_torch_neural_suite_run": false
+  }
 }
