@@ -1,5 +1,6 @@
 """EXP014 focused controls using the actual public lexical analyzer and codec API."""
 import unittest
+from itertools import repeat
 from tokenizer_engine.compounds import CompoundTokenizer, CompoundAnalysis, CompoundPiece, CompoundDecision
 from tokenizer_engine.compound_routing import route_word, route_decision
 
@@ -149,6 +150,8 @@ class CompoundRoutingTests(unittest.TestCase):
             route_word('ab',t,lambda s:[1],lambda seq:bytes([1]))
         with self.assertRaises(TypeError):
             route_word('ab',t,7,lambda seq:'ab')
+        with self.assertRaisesRegex(ValueError,'exceeded token budget'):
+            route_word('ab',t,lambda s:repeat(1),lambda seq:'ab',max_token_ids=4)
 
     def test_caching_repeated_component_across_different_structures(self):
         word='aaabba'
