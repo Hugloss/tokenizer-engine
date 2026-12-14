@@ -176,6 +176,13 @@
       "model_promoted": false,
       "takeaway": "Marker-free constituent training preserves bytes but loses whole-word token efficiency."
     },
+    "experiments/mention_source_index": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/mention_source_index/RESULTS_037.md",
+      "takeaway": "EXP037 opt-in CompiledMentionSource performs exactly one ordered validated word traversal, exposes original coordinate and casefold tuples, and reuses them for many source annotations without scanning original document.words again. For 128 fictional mentions from a 2,112-word source, cold batches improved 8.7276x and 6.2548x in independent two-core jobs; exact complete PreparedMentionContext fields matched all 128 source-bound references per seed.",
+      "limitation": "Original 2,112-word document and 128 mentions are synthetic, not a population survey or real Swedish WSD. Compiling for one cold mention regressed to 0.3562x and 0.2975x, and the historical full_tokens tuple still allocates O(source word count) per mention. No automatic/default source compilation, memory/RSS, language-model quality, semantic classification, publisher-rights or source-disjoint evaluation is established.",
+      "model_promoted": false
+    },
     "experiments/one_shot_routes": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/one_shot_routes/RESULTS_025.md",
@@ -314,6 +321,13 @@
       "evidence": "experiments/swewic_prediction/RESULTS_WSD006.md",
       "takeaway": "An independently preregistered WSD006 family trained train-only window-IDF cosine and seven-feature logistic models on original SweWiC 2.0 pair labels. On the exact 999-case clean test, window cosine scored 542/999 (54.25%), same-surface 519/999 and logistic 531/999, versus a 499/999 always-different baseline. Complete original 1,500 development/test predictions were independently source-audited and numerically replayed, retaining source/fit/prediction identity and a strict byte/object comparison failure limited to JSON arrays versus in-memory interval tuples.",
       "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
+      "model_promoted": false
+    },
+    "experiments/utf8_offset_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/utf8_offset_reuse/RESULTS_038.md",
+      "takeaway": "EXP038 compared original full ContextDocument.from_text construction with experiment-only reuse of already validated UTF-8 byte leading positions, alone and with redundant word-scan validation removed. The canonical two-core source-pinned run preserved all 216 original timing observations, identical SHA/word/index/offset outputs and independent corruption checks. ASCII, Swedish and mixed improved beyond 1.05x, but the strict full-coverage gate failed on multibyte-heavy source (1.0417x/1.0430x). No default was promoted.",
+      "limitation": "Four authored artificial source cohorts, two hash seeds, one Python3.11 hosted environment; its full multibyte performance gate failed in both jobs. Output identity does not imply improved Swedish word senses, morphology, tokenizer learning, generative inference, peak memory or source rights. A separately qualified EXP040 ordinal-codepoint width algorithm has distinct source/receipts and does not retroactively change EXP038's original negative finding.",
       "model_promoted": false
     }
   }
