@@ -6,13 +6,25 @@ import random
 import unittest
 
 from tokenizer_engine.compounds import CompoundTokenizer
+from tokenizer_engine.bounded_compounds import BoundedCompoundTokenizer
 from tokenizer_engine.compound_routing import route_word
 from tokenizer_engine.compound_snapshot import prepare_compound
 
 
 class BoundedRankingBucketTests(unittest.TestCase):
+    def test_explicit_opt_in_is_not_the_default(self):
+        self.assertIsNot(BoundedCompoundTokenizer, CompoundTokenizer)
+        self.assertTrue(issubclass(BoundedCompoundTokenizer, CompoundTokenizer))
+        original = CompoundTokenizer({"skog": 20, "väg": 15})
+        optimized = BoundedCompoundTokenizer({"skog": 20, "väg": 15})
+        self.assertIsNot(type(original), type(optimized))
+        self.assertEqual(original.analyze("skogsväg", top_k=16),
+                         optimized.analyze("skogsväg", top_k=16))
+        self.assertEqual(original.decide("skogsväg", top_k=16),
+                         optimized.decide("skogsväg", top_k=16))
+
     def test_dense_repeated_character_rankings_are_stable_across_calls(self):
-        tokenizer = CompoundTokenizer(
+        tokenizer = BoundedCompoundTokenizer(
             {"a" * i: i + 1 for i in range(2, 11)},
             max_parts=6, split_penalty=0.0, whole_bonus=0.0, allow_s=False,
         )
@@ -30,7 +42,7 @@ class BoundedRankingBucketTests(unittest.TestCase):
                 ))
 
     def test_topk_competition_and_high_ambiguity_safe_reconstruction(self):
-        tokenizer = CompoundTokenizer(
+        tokenizer = BoundedCompoundTokenizer(
             {"skogs": 7, "skog": 20, "väg": 31,
              "arbete": 50, "arbets": 4, "plats": 12,
              "tele": 80, "fon": 100, "telefon": 3},
@@ -49,7 +61,7 @@ class BoundedRankingBucketTests(unittest.TestCase):
         self.assertTrue(tokenizer.decide("telefon").abstained)
 
     def test_known_words_still_protected_across_route_depths(self):
-        tokenizer = CompoundTokenizer({
+        tokenizer = BoundedCompoundTokenizer({
             "foo": 500, "bar": 500, "foobar": 1,
             "fo": 10, "obar": 10,
         })
@@ -73,7 +85,7 @@ class BoundedRankingBucketTests(unittest.TestCase):
             for i in range(14):
                 word = "".join(rng.choices(words, k=rng.randrange(2, 6)))
                 vocabulary[word] = rng.randrange(1, 50)
-            tokenizer = CompoundTokenizer(
+            tokenizer = BoundedCompoundTokenizer(
                 vocabulary, max_parts=4,
                 split_penalty=0.1, whole_bonus=0.2,
             )
@@ -86,7 +98,7 @@ class BoundedRankingBucketTests(unittest.TestCase):
                     self.assertTrue(all(math.isfinite(x.score) for x in output))
 
     def test_unicode_nul_and_invalid_inputs_preserved(self):
-        tokenizer = CompoundTokenizer(
+        tokenizer = BoundedCompoundTokenizer(
             {"snö": 30, "väg": 20, "åker": 12, "hus": 18},
         )
         for word in ("snöväg", "åkerhus", "🐎", "å\x00🐎", ""):

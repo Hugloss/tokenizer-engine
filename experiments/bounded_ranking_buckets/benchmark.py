@@ -15,6 +15,7 @@ import sys
 import types
 
 from tokenizer_engine.compounds import CompoundTokenizer
+from tokenizer_engine.bounded_compounds import BoundedCompoundTokenizer
 
 BASELINE = "39767b5cb24be22bf0c4b0438ef42d885e1c68d0"
 SOURCE = "src/tokenizer_engine/compounds.py"
@@ -59,9 +60,16 @@ def run():
     baseline, old_source = load_baseline()
     grid = old_helpers.scenarios()
     fixture_sha = fixture_identity(grid)
-    candidate_source = Path(SOURCE).read_text(encoding="utf-8")
+    candidate_source = Path("src/tokenizer_engine/bounded_compounds.py").read_text(
+        encoding="utf-8"
+    )
+    default_source = Path(SOURCE).read_text(encoding="utf-8")
+    if default_source != old_source:
+        raise AssertionError("Original default compound analyzer was modified")
     receipt = {
-        "study": "EXP027",
+        "study": "EXP027", "variant": "opt_in",
+        "candidate_source_path": "src/tokenizer_engine/bounded_compounds.py",
+        "original_default_unchanged": True,
         "baseline_commit": BASELINE,
         "candidate_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
@@ -80,18 +88,18 @@ def run():
         # Exact byte/score/decision/offset parity for every distinct word
         # and both public APIs, k in {1, 3, 8, 16}.
         parity = old_helpers.compare_exact(
-            baseline, CompoundTokenizer, vocab, words, max_parts
+            baseline, BoundedCompoundTokenizer, vocab, words, max_parts
         )
         repetitions = 4 if name in ("dense_decide", "cold_construct") else 10
         old_helpers.time_one(
             baseline, vocab, words, operation, top_k, max_parts, 1
         )
         old_helpers.time_one(
-            CompoundTokenizer, vocab, words, operation, top_k, max_parts, 1
+            BoundedCompoundTokenizer, vocab, words, operation, top_k, max_parts, 1
         )
         pairs = []
         for i in range(9):
-            order = (("old", baseline), ("new", CompoundTokenizer))
+            order = (("old", baseline), ("new", BoundedCompoundTokenizer))
             if i % 2:
                 order = tuple(reversed(order))
             result = {}
