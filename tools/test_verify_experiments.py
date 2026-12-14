@@ -48,6 +48,14 @@ class RunnerTests(unittest.TestCase):
         x=execute_plan(plan_test(self.root,'alpha'),affinity=self._two_cpus())
         self.assertEqual((x.status,x.skips,x.discovered_tests),('PARTIAL',1,1))
 
+    def test_symlinked_test_file_is_never_executed(self):
+        path=create_suite(self.root,'alpha',body='import unittest\n')
+        old=path/'test_audit.py';old.unlink()
+        original=self.root/'safe-file.py';original.write_text('import unittest\n')
+        old.symlink_to(original)
+        with self.assertRaisesRegex(ValueError,'symlinked'):
+            plan_test(self.root,'alpha')
+
     def test_malformed_study_and_missing_tests_rejected(self):
         create_suite(self.root,'alpha',body='import unittest')
         for bad in ('../etc','A','alpha/other',''):
