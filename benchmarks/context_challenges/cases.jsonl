@@ -6,7 +6,7 @@
 {"id":"sv-fil-01","group":"fil","phenomenon":"polysemy","language":"sv","text":"Hon laddade upp en fil till molntjänsten.","focus":"fil","occurrence":0,"gold_sense":"computer_file","rationale":"An uploaded digital file."}
 {"id":"sv-fil-02","group":"fil","phenomenon":"polysemy","language":"sv","text":"Hon hällde kall fil över müsli till frukost.","focus":"fil","occurrence":0,"gold_sense":"cultured_milk","rationale":"A Swedish dairy food."}
 {"id":"sv-fil-03","group":"fil","phenomenon":"polysemy","language":"sv","text":"Hon bytte fil strax innan avfarten.","focus":"fil","occurrence":0,"gold_sense":"traffic_lane","rationale":"A traffic lane."}
-{"id":"sv-fil-04","group":"fil","phenomenon":"underspecified","language":"sv","text":"Hon valde en fil.","focus":"fil","occurrence":0,"gold_sense":null,"rationale":"Missing referential context; deliberately awkward."}
+{"id":"sv-fil-04","group":"fil","phenomenon":"underspecified","language":"sv","text":"Hon valde en fil.","focus":"fil","occurrence":0,"gold_sense":null,"rationale":"Without further context, several readings remain possible."}
 {"id":"sv-mal-01","group":"mål","phenomenon":"polysemy","language":"sv","text":"Anfallaren gjorde mål på tilläggstid.","focus":"mål","occurrence":0,"gold_sense":"sports_goal","rationale":"A scoring event."}
 {"id":"sv-mal-02","group":"mål","phenomenon":"polysemy","language":"sv","text":"Advokaten gick igenom ett mål före förhandlingen.","focus":"mål","occurrence":0,"gold_sense":"court_case","rationale":"A legal case."}
 {"id":"sv-mal-03","group":"mål","phenomenon":"polysemy","language":"sv","text":"Efter vandringen åt vi ett varmt mål mat vid stugan.","focus":"mål","occurrence":0,"gold_sense":"meal","rationale":"A meal."}
