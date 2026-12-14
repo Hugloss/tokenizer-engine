@@ -46,6 +46,33 @@ class LedgerTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         (self.root/'experiments').mkdir()
 
+    def test_exp029_source_gold_reuse_is_distinct_reviewed_component(self):
+        path=study(self.root,'binary_gold_reuse','029')
+        (path/'test_audit.py').write_text('import unittest\\n')
+        pkg=self.root/'tests'/'test_binary_gold_reuse.py'
+        pkg.parent.mkdir()
+        pkg.write_text('import unittest\\n')
+        key='experiments/binary_gold_reuse'
+        review(self.root,{key:dict(
+            assessment='tradeoff_synthetic',
+            evidence=key+'/RESULTS_029.md',
+            takeaway='Explicit repeated gold/ID source reuse',
+            limitation='Cold one-model regression, fictional data only',
+            model_promoted=False)})
+        inv=inventory(self.root)
+        self.assertEqual((inv['study_count'],inv['evidence_family_count'],
+                          inv['unreviewed']),(1,1,()))
+        x,=inv['records']
+        self.assertEqual(x['study_id'],'EXP029')
+        self.assertEqual(x['review']['assessment'],'tradeoff_synthetic')
+        self.assertFalse(x['review']['model_promoted'])
+        self.assertIn('tests/test_binary_gold_reuse.py',x['tests'])
+        self.assertIn(key+'/test_audit.py',x['tests'])
+        from verify_experiments import plans_from_record
+        rec,=scan_experiments(self.root)
+        self.assertEqual([x.study for x in plans_from_record(self.root,rec)],
+                         ['binary_gold_reuse','binary_gold_reuse@public'])
+
     def test_wsd007_distinct_posthoc_study_reuses_public_evidence_tests(self):
         study(self.root, 'swewic_context_baselines', 'WSD006')
         study(self.root, 'swewic_prediction', 'WSD006')
