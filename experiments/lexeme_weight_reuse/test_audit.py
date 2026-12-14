@@ -45,7 +45,8 @@ class ReceiptAuditTests(unittest.TestCase):
 
     def test_changed_pair_without_aggregate_update_fails(self):
         mutated = copy.deepcopy(self.first)
-        mutated["scenarios"][0]["timing_pairs_ns"][4]["candidate_ns"] += 1_000_000_000
+        for pair in mutated["scenarios"][0]["timing_pairs_ns"]:
+            pair["candidate_ns"] += 1_000_000_000
         with self.assertRaisesRegex(ValueError, "aggregate"):
             audit_object(mutated)
 
