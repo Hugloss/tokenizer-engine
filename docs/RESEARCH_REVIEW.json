@@ -309,6 +309,13 @@
       "model_promoted": false,
       "takeaway": "Scoped public route sessions reuse same-word/same-codec derived ID and exact decode evidence across top-k consumers; physical encode/decode callback calls fall 75%, giving 2.2686x speedup only for the deliberately expensive synthetic codec."
     },
+    "experiments/semantic_alignment": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/semantic_alignment/RESULTS_WSD011.md",
+      "limitation": "Only original authored toy lexicon and externally chosen WSD001 senses; 50/50 functional regression tests are not heldout semantic prediction, safe synonym expansion accuracy or compound comprehension. Without directly reviewed sense attestation and original spans the comparator abstains. No real Swedish corpus gold, learned WSD improvement, production LM inference, vLLM throughput or peak RSS memory benefit.",
+      "model_promoted": false,
+      "takeaway": "WSD011 adds a source-bound reviewed sense-equivalence comparator that classifies exact attested same sense or direct, source-reviewed synonym links as equivalent; distinct senses of same lemma as different; related/broader/derivational as related_not_equivalent; and missing/transitive/stale evidence as abstention or rejection. Original exact-checkout run #49400236059 passed 50/50 focused and compatibility controls without changing source documents or automatic rewriting."
+    },
     "experiments/sense_lexicon": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/sense_lexicon/WSD003_RESULTS.md",
