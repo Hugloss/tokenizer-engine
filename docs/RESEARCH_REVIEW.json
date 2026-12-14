@@ -36,6 +36,13 @@
       "model_promoted": false,
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
+    "experiments/compact_context": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/compact_context/RESULTS_042.md",
+      "limitation": "The original 2-seed synthetic 768-clause/2,880-word case excluded initial ContextDocument.from_text parsing and measured exact nine-feature component comparisons, not real Swedish sense correctness. The preregistered cold-batch gain passed, but one cold mention regressed to 0.9219x/0.9165x; no default path, peak-memory, learned-tokenizer, causal LM or production vLLM gain was measured. 540 incidental pre-renumber observations stay separate from the 108 official readings.",
+      "model_promoted": false,
+      "takeaway": "EXP042's explicit compact vocabulary source reuses a prepared EXP037 word index and missing-type sets to avoid copying full source tokens per mention while preserving all nine WSD006 vectors; original two-seed cold 128-mention+256-comparison speedups were 2.9446x and 2.8200x, warm 3.5110x and 3.3675x, with full 512-vector parity per seed. One-off regressions preclude default admission."
+    },
     "experiments/competitive_codec_routes": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/competitive_codec_routes/RESULTS_024.md",
