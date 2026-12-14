@@ -1,0 +1,59 @@
+{
+  "scope": "Public source-derived study-ID collision transparency, read-only",
+  "base_main_sha": "fc5f54e54ba93675d345fb18f1955a1ace86c9c1",
+  "protocol_commit": "412f7a5c1c02a57d90dec6b420e401767235562c",
+  "live_clean_checkout": {
+    "run_id": 49310483267,
+    "job_id": 151726392880,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "two_cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed0": {
+      "tools_tests": 55,
+      "failures": 0,
+      "skips": 0
+    },
+    "hash_seed123": {
+      "tools_tests": 55,
+      "failures": 0,
+      "skips": 0
+    },
+    "inventory_require_reviewed": true,
+    "reviewed_study_directories": 29,
+    "evidence_families": 31,
+    "unreviewed": 0,
+    "old_numeric_collisions": [
+      "008",
+      "010",
+      "011",
+      "012"
+    ],
+    "new_public_exp_keys": [
+      "EXP008",
+      "EXP010",
+      "EXP011",
+      "EXP012"
+    ],
+    "wsd006_current_main_single_directory": true,
+    "concurrent_wsd006_second_study_pr": 37,
+    "synthetic_wsd006_two_source_directory_collision_test": "PASS",
+    "caller_owned_record_pure_reuse_test": "PASS"
+  },
+  "compatibility": {
+    "numeric_collisions_api_unchanged": true,
+    "inventory_numeric_collisions_unchanged": true,
+    "inventory_study_id_collisions_added": true,
+    "provenance_identity": "experiment directory, not numbered EXP/WSD label",
+    "no_extra_source_walk": true,
+    "original_experiment_files_untouched": true
+  },
+  "not_claimed": [
+    "No WSD006 accuracy comparison or model selection",
+    "PR #37 not rewritten or merged",
+    "No changes to publisher files, pretrained models, historical experimental receipts",
+    "No full optional neural package test"
+  ]
+}
