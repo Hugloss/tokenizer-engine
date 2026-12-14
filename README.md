@@ -35,6 +35,14 @@ teacher_loss = segmentation_nll(result, construction_boundary_mask)
 
 The routing model uses an additive gap score with a combinatorially corrected prior over allowed segment counts. It computes exact count and boundary marginals, and expected first/last segment means without enumerating all partitions. The learned **pooled vectors are not a discrete learned-vocabulary tokenizer** and cannot be decoded into text. The UTF-8 codec *is* reversible. No generative, causal, real-Swedish or production-performance claim is made from the synthetic experiments.
 
+## Additional reusable experimental methods
+
+`tokenizer_engine.legacy_pooling` now owns the extracted `segment_weights`, `candidate_means`, and `pool` functions from the older two-part research baselines. Their behavior, including the straight-through hard routing and fixed global fusion, remains available for explicitly requested compatibility comparisons. For new segmentation studies, prefer the variable-count `segment_pool` API.
+
+`tokenizer_engine.encoder.ResidualSequenceEncoder` exposes the research character/byte embedding + residual convolution backbone without importing classification labels or a task-specific head. Existing frozen experiment model classes are retained only for source-faithful historical replay; new models should compose reusable encoders from this repository.
+
+Both modules require the optional PyTorch dependency; they are not loaded by importing `tokenizer_engine` itself. These encoders are noncausal and are not pretrained tokenizers.
+
 ## Verify
 
 ```bash
