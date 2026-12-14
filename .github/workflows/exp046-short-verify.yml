@@ -1,0 +1,33 @@
+name: EXP046 short exact-checkout qualification (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp046-incremental-rank-keys
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: EXP046 exact parity, ties, Unicode and budget tests under two hash seeds
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_incremental_rank_keys.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_incremental_rank_keys.py' -v
+      - name: Historical EXP039, EXP034 and EXP018 independent numerical controls
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_exact_beam_insertion.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_atomic_score_reuse.py' -v
+          PYTHONHASHSEED=0 PYTHONPATH=src:experiments/stable_compound_rank python -m unittest discover -s experiments/stable_compound_rank -p 'test_stable_rank.py' -v
+      - name: EXP046 original nine-pair two-core full-compiler comparison
+        run: |
+          PYTHONHASHSEED=0 python experiments/exact_prefix_keys/benchmark.py --source-commit "$GITHUB_SHA" --output /tmp/exp046-original.json
