@@ -1,0 +1,20 @@
+name: WSD008 short focused verification
+on:
+  push:
+    branches: [research/wsd008-reviewed-context-frames]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Focused stdlib tests (no external datasets)
+        run: |
+          python -m pip install .
+          python -m unittest tests.test_contextual_frames tests.test_sense_router tests.test_sense_lexicon tests.test_compounds -v
