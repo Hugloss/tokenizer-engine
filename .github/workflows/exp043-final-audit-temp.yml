@@ -1,0 +1,41 @@
+name: EXP043 final source-pinned audit and compatibility (temporary)
+on:
+  push:
+    branches:
+      - research/exp043-streaming-batch-codec-route
+permissions:
+  contents: read
+jobs:
+  audit-exp043:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ["0", "123"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install original source-pinned codec dependency for audit
+        run: |
+          python -m pip install --no-deps 'sentencepiece==0.2.1'
+      - name: Audit immutable batch route and historical library compatibility
+        env:
+          PYTHONPATH: src
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s tests -p 'test_compiled_route_batch.py' -v
+          python -m unittest discover -s tests -p 'test_compiled_route_depths.py' -v
+          python -m unittest discover -s tests -p 'test_streaming_batch.py' -v
+          python -m unittest discover -s tests -p 'test_streaming_prepared.py' -v
+      - name: Independently audit both raw original receipts and mutation controls
+        env:
+          PYTHONPATH: src
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s experiments/batch_codec_routes -p 'test_audit.py' -v
+          python experiments/batch_codec_routes/audit.py
