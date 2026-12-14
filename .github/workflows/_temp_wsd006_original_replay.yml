@@ -1,0 +1,49 @@
+name: Temporary WSD006 original per-case independent verification
+on:
+  push:
+    branches:
+      - research/wsd006-real-swedish-context-baselines
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate full fixed experiment with independent source pinned auditor
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          echo "Two pinned cores: $CORES"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          PYTHONHASHSEED=123 taskset -c "$CORES" python -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
+          PYTHONHASHSEED=0 taskset -c "$CORES" python experiments/swewic_prediction/audit_receipt.py
+      - name: Independently refetch verified Swedish publisher source and replay every prediction
+        env:
+          PYTHONPATH: src:.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          CORES="$(python -c 'import os; print(",".join(str(c) for c in sorted(os.sched_getaffinity(0))[:2]))')"
+          PYTHONHASHSEED=0 taskset -c "$CORES" python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from experiments.swewic_prediction.run_real import evaluate
+          from experiments.swewic_prediction.audit_receipt import audit_data
+          pinned=json.loads(Path("experiments/swewic_prediction/receipt_WSD006.json").read_text())
+          latest=evaluate()
+          assert audit_data(pinned)
+          assert latest == pinned["original"], "full 1500 per-case model replay differs"
+          digest=lambda x: hashlib.sha256(json.dumps(x, sort_keys=True,
+                    separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+          print("WSD006_PER_CASE_REPLAY=1500/1500 exact original model/source outcomes")
+          print("WSD006_ORIGINAL_JSON_SHA256="+digest(latest))
+          print("WSD006_BEST_CLEAN="+str(latest["test_views"]["clean_test"]["window_cosine"]["correct"]))
+          PY
