@@ -22,4 +22,5 @@ jobs:
           python3 -m unittest discover -s experiments/swewic_prediction -p 'test_*.py' -v
           python3 -m unittest discover -s experiments/swewic_evaluation -p 'test_*.py' -v
           python3 -m unittest discover -s tests -p 'test_context_pair.py' -v
+          python3 -m experiments.swewic_prediction.audit_receipt
           python3 -m experiments.swewic_prediction.run_real
