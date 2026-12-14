@@ -80,7 +80,7 @@ class CompiledRouteControls(unittest.TestCase):
 
     def test_deduplicated_surface_candidates_and_multiple_depths(self):
         splitter = CompoundTokenizer({
-            "a": 8, "aa": 9, "aaa": 10, "aaaa": 11,
+            "aa": 9, "aaa": 10, "aaaa": 11,
             "aaaaa": 12, "aaaaaa": 13,
         }, min_lexeme_length=2, max_parts=6)
         self.assert_parity(splitter, "aaaaaaaaaa", ("aaaa", "aaaaaa"))
