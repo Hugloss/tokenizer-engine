@@ -95,6 +95,12 @@ For multiple consumers of the same word, call `tokenizer_engine.compound_snapsho
 
 See the [end-to-end consumer workflow](docs/COMPOUND_WORKFLOW.md), [EXP016 repeated-ranking evidence](experiments/compound_snapshots/RESULTS_016.md), [EXP017 integration controls](experiments/compound_workflow/RESULTS_017.md) and [resolved EXP012/EXP014 receipt correction](experiments/compound_multiroute/RECONCILIATION_014_02.md). EXP014 found **no incremental token savings from top-8 over top-1** on its small constructed cohort; repeated derived analyses should be reused only when multiple consumers need them. None of these synthetic findings establishes better Swedish semantics, causal LM loss or production speed.
 
+## Explicit same-codec route reuse (EXP019 tradeoff)
+
+For **repeated route requests on one unchanged word and one deterministic reversible codec**, the opt-in standard-library `tokenizer_engine.route_session.RouteReuseSession` caches validated encoded surfaces and successfully reconstructed ID streams across calls without rescanning the lexical analyzer. Read-only `encoded_surfaces`, `decoded_ids` and frozen `stats` expose the derived evidence, physical callback cost and cache hits. The original `route_decision()` still runs all routing safety checks; its per-call result and counters remain unchanged. No cache crosses a word/codec/model version and caller-controlled entry/ID/text-byte caps bound stored evidence.
+
+**Do not enable by default.** The [exact-source, two-core EXP019 benchmark](experiments/route_session/RESULTS_019.md) reduced physical encoder/decoder calls **75%** across four ranks; its artificially CPU-expensive deterministic codec improved **2.269×**, but cheap repeated routing **regressed to 0.853×** and one-off cold use **regressed to 0.577×**. Full raw timing pairs and original negative cases are retained. The [public workflow](docs/COMPOUND_WORKFLOW.md) shows a safe scoped integration. This is component-only work reuse, **not** a new trained/generative tokenizer or semantic-quality improvement.
+
 ## Verify
 
 ```bash
