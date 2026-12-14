@@ -51,11 +51,11 @@
       "takeaway": "EXP042's explicit compact vocabulary source reuses a prepared EXP037 word index and missing-type sets to avoid copying full source tokens per mention while preserving all nine WSD006 vectors; original two-seed cold 128-mention+256-comparison speedups were 2.9446x and 2.8200x, warm 3.5110x and 3.3675x, with full 512-vector parity per seed. One-off regressions preclude default admission."
     },
     "experiments/compact_source_pair": {
-      "assessment": "positive_component_synthetic",
+      "assessment": "tradeoff_synthetic",
       "evidence": "experiments/compact_source_pair/RESULTS_045.md",
-      "limitation": "The original 2-seed synthetic two-source 256-pair × four-consumer component comparison measured only repeated intersection build and comparison, not full ContextDocument parsing, mention-source compilation or model inference. One cold pair regressed to 0.9641x/0.9592x, so no default or automatic cache is promoted. The 108 original timing observations, 512 full nine-value parity controls per seed and original source SHA256s are preserved; no real Swedish word-sense accuracy, compound-boundary, neural tokenizer, causal LM or peak-memory claim.",
-      "model_promoted": false,
-      "takeaway": "EXP045 publicly exposes a caller-owned CompiledCompactSourcePair with immutable common_vocabulary, reusing an exact cross-document vocabulary intersection once across repeated source-pair comparisons. Two independently seeded 2-CPU runs reported original cold 256-pair × four-consumer gains 5.4164x/5.1047x and warm gains 5.3680x/5.1119x, with full public WSD006 nine-feature equality. Cold single-use regressions require opt-in."
+      "takeaway": "EXP045 provides explicit opt-in CompiledCompactSourcePair for two exact EXP042 compact sources. It computes the immutable common source vocabulary once, retains all nine original WSD006/EXP042 features and exact source-identity validation, with 512/512 independently checked nontrivial vectors per hash seed. Original two-core Python3.11.18 source-pinned run archives all 108 raw observations: 256 pairs×four consumers improved 5.3680x/5.1119x warm and 5.4164x/5.1047x with source-pair construction included, passing both preregistered cold-batch gates. The final and reconciled combined-main receipt/parity checks passed independently.",
+      "limitation": "The original two fictional documents have 1,539/1,538 vocabulary types and 769 shared word types. One cold source-pair comparison regressed to 0.9641x/0.9592x in independent jobs, so compilation is explicit, never a default. Timing excludes initial ContextDocument parsing and mention snapshot construction equally in both arms. No matched RSS or memory, real Swedish sense correctness, morphology, learned token quality, source rights, general pair topology or LLM-inference gains established.",
+      "model_promoted": false
     },
     "experiments/competitive_codec_routes": {
       "assessment": "tradeoff_synthetic",
@@ -301,6 +301,13 @@
       "limitation": "Synthetic inputs; marker overhead and unequal realized Unigram vocabulary sizes.",
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
+    },
+    "experiments/source_offset_crossover": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/source_offset_crossover/RESULTS_047.md",
+      "takeaway": "EXP047, a new independently authored short/medium/long source-constructor crossover, tested the original ContextDocument.from_text against the EXP040 ordinal-width source-local candidate. All 16 source-class×hashseed performance gates passed on Python 3.11.18 pinned to two CPU cores: short/empty >=0.97x, medium >=1.00x, long >1.05x. Full output equality and independent UTF-8 byte-boundary checks passed for all eight classes; all 288 original paired-loop timing observations and original job/source identities are archived with an independent mutation-checking auditor. The first preflight failed on invalid-surrogate test literals and produced no benchmark evidence; this is explicitly preserved.",
+      "limitation": "Eight fictional newly authored strings, repeated complete source-document constructions of the same text within each timed batch, warmed interpreter caches, two hosted hash-seed jobs, no real corpus or fresh source per invocation. Empty/single-word ratios near 1.0x are neutral within noise; no broad CPU/Python version, memory, true cold-new-input, Swedish WSD, learned vocabulary or language-model improvement can be inferred. No production default modified on this research branch; any promotion needs an independent legacy-encoding reference and integrated regression tests.",
+      "model_promoted": false
     },
     "experiments/source_only_lexical": {
       "assessment": "positive_component_synthetic",

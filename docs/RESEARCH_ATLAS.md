@@ -86,6 +86,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [context_intersection](../experiments/context_intersection/RESULTS_036.md) | **Positive opt-in component EXP036; cold tradeoff** | C-level intersection on reusable immutable WSD context sets improves warm comparisons **1.4683×/1.4514×** and build-inclusive comparisons **1.5786×/1.5450×** across the two original hash seeds, preserving 512 exact feature vectors per run. **One-off controls regress (0.8519×/0.8162×)**, so no default promotion. Official 162 raw observations and 162 separate pre-rename observations retained; no semantic-accuracy claim. |
 | [source_only_lexical](../experiments/source_only_lexical/RESULTS_022.md) | **Positive synthetic EXP022 cold component** | Avoids unused initial exact-dyadic ranking when several policies need one lexical source; 576/576 full reference outputs. Measured full cold source+3-policy speedups 1.1833×/1.8991×/4.3488× for sparse/medium/dense fictional inputs. Two separate 27-pair receipts, clean-checkout audit, no Swedish/LM gain. |
 | [utf8_offset_reuse](../experiments/utf8_offset_reuse/RESULTS_038.md) | **Tradeoff synthetic EXP038; default rejected** | Reusing validated UTF-8 bytes improves ASCII/Swedish/mixed source construction (~1.08–1.12×), but multibyte-heavy gains **1.0417×/1.0430×** fail the precommitted 1.05× gate in both seeds. All 216 timings retained, no production default change. |
+| [source_offset_crossover](../experiments/source_offset_crossover/RESULTS_047.md) | **Positive source-only EXP047, adoption pending** | Independent two-seed eight-class constructor comparison found **16/16 original no-regression/performance gates passed** (short empty ~1.001–1.018×; medium ~1.102–1.136×; long ~1.100–1.124×), preserving all **288 original timing samples** and a failed pre-timing fixture-control attempt. Current public `ContextDocument.from_text` remains unchanged; no neural/tokenizer-quality claim. |
 | [reliability_guard](../experiments/reliability_guard/RESULTS_WSD004.md) | **Mixed fictional-signal WSD004** | Fixed provenance-aware abstention reduces shifted selected error 54.55%→13.04%, but **coverage collapses 44.00%→15.33%** and the 95% Wilson upper bound **32.13%** exceeds a 15% desired risk gate. Ordinary selected error **worsens 18.07%→19.23%** while coverage drops 55.33%→17.33%. The full 300-case original source receipt remains, without a real Swedish or statistical safety claim. |
 | [swewic_evaluation](../experiments/swewic_evaluation/PROTOCOL_WSD005.md) | **Level 1 real Swedish source readiness, WSD005** | [Source audit](../experiments/swewic_evaluation/RESULTS_SOURCE_WSD005.md) validates SweWiC 2.0's 5,986 publisher pairs and CC BY-SA attribution; one dev:test duplicate leaves **999 exact-pair-clean / 997 router-eligible-clean** test pairs from original 1,000. No trained prediction, numerical Swedish sense quality or model promotion. |
 | [swewic_context_baselines](../experiments/swewic_context_baselines/RESULTS_WSD006.md) | **Provisional Level 2 real Swedish pairwise WSD006** | Train-only deterministic contextual binary pair classifier with public reusable snapshot features reached **538/999 (53.85%)** on exact-pair-clean SweWiC test vs always-same **500/999 (50.05%)**; **paired exact p=0.1146**, **not statistically significant**. Separate synthetic source-reuse component: **2.33× cold / 4.07× warm** (128 fictional pairs × four consumers). No per-occurrence sense IDs, synonym expansion, compound labels or generative tokenizer quality. |
@@ -195,3 +196,24 @@ new token savings, learned tokenizer quality, language-model loss or
 production inference. The concurrent EXP039 exact-beam experiment is
 independent; the administrative study-ID correction is explicit in the
 original protocol and research receipts.
+
+## EXP047 — Source-coordinate crossover down to empty and single-word inputs
+
+[Separate fixed protocol](../experiments/source_offset_crossover/PROTOCOL_047.md),
+[complete original source/receipt results](../experiments/source_offset_crossover/RESULTS_047.md)
+and [component ledger](COMPONENT_BENCHMARK_EXP047.md) follow EXP040
+with **eight newly authored** empty-to-long Unicode source classes.
+The experimental ordinal UTF-8 byte-width loop passed all **16/16**
+independent frozen length-class gates under two hash seeds; every
+byte offset and full source index matched, with **288** full-loop
+nanosecond timings and an independent corruption auditor.
+
+This is not a license to rewrite EXP040's or EXP038's original measured
+results. Near-neutral empty/single-character observations do not prove
+a statistically significant improvement for tiny sources. Repeated
+construction of the same text warms caches, and the synthetic
+source does not measure real Swedish classification, compound
+segmentation, memory, tokenizer learning or production LLM latency.
+Promotion of the default `ContextDocument` requires a separate small
+patch and an **independent legacy encoding oracle**, not equality with
+a second implementation of the same ordinal formula.
