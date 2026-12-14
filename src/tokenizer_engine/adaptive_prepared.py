@@ -7,12 +7,11 @@ It neither trains models nor rescans any lexical source after preparation.
 """
 
 from dataclasses import dataclass
-import hashlib
-import math
 
 from .adaptive_compounds import AdaptiveAnalysisEvidence, AdaptiveCompoundTokenizer
 from .compound_snapshot import CompoundSnapshot
-from .compounds import CompoundAnalysis, CompoundDecision, CompoundPiece
+from .compounds import CompoundAnalysis, CompoundDecision
+from .prepared_from_analyses import compile_compound_snapshot_from_analyses
 
 
 @dataclass(frozen=True)
@@ -71,38 +70,9 @@ def prepare_adaptive_compound(
     if type(word) is not str:
         raise TypeError("word must be a plain string")
     evidence = tokenizer.analyze_with_evidence(word, top_k=16)
-    ranked = evidence.analyses
-    if (not ranked or evidence.word != word
-            or any(a.word != word or not a.verify_round_trip() for a in ranked)):
-        raise ValueError("invalid prepared adaptive lexical analyses")
-    suggested = ranked[0]
-    weight = tokenizer._whole_weights.get(word)
-    whole = None
-    if weight is not None:
-        whole = CompoundAnalysis(
-            word, (CompoundPiece(word, word, 0, len(word), 0,
-                                 len(word.encode("utf-8"))),),
-            math.log1p(weight) + tokenizer.whole_bonus, "recognized",
-        )
-    compound = next((candidate for candidate in ranked
-                     if candidate.is_compound), None)
-    clash = whole is not None and compound is not None
-    decision = CompoundDecision(
-        word=word,
-        safe=whole if clash else suggested,
-        suggested=suggested,
-        alternatives=ranked,
-        whole_word=whole,
-        competing_compound=compound if clash else None,
-        abstained=clash,
-        reason="whole_word_vs_compound" if clash else "none",
-    )
-    if not decision.safe.verify_round_trip():
-        raise ValueError("invalid prepared safe fallback")
-    snapshot = CompoundSnapshot(
-        word=word,
-        word_sha256=hashlib.sha256(word.encode("utf-8")).hexdigest(),
-        decision=decision,
-        analyses=ranked,
+    # Reuse the same source-independent snapshot factory as EXP031's
+    # streaming adapter; no second trie walk or duplicate decision logic.
+    snapshot = compile_compound_snapshot_from_analyses(
+        tokenizer, word, evidence.analyses,
     )
     return PreparedAdaptiveCompound(evidence=evidence, snapshot=snapshot)
