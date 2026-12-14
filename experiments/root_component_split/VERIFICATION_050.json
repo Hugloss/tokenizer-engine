@@ -49,11 +49,31 @@
       "giant_warning": true
     }
   ],
-  "independent_audit_status": "pending standalone original source/receipt qualification",
+  "independent_audit_status": "original auditor PASS, incidental audit and combined review gate pending",
   "publisher_originals_verified": false,
   "private_data_exposed": false,
   "measured_runtime_speedup": false,
   "model_promoted": false,
   "production_tokenizer_changed": false,
-  "full_optional_neural_suite": "not run"
+  "full_optional_neural_suite": "not run",
+  "incidental_completed_runs": [
+    {
+      "checkout": "16c9f5a591db189c766be9b80c647db2f715c928",
+      "run_id": 49399143452,
+      "status": "success",
+      "kind": "unplanned_complete_source_identical_replay",
+      "receipt": "experiments/root_component_split/replay_050_01.json",
+      "receipt_sha256": "df3889e9dbf8c9569fcb64d3850630a1f38335c9f88a7531a44008ddecac4aae",
+      "deterministic_output_equal": true,
+      "pooled": false,
+      "independent_gold": false
+    }
+  ],
+  "archive_only_first_run": {
+    "run_id": 49399296299,
+    "status": "failure",
+    "cause": "independently merged EXP049 review missing in registry",
+    "orig_audit": "passed",
+    "focused_regressions": "passed"
+  }
 }
