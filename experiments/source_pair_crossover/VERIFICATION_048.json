@@ -1,0 +1,77 @@
+{
+  "study": "EXP048",
+  "disposition": "Completed research-only crossover; no production API or default change",
+  "preregistration": "experiments/source_pair_crossover/PROTOCOL_048.md",
+  "source_main_at_branch_start": "075c5f5753b0cc677f58c30d1a101c0f302b967f",
+  "exact_timed_run": {
+    "run_id": 49386880442,
+    "commit": "6b8e77bbfcae7720b7164d59b63c5c62a6baad18",
+    "python": "3.11.18",
+    "hashseeds": [
+      "0",
+      "123"
+    ],
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "original_raw_timings": 972,
+    "input_families": [
+      "large_overlap",
+      "large_disjoint",
+      "small_overlap"
+    ],
+    "repeat_counts": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "full_nine_field_parity_checks_per_family_per_seed": 512,
+    "original_receipts": "experiments/source_pair_crossover/RECEIPTS_048.json"
+  },
+  "observed_first_paired_1_05x_crossover": {
+    "large_overlap": 2,
+    "large_disjoint": 2,
+    "small_overlap": 4
+  },
+  "unfavorable_controls": {
+    "one_comparison_regressed_all_six_original_cases": true,
+    "small_two_comparisons_below_1_05_both_seeds": true
+  },
+  "original_source_unmodified": true,
+  "auto_cache_added": false,
+  "exact_final_audit": {
+    "run_id": 49387700693,
+    "commit": "b3169b4a35553c7eaf9deef99c4150cf88d23645",
+    "status": "success",
+    "two_hash_seeds": true,
+    "test_counts_per_seed": {
+      "exp048_raw_receipt_and_tamper": 9,
+      "compact_context": 15,
+      "exp042_045_historical": 18,
+      "exp032_036_037_038_historical": 38,
+      "research_infrastructure": 61
+    }
+  },
+  "historical_receipts_preserved": [
+    "EXP032",
+    "EXP036",
+    "EXP037",
+    "EXP038",
+    "EXP042",
+    "EXP045"
+  ],
+  "caveats": [
+    "Synthetic component pair-comparison data only",
+    "Source-level compilation is counted, original document/mention preprocessing is not",
+    "First crossing is not universal or necessarily monotone",
+    "No memory/LM accuracy/SWE WSD/vLLM claim"
+  ],
+  "temporary_workflow_removed_in_same_commit": true
+}
