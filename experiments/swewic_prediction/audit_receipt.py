@@ -13,7 +13,7 @@ import math
 from pathlib import Path
 import statistics
 
-from experiments.swewic_evaluation.audit_receipt import audit_receipt
+from experiments.swewic_evaluation.audit_receipt import audit_receipt as audit_wsd005_receipt
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -115,7 +115,7 @@ def audit_data(receipt, *, check_source=True):
         ):
             require(_git_blob(ROOT / path) == receipt["code_blob_sha"][key],
                     "source identity: "+path)
-        require(audit_receipt(), "original WSD005 source receipt")
+        require(audit_wsd005_receipt(), "original WSD005 source receipt")
     d = receipt["original"]
     require(d["experiment"] == "WSD006_real_swedish_WiC_fixed_baselines",
             "experiment")
