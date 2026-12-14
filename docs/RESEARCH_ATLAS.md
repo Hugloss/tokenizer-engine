@@ -17,6 +17,25 @@ The following unrelated studies intentionally retain their already committed num
 
 The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID. Some newer experiments use a separate `WSD###` namespace; the navigator parses both `PROTOCOL_012.md` / `PROTOCOL_WSD002.md` and the frozen `WSD003_PROTOCOL.md` naming convention without renaming evidence. `LOOKUP_PROTOCOL_WSD003.md` is a *separate component benchmark*, not a second primary protocol. `contextual_senses` also contains separately frozen `WSD001_PROTOCOL.md` / `WSD001_RESULTS.md` alongside its earlier EXP012; the scanner retains EXP012 as that directory's primary identity and does not misclassify WSD001 as a duplicate primary. The canonical identity remains the directory.
 
+## Derived evidence families within a study directory
+
+A directory is still the canonical, unrenumbered study identity; **not every frozen result or receipt in that directory belongs to its primary study**. The public `tools.research_ledger.EvidenceFamily` record exposes `identity`, `role`, `protocol`, `result`, `receipts`, `verification`, `auditors` and qualified `evidence_gaps`, computed **from the same single file walk** as the original inventory. The caller can reuse `StudyRecord.evidence_families` rather than reading or scanning source files again.
+
+At the reviewed source snapshot, 19 study directories contain **21 individually identified evidence families**: the original 19 primary studies, a later **WSD001 secondary study** within `contextual_senses`, and the separately preregistered **WSD003:LOOKUP component benchmark** within `sense_lexicon`. The latter's `receipt_lookup_WSD003.json` belongs to **WSD003:LOOKUP only**; it does not prove a primary WSD003 study-level original receipt exists. The scanner preserves existing directory-wide `StudyRecord.receipts` for consumers that need a full file list, while the parent `evidence_gaps` now considers **only its own primary family**. Unknown receipt/verification names remain visible in `unassigned_receipts` and `unassigned_verification` rather than silently attributed.
+
+```python
+from pathlib import Path
+from tools.research_ledger import scan_experiments
+
+studies = scan_experiments(Path("."))
+for study in studies:
+    for family in study.evidence_families:  # no second source-file walk
+        print(study.key, family.identity, family.role,
+              family.protocol, family.receipts, family.evidence_gaps)
+```
+
+These are source-path claims, not validated receipt contents, independent publication rights, model quality, or a new benchmark result. Named component reports and their existing source auditors remain the authoritative measurement evidence. Preflight-only families are not promoted simply because they have a protocol.
+
 ## Reviewed evidence and limitations
 
 Each row links the **original experiment-owned evidence**. The classification is an editorial interpretation; actual numbers, SHA-256s, failures, negative controls and frozen sources remain with that experiment.
