@@ -1,0 +1,274 @@
+{
+  "study": "EXP045",
+  "kind": "preregistered-exact-checkout",
+  "run_id": 49384783891,
+  "checkout": "530a0642792766910c7ffdb0c450e291a77bff68",
+  "receipts": [
+    {
+      "job_id": 151992767923,
+      "receipt": {
+        "checkout": "530a0642792766910c7ffdb0c450e291a77bff68",
+        "clauses": 768,
+        "common_type_count": 769,
+        "consumers": 4,
+        "cpus": [
+          0,
+          1
+        ],
+        "files_sha256": {
+          "experiments/compact_source_pair/benchmark.py": "03cf059c8aa49991cfa2a0ec6d5c9d6ad031ec62f017798b4fa6e075ca5e6b6c",
+          "src/tokenizer_engine/compact_context.py": "d688b6f61fca0970dcd120ead06bf60b60f6bb9f0de2710c078d61bfbe313271",
+          "src/tokenizer_engine/compact_source_pair.py": "b2542e433845cf284bcf155f1ad27538e298be532542aba183cbb0f8f02bc5a1",
+          "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43"
+        },
+        "fixture_sha256": "600bf4b463ebfa229f0e59690119e354acae29f60e9f370f3c88b5897a50679b",
+        "hashseed": "0",
+        "left_missing_total": 64,
+        "left_source_sha256": "94f67d90873ae0fca3fb10471bbcaa24d5322c90498d2431062d667e8edff195",
+        "left_vocab": 1539,
+        "left_words": 3840,
+        "mentions_per_document": 128,
+        "nonunit_whole_jaccard": 512,
+        "pairs": 256,
+        "parity_sha256": "6fae4d88069ce9145e11025efc9c59ad938ac2d22202b4ddd4ff1b867541dc89",
+        "parity_vectors": 512,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "48961ac99444562d985014fe3464a82bdcb5daee141bbe807c54f5576f00a182",
+        "right_missing_total": 64,
+        "right_source_sha256": "798650119879864779dff04aea6201e8c37903513350e379c90d04168e165a17",
+        "right_vocab": 1538,
+        "right_words": 3072,
+        "runs": {
+          "cold_four": {
+            "direct_over_paired": 5.416447548101492,
+            "median_ns": {
+              "direct": 22311187,
+              "paired": 4119155
+            },
+            "raw_ns": {
+              "direct": [
+                22385372,
+                22167797,
+                21901946,
+                23262255,
+                21666669,
+                22472159,
+                23088021,
+                22311187,
+                21584719
+              ],
+              "paired": [
+                4142804,
+                4028449,
+                4105417,
+                4070750,
+                4161079,
+                3985741,
+                4153726,
+                4142293,
+                4119155
+              ]
+            }
+          },
+          "cold_one": {
+            "direct_over_paired": 0.9641002652321715,
+            "median_ns": {
+              "direct": 25808,
+              "paired": 26769
+            },
+            "raw_ns": {
+              "direct": [
+                29124,
+                26554,
+                25846,
+                28868,
+                25808,
+                24120,
+                23672,
+                23167,
+                23113
+              ],
+              "paired": [
+                28279,
+                27645,
+                27480,
+                26769,
+                27138,
+                25701,
+                25395,
+                24012,
+                24160
+              ]
+            }
+          },
+          "warm_four": {
+            "direct_over_paired": 5.3680378038720455,
+            "median_ns": {
+              "direct": 22137906,
+              "paired": 4124022
+            },
+            "raw_ns": {
+              "direct": [
+                22467304,
+                22235699,
+                21668208,
+                22291313,
+                21689519,
+                22250075,
+                21715171,
+                22137906,
+                21603657
+              ],
+              "paired": [
+                4264611,
+                4124022,
+                4257632,
+                4098731,
+                4144694,
+                4034879,
+                4109166,
+                3981335,
+                4157157
+              ]
+            }
+          }
+        },
+        "study": "EXP045"
+      }
+    },
+    {
+      "job_id": 151992767148,
+      "receipt": {
+        "checkout": "530a0642792766910c7ffdb0c450e291a77bff68",
+        "clauses": 768,
+        "common_type_count": 769,
+        "consumers": 4,
+        "cpus": [
+          0,
+          1
+        ],
+        "files_sha256": {
+          "experiments/compact_source_pair/benchmark.py": "03cf059c8aa49991cfa2a0ec6d5c9d6ad031ec62f017798b4fa6e075ca5e6b6c",
+          "src/tokenizer_engine/compact_context.py": "d688b6f61fca0970dcd120ead06bf60b60f6bb9f0de2710c078d61bfbe313271",
+          "src/tokenizer_engine/compact_source_pair.py": "b2542e433845cf284bcf155f1ad27538e298be532542aba183cbb0f8f02bc5a1",
+          "src/tokenizer_engine/context_document_index.py": "fb34fe16432a39999bf1b36e88460d31e41f83097189895aa6908a81aa87cc43"
+        },
+        "fixture_sha256": "600bf4b463ebfa229f0e59690119e354acae29f60e9f370f3c88b5897a50679b",
+        "hashseed": "123",
+        "left_missing_total": 64,
+        "left_source_sha256": "94f67d90873ae0fca3fb10471bbcaa24d5322c90498d2431062d667e8edff195",
+        "left_vocab": 1539,
+        "left_words": 3840,
+        "mentions_per_document": 128,
+        "nonunit_whole_jaccard": 512,
+        "pairs": 256,
+        "parity_sha256": "6fae4d88069ce9145e11025efc9c59ad938ac2d22202b4ddd4ff1b867541dc89",
+        "parity_vectors": 512,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "b4bfff088ce64dd12c267f6eb32c4a3636a464cdbdd9002fd6770eebb2053c90",
+        "right_missing_total": 64,
+        "right_source_sha256": "798650119879864779dff04aea6201e8c37903513350e379c90d04168e165a17",
+        "right_vocab": 1538,
+        "right_words": 3072,
+        "runs": {
+          "cold_four": {
+            "direct_over_paired": 5.104709375903417,
+            "median_ns": {
+              "direct": 14355673,
+              "paired": 2812241
+            },
+            "raw_ns": {
+              "direct": [
+                14591679,
+                14355673,
+                14550246,
+                14544668,
+                14546430,
+                14306098,
+                14282622,
+                14014318,
+                14114779
+              ],
+              "paired": [
+                2839053,
+                2812241,
+                2846173,
+                2782166,
+                2821645,
+                2774736,
+                2742647,
+                2711279,
+                3406438
+              ]
+            }
+          },
+          "cold_one": {
+            "direct_over_paired": 0.9592023032090443,
+            "median_ns": {
+              "direct": 13660,
+              "paired": 14241
+            },
+            "raw_ns": {
+              "direct": [
+                13881,
+                13660,
+                13600,
+                14762,
+                13700,
+                13661,
+                13561,
+                13500,
+                13640
+              ],
+              "paired": [
+                14492,
+                14222,
+                14482,
+                14131,
+                15122,
+                14241,
+                14211,
+                14101,
+                14401
+              ]
+            }
+          },
+          "warm_four": {
+            "direct_over_paired": 5.111912194577669,
+            "median_ns": {
+              "direct": 14569098,
+              "paired": 2850029
+            },
+            "raw_ns": {
+              "direct": [
+                14277866,
+                14295241,
+                14569098,
+                14893604,
+                14639691,
+                14870900,
+                15688683,
+                14363534,
+                14544357
+              ],
+              "paired": [
+                2811450,
+                2784180,
+                2887695,
+                2870739,
+                2850029,
+                2862167,
+                2868666,
+                2817499,
+                2846984
+              ]
+            }
+          }
+        },
+        "study": "EXP045"
+      }
+    }
+  ]
+}
