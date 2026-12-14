@@ -65,8 +65,6 @@ small jobs; callers opt in when requests share many templates.
 Six additional deterministic tests cover lookup parity, Unicode casefold,
 read-only derived indexes, bounded following-word access, exact legacy/compiled
 render equality, conflict behavior and once-consumed template generators.
-These source-level tests do not establish an end-to-end speedup. Runtime and
-index build/storage costs need paired two-core measurements with independent
-full-scan controls before any performance claim. No real Swedish corpus or
+See the [pre-registered two-core synthetic component benchmark](../experiments/context_reuse/RESULTS.md) and its complete raw [receipt](../experiments/context_reuse/receipt.json). Repeated source lookups and repeated rendering are much faster on its fixed synthetic workloads; document construction regresses ~10.6%. This is **not** evidence of improved Swedish semantics or production throughput. No real Swedish corpus or
 licensed lexical data has been added. Historical experiment receipts remain
 unchanged.

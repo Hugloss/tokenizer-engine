@@ -25,3 +25,5 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_selection_bridge.py' -v
           python3 -m unittest discover -s tests -p 'test_sense_lexicon.py' -v
           python3 experiments/context_reuse/benchmark.py
+          python3 -m unittest discover -s experiments/context_reuse -p 'test_audit.py' -v
+          python3 -m experiments.context_reuse.audit
