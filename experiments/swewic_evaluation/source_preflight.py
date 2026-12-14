@@ -108,7 +108,10 @@ def _focus(raw, side):
     if type(word) is not dict:
         raise ValueError(side + ".word must be an object")
     surface = _utf8(word.get("text"), side + ".word.text")
-    start, stop = word.get("start"), word.get("stop")
+    location = word.get("location")
+    if type(location) is not dict:
+        raise ValueError(side + ".word.location must be a nested object")
+    start, stop = location.get("start"), location.get("stop")
     if (not surface or type(start) is not int or type(stop) is not int or
             not 0 <= start < stop <= len(context)):
         raise ValueError("invalid half-open Unicode focus bounds")
@@ -158,12 +161,20 @@ def read_jsonl(data: bytes, *, split: str, expected_sha256: str,
                                 parse_constant=_reject_constant)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ValueError(f"{split}:{i} invalid UTF-8/JSONL") from exc
-        if type(record) is not dict or type(record.get("label")) is not bool:
-            raise ValueError(f"{split}:{i} invalid binary same-sense label")
-        # No metadata field or gold label is passed into either source context.
-        first = _focus(record.get("first"), "first")
-        second = _focus(record.get("second"), "second")
-        result.append(WiCPair(f"{split}:{i}", first, second, record["label"]))
+        if (type(record) is not dict or
+                record.get("label") not in ("same_sense", "different_sense") or
+                type(record.get("label")) is not str):
+            raise ValueError(f"{split}:{i} invalid published same/different label")
+        # The observed source uses literal labels, *not* JSON booleans.
+        # Neither the gold label nor the source 'meta' is exposed as
+        # model-facing text/context evidence.
+        try:
+            first = _focus(record.get("first"), "first")
+            second = _focus(record.get("second"), "second")
+        except ValueError as exc:
+            raise ValueError(f"{split}:{i} source focus: {exc}") from exc
+        result.append(WiCPair(f"{split}:{i}", first, second,
+                              record["label"] == "same_sense"))
     if not result:
         raise ValueError("empty source split")
     if expected_count is not None and len(result) != expected_count:

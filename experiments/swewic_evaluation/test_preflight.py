@@ -17,12 +17,13 @@ from experiments.swewic_evaluation.source_preflight import (
 def focus(context, surface):
     i = context.index(surface)
     return {"context": context,
-            "word": {"text": surface, "start": i, "stop": i + len(surface)}}
+            "word": {"text": surface,
+                     "location": {"start": i, "stop": i + len(surface)}}}
 
 
 def pair(a="Åsa bilade till Europa.", b="Vi bilade ner.", *, label=True):
     return {"first": focus(a, "bilade"), "second": focus(b, "bilade"),
-            "label": label,
+            "label": "same_sense" if label else "different_sense",
             "publisher_metadata": {"gold_lemma": "must-not-be-a-feature"}}
 
 
@@ -63,15 +64,15 @@ class SourceSchemaTests(unittest.TestCase):
 
     def test_wrong_codepoint_offsets_and_surface_rejected(self):
         wrong = pair()
-        wrong["first"]["word"]["start"] += 1
+        wrong["first"]["word"]["location"]["start"] += 1
         with self.assertRaisesRegex(ValueError, "focus surface"):
             read("test", [wrong])
         bad = pair()
-        bad["second"]["word"]["stop"] = 1_000_000
+        bad["second"]["word"]["location"]["stop"] = 1_000_000
         with self.assertRaisesRegex(ValueError, "bounds"):
             read("test", [bad])
         bad = pair()
-        bad["first"]["word"]["start"] = True
+        bad["first"]["word"]["location"]["start"] = True
         with self.assertRaisesRegex(ValueError, "bounds"):
             read("test", [bad])
 
@@ -85,7 +86,7 @@ class SourceSchemaTests(unittest.TestCase):
     def test_non_word_aligned_focus_retained_and_marked_not_routable(self):
         row = pair()
         row["first"]["word"] = {
-            "text": "ilad", "start": 5, "stop": 9
+            "text": "ilad", "location": {"start": 5, "stop": 9}
         }
         loaded = read("train", [row])
         self.assertFalse(loaded.cases[0].first.router_compatible)
@@ -94,7 +95,7 @@ class SourceSchemaTests(unittest.TestCase):
 
     def test_duplicated_json_keys_nan_and_invalid_utf8_rejected(self):
         for raw in (
-            b'{"label":true,"label":false,"first":{},"second":{}}\n',
+            b'{"label":"same_sense","label":"different_sense","first":{},"second":{}}\n',
             b'{"label":NaN,"first":{},"second":{}}\n',
             b'\xff\n',
         ):
@@ -103,7 +104,7 @@ class SourceSchemaTests(unittest.TestCase):
                            expected_sha256=hashlib.sha256(raw).hexdigest())
 
     def test_invalid_gold_and_oversized_input_rejected(self):
-        for bad_label in (1, "same", None):
+        for bad_label in (1, True, "same", None, "UNKNOWN"):
             row = pair()
             row["label"] = bad_label
             with self.assertRaisesRegex(ValueError, "label"):

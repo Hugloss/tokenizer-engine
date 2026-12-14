@@ -40,3 +40,11 @@ cannot be treated as representative of this publisher's real JSONL schema.
 No real-model predictions, semantic scores or license changes have been made.
 This failed acquisition *schema* test is retained as negative implementation
 evidence. The source bytes are not committed to this repository.
+
+The subsequent source-inspection run confirmed the nested focus bounds
+are precisely `word.location.start:int` and `word.location.stop:int`
+in **all 5,986 observed records on both sides**. Each record has top-level
+`idx` and `meta`, retained out of the model-facing source representation.
+The corrected reader requires the nested location object and literal
+`same_sense`/`different_sense` labels; it rejects the initial flat/boolean
+fixture layout rather than accepting two incompatible gold schemas silently.
