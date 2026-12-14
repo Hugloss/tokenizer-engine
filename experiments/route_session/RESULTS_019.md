@@ -24,6 +24,10 @@ All three scenarios preserve *all nine original timing pairs* and an `observatio
 
 The actual GitHub checkout passed **9/9** new public route-session API tests under each of hash seeds 0 and 123, and **9/9** independent receipt-auditor controls under each seed: **36/36 test executions** in four subprocesses. No skip, failure or error was observed. Tests include entire-route equality, exact Unicode/NUL round trips, lexical abstention and known-word protection, invalid decoder output, bad token streams, strict word/codec scope, immutable session bindings, limited memory admission and rejected receipt mutation.
 
+## Post-review exact-source verification
+
+A second temporary GitHub checkout run, [final qualification #49296943561](https://github.com/Hugloss/tokenizer-engine/actions/runs/49296943561), executed the **merged research-ledger tests** and both EXP019 verification suites on the updated PR source. On each of `PYTHONHASHSEED=0` and `123`, **40/40** tools tests, **9/9** experiment-local receipt-auditor tests and **9/9** public API tests passed: **116 test executions**, zero skips/failures. The final ledger asserted **20/20 reviewed study directories**, **22 evidence families**, four preserved historic EXP collisions and zero missing EXP019 protocol, results, receipt, verification or focused tests. The original `receipt_019.json` independently passed the full raw-timing and exact source SHA-256 auditor again. Both temporary CI workflow files were removed after successful targeted runs; no recurring hosted workflows remain on this PR. See [structured verification](verification_019.json).
+
 ## Engineering decision and scientific limits
 
 - **Keep `route_decision()` as the default.** Even four repeated top-k consumers became slower with a cheap codec; the single-use scenario regressed much more.
