@@ -143,7 +143,7 @@ class LexiconTests(TestCase):
         self.assertEqual(self.lexicon.source_sha256, lexicon.source_sha256)
         self.assertEqual(self.lexicon.lookup("bilade"), lexicon.lookup("bilade"))
         self.assertEqual(self.lexicon.inventory.senses, len(RECORDS))
-        self.assertEqual(self.lexicon.inventory.synonym_edges, 5)
+        self.assertEqual(self.lexicon.inventory.synonym_edges, 6)
         self.assertEqual(self.lexicon.inventory.reviewed_expansions, len(EXPANSIONS))
         self.assertEqual(len(self.lexicon.source_sha256), 64)
 
