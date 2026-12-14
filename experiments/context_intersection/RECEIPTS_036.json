@@ -1,0 +1,340 @@
+{
+  "study": "EXP036",
+  "kind": "preregistered-renamed-exact-checkout",
+  "run_id": 49371723927,
+  "checkout": "0d9de8dd370b7413945fb3c6029753f38a2c735b",
+  "exact_seeds": [
+    "0",
+    "123"
+  ],
+  "receipts": [
+    {
+      "job_id": 151946052366,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "0d9de8dd370b7413945fb3c6029753f38a2c735b",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_module_sha256": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "0",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "aba5237e9414c302721ff209b2357da8fd82672bae9e223bcec8571a0f9f3480",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "direct_over_membership": 1.086485118366492,
+            "direct_over_native": 1.5786201999081335,
+            "median_ns": {
+              "direct": 5601939,
+              "membership": 5156020,
+              "native": 3548630
+            },
+            "membership_over_native": 1.4529607200525274,
+            "raw_ns": {
+              "direct": [
+                5610210,
+                5578704,
+                5620984,
+                5515410,
+                5611456,
+                5593184,
+                5577685,
+                5778987,
+                5601939
+              ],
+              "membership": [
+                5118869,
+                5196339,
+                5161753,
+                5182148,
+                5137139,
+                5156020,
+                5125804,
+                5148199,
+                5214019
+              ],
+              "native": [
+                3551839,
+                3585483,
+                3535636,
+                3562973,
+                3499759,
+                3544894,
+                3548630,
+                3653585,
+                3511388
+              ]
+            }
+          },
+          "oneoff_pair": {
+            "direct_over_membership": 0.6907020233344645,
+            "direct_over_native": 0.85185127454631,
+            "median_ns": {
+              "direct": 1475564,
+              "membership": 2136325,
+              "native": 1732185
+            },
+            "membership_over_native": 1.233312261681056,
+            "raw_ns": {
+              "direct": [
+                1559224,
+                1476304,
+                1467105,
+                1475564,
+                1601890,
+                1452788,
+                1549956,
+                1458842,
+                1459612
+              ],
+              "membership": [
+                2127637,
+                2166779,
+                2136325,
+                2132676,
+                2149478,
+                2177242,
+                2127215,
+                2089725,
+                2230601
+              ],
+              "native": [
+                1712079,
+                1707796,
+                1741223,
+                1732185,
+                1728571,
+                1750121,
+                1723051,
+                1781530,
+                1749356
+              ]
+            }
+          },
+          "warm_four": {
+            "direct_over_membership": 1.1066308715201378,
+            "direct_over_native": 1.624897171909253,
+            "median_ns": {
+              "direct": 5552454,
+              "membership": 5017440,
+              "native": 3417111
+            },
+            "membership_over_native": 1.4683280701153694,
+            "raw_ns": {
+              "direct": [
+                5636277,
+                7010530,
+                5515140,
+                5552454,
+                5579416,
+                5466034,
+                5490801,
+                5755844,
+                5521276
+              ],
+              "membership": [
+                5283610,
+                5007437,
+                5021908,
+                5011267,
+                5008561,
+                5035828,
+                5002858,
+                5017440,
+                6073550
+              ],
+              "native": [
+                3409636,
+                3418612,
+                3404224,
+                3417111,
+                3458375,
+                3448466,
+                3428010,
+                3404239,
+                3387008
+              ]
+            }
+          }
+        },
+        "source_sha256": {
+          "experiments/context_intersection/benchmark.py": "4f67097fd52d31173b1d44cf71d9c0db05f1b66f24fe6f45be1e70884a8e5a7a",
+          "experiments/context_intersection/candidate.py": "fd3efd04e7037359e036c3c792a00efa20e1f4fa4c2d08c02657c8f6f413dd2f",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP036"
+      }
+    },
+    {
+      "job_id": 151946051862,
+      "receipt": {
+        "affinity": [
+          0,
+          1
+        ],
+        "commit": "0d9de8dd370b7413945fb3c6029753f38a2c735b",
+        "consumers": 4,
+        "context_count": 64,
+        "fixture_module_sha256": "e7ff495ab8474f0355492edcb3947b9ac4687dd63181f2ce5e8bf668944b9fc1",
+        "fixture_sha256": "1255cbfcd6db0e80454c26193f184cb4c1f591674070cb4cbf8de7f92e1d0739",
+        "hashseed": "123",
+        "pair_count": 256,
+        "protocol": 1,
+        "python": "3.11.18",
+        "raw_timing_sha256": "fbcd71214228bb715789394fd908e2ce41d542c591688c3a1b83b1eb8dfba88b",
+        "reference_checks": 512,
+        "reference_sha256": "7d1b318c532217549aab6b83ce09e011c459984e04c5bbed6f5a1a9a8996f7bf",
+        "runs": {
+          "build_included_four": {
+            "direct_over_membership": 1.0625186850618664,
+            "direct_over_native": 1.5450481916161845,
+            "median_ns": {
+              "direct": 5722001,
+              "membership": 5385318,
+              "native": 3703445
+            },
+            "membership_over_native": 1.4541374314995903,
+            "raw_ns": {
+              "direct": [
+                5761596,
+                5744173,
+                5649625,
+                5722001,
+                5681866,
+                5714016,
+                5681114,
+                5733102,
+                5734234
+              ],
+              "membership": [
+                5375781,
+                5350623,
+                5404433,
+                5385318,
+                5410916,
+                5460409,
+                5422327,
+                5360812,
+                5381781
+              ],
+              "native": [
+                3734253,
+                3703445,
+                3703955,
+                3718643,
+                3703084,
+                3702874,
+                3713203,
+                3697343,
+                3698586
+              ]
+            }
+          },
+          "oneoff_pair": {
+            "direct_over_membership": 0.6537242258644045,
+            "direct_over_native": 0.8161768519652732,
+            "median_ns": {
+              "direct": 1479172,
+              "membership": 2262685,
+              "native": 1812318
+            },
+            "membership_over_native": 1.2485032979863357,
+            "raw_ns": {
+              "direct": [
+                1482267,
+                1479172,
+                1462811,
+                1472860,
+                1474844,
+                1691471,
+                1512464,
+                1444606,
+                1484762
+              ],
+              "membership": [
+                2337506,
+                2239962,
+                2253368,
+                2283654,
+                2261042,
+                2517434,
+                2271823,
+                2208723,
+                2262685
+              ],
+              "native": [
+                1824331,
+                1812318,
+                1800066,
+                1799304,
+                1799474,
+                1814402,
+                1827707,
+                1805556,
+                1916003
+              ]
+            }
+          },
+          "warm_four": {
+            "direct_over_membership": 1.0964125556199116,
+            "direct_over_native": 1.5912784276981808,
+            "median_ns": {
+              "direct": 5665645,
+              "membership": 5167439,
+              "native": 3560436
+            },
+            "membership_over_native": 1.4513500593747508,
+            "raw_ns": {
+              "direct": [
+                5627504,
+                6095874,
+                6524219,
+                5593880,
+                5616703,
+                5642802,
+                5722602,
+                5690242,
+                5665645
+              ],
+              "membership": [
+                5766615,
+                5167439,
+                5191864,
+                5139966,
+                5118657,
+                5128595,
+                5102796,
+                5198557,
+                5253420
+              ],
+              "native": [
+                3522745,
+                3533334,
+                3589921,
+                3554385,
+                3523537,
+                3560436,
+                3568351,
+                3612173,
+                3602755
+              ]
+            }
+          }
+        },
+        "source_sha256": {
+          "experiments/context_intersection/benchmark.py": "4f67097fd52d31173b1d44cf71d9c0db05f1b66f24fe6f45be1e70884a8e5a7a",
+          "experiments/context_intersection/candidate.py": "fd3efd04e7037359e036c3c792a00efa20e1f4fa4c2d08c02657c8f6f413dd2f",
+          "src/tokenizer_engine/context_sets.py": "e84f21d519955276c90a2db5f68acf53869bdf2b30e7fd0c67cbd86c9b749e7e"
+        },
+        "study": "EXP036"
+      }
+    }
+  ]
+}
