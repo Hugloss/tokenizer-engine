@@ -20,6 +20,9 @@ PACKAGE_TEST_FALLBACK = {
     'sense_lexicon': 'tests/test_sense_lexicon.py',
     'route_session': 'tests/test_route_session.py',
     'context_reuse': 'tests/test_context_reuse.py',
+    'context_set_reuse': 'tests/test_context_sets.py',
+    'compact_context': 'tests/test_compact_context.py',
+    'mention_source_index': 'tests/test_context_document_index.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
     'compiled_route_depths': 'tests/test_compiled_route_depths.py',
     'reliability_guard': 'tests/test_reliability_guard.py',
@@ -88,6 +91,35 @@ class EvidenceFamily:
     evidence_gaps: tuple[str, ...]
 
 
+_RECEIPT_EXTENSIONS = ('.json', '.json.xz', '.xz')
+
+
+def _receipt_belongs_to_family(filename: str, stem: str) -> bool:
+    """Match original family-specific receipts without opening source files.
+
+    A primary seed receipt (receipt_043_seed0.json) and a frozen plural
+    archive (RECEIPTS_042.json) belong to that primary EXP/WSD family.
+    Arbitrary suffixes, other IDs, incidental replays and independently
+    named component receipts must NOT make an unrelated family appear
+    qualified. Every accepted path is still visible to downstream callers.
+    """
+    if any(filename == stem + ext for ext in _RECEIPT_EXTENSIONS):
+        return True
+    if stem.startswith('receipt_'):
+        plural = 'RECEIPTS_' + stem[len('receipt_'):]
+        if any(filename == plural + ext for ext in _RECEIPT_EXTENSIONS):
+            return True
+    seed_prefix = stem + '_seed'
+    if filename.startswith(seed_prefix):
+        tail = filename[len(seed_prefix):]
+        return any(
+            tail.endswith(ext) and tail[:-len(ext)].isascii()
+            and tail[:-len(ext)].isdigit() and bool(tail[:-len(ext)])
+            for ext in _RECEIPT_EXTENSIONS
+        )
+    return False
+
+
 def derive_evidence_families(primary_protocol: str,
                              files: tuple[str, ...]) -> tuple[EvidenceFamily, ...]:
     """Group already-discovered paths; NEVER rescan/reopen source-file contents.
@@ -148,8 +180,8 @@ def derive_evidence_families(primary_protocol: str,
 
     def make(identity: str, role: str, protocol: str, result: str | None,
              receipt_stem: str, verify_stem: str, auditor_names: tuple[str, ...]) -> EvidenceFamily:
-        own_receipts = tuple(p for p in files if Path(p).name.startswith(receipt_stem + '.')
-                             and (p.endswith('.xz') or p.endswith('.json')))
+        own_receipts = tuple(p for p in files
+                             if _receipt_belongs_to_family(Path(p).name, receipt_stem))
         own_verification = tuple(p for p in files
                                  if Path(p).name.lower().startswith(verify_stem.lower() + '.')
                                  and p.endswith('.json'))
@@ -279,7 +311,7 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
         verification = tuple(p for p in files if Path(p).name.lower().startswith('verification_')
                              and p.endswith('.json'))
         receipts = tuple(p for p in files
-                         if (Path(p).name.startswith('receipt_') or
+                         if (Path(p).name.startswith(('receipt_', 'RECEIPTS_')) or
                              (unnumbered and Path(p).name == unnumbered[2]))
                          and (p.endswith('.xz') or p.endswith('.json')))
         tests = tuple(p for p in files if Path(p).name.startswith('test_') and p.endswith('.py'))

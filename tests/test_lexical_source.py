@@ -34,7 +34,21 @@ class SourceOnlyContracts(unittest.TestCase):
                 result = rerank_lexical_source(
                     source, CompoundScorePolicy.from_splitter(model)
                 )
-                self.assertEqual(result, baseline)
+                # Equivalent lexical decisions need NOT imply equal physical
+                # score-evaluation work. EXP022 computes each atomic term
+                # during source preparation, then reuses it at ranking time.
+                # A direct compiler computes those atoms in its own call.
+                self.assertEqual(result.word, baseline.word)
+                self.assertEqual(result.source_edges, baseline.source_edges)
+                self.assertEqual(result.ranked, baseline.ranked)
+                self.assertEqual(result.source_edge_count, baseline.source_edge_count)
+                self.assertEqual(result.examined_updates, baseline.examined_updates)
+                self.assertEqual(result.max_k, baseline.max_k)
+                self.assertEqual(result.byte_offsets, baseline.byte_offsets)
+                self.assertEqual(result.atomic_score_evaluations, 0)
+                self.assertEqual(
+                    baseline.atomic_score_evaluations, baseline.source_edge_count
+                )
                 self.assertTrue(all(c.analysis.verify_round_trip() for c in result.ranked))
 
     def test_scan_source_once_and_reuse_at_different_k_and_policies(self):
