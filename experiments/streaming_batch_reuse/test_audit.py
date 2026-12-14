@@ -55,7 +55,8 @@ class Exp033ReceiptAuditTests(unittest.TestCase):
 
     def test_unique_control_timings_are_audited_not_discarded(self):
         row=copy.deepcopy(self.raw)
-        row["scenarios"][-1]["timing_pairs_ns"][0]["batch_ns"]+=1_000_000
+        for sample in row["scenarios"][-1]["timing_pairs_ns"]:
+            sample["batch_ns"]+=1_000_000
         with self.assertRaisesRegex(ValueError,"median"):
             inspect(row)
 
