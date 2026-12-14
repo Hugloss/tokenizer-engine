@@ -245,16 +245,29 @@ def audit_splits(sources: Mapping[str, ReadSplit], *,
             raise ValueError("unexpected source split size or label balance: " + name)
     # Once-derived source fingerprints can be reused by all later audits
     # without rescanning the original text or opening publisher files again.
-    identities = {
-        name: tuple((pair_identity(item), pair_identity(item, symmetric=False),
-                     item.gold_same, item.case_id)
-                    for item in sources[name].cases)
-        for name in SPLITS
-    }
-    by_split = {
-        name: {fingerprint for fingerprint, _, _, _ in identities[name]}
-        for name in SPLITS
-    }
+    identities: dict[str, tuple[tuple[str, str, bool, str], ...]] = {}
+    grouped: dict[str, dict[str, list[tuple[str, bool, str]]]] = {}
+    surfaces: dict[str, set[str]] = {}
+    for name in SPLITS:
+        # Exactly ONE traversal of this split's parsed source cases.
+        # All downstream metrics use these public/derived identities and
+        # mappings, never rescan the original publisher files.
+        records = []
+        groups: dict[str, list[tuple[str, bool, str]]] = {}
+        forms: set[str] = set()
+        for item in sources[name].cases:
+            canonical = pair_identity(item)
+            ordered = pair_identity(item, symmetric=False)
+            record = (canonical, ordered, item.gold_same, item.case_id)
+            records.append(record)
+            groups.setdefault(canonical, []).append(
+                (ordered, item.gold_same, item.case_id))
+            forms.add(item.first.mention.surface.casefold())
+            forms.add(item.second.mention.surface.casefold())
+        identities[name] = tuple(records)
+        grouped[name] = groups
+        surfaces[name] = forms
+    by_split = {name: set(grouped[name]) for name in SPLITS}
     repeated = {name: len(identities[name]) - len(by_split[name])
                 for name in SPLITS}
     overlap, swapped, overlap_case_ids = {}, {}, {}
@@ -265,43 +278,39 @@ def audit_splits(sources: Mapping[str, ReadSplit], *,
         overlap_case_ids[key] = tuple(sorted(
             (left_id, right_id)
             for fp in shared
-            for canon, _, _, left_id in identities[a] if canon == fp
-            for canon, _, _, right_id in identities[b] if canon == fp
+            for _, _, left_id in grouped[a][fp]
+            for _, _, right_id in grouped[b][fp]
         ))
-        first_orders = {fp: {raw for canon, raw, _, _ in identities[a]
-                             if canon == fp} for fp in shared}
-        second_orders = {fp: {raw for canon, raw, _, _ in identities[b]
-                              if canon == fp} for fp in shared}
-        swapped[key] = sum(not bool(first_orders[fp] & second_orders[fp])
-                           for fp in shared)
-    labels = {}
+        swapped[key] = sum(
+            not ({ordered for ordered, _, _ in grouped[a][fp]} &
+                 {ordered for ordered, _, _ in grouped[b][fp]})
+            for fp in shared
+        )
+    labels: dict[str, set[bool]] = {}
     for name in SPLITS:
-        for fingerprint, _, label, _ in identities[name]:
-            labels.setdefault(fingerprint, set()).add(label)
+        for fingerprint, rows in grouped[name].items():
+            labels.setdefault(fingerprint, set()).update(
+                label for _, label, _ in rows)
     conflicts = sum(len(values) > 1 for values in labels.values())
     excluded = by_split["train"] | by_split["dev"]
     original_test_ids = tuple(
         case_id for fingerprint, _, _, case_id in identities["test"]
         if fingerprint not in excluded
     )
+    clean_ids = set(original_test_ids)
     router_test_ids = tuple(
         case.case_id for case in sources["test"].cases
-        if case.case_id in set(original_test_ids)
-        and case.first.router_compatible and case.second.router_compatible
+        if case.case_id in clean_ids and
+        case.first.router_compatible and case.second.router_compatible
     )
     if any(overlap.values()) and not allow_known_overlap:
         raise ValueError("exact sentence-pair reuse across splits: " +
                          ", ".join(key + "=" + str(value)
                                    for key, value in overlap.items() if value))
-    surfaces = {
-        name: {focus.mention.surface.casefold()
-               for pair in sources[name].cases
-               for focus in (pair.first, pair.second)}
-        for name in SPLITS
+    focus_overlaps = {
+        a + "__" + b: len(surfaces[a] & surfaces[b])
+        for a, b in (("train", "dev"), ("train", "test"), ("dev", "test"))
     }
-    focus_overlaps = {}
-    for a, b in (("train", "dev"), ("train", "test"), ("dev", "test")):
-        focus_overlaps[a + "__" + b] = len(surfaces[a] & surfaces[b])
     # Don't confuse source-schema qualification with model correctness.
     # All public count inventories are immutable for downstream reuse.
     return DatasetAudit(
