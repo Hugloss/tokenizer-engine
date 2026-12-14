@@ -1,0 +1,63 @@
+name: WSD010 final exact-source and integrated sense qualification (temporary)
+on:
+  push:
+    branches:
+      - research/exp050-anchored-context-cues
+permissions:
+  contents: read
+jobs:
+  qualify-wsd010:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate original and integrated semantic controls at both hash seeds
+        env:
+          PYTHONPATH: src:tools:.
+        run: |
+          for seed in 0 123; do
+            export PYTHONHASHSEED=$seed
+            python -m unittest discover -s tests -p 'test_contextual_cues.py' -v
+            python -m unittest discover -s tests -p 'test_contextual_frames.py' -v
+            python -m unittest discover -s tests -p 'test_sense_router.py' -v
+            python -m unittest discover -s tests -p 'test_sense_fusion.py' -v
+            python -m unittest discover -s tests -p 'test_context_challenge_benchmark.py' -v
+            python -m unittest discover -s tests -p 'test_meaning_choice_benchmark.py' -v
+            python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+            python -m unittest discover -s experiments/anchored_cue_evidence -p 'test_audit.py' -v
+          done
+      - name: Re-audit every original authored observation and study identity
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: "0"
+        run: |
+          python experiments/anchored_cue_evidence/audit.py
+          python tools/research_ledger.py --require-reviewed
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
+          python - <<'PY'
+          from pathlib import Path
+          from tools.research_ledger import scan_experiments
+          records={x.key:x for x in scan_experiments(Path('.'))}
+          for name,expected in (
+              ('anchored_cue_evidence','WSD010'),
+              ('contextual_frames','WSD008'),
+          ):
+              record=records['experiments/'+name]
+              assert record.study_id==expected,(name,record.study_id)
+              assert 'no_experiment_tests_found' not in record.evidence_gaps,(name,record.evidence_gaps)
+              assert record.tests,(name,record.evidence_gaps)
+              print(name,record.study_id,record.tests)
+          PY
+      - name: Recheck original 44-case outputs on integrated main, no retuning
+        env:
+          PYTHONPATH: src:.
+        run: |
+          for seed in 0 123; do
+            export PYTHONHASHSEED=$seed
+            python experiments/anchored_cue_evidence/benchmark.py
+          done
