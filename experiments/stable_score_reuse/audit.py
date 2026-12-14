@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import statistics
+import zlib
 
 from benchmark import cohorts, freeze_hash, measure, signature
 
@@ -20,6 +21,10 @@ SOURCE_GIT_BLOBS = {
     "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
 }
 COHORT_NAMES = ("sparse_mixed", "dense_repeated", "distinct_negative")
+
+# Derived AFTER timing from the independently archived, unchanged raw receipt.
+# This is an accidental-corruption check, not an external attestation/signature.
+PAIR_MANIFEST = Path(__file__).with_name("PAIR_DIGESTS_034.json")
 
 
 def require(ok, message):
@@ -54,6 +59,16 @@ def audit_data(receipt, *, check_sources=False, recompute=False):
             require(git_blob((ROOT / path).read_bytes()) == digest,
                     "checked-out source is not exact archived source: " + path)
 
+    pair_manifest = json.loads(PAIR_MANIFEST.read_text(encoding="utf-8"))
+    require(pair_manifest.get("experiment") == "EXP034" and
+            pair_manifest.get("measurement_source_commit") == FROZEN_COMMIT and
+            pair_manifest.get("checksum_kind") == "per-pair CRC32 ASCII canonical row",
+            "timing checksum manifest identity")
+    expected = pair_manifest.get("checksums")
+    require(type(expected) is dict and set(expected) == set(COHORT_NAMES)
+            and all(type(expected[name]) is list and
+                    len(expected[name]) == 9 for name in COHORT_NAMES),
+            "timing checksum manifest shape")
     checked_pairs = 0
     for expected_name, (name, model, words, lexicon), arm in zip(
             COHORT_NAMES, cohorts(), receipt["arms"]):
@@ -71,9 +86,16 @@ def audit_data(receipt, *, check_sources=False, recompute=False):
                     and row["iteration"] == i, "pair order")
             expected_order = ["default", "reuse"] if i % 2 == 0 else ["reuse", "default"]
             require(row.get("order") == expected_order, "method alternation")
+            canonical = (
+                f"{name}|{i}|{','.join(row['order'])}|"
+                f"{row['default_ns']}|{row['reuse_ns']}\\n"
+            )
+            # Digest validation belongs after integer/type admission below.
             for key in ("default_ns", "reuse_ns"):
                 require(type(row.get(key)) is int and row[key] > 0,
                         "missing or invalid raw timing " + key)
+            actual_crc = f"{zlib.crc32(canonical.encode('ascii')) & 0xFFFFFFFF:08x}"
+            require(actual_crc == expected[name][i], "raw pair checksum drift")
         a = statistics.median(row["default_ns"] for row in pairs)
         b = statistics.median(row["reuse_ns"] for row in pairs)
         require(arm.get("median_default_ns") == a, "default median arithmetic")

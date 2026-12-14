@@ -58,3 +58,15 @@ EXP018 ranking semantics, original receipts, or unrelated streaming/WSD work.
 succeeds on the archived checked-out implementation identities. Later changes
 to experimental modules legitimately cause a strict audit failure; a caller
 may run the structural receipt auditor without claiming source exactness.
+
+## Post-measurement independent audit correction (AMENDMENT 034-01)
+
+A deliberately corrupted **nonmedian** timing sample passed the first receipt
+auditor because a median-only check cannot attest individual original samples.
+This failure was observed in exact-checkout workflow run
+`49371720812`; the original completed raw timings and their receipt are
+unchanged. [Amendment](AMENDMENT_034_01.md) adds separate canonical per-pair
+checksums in [PAIR_DIGESTS_034.json](PAIR_DIGESTS_034.json). These detect
+accidental source-receipt drift but are *not* a signature or proof against
+deliberate replacement of both files. The repaired test must be rerun before
+merge; no timing outcome was dropped or selectively replaced.
