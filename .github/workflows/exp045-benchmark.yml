@@ -1,0 +1,34 @@
+name: EXP045 exact cross-document source-pair benchmark (temporary)
+
+on:
+  push:
+    branches:
+      - research/exp045-compact-source-pair
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        hashseed: ['0','123']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: 'src:.:tools'
+      PYTHONHASHSEED: ${{ matrix.hashseed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Current contextual-feature regressions
+        run: python -m unittest discover -s tests -p 'test_context*.py' -v
+      - name: EXP042 compact source compatibility
+        run: python -m unittest discover -s tests -p 'test_compact_context.py' -v
+      - name: EXP045 exact source-pair algebra and source identity
+        run: python -m unittest discover -s tests -p 'test_compact_source_pair.py' -v
+      - name: Frozen two-core cross-document full-feature comparison
+        run: python experiments/compact_source_pair/benchmark.py
