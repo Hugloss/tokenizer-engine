@@ -77,7 +77,8 @@ def selected_decisions(entries, scenario):
     if scenario == SCENARIOS[0]:
         return entries
     if scenario == SCENARIOS[1]:
-        return reference.reference.selected_decisions(entries, 1)
+        return tuple((word, (decisions[1],), snapshot)
+                     for word, decisions, snapshot in entries)
     raise ValueError("unknown scenario")
 
 
@@ -89,20 +90,9 @@ def run_arm(selected, processor, *, arm, collect=False):
     candidate_outcomes = Counter()
     token_savings = logical_encode = logical_decode = 0
     calls = 0
-    for word, decisions in selected:
+    for word, decisions, snapshot in selected:
         if arm == "compiled":
-            # The source decisions were already materialized once in EXP019.
-            # Their original reference is stored here, no new lexical analysis.
-            from tokenizer_engine.compound_snapshot import CompoundSnapshot
-            from hashlib import sha256
-            from dataclasses import replace
-            # Reconstruct a validated immutable snapshot from a prebuilt full
-            # lexical decision, never rerun any lexical scanner.
-            complete = decisions[-1]
-            snapshot = CompoundSnapshot(
-                word, sha256(word.encode("utf-8")).hexdigest(),
-                complete, complete.alternatives,
-            )
+            # Snapshot and lexical decisions were prepared BEFORE timing.
             lengths = (1, 3, 8, 16) if len(decisions) == 4 else (3,)
             plan = compile_route_depths(
                 snapshot, codec.encode, codec.decode, depths=lengths)
@@ -216,8 +206,14 @@ def run():
     os.sched_setaffinity(0, cpu)
     if len(os.sched_getaffinity(0)) != 2 or os.environ.get("PYTHONHASHSEED") != "0":
         raise RuntimeError("exactly two CPU affinity cores and PYTHONHASHSEED=0 required")
-    entries = reference.reference.make_decisions()
-    content = reference.training_data(entries)
+    original = reference.reference.make_decisions()
+    from tokenizer_engine.compound_snapshot import CompoundSnapshot
+    entries = tuple((
+        word, decisions,
+        CompoundSnapshot(word, hashlib.sha256(word.encode("utf-8")).hexdigest(),
+                         decisions[-1], decisions[-1].alternatives),
+    ) for word, decisions in original)
+    content = reference.training_data(original)
     results = []
     with tempfile.TemporaryDirectory(prefix="tokenizer-exp023-") as directory:
         folder = Path(directory)
