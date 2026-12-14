@@ -44,6 +44,88 @@ class LedgerTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         (self.root/'experiments').mkdir()
 
+    def test_original_unnumbered_context_family_and_receipt_are_scoped(self):
+        path = self.root / 'experiments' / 'context_reuse'
+        path.mkdir()
+        (path / 'PROTOCOL.md').write_text('frozen unnumbered protocol version 1\\n')
+        (path / 'RESULTS.md').write_text('synthetic source reuse results\\n')
+        (path / 'receipt.json').write_text('{"paired": 7}\\n')
+        (path / 'audit.py').write_text('"""independent audit"""\\n')
+        pkg = self.root / 'tests' / 'test_context_reuse.py'
+        pkg.parent.mkdir()
+        pkg.write_text('import unittest\\n')
+        evidence = 'experiments/context_reuse/RESULTS.md'
+        review(self.root, {'experiments/context_reuse': dict(
+            assessment='tradeoff_synthetic', evidence=evidence,
+            takeaway='Repeat-only context work reuse', limitation='Synthetic only',
+            model_promoted=False)})
+        inv = inventory(self.root)
+        self.assertEqual((inv['study_count'], inv['evidence_family_count'],
+                          inv['unreviewed']), (1, 1, ()))
+        record, = inv['records']
+        self.assertEqual(record['study_id'], 'context_reuse')
+        self.assertEqual(record['protocol'], 'experiments/context_reuse/PROTOCOL.md')
+        self.assertEqual(record['result'], evidence)
+        self.assertEqual(record['receipts'], ('experiments/context_reuse/receipt.json',))
+        self.assertEqual(record['tests'], ('tests/test_context_reuse.py',))
+        primary, = record['evidence_families']
+        self.assertEqual(primary.identity, 'context_reuse')
+        self.assertEqual(primary.role, 'primary')
+        self.assertEqual(primary.receipts, record['receipts'])
+        self.assertEqual(primary.auditors, ('experiments/context_reuse/audit.py',))
+        self.assertEqual(primary.evidence_gaps, ('verification_record_not_found',))
+        self.assertEqual(record['unassigned_receipts'], ())
+        from unittest.mock import patch
+        files = tuple(f.relative_to(self.root).as_posix()
+                      for f in sorted(path.iterdir()) if f.is_file())
+        with patch.object(Path, 'rglob',
+                          side_effect=AssertionError('second source walk')):
+            replay = derive_evidence_families(record.protocol, files)
+        self.assertEqual(replay, record['evidence_families'])
+
+    def test_arbitrary_unnumbered_study_is_still_rejected(self):
+        path = self.root / 'experiments' / 'alpha'
+        path.mkdir()
+        (path / 'PROTOCOL.md').write_text('arbitrary unversioned')
+        (path / 'RESULTS.md').write_text('arbitrary')
+        with self.assertRaisesRegex(ValueError, 'numbered frozen protocol'):
+            scan_experiments(self.root)
+
+    def test_context_alias_does_not_mask_mixed_or_missing_evidence(self):
+        path = self.root / 'experiments' / 'context_reuse'
+        path.mkdir()
+        (path / 'PROTOCOL.md').write_text('frozen original')
+        (path / 'RESULTS.md').write_text('results')
+        (path / 'PROTOCOL_020.md').write_text('unrelated conflicting protocol')
+        with self.assertRaisesRegex(ValueError, 'mixed numbered and unnumbered'):
+            scan_experiments(self.root)
+        (path / 'PROTOCOL_020.md').unlink()
+        (path / 'PROTOCOL.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'missing original unnumbered protocol'):
+            scan_experiments(self.root)
+
+    def test_plain_receipt_unrelated_to_context_does_not_satisfy_alpha(self):
+        path = study(self.root, 'alpha', '022', receipt=False, verification=True)
+        (path / 'receipt.json').write_text('{"unrelated": true}')
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.receipts, ())
+        self.assertEqual(record.evidence_families[0].receipts, ())
+        self.assertIn('original_receipt_not_committed', record.evidence_gaps)
+
+    def test_source_only_lexical_public_and_local_tests_are_both_visible(self):
+        path = study(self.root, 'source_only_lexical', '022')
+        public = self.root / 'tests' / 'test_lexical_source.py'
+        public.parent.mkdir()
+        public.write_text('import unittest\\n')
+        record, = scan_experiments(self.root)
+        self.assertIn('experiments/source_only_lexical/test_fixture.py', record.tests)
+        self.assertIn('tests/test_lexical_source.py', record.tests)
+        from verify_experiments import plans_from_record
+        plans = plans_from_record(self.root, record)
+        self.assertEqual(len(plans), 2)
+        self.assertEqual(plans[0].study, 'source_only_lexical')
+        self.assertEqual(plans[1].study, 'source_only_lexical@public')
+
     def test_wsd_protocol_family_is_not_assumed_to_be_an_exp_number(self):
         study(self.root,'learned_sense_gate','WSD002')
         study(self.root,'hybrid_compounds','012')
