@@ -43,6 +43,22 @@ class LedgerTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         (self.root/'experiments').mkdir()
 
+    def test_wsd_protocol_family_is_not_assumed_to_be_an_exp_number(self):
+        study(self.root,'learned_sense_gate','WSD002')
+        study(self.root,'hybrid_compounds','012')
+        study(self.root,'contextual_senses','012')
+        review(self.root,{
+            'experiments/learned_sense_gate':meta('learned_sense_gate','WSD002'),
+            'experiments/hybrid_compounds':meta('hybrid_compounds','012'),
+            'experiments/contextual_senses':meta('contextual_senses','012')})
+        result=inventory(self.root)
+        self.assertEqual(result['study_count'],3)
+        self.assertEqual(result['numeric_collisions'],
+                         {'012':('experiments/contextual_senses','experiments/hybrid_compounds')})
+        ids={r['key']:r['study_id'] for r in result['records']}
+        self.assertEqual(ids['experiments/learned_sense_gate'],'WSD002')
+        self.assertEqual(ids['experiments/hybrid_compounds'],'EXP012')
+
     def test_numeric_id_collisions_keep_distinct_source_identity(self):
         study(self.root,'alpha', '008')
         study(self.root,'beta', '008',results=False,receipt=False)
