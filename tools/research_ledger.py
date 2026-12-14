@@ -18,6 +18,7 @@ PACKAGE_TEST_FALLBACK = {
     'compound_snapshots': 'tests/test_compound_snapshot.py',
     'compound_workflow': 'tests/test_compound_workflow.py',
     'sense_lexicon': 'tests/test_sense_lexicon.py',
+    'route_session': 'tests/test_route_session.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')

@@ -120,6 +120,13 @@
       "model_promoted": false,
       "takeaway": "Root-graph connectivity constrains strict holdout feasibility and independent uncertainty units."
     },
+    "experiments/route_session": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/route_session/RESULTS_019.md",
+      "limitation": "313 authored toy forms and an artificially expensive deterministic codec, not Swedish gold or language-model inference. A cheap repeated codec regresses to 0.8532x and cold single-use to 0.5766x; opt-in is not a default optimization. No LM accuracy or generative tokenization result.",
+      "model_promoted": false,
+      "takeaway": "Scoped public route sessions reuse same-word/same-codec derived ID and exact decode evidence across top-k consumers; physical encode/decode callback calls fall 75%, giving 2.2686x speedup only for the deliberately expensive synthetic codec."
+    },
     "experiments/sense_lexicon": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/sense_lexicon/WSD003_RESULTS.md",
@@ -133,6 +140,13 @@
       "limitation": "Synthetic inputs; marker overhead and unequal realized Unigram vocabulary sizes.",
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
+    },
+    "experiments/stable_compound_rank": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/stable_compound_rank/RESULTS_018.md",
+      "limitation": "Exact integer accumulation of already-rounded binary64 contributions is not exact logarithm optimization or real Swedish morphology. Small synthetic workloads regress at 0.688x sparse and 0.968x medium; dense-only 1.023x gain is modest. No full clean checkout, trained tokenizer or LM result.",
+      "model_promoted": false,
+      "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
     }
   }
 }
