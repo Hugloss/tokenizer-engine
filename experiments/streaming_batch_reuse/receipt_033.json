@@ -1,0 +1,244 @@
+{
+  "affinity_cores": [
+    0,
+    1
+  ],
+  "all_exact_comparisons": 408,
+  "all_original_timing_samples": 70,
+  "baseline_commit": "ee3421541eb4fda709b70e2ee1e0618e19171e8c",
+  "candidate_commit": "bd0ab0bdf79ec2d34af8e4b1ea4648f6fb3be04f",
+  "hash_seed": "0",
+  "python": "3.11.18",
+  "repeated_cohorts_pass_guard": true,
+  "rounds": 7,
+  "scenarios": [
+    {
+      "batch_median_ns": 552355,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 3.075400783916141,
+      "direct_median_ns": 1698713,
+      "direct_source_callbacks": 448,
+      "full_snapshot_and_k3_equalities": 128,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "sparse_repeat",
+      "occurrences": 64,
+      "repetitions": 4,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 577752,
+          "direct_ns": 1690008
+        },
+        {
+          "batch_ns": 552355,
+          "direct_ns": 1675157
+        },
+        {
+          "batch_ns": 564050,
+          "direct_ns": 2193685
+        },
+        {
+          "batch_ns": 547677,
+          "direct_ns": 1698713
+        },
+        {
+          "batch_ns": 545727,
+          "direct_ns": 1730877
+        },
+        {
+          "batch_ns": 551691,
+          "direct_ns": 1688028
+        },
+        {
+          "batch_ns": 569834,
+          "direct_ns": 1707919
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 5923309,
+      "batch_source_callbacks": 48,
+      "cold_batch_speedup": 3.9444725912492493,
+      "direct_median_ns": 23364330,
+      "direct_source_callbacks": 192,
+      "full_snapshot_and_k3_equalities": 24,
+      "lexemes": 9,
+      "max_parts": 6,
+      "name": "dense_repeat",
+      "occurrences": 12,
+      "repetitions": 4,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 5985950,
+          "direct_ns": 23362655
+        },
+        {
+          "batch_ns": 5808436,
+          "direct_ns": 26710296
+        },
+        {
+          "batch_ns": 5997770,
+          "direct_ns": 23388985
+        },
+        {
+          "batch_ns": 5892575,
+          "direct_ns": 23313197
+        },
+        {
+          "batch_ns": 6041150,
+          "direct_ns": 23364330
+        },
+        {
+          "batch_ns": 5870266,
+          "direct_ns": 23338749
+        },
+        {
+          "batch_ns": 5923309,
+          "direct_ns": 26879488
+        }
+      ],
+      "unique_words": 3
+    },
+    {
+      "batch_median_ns": 418494,
+      "batch_source_callbacks": 72,
+      "cold_batch_speedup": 2.980267339555645,
+      "direct_median_ns": 1247224,
+      "direct_source_callbacks": 288,
+      "full_snapshot_and_k3_equalities": 96,
+      "lexemes": 7,
+      "max_parts": 6,
+      "name": "unicode_repeat",
+      "occurrences": 48,
+      "repetitions": 4,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 418494,
+          "direct_ns": 1249703
+        },
+        {
+          "batch_ns": 423892,
+          "direct_ns": 1247224
+        },
+        {
+          "batch_ns": 414164,
+          "direct_ns": 1244929
+        },
+        {
+          "batch_ns": 415376,
+          "direct_ns": 1252339
+        },
+        {
+          "batch_ns": 422604,
+          "direct_ns": 1246683
+        },
+        {
+          "batch_ns": 408584,
+          "direct_ns": 1284247
+        },
+        {
+          "batch_ns": 424413,
+          "direct_ns": 1245122
+        }
+      ],
+      "unique_words": 12
+    },
+    {
+      "batch_median_ns": 339356,
+      "batch_source_callbacks": 128,
+      "cold_batch_speedup": 2.513708318108417,
+      "direct_median_ns": 853042,
+      "direct_source_callbacks": 512,
+      "full_snapshot_and_k3_equalities": 128,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "unknown_repeat",
+      "occurrences": 64,
+      "repetitions": 4,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 334966,
+          "direct_ns": 814477
+        },
+        {
+          "batch_ns": 339356,
+          "direct_ns": 814957
+        },
+        {
+          "batch_ns": 334124,
+          "direct_ns": 830525
+        },
+        {
+          "batch_ns": 348621,
+          "direct_ns": 958432
+        },
+        {
+          "batch_ns": 351557,
+          "direct_ns": 853061
+        },
+        {
+          "batch_ns": 352609,
+          "direct_ns": 853042
+        },
+        {
+          "batch_ns": 335698,
+          "direct_ns": 865703
+        }
+      ],
+      "unique_words": 16
+    },
+    {
+      "batch_median_ns": 449446,
+      "batch_source_callbacks": 112,
+      "cold_batch_speedup": 0.9533358846224018,
+      "direct_median_ns": 428473,
+      "direct_source_callbacks": 112,
+      "full_snapshot_and_k3_equalities": 32,
+      "lexemes": 8,
+      "max_parts": 6,
+      "name": "unique_control",
+      "occurrences": 16,
+      "repetitions": 1,
+      "timing_pairs_ns": [
+        {
+          "batch_ns": 429324,
+          "direct_ns": 428473
+        },
+        {
+          "batch_ns": 452431,
+          "direct_ns": 418112
+        },
+        {
+          "batch_ns": 436261,
+          "direct_ns": 429286
+        },
+        {
+          "batch_ns": 522689,
+          "direct_ns": 433357
+        },
+        {
+          "batch_ns": 436017,
+          "direct_ns": 418413
+        },
+        {
+          "batch_ns": 449446,
+          "direct_ns": 418038
+        },
+        {
+          "batch_ns": 477300,
+          "direct_ns": 429197
+        }
+      ],
+      "unique_words": 16
+    }
+  ],
+  "selected_cohort_sha256": "66591548d120785b84c703fd0911b422666b44003928502eca5913ace44d0cf9",
+  "source_sha256": {
+    "src/tokenizer_engine/compounds.py": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "src/tokenizer_engine/streaming_batch.py": "f9cc50ce2567948efa589d134b66bd439cdb38767fda2302514b4114dcc09e15",
+    "src/tokenizer_engine/streaming_compounds.py": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b",
+    "src/tokenizer_engine/streaming_prepared.py": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e"
+  },
+  "study": "EXP033"
+}
