@@ -26,12 +26,18 @@ The BPE512 reduction reflects **7 words improved, 0 worsened and 86 unchanged** 
 
 | Family | Cap | Raw-trained whole | Raw-trained adaptive | Hybrid-trained whole | Hybrid-trained adaptive |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| BPE | 384 | 215 | 214 | 219 | 218 |
-| **BPE** | **512** | **198** | **196** | **194** | **191** |
+| BPE | 384 | 215 | 211 | 222 | 218 |
+| **BPE** | **512** | **198** | **194** | **194** | **191** |
 | Unigram | 384 | 338 | 338 | 336 | 336 |
 | Unigram | 512 | 338 | 338 | 336 | 336 |
 
-For BPE512, relative to standard 198 tokens, hybrid training alone gives **194** (−4) and its within-model adaptive routing saves **another 3** (194→191), totaling **−7 tokens**. The raw-trained model also benefits slightly from adaptive routing (198→196, −2), showing that segmentation inference need not require changing weights. The adaptive **within-model** reduction is guaranteed by definition (minimum-of-two); its evaluation is informative about savings *size and distribution*, not about learning a novel theorem or proving superior language modeling. Inference requires two candidate encodings plus lexical segmentation, so runtime latency could worsen; **no speedup or latency benefit has been claimed**.
+For BPE512, relative to standard 198 tokens, hybrid training alone gives **194** (−4) and its within-model adaptive routing saves **another 3** (194→191), totaling **−7 tokens**. The raw-trained model also benefits from adaptive routing (198→194, −4), showing that segmentation inference need not require changing weights. The adaptive **within-model** reduction is guaranteed by definition (minimum-of-two); its evaluation is informative about savings *size and distribution*, not about learning a novel theorem or proving superior language modeling. Inference requires two candidate encodings plus lexical segmentation, so runtime latency could worsen; **no speedup or latency benefit has been claimed**.
+
+### Corrected decomposition from immutable original evidence
+
+The values above were independently recomputed from the original **4,168-byte XZ receipt** on 2026-12-14, without retraining. The earlier narrative decomposition contained transcription mistakes (BPE384 raw adaptive 214 versus actual **211**, hybrid whole 219 versus actual **222**, and BPE512 raw adaptive 196 versus actual **194**). The archived source-bound 4,584 per-word observations, original SHA-256 and primary BPE512 **198→191** comparison were not changed.
+
+For BPE384, hybrid training by itself **worsens 215→222 (+7)**; using that hybrid-trained model's adaptive route recovers four tokens (**222→218**) but remains three worse than the independent whole-word baseline. The raw-trained model's own adaptive route improves **215→211 (−4)**. BPE512's raw-trained adaptive route is **198→194 (−4)**, matching EXP014 on all compared words. See [post-hoc correction amendment](AMENDMENT_012_01.md) for precise source and audit evidence.
 
 ### Error, coverage and reconstruction controls
 
@@ -43,7 +49,7 @@ For BPE512, relative to standard 198 tokens, hybrid training alone gives **194**
 
 ## Original evidence and tests
 
-The original **1,383,250-byte** JSON receipt retains 8 exact fits, **4,584 complete per-word observations**, model fingerprints, original training text SHA-256s, grouped fertility metrics, signed paired gains/losses/ties and all zero-error round-trip controls. Original SHA-256: `9bce600c2e23f77785f7ddeba0708fc9acb906117ee41be32587ff243c1d54ad`.
+The original **1,380,384-byte** JSON receipt retains 8 exact fits, **4,584 complete per-word observations**, model fingerprints, original training text SHA-256s, grouped fertility metrics, signed paired gains/losses/ties and all zero-error round-trip controls. Original SHA-256: `9bce600c2e23f77785f7ddeba0708fc9acb906117ee41be32587ff243c1d54ad`.
 
 A losslessly [reconstructable packed XZ receipt](receipt_012.packed.json.xz), **4,168 bytes**, SHA-256 `0c60508f6c1f06aa5e11fd70f0e9feece4d70edd5b1039a65b4367c420d1c572`, Git blob `5a5eb213ccf9d5c1d65fb6514ee16b00dd20c063`, is committed in this PR. It retains all fit metadata and ordered per-word values. The no-training [independent receipt auditor](audit.py) reconstructs the *exact original JSON bytes*, validates the frozen source/input hashes, all candidate and adaptive choices and all grouped and paired counts; [corruption controls](test_audit.py) reject modified metrics, sources, training bytes, model grids and illegal decisions.
 
