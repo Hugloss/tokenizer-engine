@@ -27,13 +27,13 @@ class SmallSourceOffsetCrossoverTests(unittest.TestCase):
     def test_full_unicode_width_boundary_independent_reference(self):
         text = "".join(chr(n) for n in (
             0, 0x7f, 0x80, 0x7ff, 0x800, 0xffff, 0x10000, 0x10ffff
-        )) + "å Åa a\\u0308 🐎 \\x00東京 Straße"
+        )) + "å Åa a\u0308 🐎 \x00東京 Straße"
         digest, words = full_parity(text)
         self.assertEqual(len(digest), 64)
         self.assertGreaterEqual(words, 1)
 
     def test_reject_invalid_scalar_and_nonstring_exactly(self):
-        for value in ("\\ud800", "good\\udfff", "a\\ud800b"):
+        for value in ("\ud800", "good\udfff", "a\ud800b"):
             with self.subTest(value=repr(value)):
                 with self.assertRaises(ValueError):
                     ContextDocument.from_text(value)
