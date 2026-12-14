@@ -46,6 +46,42 @@ class LedgerTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         (self.root/'experiments').mkdir()
 
+    def test_wsd007_distinct_posthoc_study_reuses_public_evidence_tests(self):
+        study(self.root, 'swewic_context_baselines', 'WSD006')
+        study(self.root, 'swewic_prediction', 'WSD006')
+        study(self.root, 'swewic_paired_comparison', 'WSD007')
+        public = self.root / 'tests' / 'test_paired_binary_eval.py'
+        public.parent.mkdir()
+        public.write_text('import unittest\\n')
+        rows = {
+            'experiments/swewic_context_baselines':
+                meta('swewic_context_baselines', 'WSD006'),
+            'experiments/swewic_prediction':
+                meta('swewic_prediction', 'WSD006'),
+            'experiments/swewic_paired_comparison':
+                meta('swewic_paired_comparison', 'WSD007'),
+        }
+        review(self.root, rows)
+        result = inventory(self.root)
+        self.assertEqual((result['study_count'], result['evidence_family_count'],
+                          result['unreviewed']), (3, 3, ()))
+        self.assertEqual(result['study_id_collisions'],
+                         {'WSD006': (
+                              'experiments/swewic_context_baselines',
+                              'experiments/swewic_prediction')})
+        paired = next(x for x in result['records']
+                      if x['key']=='experiments/swewic_paired_comparison')
+        self.assertEqual(paired['study_id'], 'WSD007')
+        self.assertEqual(paired['review']['model_promoted'], False)
+        self.assertIn('tests/test_paired_binary_eval.py', paired['tests'])
+        self.assertNotIn('WSD007', result['study_id_collisions'])
+        from verify_experiments import plans_from_record
+        chosen = next(x for x in scan_experiments(self.root)
+                      if x.key=='experiments/swewic_paired_comparison')
+        self.assertEqual([x.study for x in plans_from_record(self.root,chosen)],
+                         ['swewic_paired_comparison',
+                          'swewic_paired_comparison@public'])
+
     def test_wsd006_collision_preserves_both_original_directory_identities(self):
         study(self.root, 'swewic_context_baselines', 'WSD006')
         study(self.root, 'swewic_prediction', 'WSD006')

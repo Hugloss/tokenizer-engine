@@ -232,6 +232,13 @@
       "takeaway": "WSD005 acquired and audited the real SweWiC 2.0 publisher ZIP with 5,986 original annotated Swedish context pairs and explicit original train/dev/test member checksums; source-readiness results are independently preserved in RESULTS_SOURCE_WSD005.md, not a fictional semantic training result.",
       "limitation": "This is Level 1 source qualification, not Level 2 learned Swedish sense accuracy. One identical original pair dev:4/test:455 requires a 999-pair exact-pair-clean cohort (997 router-compatible); the original 1,000-case inventory remains. Forty-seven focus occurrences are not whole-word-router compatible. Literal pairwise same/different labels are not per-occurrence sense IDs. Rights require publisher attribution and CC BY-SA 4.0 for the complete dataset. No training predictions, licensed sentence bytes or model weights are in Git."
     },
+    "experiments/swewic_paired_comparison": {
+      "assessment": "real_pairwise_provisional",
+      "evidence": "experiments/swewic_paired_comparison/RESULTS_WSD007.md",
+      "takeaway": "A post hoc source-bound same-case comparison of two previously frozen WSD006 SweWiC models found 359 jointly correct, 278 jointly wrong, 179 correct only for nine-feature logistic and 183 correct only for train-IDF cosine among all 999 original exact-pair-clean test cases. The exact two-sided paired p=0.87474 does not establish a model winner. A new task-neutral immutable BinaryEvaluationSnapshot and public exact paired audit reuse caller-derived case/decision indices without rereading source files.",
+      "limitation": "Exploratory after standalone headline accuracies were known; not independent preregistered model-superiority evidence. Both model receipts/source hashes were checked and the first model refit only to reproduce its previously frozen train-only prediction; no new model selection or test cutoff was performed. Shared 278 wrong cases and an oracle-only 721/999 upper bound cannot support a deployable selector without a new holdout. Original SweWiC text CC BY-SA 4.0, no publisher sentences or new model weights shipped. New snapshot reuse API has no measured latency improvement. No per-occurrence lexical IDs, Swedish compound segmentation, causal/generative tokenization or lemma-/domain-disjoint validation.",
+      "model_promoted": false
+    },
     "experiments/swewic_prediction": {
       "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_prediction/RESULTS_WSD006.md",
