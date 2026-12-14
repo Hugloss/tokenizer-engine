@@ -135,6 +135,22 @@ class LocalChoiceRunnerTests(unittest.TestCase):
             self.assertIn('failed:',err.getvalue())
             self.assertNotIn('example.invalid',err.getvalue())
 
+    def test_direct_single_request_cannot_send_private_text_or_forged_options(self):
+        from urllib import request
+        from benchmarks.context_challenges.meaning_choice import model_inputs
+        with PUBLIC_CASES.open(encoding='utf-8') as source:
+            first = next(model_inputs(load_cases(source)))
+        opener = request.build_opener(request.ProxyHandler({}), bench.NoRedirect())
+        with fake_server() as (origin, seen):
+            endpoint = bench.local_chat_endpoint(origin)
+            for fake in (dict(first, text='HEMLIG FRÅGA ' + first['text']),
+                         dict(first, options=[{'id':'a','meaning':'PRIVATE'}])):
+                with self.assertRaisesRegex(ValueError, 'authored public'):
+                    bench.choose_for_public_case(opener, endpoint, 'synthetic', fake,
+                                                 timeout=2, max_tokens=8, disable_thinking=False,
+                                                 api_key=None)
+            self.assertEqual(seen, [])
+
     def test_programmatic_nonpublic_cohort_rejected_before_network(self):
         with PUBLIC_CASES.open(encoding='utf-8') as source:
             public = load_cases(source)

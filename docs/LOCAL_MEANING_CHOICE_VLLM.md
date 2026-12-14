@@ -42,7 +42,9 @@ created or required; run heavy GPU work locally or on your own cluster.
 
 The script is **hardwired to the checked-in public BENCH050 cases**. Even a
 direct programmatic call rejects cohorts that differ from that exact public
-fixture **before opening any HTTP connection**. It calls
+fixture **before opening any HTTP connection**. The lowest-level HTTP request
+helper also checks the exact public text and options, preventing direct-helper
+bypass. It calls
 `model_inputs()` to remove `gold_choice`, `rationale`, `group` and
 `phenomenon` before making any request. There is NO `--private`,
 `--cases`, arbitrary dataset-input path, remote URL or upload command. A
