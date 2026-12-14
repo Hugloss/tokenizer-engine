@@ -91,13 +91,14 @@ class EvidenceFamily:
     evidence_gaps: tuple[str, ...]
 
 
-_RECEIPT_EXTENSIONS = ('.json', '.json.xz', '.xz')
+_RECEIPT_EXTENSIONS = ('.json', '.json.xz', '.xz', '.packed.json', '.packed.json.xz')
 
 
 def _receipt_belongs_to_family(filename: str, stem: str) -> bool:
     """Match original family-specific receipts without opening source files.
 
-    A primary seed receipt (receipt_043_seed0.json) and a frozen plural
+    Historical exact packed originals (receipt_009.packed.json.xz),
+    a primary seed receipt (receipt_043_seed0.json) and a frozen plural
     archive (RECEIPTS_042.json) belong to that primary EXP/WSD family.
     Arbitrary suffixes, other IDs, incidental replays and independently
     named component receipts must NOT make an unrelated family appear
