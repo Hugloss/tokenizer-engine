@@ -1,6 +1,7 @@
 """Synthetic-only research catalog identity and evidence controls."""
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 import tempfile
 import unittest
@@ -80,8 +81,9 @@ class LedgerTests(unittest.TestCase):
                       for f in sorted(path.iterdir()) if f.is_file())
         with patch.object(Path, 'rglob',
                           side_effect=AssertionError('second source walk')):
-            replay = derive_evidence_families(record.protocol, files)
-        self.assertEqual(replay, record['evidence_families'])
+            replay = derive_evidence_families(record['protocol'], files)
+        self.assertEqual(tuple(asdict(item) for item in replay),
+                         record['evidence_families'])
 
     def test_arbitrary_unnumbered_study_is_still_rejected(self):
         path = self.root / 'experiments' / 'alpha'
