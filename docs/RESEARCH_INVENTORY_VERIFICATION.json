@@ -1,0 +1,60 @@
+{
+  "scope": "source-only research inventory qualification, no model fitting",
+  "source_base_commit": "baf1f2be21153a2bcd897c0f64c3f1cc9b6c7d34",
+  "fixed_studies": [
+    "experiments/context_reuse",
+    "experiments/source_only_lexical"
+  ],
+  "original_frozen_files_modified": false,
+  "first_test_run": {
+    "run_id": 49303159248,
+    "conclusion": "failure",
+    "cause": "new test harness expected dataclass attributes on inventory's serialized dict",
+    "existing_tests_passed": 44,
+    "new_test_failed": 1,
+    "source_scanner_failure": false
+  },
+  "second_test_run": {
+    "run_id": 49303246511,
+    "conclusion": "failure",
+    "cause": "the same fixture used record.protocol instead of serialized record['protocol']",
+    "existing_tests_passed": 44,
+    "new_test_failed": 1,
+    "source_scanner_failure": false
+  },
+  "final_clean_checkout": {
+    "run_id": 49303352443,
+    "job_id": 151701236116,
+    "conclusion": "success",
+    "python": "3.13.18",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "hash_seed_0": {
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hash_seed_123": {
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0
+    },
+    "inventory_require_reviewed": true,
+    "study_directories": 25,
+    "evidence_families": 27,
+    "unreviewed": [],
+    "context_original_receipt": "experiments/context_reuse/receipt.json",
+    "context_standalone_verification_missing": true,
+    "context_public_api_suite_visible": true,
+    "source_only_local_and_public_suites_visible": true,
+    "actual_experiment_execution": "dry-run planner only"
+  },
+  "exclusions": [
+    "No original EXP018-EXP022 data, weights, receipts or model outputs modified",
+    "No natural Swedish, generative LLM or WSD-quality measurement",
+    "Missing context standalone verification is an explicit evidence gap, not silently qualified",
+    "No renumbering of old experimental source files"
+  ]
+}
