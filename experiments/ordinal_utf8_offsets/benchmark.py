@@ -64,7 +64,7 @@ def paired(arms):
                 doc = arms[name]()
                 elapsed = time.perf_counter_ns() - t0
                 raw[name].append(elapsed)
-                if compact(doc) != compact(arms_expected):
+                if compact(doc) != arms_expected:
                     raise AssertionError("timed output differs")
     finally:
         if was_gc:
