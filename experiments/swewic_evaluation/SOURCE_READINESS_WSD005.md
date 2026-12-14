@@ -63,3 +63,18 @@ must not be put into unsupervised vocab training or used to select a policy.
 The protocol and tests here only qualify Level 0 until real publisher bytes
 are independently verified. An exact unit-test count is not a performance
 metric and should never appear as a Swedish WiC accuracy.
+
+## 2026-12-14 verified publisher-byte update
+
+The historical pre-download status above is superseded by the completed
+[Level 1 source audit](RESULTS_SOURCE_WSD005.md) and its
+[SHA-pinned source receipt](receipt_WSD005.json).
+All three original JSONL members were downloaded on an ephemeral GitHub
+runner, audited for original binary hashes, exact nested `word.location`
+offsets, literal `same_sense`/`different_sense` labels and full splits.
+
+**Important restrictions remain:** exactly one dev/test duplicate pair,
+clean test 999, router-compatible clean 997, 47 unsupported annotated
+focus occurrences total; original bytes have not been added to the repo.
+Original source acquisition did **not** make a language model more accurate.
+The next semantic-model evaluation is a separate, preregistered effort.
