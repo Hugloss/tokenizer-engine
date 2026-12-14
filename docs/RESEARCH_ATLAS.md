@@ -15,7 +15,7 @@ The following unrelated studies intentionally retain their already committed num
 | EXP011 | [`causal_byte_accounting`](../experiments/causal_byte_accounting/) and [`marker_free_compounds`](../experiments/marker_free_compounds/) | Exact probability accounting is not the same question as tokenizer fertility. |
 | EXP012 | [`contextual_senses`](../experiments/contextual_senses/) and [`hybrid_compounds`](../experiments/hybrid_compounds/) | Word-sense selection and subword token-count efficiency are distinct goals. |
 
-The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID. Some newer experiments use a separate `WSD###` namespace; the navigator parses both `PROTOCOL_012.md` / `PROTOCOL_WSD002.md` and the frozen `WSD003_PROTOCOL.md` naming convention without renaming evidence. `LOOKUP_PROTOCOL_WSD003.md` is a *separate component benchmark*, not a second primary protocol. The canonical identity remains the directory.
+The full stable referent is `<repository>@<commit>:experiments/<directory>/<file>`, not just the EXP ID. Some newer experiments use a separate `WSD###` namespace; the navigator parses both `PROTOCOL_012.md` / `PROTOCOL_WSD002.md` and the frozen `WSD003_PROTOCOL.md` naming convention without renaming evidence. `LOOKUP_PROTOCOL_WSD003.md` is a *separate component benchmark*, not a second primary protocol. `contextual_senses` also contains separately frozen `WSD001_PROTOCOL.md` / `WSD001_RESULTS.md` alongside its earlier EXP012; the scanner retains EXP012 as that directory's primary identity and does not misclassify WSD001 as a duplicate primary. The canonical identity remains the directory.
 
 ## Reviewed evidence and limitations
 
