@@ -1,4 +1,4 @@
-# EXP050 — Explicit per-occurrence reviewed context cues
+# WSD010 — Explicit per-occurrence reviewed context cues
 
 `tokenizer_engine.contextual_cues` is a standard-library, **opt-in evidence
 adapter**. It does **not** contain a Swedish meaning dictionary, trained
@@ -93,7 +93,7 @@ automatic connection from cue matching to a generated replacement.
 
 ## Frozen controlled research and limitations
 
-EXP050 preregistered 29 authored reviewed cue declarations and
+WSD010 (originally EXP050) preregistered 29 authored reviewed cue declarations and
 44 separately worded, authored cases before the implementation.
 The local anchored extractor answered **34/36** answerable controlled
 cases, abstained on all **8/8** ambiguity cases, and correctly
@@ -106,12 +106,12 @@ examples remain in the experimental archive. The selected-only
 34/34 correctness rate is too small, authored and non-blind to
 serve as a reliable real-language precision estimate.
 
-Read the [frozen protocol](../experiments/anchored_cue_evidence/PROTOCOL_050.md),
-[full results](../experiments/anchored_cue_evidence/RESULTS_050.md),
-[original seed-0 receipt](../experiments/anchored_cue_evidence/receipt_050_seed0.json),
-[seed-123 receipt](../experiments/anchored_cue_evidence/receipt_050_seed123.json)
+Read the [frozen protocol](../experiments/anchored_cue_evidence/PROTOCOL_WSD010.md),
+[full results](../experiments/anchored_cue_evidence/RESULTS_WSD010.md),
+[original seed-0 receipt](../experiments/anchored_cue_evidence/receipt_WSD010_seed0.json),
+[seed-123 receipt](../experiments/anchored_cue_evidence/receipt_WSD010_seed123.json)
 and [independent source/score auditor](../experiments/anchored_cue_evidence/audit.py).
-**Do not train/tune on the BENCH046 public challenge and then call
+See [the administrative ID amendment](../experiments/anchored_cue_evidence/AMENDMENT_WSD010_01.md): the original pre-evaluation EXP050 commits and exact first-run JSON receipt bytes remain preserved without retuning. This identifier correction prevents a concurrent unrelated root-graph EXP050 collision.\n\n**Do not train/tune on the BENCH046 public challenge and then call
 its own resulting score held-out accuracy.** Private knowledge-bank
 text and answer keys are never required by this API. Natural Swedish
 word-sense, semantic generalization, calibrated uncertainty, compound
