@@ -110,6 +110,8 @@ def fit_train_and_select_dev(train: PairObservations,
         raise ValueError("train-only fit and dev-only cutoff")
     if not train.features or not dev.features:
         raise ValueError("empty train/dev cohort")
+    if not any(train.labels) or all(train.labels):
+        raise ValueError("train requires both pairwise classes")
     if set(train.case_ids) & set(dev.case_ids):
         raise ValueError("train and dev IDs overlap")
     cols = list(zip(*train.features))
