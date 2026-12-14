@@ -182,23 +182,22 @@ def _whole_jaccard(left: CompactMentionEvidence,
     return intersection / union if union else 0.0
 
 
-def compare_compact_contexts(
+def _features_with_whole_jaccard(
     left: CompactMentionEvidence,
     right: CompactMentionEvidence,
+    whole_jaccard: float,
 ) -> ContextPairFeatures:
-    """Return all nine original features, exact and source-independent.
+    """One exact nine-feature assembly shared by regular and paired routes.
 
-    Pair inputs may belong to one compiled source, to separately compiled
-    copies of the same text, or to distinct documents. Source digests are
-    retained but not treated as an identity/authentication substitute.
+    EXP045 passes an externally compiled *exact* whole-context Jaccard;
+    the public comparator still computes its original value itself.
+    Keeping all other feature mathematics here prevents divergence.
     """
-    if type(left) is not CompactMentionEvidence or type(right) is not CompactMentionEvidence:
-        raise TypeError("pair comparison requires two compact mention snapshots")
     window_diff = abs(left.window_length - right.window_length) / max(
         1, left.window_length, right.window_length
     )
     return ContextPairFeatures(
-        whole_jaccard=_whole_jaccard(left, right),
+        whole_jaccard=whole_jaccard,
         window_jaccard=_jaccard_sets(left.window_token_set, right.window_token_set),
         nearest_left_same=float(
             left.left_neighbor is not None
@@ -220,3 +219,18 @@ def compare_compact_contexts(
             left.relative_focus_position - right.relative_focus_position
         ),
     )
+
+
+def compare_compact_contexts(
+    left: CompactMentionEvidence,
+    right: CompactMentionEvidence,
+) -> ContextPairFeatures:
+    """Return all nine original features, exact and source-independent.
+
+    Pair inputs may belong to one compiled source, to separately compiled
+    copies of the same text, or to distinct documents. Source digests are
+    retained but not treated as an identity/authentication substitute.
+    """
+    if type(left) is not CompactMentionEvidence or type(right) is not CompactMentionEvidence:
+        raise TypeError("pair comparison requires two compact mention snapshots")
+    return _features_with_whole_jaccard(left, right, _whole_jaccard(left, right))
