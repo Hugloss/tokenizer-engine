@@ -22,7 +22,7 @@
 | Source replacement and conflicting edits | Existing source-hash safety remains required | Stale SHA, conflicting templates, repeated anchors and overlapping consumed spans fail closed |
 | Unicode positions | Original bytes must remain reversible | Exact old/new UTF-8 byte and codepoint indexes verified, including `Åsa` and emoji |
 
-The evidence used to select each sense is **authored/oracle-like and supplied separately**. It is not a tokenization model, parser or semantic predictor. The guards are explicit local word conditions; they do not prove an idiom is figurative in arbitrary text.
+The evidence used to select each sense is **authored/oracle-like and supplied separately**. WSD008 independently contributes exact reviewed context cues, but one frame family alone does not satisfy WSD001's two-family gate; a separate WSD009/WSD008 bridge now tests their composition. Same-line-only phrase guards are an additional safety restriction under integrated verification. It is not a tokenization model, parser or semantic predictor. The guards are explicit local word conditions; they do not prove an idiom is figurative in arbitrary text.
 
 ## Scientific decision and limitations
 
