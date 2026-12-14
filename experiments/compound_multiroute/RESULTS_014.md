@@ -34,14 +34,14 @@ Validation, without selecting arms: BPE384 whole 234 → 232, BPE512 219 → 218
 
 ## Local verification and important source limitation
 
-Local Python **3.13.5**, `sentencepiece==0.2.1`, CPU affinity exactly **[0,1]**. **Four** local model fits completed; **11/11 focused tests passed** with zero failures/errors/skips. Two earlier local pre-refinement receipts were preserved separately; all three runs gave the same token counts. The final full original **253,896-byte JSON receipt** contains all 764 rows and four model fingerprints. Its SHA-256 is `9fad90bad96cda2e9b3aa10fe5a071b28f018a53b01dc81c5755a776980ca38c`; the compressed local XZ counterpart is 5,676 bytes, SHA-256 `5cfb923cd8b11f2938d5b05c4f32b2b21c50e55474305064fcb051ced85aa5e9`. Full original bytes were **not committed to GitHub**; use the benchmark to produce a fresh, separately named receipt.
+Local Python **3.13.5**, `sentencepiece==0.2.1`, CPU affinity exactly **[0,1]**. **Four** model fits per completed benchmark execution; four full benchmark executions (16 fits) and two separately probed BPE512 fits completed. **13/13 focused tests passed** (11 routing, 2 model identity) with zero failures/errors/skips. Three earlier local receipts were preserved separately; all four benchmark runs gave the same token counts. The post-amendment final full original **254,260-byte JSON receipt** contains all 764 rows and four model fingerprints. Its SHA-256 is `f8b9e5c7673989c54d62c383ae4e550f5963177029f359a123c2314cf2161f74`; the compressed local XZ counterpart is 5,800 bytes, SHA-256 `3c118c6b2b2301d5d900357afd28de9c19da502e7468c3b960d03368653b6290`. Full original bytes were **not committed to GitHub**; use the benchmark to produce a fresh, separately named receipt.
 
 **Crucial qualification:** the run was executed from a manually reconstructed *semantically matching* local repository source subset, **not a clean checkout of this branch**. The unchanged EXP008 fixture is byte-identical to the published source (SHA-256 `3eb694f4f1a9a0230986efd0181d08eb65bca6488adb2e448136aabd17822246`), and the main trainer gives the same raw BPE/Unigram 215/198/338 test baselines seen in prior work. However, the local `compounds.py` and `compound_routing.py` **do not match the remote source files byte for byte**; local comments/docstrings differ, and a clean-branch test/replay was not performed. These results must remain **provisional** until clean-source tests and receipt regeneration independently pass. No hosted Actions, complete repository suite, latency benchmark or causal LM were run.
 
 Local original full receipt source SHA-256s:
 - `src/tokenizer_engine/compounds.py`: `aaae2e2682903d5f8cd309af5a3bf25b764a8e1af6f7bbc7d42d792ea79957ac` (*manual reconstruction; not GitHub version*)
 - `src/tokenizer_engine/compound_routing.py`: `01273d77816e9ed10a31255775e63ab5c6101b11fda2e306567bff9f5b3fef49` (*local version; not GitHub byte identity*)
-- `experiments/compound_multiroute/benchmark.py`: `caa880d5923c683b9c546abd49938a0115ae22c3388a52d328f2310ceb500d83`
+- `experiments/compound_multiroute/benchmark.py`: `9176f903185f7cad0399d3ee4f536fa5a9e0cf717f460ed7eca9189e8e9f55fe`
 - `experiments/compound_lattice/fixture.py`: `3eb694f4f1a9a0230986efd0181d08eb65bca6488adb2e448136aabd17822246`
 
 ## Interpretation and next gate
@@ -54,5 +54,27 @@ Replay after clean checkout (requires optional SentencePiece):
 
 ```bash
 PYTHONPATH=src taskset -c 0,1 python -m unittest discover -s tests -p test_compound_routing.py -v
+PYTHONPATH=src:experiments/compound_multiroute taskset -c 0,1 python -m unittest discover -s experiments/compound_multiroute -p test_model_identity.py -v
 PYTHONPATH=src taskset -c 0,1 python experiments/compound_multiroute/benchmark.py --output /tmp/exp014-new-receipt.json
 ```
+
+## Post-hoc AMENDMENT_014_01: model fingerprint correctness
+
+[The amendment](AMENDMENT_014_01.md) was frozen at commit `e6a1fb94d8043d9725cbe09b4b5c62358e1af161` **after the original compound token benchmark**, before the extra model-identity diagnostic. It does not change any original token test groups or training flags.
+
+Two new BPE512 local fits with byte-identical training text/options in **different temporary paths** produced different raw `.model` SHA-256 values, `e38cf45ff4ad3c352f70d286bbf0b190411a001ef441ec179a76b1174e8742a2` and `dea360123fc4946c349847d31e303ae3201d681111164f65f76944bfaf7b1d7b`. However, all 512 ordered pieces, scores and types matched. Inspecting the protobuf showed different `trainer_spec.input` and `trainer_spec.model_prefix` path fields. Clearing **only** those two metadata fields and deterministically serializing produced the **same canonical SHA-256** `58b046ecac73c7519ac9619915c378a59dafc894ef68a1be91b44f9dd4441f47` for both. This is path-metadata identity for those two fits, **not a blanket determinism proof**.
+
+The post-amendment four-model benchmark retains *both* raw model hash and this additional path-insensitive fingerprint:
+
+| Family | Cap | Actual vocab | Path-insensitive model SHA-256 |
+| --- | ---: | ---: | --- |
+| BPE | 384 | 384 | `a25174e0d87171f67ace679071d29ea9a6368954346f24ac3feb989479740eed` |
+| BPE | 512 | 512 | `58b046ecac73c7519ac9619915c378a59dafc894ef68a1be91b44f9dd4441f47` |
+| Unigram | 384 | 379 | `657c12d54acdfd7e0ccfe1bf2910c07dac68edb6605d70c2ac0623d2dfe6eac1` |
+| Unigram | 512 | 379 | `657c12d54acdfd7e0ccfe1bf2910c07dac68edb6605d70c2ac0623d2dfe6eac1` |
+
+The identical realized Unigram configurations at both requested caps have identical path-insensitive fingerprints. Focused 2/2 protobuf mutation controls passed locally: changing just paths leaves the canonical hash unchanged, changing a learned piece changes it.
+
+### Cross-study reconciliation still needed
+
+EXP012 hybrid PR #13 reports **raw BPE512 whole 198 → raw adaptive 196**, while this independent raw-setup EXP014 run reports **198 → 194**. A local same-fit direct reimplementation of EXP012's `surface_parts`/single-analysis rule agrees **exactly** with this EXP014 top-1 router at **194**, with no differing words. Thus the difference is **not demonstrated to arise from the new top-k reranker**; the original EXP012 model bytes/training replay need inspection before comparing studies. Do not equate different `.model` binary hashes with learned-model differences without removing path metadata; do not silently pool the two reports. Both reported values remain visible as an unresolved evidence discrepancy.
