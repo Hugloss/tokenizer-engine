@@ -239,6 +239,13 @@
       "model_promoted": false,
       "takeaway": "EXP018's opt-in immutable exact-dyadic lexical lattice stabilizes ranked prefixes for all k and reuses derived edges; an independent Fraction oracle verifies 128 authored words and archive preserves all 27 timing pairs and negative outcomes."
     },
+    "experiments/stable_score_reuse": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/stable_score_reuse/RESULTS_034.md",
+      "limitation": "EXP034's exact-checkout 64-word three-arm 9-pair Python 3.11.18 benchmark shows 0.993x sparse and 0.992x distinct-frequency regressions and only 1.003x dense improvement. The 95.94% reduction in dense atomic-score evaluations does not establish a material end-to-end speedup. Post-run independent audit repair preserved all 27 original timings and added a separate CRC32 integrity manifest. One hosted two-core environment, synthetic forms only; no real Swedish word senses, learned tokenizer, causal LM or production claims.",
+      "model_promoted": false,
+      "takeaway": "Reusable per-compilation frequency-to-dyadic-unit caching is exposed only as opt-in reuse_atomic_scores=True with a public atomic_score_evaluations counter. Exact ranking, UTF-8 positions and one lexical source scan match the original compiler across all frozen cohorts; original default remains unchanged."
+    },
     "experiments/streaming_bucket_promotion": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/streaming_bucket_promotion/RESULTS_030.md",
