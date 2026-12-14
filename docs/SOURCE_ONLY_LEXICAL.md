@@ -46,3 +46,25 @@ The original `CompoundTokenizer` and frozen EXP018 `compile_stable_compound_rank
 On three fixed **fictional** 64-word workloads with three policies each, the 9-pair cold-first-use benchmark measured **1.18× sparse, 1.90× medium and 4.35× dense** speedups, **including** the cost of constructing the lexical source. The isolated source-build-only observation had much higher gains for dense ambiguity (115.8×), but is a single sample rather than a median or production result. A second complete, unplanned repeat was preserved separately (1.19×, 1.93× and 4.53× cold). No real Swedish, trained tokenizer or LM-quality improvement was evaluated.
 
 See [preregistered protocol](../experiments/source_only_lexical/PROTOCOL_022.md), [results and all receipts](../experiments/source_only_lexical/RESULTS_022.md), [independent auditor](../experiments/source_only_lexical/audit.py), [verification](../experiments/source_only_lexical/VERIFICATION_022.json) and [component benchmark ledger](COMPONENT_BENCHMARKS.md).
+
+## Score-work accounting is not decision identity
+
+EXP034 added an explicit physical `atomic_score_evaluations` counter to
+`CompiledStableCompoundRanking`. A **fresh direct** exact compiler
+calculates one atomic score for every source edge, so its physical count
+equals `source_edge_count` in the default mode.
+
+EXP022's source compiler computes these exact atoms **earlier**, when
+`compile_compound_lexical_source` builds the immutable source lattice.
+`rerank_lexical_source` then performs **zero additional atomic-score
+evaluations**. Its result has the same public ranked decisions, edges, score
+units, byte offsets and DP work counts as direct exact compilation under
+an identical policy, but `atomic_score_evaluations` records work done
+**in the ranking call**, not historical preparation work. Thus a whole
+dataclass equality check across these two different pipelines would
+misrepresent physical work as decision semantics. Future consumers should
+compare ranking evidence independently from physical operation counters.
+
+This change documents a regression-test contract correction, **not a new
+benchmark, semantic improvement or altered production code path**. Neither
+frozen EXP022 original measurements nor later EXP034 counts are rewritten.
