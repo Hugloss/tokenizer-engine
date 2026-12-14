@@ -84,5 +84,43 @@ class LexemeLogWeightTests(unittest.TestCase):
         self.assertTrue(tokenizer.decide("klavatrana").abstained)
 
 
+    def test_existing_shallow_decision_still_uses_original_full_beam(self):
+        class ObservedTokenizer(CompoundTokenizer):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.requests = []
+
+            def analyze(self, word, *, top_k=1):
+                self.requests.append(top_k)
+                return super().analyze(word, top_k=top_k)
+
+        tokenizer = ObservedTokenizer({"aa": 20, "aaaa": 12}, max_parts=6)
+        for k in (1, 3, 8, 16):
+            tokenizer.decide("a" * 24, top_k=k)
+        self.assertEqual(tokenizer.requests, [16, 16, 16, 16])
+
+    def test_one_shot_and_snapshot_use_identical_lexical_rank_prefix(self):
+        from dataclasses import asdict
+        from tokenizer_engine.compound_routing import route_word, route_decision
+        from tokenizer_engine.compound_snapshot import prepare_compound
+
+        splitter = CompoundTokenizer(
+            {"aa": 30, "aaa": 20, "aaaa": 25,
+             "skog": 20, "väg": 15, "snö": 18,
+             "telefon": 2, "tele": 40, "fon": 50},
+            max_parts=6, split_penalty=0.0, whole_bonus=0.0,
+        )
+        encode = lambda surface: list(surface.encode("utf-8"))
+        decode = lambda ids: bytes(ids).decode("utf-8")
+        for word in ("a" * 24, "skogsväg", "snöväg", "telefon", "", "🐎"):
+            snapshot = prepare_compound(splitter, word)
+            for k in (1, 3, 8, 16):
+                one_shot = route_word(word, splitter, encode, decode, top_k=k)
+                reused = route_decision(
+                    snapshot.decision_top_k(k), encode, decode
+                )
+                self.assertEqual(asdict(one_shot), asdict(reused))
+
+
 if __name__ == "__main__":
     unittest.main()
