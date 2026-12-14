@@ -94,7 +94,16 @@ def verify_zip(original: bytes) -> dict:
         "swapped_pair_overlap": dict(observed.swapped_pair_overlap),
         "within_split_repeats": dict(observed.within_split_repeats),
         "conflicting_shared_labels": observed.conflicting_shared_labels,
+        "overlap_source_row_ids": {
+            name: list(rows) for name, rows in observed.overlap_case_ids.items()
+        },
         "clean_test_case_count": len(observed.clean_test_case_ids),
+        "router_eligible_clean_test_count":
+            len(observed.router_eligible_clean_test_case_ids),
+        "router_eligible_clean_test_sha256": hashlib.sha256(json.dumps(
+            observed.router_eligible_clean_test_case_ids,
+            separators=(",", ":")
+        ).encode("utf-8")).hexdigest(),
         "clean_test_case_ids_sha256": hashlib.sha256(json.dumps(
             observed.clean_test_case_ids, separators=(",", ":")
         ).encode("utf-8")).hexdigest(),
