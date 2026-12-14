@@ -23,7 +23,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(delta["bpe_384"],3)
 
     def test_original_bytes_and_complete_test_decomposition(self):
-        raw=json.dumps(self.doc,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()+b"\\n"
+        raw=json.dumps(self.doc,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()+b"\n"
         self.assertEqual(len(raw),RAW_BYTES)
         self.assertEqual(RAW_BYTES,1380384)
         self.assertEqual(hashlib.sha256(raw).hexdigest(),RAW_SHA256)
