@@ -49,7 +49,7 @@
       "giant_warning": true
     }
   ],
-  "independent_audit_status": "PASS: original exact-source/receipt 13/13 and incidental source-identical replay 6/6; original frozen artifacts unchanged",
+  "independent_audit_status": "PASS: original Git-source-pinned receipt 13/13, incidental source-identical replay 6/6, no original data changed",
   "publisher_originals_verified": false,
   "private_data_exposed": false,
   "measured_runtime_speedup": false,
@@ -99,5 +99,24 @@
   ],
   "temporary_workflow_deleted": true,
   "real_swedish_gold_tested": false,
-  "original_study_salt_unmodified": true
+  "original_study_salt_unmodified": true,
+  "final_combined_main_parent": "57a2b84195eed0ebfd70894d6520a14353a29432",
+  "final_combined_checkout_before_ci_removal": "cf1ebcb0557c6ef7a0ec5c68bb6dd48b5c515f18",
+  "final_combined_audit_run": 49400863734,
+  "final_combined_test_counts": {
+    "exp050_original_receipt_and_mutations": "13/13 PASS",
+    "incidental_replay_and_mutations": "6/6 PASS",
+    "exp050_hashseed0": "10/10 PASS",
+    "exp050_hashseed123": "10/10 PASS",
+    "historical_exp008": "29/29 PASS",
+    "research_ledger": "54/54 PASS",
+    "standard_library_package": "400/400 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "final_research_inventory": {
+    "study_directories": 60,
+    "unreviewed": 0,
+    "run_id": 49400863734
+  },
+  "temporary_ci_removed": true,
+  "incidental_runs_pooled": false
 }

@@ -147,3 +147,24 @@ CoDeRooMor, edit the original receipts, or claim any new model accuracy.
 The temporary GitHub Actions workflow was **deleted after** this green
 audit; no recurring hosted job was added. Both EXP008 and EXP050
 source-neutral split policies remain available, separately selected.
+
+## Final current-main qualification — WSD011 joined without changing EXP050
+
+[Original checkout verification #49400863734](https://github.com/Hugloss/tokenizer-engine/actions/runs/49400863734)
+**SUCCEEDED** after independently merged WSD011 source-sense alignment
+was incorporated. Original EXP050 source and receipt/corruption controls
+**13/13**, incidental complete-source replay **6/6**, both new
+EXP050 hash-seed suites **10/10 each**, historical EXP008 **29/29**,
+research catalog **54/54**, and the standard-library package suite
+**400/400**, **zero failures/errors/skips**, all passed. Exactly
+**60/60 reviewed research directories** were visible. Three optional
+PyTorch-only test modules were **not run** on the lightweight checkout,
+not represented as fully qualified neural compatibility.
+
+This final integrated verification generated **no additional
+experimental fixtures or timing trials**, changed **no** original
+CoDeRooMor source claims, original input manifest, graph salting,
+cohort metrics or archived receipt bytes. Historical EXP008 and newly
+introduced EXP050 remain distinct, explicit evaluation policies.
+The temporary qualification workflow was deleted after success,
+leaving no recurring GitHub Actions cost.
