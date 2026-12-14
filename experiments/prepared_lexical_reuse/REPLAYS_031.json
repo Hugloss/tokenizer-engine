@@ -1,0 +1,1872 @@
+{
+  "schema_version": 1,
+  "study": "EXP031",
+  "scope": "Six unplanned repeat runs caused by temporary workflow remaining active during documentation commits; retain every original raw timing, positive and negative outcome.",
+  "original_baseline_run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49332902449",
+  "frozen_original_candidate_source_sha256": {
+    "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+    "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+    "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+    "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+    "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+    "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+  },
+  "frozen_selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+  "unplanned_replays": [
+    {
+      "run_id": 49333477234,
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49333477234",
+      "receipt": {
+        "affinity_cores": [
+          0,
+          1
+        ],
+        "all_exact_cases": 440,
+        "all_original_timing_samples": 108,
+        "all_saved_callbacks": 456,
+        "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+        "candidate_commit": "502dc346eef40129bb0d02b3662744e0c95e5a7d",
+        "hash_seed": "0",
+        "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+        "passes_frozen_reuse_guard": true,
+        "python": "3.11.18",
+        "rounds": 9,
+        "scenarios": [
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 160,
+              "source_callback_counts": {
+                "one_pass": 161,
+                "snapshot_only": 161,
+                "two_pass": 322
+              },
+              "unique_words": 20
+            },
+            "lexemes": 13,
+            "max_parts": 4,
+            "name": "sparse_compound",
+            "one_pass_median_ns": 1982489,
+            "one_pass_vs_snapshot_only": 0.8862989908140726,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1757078,
+            "source_reuse_speedup": 1.612278302679107,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1978086,
+                "snapshot_only_ns": 1762805,
+                "two_pass_ns": 3201686
+              },
+              {
+                "one_pass_ns": 1967250,
+                "snapshot_only_ns": 1735386,
+                "two_pass_ns": 3196324
+              },
+              {
+                "one_pass_ns": 1948066,
+                "snapshot_only_ns": 1720836,
+                "two_pass_ns": 3178167
+              },
+              {
+                "one_pass_ns": 1971405,
+                "snapshot_only_ns": 1790019,
+                "two_pass_ns": 3188669
+              },
+              {
+                "one_pass_ns": 1991371,
+                "snapshot_only_ns": 1765789,
+                "two_pass_ns": 3172938
+              },
+              {
+                "one_pass_ns": 1982489,
+                "snapshot_only_ns": 1735263,
+                "two_pass_ns": 3174245
+              },
+              {
+                "one_pass_ns": 2477201,
+                "snapshot_only_ns": 1763584,
+                "two_pass_ns": 3204262
+              },
+              {
+                "one_pass_ns": 1998033,
+                "snapshot_only_ns": 1733236,
+                "two_pass_ns": 3252956
+              },
+              {
+                "one_pass_ns": 2436638,
+                "snapshot_only_ns": 1757078,
+                "two_pass_ns": 3307108
+              }
+            ],
+            "two_pass_median_ns": 3196324,
+            "unique_words": 20,
+            "words": 20
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 24,
+              "source_callback_counts": {
+                "one_pass": 48,
+                "snapshot_only": 48,
+                "two_pass": 96
+              },
+              "unique_words": 3
+            },
+            "lexemes": 9,
+            "max_parts": 6,
+            "name": "dense_compound",
+            "one_pass_median_ns": 15823891,
+            "one_pass_vs_snapshot_only": 0.9967413198182419,
+            "repetitions": 2,
+            "snapshot_only_median_ns": 15772326,
+            "source_reuse_speedup": 1.967667749986397,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 15604930,
+                "snapshot_only_ns": 15295183,
+                "two_pass_ns": 30965787
+              },
+              {
+                "one_pass_ns": 18882554,
+                "snapshot_only_ns": 15993185,
+                "two_pass_ns": 31053180
+              },
+              {
+                "one_pass_ns": 15799642,
+                "snapshot_only_ns": 16018778,
+                "two_pass_ns": 31023194
+              },
+              {
+                "one_pass_ns": 15675267,
+                "snapshot_only_ns": 15618209,
+                "two_pass_ns": 30914640
+              },
+              {
+                "one_pass_ns": 18530812,
+                "snapshot_only_ns": 15772326,
+                "two_pass_ns": 31136160
+              },
+              {
+                "one_pass_ns": 16002164,
+                "snapshot_only_ns": 15545085,
+                "two_pass_ns": 31252613
+              },
+              {
+                "one_pass_ns": 15908228,
+                "snapshot_only_ns": 15668934,
+                "two_pass_ns": 31605301
+              },
+              {
+                "one_pass_ns": 15823891,
+                "snapshot_only_ns": 18710701,
+                "two_pass_ns": 31483270
+              },
+              {
+                "one_pass_ns": 15717900,
+                "snapshot_only_ns": 16095966,
+                "two_pass_ns": 31396363
+              }
+            ],
+            "two_pass_median_ns": 31136160,
+            "unique_words": 3,
+            "words": 3
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 119,
+                "snapshot_only": 119,
+                "two_pass": 238
+              },
+              "unique_words": 16
+            },
+            "lexemes": 11,
+            "max_parts": 4,
+            "name": "unicode_compound",
+            "one_pass_median_ns": 1568938,
+            "one_pass_vs_snapshot_only": 0.8759039554144268,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1374239,
+            "source_reuse_speedup": 1.6072528041261032,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1541640,
+                "snapshot_only_ns": 1415133,
+                "two_pass_ns": 2505464
+              },
+              {
+                "one_pass_ns": 1527886,
+                "snapshot_only_ns": 1390100,
+                "two_pass_ns": 2543179
+              },
+              {
+                "one_pass_ns": 1559887,
+                "snapshot_only_ns": 1430821,
+                "two_pass_ns": 2507723
+              },
+              {
+                "one_pass_ns": 1568938,
+                "snapshot_only_ns": 1374239,
+                "two_pass_ns": 2464519
+              },
+              {
+                "one_pass_ns": 1559976,
+                "snapshot_only_ns": 1373482,
+                "two_pass_ns": 2483773
+              },
+              {
+                "one_pass_ns": 1586771,
+                "snapshot_only_ns": 1371894,
+                "two_pass_ns": 2540530
+              },
+              {
+                "one_pass_ns": 1580072,
+                "snapshot_only_ns": 1383443,
+                "two_pass_ns": 2534293
+              },
+              {
+                "one_pass_ns": 1580995,
+                "snapshot_only_ns": 1374215,
+                "two_pass_ns": 2521680
+              },
+              {
+                "one_pass_ns": 1575441,
+                "snapshot_only_ns": 1368412,
+                "two_pass_ns": 2524852
+              }
+            ],
+            "two_pass_median_ns": 2521680,
+            "unique_words": 16,
+            "words": 16
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 128,
+                "snapshot_only": 128,
+                "two_pass": 256
+              },
+              "unique_words": 16
+            },
+            "lexemes": 2,
+            "max_parts": 4,
+            "name": "unknown_compound",
+            "one_pass_median_ns": 631291,
+            "one_pass_vs_snapshot_only": 0.8460298024207537,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 534091,
+            "source_reuse_speedup": 1.3773267795675845,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 613310,
+                "snapshot_only_ns": 534091,
+                "two_pass_ns": 877825
+              },
+              {
+                "one_pass_ns": 614141,
+                "snapshot_only_ns": 539689,
+                "two_pass_ns": 876231
+              },
+              {
+                "one_pass_ns": 630840,
+                "snapshot_only_ns": 522516,
+                "two_pass_ns": 856877
+              },
+              {
+                "one_pass_ns": 694625,
+                "snapshot_only_ns": 548040,
+                "two_pass_ns": 879268
+              },
+              {
+                "one_pass_ns": 639181,
+                "snapshot_only_ns": 526740,
+                "two_pass_ns": 863894
+              },
+              {
+                "one_pass_ns": 631291,
+                "snapshot_only_ns": 549493,
+                "two_pass_ns": 853959
+              },
+              {
+                "one_pass_ns": 640853,
+                "snapshot_only_ns": 522492,
+                "two_pass_ns": 869494
+              },
+              {
+                "one_pass_ns": 633000,
+                "snapshot_only_ns": 521651,
+                "two_pass_ns": 869859
+              },
+              {
+                "one_pass_ns": 612966,
+                "snapshot_only_ns": 549355,
+                "two_pass_ns": 858272
+              }
+            ],
+            "two_pass_median_ns": 869494,
+            "unique_words": 16,
+            "words": 16
+          }
+        ],
+        "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+        "source_sha256": {
+          "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+          "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+          "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+          "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+          "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+          "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+          "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+        },
+        "study": "EXP031"
+      }
+    },
+    {
+      "run_id": 49333552446,
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49333552446",
+      "receipt": {
+        "affinity_cores": [
+          0,
+          1
+        ],
+        "all_exact_cases": 440,
+        "all_original_timing_samples": 108,
+        "all_saved_callbacks": 456,
+        "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+        "candidate_commit": "7597c9923f61df561dd61e041237f7d6d568b841",
+        "hash_seed": "0",
+        "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+        "passes_frozen_reuse_guard": true,
+        "python": "3.11.18",
+        "rounds": 9,
+        "scenarios": [
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 160,
+              "source_callback_counts": {
+                "one_pass": 161,
+                "snapshot_only": 161,
+                "two_pass": 322
+              },
+              "unique_words": 20
+            },
+            "lexemes": 13,
+            "max_parts": 4,
+            "name": "sparse_compound",
+            "one_pass_median_ns": 1010909,
+            "one_pass_vs_snapshot_only": 0.8854753494132509,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 895135,
+            "source_reuse_speedup": 1.6104773031004769,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1010909,
+                "snapshot_only_ns": 908575,
+                "two_pass_ns": 1692834
+              },
+              {
+                "one_pass_ns": 1007864,
+                "snapshot_only_ns": 894714,
+                "two_pass_ns": 1609979
+              },
+              {
+                "one_pass_ns": 992371,
+                "snapshot_only_ns": 870047,
+                "two_pass_ns": 1628046
+              },
+              {
+                "one_pass_ns": 991409,
+                "snapshot_only_ns": 895135,
+                "two_pass_ns": 1632793
+              },
+              {
+                "one_pass_ns": 1027413,
+                "snapshot_only_ns": 895315,
+                "two_pass_ns": 1588967
+              },
+              {
+                "one_pass_ns": 1006202,
+                "snapshot_only_ns": 865830,
+                "two_pass_ns": 1622397
+              },
+              {
+                "one_pass_ns": 1562217,
+                "snapshot_only_ns": 925710,
+                "two_pass_ns": 1652112
+              },
+              {
+                "one_pass_ns": 1011079,
+                "snapshot_only_ns": 896767,
+                "two_pass_ns": 1616659
+              },
+              {
+                "one_pass_ns": 1977981,
+                "snapshot_only_ns": 878410,
+                "two_pass_ns": 1641856
+              }
+            ],
+            "two_pass_median_ns": 1628046,
+            "unique_words": 20,
+            "words": 20
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 24,
+              "source_callback_counts": {
+                "one_pass": 48,
+                "snapshot_only": 48,
+                "two_pass": 96
+              },
+              "unique_words": 3
+            },
+            "lexemes": 9,
+            "max_parts": 6,
+            "name": "dense_compound",
+            "one_pass_median_ns": 10902378,
+            "one_pass_vs_snapshot_only": 0.9809461752289271,
+            "repetitions": 2,
+            "snapshot_only_median_ns": 10694646,
+            "source_reuse_speedup": 1.9045913652966353,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 10902378,
+                "snapshot_only_ns": 10713034,
+                "two_pass_ns": 20764575
+              },
+              {
+                "one_pass_ns": 13583837,
+                "snapshot_only_ns": 10554527,
+                "two_pass_ns": 20238074
+              },
+              {
+                "one_pass_ns": 10399643,
+                "snapshot_only_ns": 10210800,
+                "two_pass_ns": 21043935
+              },
+              {
+                "one_pass_ns": 11060326,
+                "snapshot_only_ns": 10819445,
+                "two_pass_ns": 20773989
+              },
+              {
+                "one_pass_ns": 13738480,
+                "snapshot_only_ns": 10694646,
+                "two_pass_ns": 20738767
+              },
+              {
+                "one_pass_ns": 10938994,
+                "snapshot_only_ns": 10311201,
+                "two_pass_ns": 20713418
+              },
+              {
+                "one_pass_ns": 10775769,
+                "snapshot_only_ns": 10704001,
+                "two_pass_ns": 21358548
+              },
+              {
+                "one_pass_ns": 10590249,
+                "snapshot_only_ns": 13470978,
+                "two_pass_ns": 20745167
+              },
+              {
+                "one_pass_ns": 10582448,
+                "snapshot_only_ns": 10238642,
+                "two_pass_ns": 20914441
+              }
+            ],
+            "two_pass_median_ns": 20764575,
+            "unique_words": 3,
+            "words": 3
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 119,
+                "snapshot_only": 119,
+                "two_pass": 238
+              },
+              "unique_words": 16
+            },
+            "lexemes": 11,
+            "max_parts": 4,
+            "name": "unicode_compound",
+            "one_pass_median_ns": 819342,
+            "one_pass_vs_snapshot_only": 0.8806383659082532,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 721544,
+            "source_reuse_speedup": 1.6187538292922858,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 799912,
+                "snapshot_only_ns": 729787,
+                "two_pass_ns": 1333594
+              },
+              {
+                "one_pass_ns": 816997,
+                "snapshot_only_ns": 717969,
+                "two_pass_ns": 1320194
+              },
+              {
+                "one_pass_ns": 813192,
+                "snapshot_only_ns": 726992,
+                "two_pass_ns": 1300414
+              },
+              {
+                "one_pass_ns": 830417,
+                "snapshot_only_ns": 721544,
+                "two_pass_ns": 1363899
+              },
+              {
+                "one_pass_ns": 819342,
+                "snapshot_only_ns": 727132,
+                "two_pass_ns": 1443789
+              },
+              {
+                "one_pass_ns": 834714,
+                "snapshot_only_ns": 714213,
+                "two_pass_ns": 1326933
+              },
+              {
+                "one_pass_ns": 811329,
+                "snapshot_only_ns": 725630,
+                "two_pass_ns": 1326313
+              },
+              {
+                "one_pass_ns": 835716,
+                "snapshot_only_ns": 711279,
+                "two_pass_ns": 1292522
+              },
+              {
+                "one_pass_ns": 830427,
+                "snapshot_only_ns": 707413,
+                "two_pass_ns": 1302667
+              }
+            ],
+            "two_pass_median_ns": 1326313,
+            "unique_words": 16,
+            "words": 16
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 128,
+                "snapshot_only": 128,
+                "two_pass": 256
+              },
+              "unique_words": 16
+            },
+            "lexemes": 2,
+            "max_parts": 4,
+            "name": "unknown_compound",
+            "one_pass_median_ns": 354913,
+            "one_pass_vs_snapshot_only": 0.8523046493084221,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 302494,
+            "source_reuse_speedup": 1.3861115259232544,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 370857,
+                "snapshot_only_ns": 310967,
+                "two_pass_ns": 491949
+              },
+              {
+                "one_pass_ns": 354913,
+                "snapshot_only_ns": 308844,
+                "two_pass_ns": 489245
+              },
+              {
+                "one_pass_ns": 353421,
+                "snapshot_only_ns": 302494,
+                "two_pass_ns": 502235
+              },
+              {
+                "one_pass_ns": 352089,
+                "snapshot_only_ns": 302004,
+                "two_pass_ns": 497427
+              },
+              {
+                "one_pass_ns": 368974,
+                "snapshot_only_ns": 299831,
+                "two_pass_ns": 556907
+              },
+              {
+                "one_pass_ns": 359210,
+                "snapshot_only_ns": 308033,
+                "two_pass_ns": 490607
+              },
+              {
+                "one_pass_ns": 364297,
+                "snapshot_only_ns": 300161,
+                "two_pass_ns": 489025
+              },
+              {
+                "one_pass_ns": 352369,
+                "snapshot_only_ns": 306440,
+                "two_pass_ns": 488093
+              },
+              {
+                "one_pass_ns": 352389,
+                "snapshot_only_ns": 301243,
+                "two_pass_ns": 495895
+              }
+            ],
+            "two_pass_median_ns": 491949,
+            "unique_words": 16,
+            "words": 16
+          }
+        ],
+        "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+        "source_sha256": {
+          "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+          "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+          "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+          "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+          "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+          "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+          "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+        },
+        "study": "EXP031"
+      }
+    },
+    {
+      "run_id": 49333611397,
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49333611397",
+      "receipt": {
+        "affinity_cores": [
+          0,
+          1
+        ],
+        "all_exact_cases": 440,
+        "all_original_timing_samples": 108,
+        "all_saved_callbacks": 456,
+        "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+        "candidate_commit": "f4d10d4537d50f2215f93b43a97b981ebbeb7c35",
+        "hash_seed": "0",
+        "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+        "passes_frozen_reuse_guard": true,
+        "python": "3.11.18",
+        "rounds": 9,
+        "scenarios": [
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 160,
+              "source_callback_counts": {
+                "one_pass": 161,
+                "snapshot_only": 161,
+                "two_pass": 322
+              },
+              "unique_words": 20
+            },
+            "lexemes": 13,
+            "max_parts": 4,
+            "name": "sparse_compound",
+            "one_pass_median_ns": 1328267,
+            "one_pass_vs_snapshot_only": 0.9223687707366064,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1225152,
+            "source_reuse_speedup": 1.7362457999784682,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 2303374,
+                "snapshot_only_ns": 2087138,
+                "two_pass_ns": 3925192
+              },
+              {
+                "one_pass_ns": 2343123,
+                "snapshot_only_ns": 2087790,
+                "two_pass_ns": 3805292
+              },
+              {
+                "one_pass_ns": 2246649,
+                "snapshot_only_ns": 1983252,
+                "two_pass_ns": 3927415
+              },
+              {
+                "one_pass_ns": 1328267,
+                "snapshot_only_ns": 1216689,
+                "two_pass_ns": 2672418
+              },
+              {
+                "one_pass_ns": 1320676,
+                "snapshot_only_ns": 1204772,
+                "two_pass_ns": 2150964
+              },
+              {
+                "one_pass_ns": 1317060,
+                "snapshot_only_ns": 1225152,
+                "two_pass_ns": 2306198
+              },
+              {
+                "one_pass_ns": 1869411,
+                "snapshot_only_ns": 1223300,
+                "two_pass_ns": 2167459
+              },
+              {
+                "one_pass_ns": 1311412,
+                "snapshot_only_ns": 1230200,
+                "two_pass_ns": 2161100
+              },
+              {
+                "one_pass_ns": 1323731,
+                "snapshot_only_ns": 1204571,
+                "two_pass_ns": 2152977
+              }
+            ],
+            "two_pass_median_ns": 2306198,
+            "unique_words": 20,
+            "words": 20
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 24,
+              "source_callback_counts": {
+                "one_pass": 48,
+                "snapshot_only": 48,
+                "two_pass": 96
+              },
+              "unique_words": 3
+            },
+            "lexemes": 9,
+            "max_parts": 6,
+            "name": "dense_compound",
+            "one_pass_median_ns": 13423985,
+            "one_pass_vs_snapshot_only": 0.9866896454368803,
+            "repetitions": 2,
+            "snapshot_only_median_ns": 13245307,
+            "source_reuse_speedup": 1.9800108537070027,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 13419298,
+                "snapshot_only_ns": 13189542,
+                "two_pass_ns": 26579636
+              },
+              {
+                "one_pass_ns": 16422934,
+                "snapshot_only_ns": 13389413,
+                "two_pass_ns": 26427478
+              },
+              {
+                "one_pass_ns": 13423985,
+                "snapshot_only_ns": 13233088,
+                "two_pass_ns": 26386857
+              },
+              {
+                "one_pass_ns": 13299958,
+                "snapshot_only_ns": 14174314,
+                "two_pass_ns": 26481549
+              },
+              {
+                "one_pass_ns": 16768624,
+                "snapshot_only_ns": 13571667,
+                "two_pass_ns": 26595701
+              },
+              {
+                "one_pass_ns": 13252838,
+                "snapshot_only_ns": 13097624,
+                "two_pass_ns": 26204112
+              },
+              {
+                "one_pass_ns": 13678277,
+                "snapshot_only_ns": 13231145,
+                "two_pass_ns": 26691154
+              },
+              {
+                "one_pass_ns": 13474701,
+                "snapshot_only_ns": 17428227,
+                "two_pass_ns": 26858646
+              },
+              {
+                "one_pass_ns": 13254771,
+                "snapshot_only_ns": 13245307,
+                "two_pass_ns": 27334792
+              }
+            ],
+            "two_pass_median_ns": 26579636,
+            "unique_words": 3,
+            "words": 3
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 119,
+                "snapshot_only": 119,
+                "two_pass": 238
+              },
+              "unique_words": 16
+            },
+            "lexemes": 11,
+            "max_parts": 4,
+            "name": "unicode_compound",
+            "one_pass_median_ns": 1044881,
+            "one_pass_vs_snapshot_only": 0.9167560707870083,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 957901,
+            "source_reuse_speedup": 1.6353623044155268,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1055256,
+                "snapshot_only_ns": 965952,
+                "two_pass_ns": 1709951
+              },
+              {
+                "one_pass_ns": 1047095,
+                "snapshot_only_ns": 957901,
+                "two_pass_ns": 1708759
+              },
+              {
+                "one_pass_ns": 1050980,
+                "snapshot_only_ns": 971090,
+                "two_pass_ns": 1722841
+              },
+              {
+                "one_pass_ns": 1042998,
+                "snapshot_only_ns": 961696,
+                "two_pass_ns": 1703601
+              },
+              {
+                "one_pass_ns": 1039953,
+                "snapshot_only_ns": 955436,
+                "two_pass_ns": 1695179
+              },
+              {
+                "one_pass_ns": 1044881,
+                "snapshot_only_ns": 953784,
+                "two_pass_ns": 1728950
+              },
+              {
+                "one_pass_ns": 1033163,
+                "snapshot_only_ns": 955506,
+                "two_pass_ns": 1702019
+              },
+              {
+                "one_pass_ns": 1043398,
+                "snapshot_only_ns": 977920,
+                "two_pass_ns": 1691293
+              },
+              {
+                "one_pass_ns": 1070239,
+                "snapshot_only_ns": 952352,
+                "two_pass_ns": 1778975
+              }
+            ],
+            "two_pass_median_ns": 1708759,
+            "unique_words": 16,
+            "words": 16
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 128,
+                "snapshot_only": 128,
+                "two_pass": 256
+              },
+              "unique_words": 16
+            },
+            "lexemes": 2,
+            "max_parts": 4,
+            "name": "unknown_compound",
+            "one_pass_median_ns": 486561,
+            "one_pass_vs_snapshot_only": 0.8530358988903756,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 415054,
+            "source_reuse_speedup": 1.3876903409849948,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 490918,
+                "snapshot_only_ns": 414994,
+                "two_pass_ns": 672040
+              },
+              {
+                "one_pass_ns": 490157,
+                "snapshot_only_ns": 411959,
+                "two_pass_ns": 676567
+              },
+              {
+                "one_pass_ns": 484618,
+                "snapshot_only_ns": 415054,
+                "two_pass_ns": 717529
+              },
+              {
+                "one_pass_ns": 490898,
+                "snapshot_only_ns": 413833,
+                "two_pass_ns": 675196
+              },
+              {
+                "one_pass_ns": 486561,
+                "snapshot_only_ns": 419480,
+                "two_pass_ns": 768395
+              },
+              {
+                "one_pass_ns": 482496,
+                "snapshot_only_ns": 411649,
+                "two_pass_ns": 689247
+              },
+              {
+                "one_pass_ns": 482726,
+                "snapshot_only_ns": 419171,
+                "two_pass_ns": 674855
+              },
+              {
+                "one_pass_ns": 482175,
+                "snapshot_only_ns": 433241,
+                "two_pass_ns": 669536
+              },
+              {
+                "one_pass_ns": 494664,
+                "snapshot_only_ns": 427903,
+                "two_pass_ns": 668906
+              }
+            ],
+            "two_pass_median_ns": 675196,
+            "unique_words": 16,
+            "words": 16
+          }
+        ],
+        "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+        "source_sha256": {
+          "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+          "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+          "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+          "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+          "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+          "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+          "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+        },
+        "study": "EXP031"
+      }
+    },
+    {
+      "run_id": 49333739966,
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49333739966",
+      "receipt": {
+        "affinity_cores": [
+          0,
+          1
+        ],
+        "all_exact_cases": 440,
+        "all_original_timing_samples": 108,
+        "all_saved_callbacks": 456,
+        "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+        "candidate_commit": "fbc275f7d6e0ca1bac04edaa3cd9e3cf28290525",
+        "hash_seed": "0",
+        "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+        "passes_frozen_reuse_guard": true,
+        "python": "3.11.18",
+        "rounds": 9,
+        "scenarios": [
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 160,
+              "source_callback_counts": {
+                "one_pass": 161,
+                "snapshot_only": 161,
+                "two_pass": 322
+              },
+              "unique_words": 20
+            },
+            "lexemes": 13,
+            "max_parts": 4,
+            "name": "sparse_compound",
+            "one_pass_median_ns": 2095131,
+            "one_pass_vs_snapshot_only": 0.8801067809125062,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1843939,
+            "source_reuse_speedup": 1.6002374075893107,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 2126370,
+                "snapshot_only_ns": 1896267,
+                "two_pass_ns": 3591386
+              },
+              {
+                "one_pass_ns": 2097425,
+                "snapshot_only_ns": 1852705,
+                "two_pass_ns": 3348790
+              },
+              {
+                "one_pass_ns": 2231147,
+                "snapshot_only_ns": 1838799,
+                "two_pass_ns": 3362175
+              },
+              {
+                "one_pass_ns": 2033044,
+                "snapshot_only_ns": 1820424,
+                "two_pass_ns": 3385939
+              },
+              {
+                "one_pass_ns": 2025280,
+                "snapshot_only_ns": 1814363,
+                "two_pass_ns": 3439790
+              },
+              {
+                "one_pass_ns": 2058392,
+                "snapshot_only_ns": 1885677,
+                "two_pass_ns": 3352707
+              },
+              {
+                "one_pass_ns": 2464056,
+                "snapshot_only_ns": 1864106,
+                "two_pass_ns": 3326778
+              },
+              {
+                "one_pass_ns": 2071436,
+                "snapshot_only_ns": 1843939,
+                "two_pass_ns": 3315637
+              },
+              {
+                "one_pass_ns": 2095131,
+                "snapshot_only_ns": 1832447,
+                "two_pass_ns": 3322089
+              }
+            ],
+            "two_pass_median_ns": 3352707,
+            "unique_words": 20,
+            "words": 20
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 24,
+              "source_callback_counts": {
+                "one_pass": 48,
+                "snapshot_only": 48,
+                "two_pass": 96
+              },
+              "unique_words": 3
+            },
+            "lexemes": 9,
+            "max_parts": 6,
+            "name": "dense_compound",
+            "one_pass_median_ns": 18370937,
+            "one_pass_vs_snapshot_only": 0.9990625410124698,
+            "repetitions": 2,
+            "snapshot_only_median_ns": 18353715,
+            "source_reuse_speedup": 1.9688091032046977,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 18719122,
+                "snapshot_only_ns": 17782030,
+                "two_pass_ns": 38624457
+              },
+              {
+                "one_pass_ns": 20562360,
+                "snapshot_only_ns": 18380385,
+                "two_pass_ns": 35710746
+              },
+              {
+                "one_pass_ns": 18370937,
+                "snapshot_only_ns": 18378052,
+                "two_pass_ns": 36904492
+              },
+              {
+                "one_pass_ns": 18464524,
+                "snapshot_only_ns": 18353715,
+                "two_pass_ns": 36130466
+              },
+              {
+                "one_pass_ns": 20731839,
+                "snapshot_only_ns": 18407938,
+                "two_pass_ns": 36168868
+              },
+              {
+                "one_pass_ns": 18336561,
+                "snapshot_only_ns": 18135195,
+                "two_pass_ns": 37425385
+              },
+              {
+                "one_pass_ns": 17975465,
+                "snapshot_only_ns": 18016142,
+                "two_pass_ns": 36302720
+              },
+              {
+                "one_pass_ns": 18227808,
+                "snapshot_only_ns": 21016546,
+                "two_pass_ns": 36076186
+              },
+              {
+                "one_pass_ns": 17969505,
+                "snapshot_only_ns": 18086644,
+                "two_pass_ns": 35938308
+              }
+            ],
+            "two_pass_median_ns": 36168868,
+            "unique_words": 3,
+            "words": 3
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 119,
+                "snapshot_only": 119,
+                "two_pass": 238
+              },
+              "unique_words": 16
+            },
+            "lexemes": 11,
+            "max_parts": 4,
+            "name": "unicode_compound",
+            "one_pass_median_ns": 1644387,
+            "one_pass_vs_snapshot_only": 0.8788284023164863,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1445134,
+            "source_reuse_speedup": 1.6021958334625608,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1606586,
+                "snapshot_only_ns": 1461335,
+                "two_pass_ns": 2629881
+              },
+              {
+                "one_pass_ns": 1620513,
+                "snapshot_only_ns": 1533680,
+                "two_pass_ns": 2658786
+              },
+              {
+                "one_pass_ns": 1601436,
+                "snapshot_only_ns": 1458981,
+                "two_pass_ns": 2613209
+              },
+              {
+                "one_pass_ns": 1644387,
+                "snapshot_only_ns": 1442068,
+                "two_pass_ns": 2639328
+              },
+              {
+                "one_pass_ns": 1614862,
+                "snapshot_only_ns": 1439224,
+                "two_pass_ns": 2634630
+              },
+              {
+                "one_pass_ns": 1656519,
+                "snapshot_only_ns": 1445134,
+                "two_pass_ns": 2698840
+              },
+              {
+                "one_pass_ns": 1650198,
+                "snapshot_only_ns": 1453680,
+                "two_pass_ns": 2632616
+              },
+              {
+                "one_pass_ns": 1658142,
+                "snapshot_only_ns": 1440806,
+                "two_pass_ns": 2628759
+              },
+              {
+                "one_pass_ns": 1686746,
+                "snapshot_only_ns": 1435536,
+                "two_pass_ns": 2698009
+              }
+            ],
+            "two_pass_median_ns": 2634630,
+            "unique_words": 16,
+            "words": 16
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 128,
+                "snapshot_only": 128,
+                "two_pass": 256
+              },
+              "unique_words": 16
+            },
+            "lexemes": 2,
+            "max_parts": 4,
+            "name": "unknown_compound",
+            "one_pass_median_ns": 652992,
+            "one_pass_vs_snapshot_only": 0.841586114378124,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 549549,
+            "source_reuse_speedup": 1.3721546358914045,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 658312,
+                "snapshot_only_ns": 549549,
+                "two_pass_ns": 899704
+              },
+              {
+                "one_pass_ns": 660386,
+                "snapshot_only_ns": 562462,
+                "two_pass_ns": 892981
+              },
+              {
+                "one_pass_ns": 656328,
+                "snapshot_only_ns": 548106,
+                "two_pass_ns": 899123
+              },
+              {
+                "one_pass_ns": 645969,
+                "snapshot_only_ns": 556812,
+                "two_pass_ns": 899133
+              },
+              {
+                "one_pass_ns": 645728,
+                "snapshot_only_ns": 579284,
+                "two_pass_ns": 896006
+              },
+              {
+                "one_pass_ns": 655146,
+                "snapshot_only_ns": 544008,
+                "two_pass_ns": 891788
+              },
+              {
+                "one_pass_ns": 650758,
+                "snapshot_only_ns": 544630,
+                "two_pass_ns": 901486
+              },
+              {
+                "one_pass_ns": 652992,
+                "snapshot_only_ns": 544969,
+                "two_pass_ns": 893262
+              },
+              {
+                "one_pass_ns": 640940,
+                "snapshot_only_ns": 552113,
+                "two_pass_ns": 891729
+              }
+            ],
+            "two_pass_median_ns": 896006,
+            "unique_words": 16,
+            "words": 16
+          }
+        ],
+        "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+        "source_sha256": {
+          "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+          "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+          "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+          "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+          "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+          "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+          "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+        },
+        "study": "EXP031"
+      }
+    },
+    {
+      "run_id": 49333850224,
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49333850224",
+      "receipt": {
+        "affinity_cores": [
+          0,
+          1
+        ],
+        "all_exact_cases": 440,
+        "all_original_timing_samples": 108,
+        "all_saved_callbacks": 456,
+        "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+        "candidate_commit": "bfda2eb8063b9d7755f1b7b283385e7499b55144",
+        "hash_seed": "0",
+        "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+        "passes_frozen_reuse_guard": true,
+        "python": "3.11.18",
+        "rounds": 9,
+        "scenarios": [
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 160,
+              "source_callback_counts": {
+                "one_pass": 161,
+                "snapshot_only": 161,
+                "two_pass": 322
+              },
+              "unique_words": 20
+            },
+            "lexemes": 13,
+            "max_parts": 4,
+            "name": "sparse_compound",
+            "one_pass_median_ns": 1007389,
+            "one_pass_vs_snapshot_only": 0.8894875762987287,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 896060,
+            "source_reuse_speedup": 1.5830726759970577,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1026988,
+                "snapshot_only_ns": 921639,
+                "two_pass_ns": 1665628
+              },
+              {
+                "one_pass_ns": 1015812,
+                "snapshot_only_ns": 888689,
+                "two_pass_ns": 1594770
+              },
+              {
+                "one_pass_ns": 985746,
+                "snapshot_only_ns": 866425,
+                "two_pass_ns": 1583143
+              },
+              {
+                "one_pass_ns": 965965,
+                "snapshot_only_ns": 896060,
+                "two_pass_ns": 1573558
+              },
+              {
+                "one_pass_ns": 981349,
+                "snapshot_only_ns": 867426,
+                "two_pass_ns": 1551425
+              },
+              {
+                "one_pass_ns": 1009392,
+                "snapshot_only_ns": 845313,
+                "two_pass_ns": 1611966
+              },
+              {
+                "one_pass_ns": 1273142,
+                "snapshot_only_ns": 922069,
+                "two_pass_ns": 1603563
+              },
+              {
+                "one_pass_ns": 1003213,
+                "snapshot_only_ns": 902980,
+                "two_pass_ns": 2242242
+              },
+              {
+                "one_pass_ns": 1007389,
+                "snapshot_only_ns": 1098146,
+                "two_pass_ns": 1593879
+              }
+            ],
+            "two_pass_median_ns": 1594770,
+            "unique_words": 20,
+            "words": 20
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 24,
+              "source_callback_counts": {
+                "one_pass": 48,
+                "snapshot_only": 48,
+                "two_pass": 96
+              },
+              "unique_words": 3
+            },
+            "lexemes": 9,
+            "max_parts": 6,
+            "name": "dense_compound",
+            "one_pass_median_ns": 10087959,
+            "one_pass_vs_snapshot_only": 0.998712425377621,
+            "repetitions": 2,
+            "snapshot_only_median_ns": 10074970,
+            "source_reuse_speedup": 1.9998560660288172,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 9960605,
+                "snapshot_only_ns": 9834855,
+                "two_pass_ns": 19955133
+              },
+              {
+                "one_pass_ns": 12245243,
+                "snapshot_only_ns": 10074970,
+                "two_pass_ns": 19777894
+              },
+              {
+                "one_pass_ns": 10123502,
+                "snapshot_only_ns": 11625713,
+                "two_pass_ns": 22119578
+              },
+              {
+                "one_pass_ns": 12365025,
+                "snapshot_only_ns": 14116022,
+                "two_pass_ns": 21739741
+              },
+              {
+                "one_pass_ns": 17754113,
+                "snapshot_only_ns": 15352068,
+                "two_pass_ns": 24869551
+              },
+              {
+                "one_pass_ns": 10087839,
+                "snapshot_only_ns": 9997742,
+                "two_pass_ns": 19968683
+              },
+              {
+                "one_pass_ns": 9930170,
+                "snapshot_only_ns": 9954666,
+                "two_pass_ns": 19866058
+              },
+              {
+                "one_pass_ns": 10087959,
+                "snapshot_only_ns": 11537278,
+                "two_pass_ns": 20198983
+              },
+              {
+                "one_pass_ns": 10017412,
+                "snapshot_only_ns": 10008909,
+                "two_pass_ns": 20174466
+              }
+            ],
+            "two_pass_median_ns": 20174466,
+            "unique_words": 3,
+            "words": 3
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 119,
+                "snapshot_only": 119,
+                "two_pass": 238
+              },
+              "unique_words": 16
+            },
+            "lexemes": 11,
+            "max_parts": 4,
+            "name": "unicode_compound",
+            "one_pass_median_ns": 784891,
+            "one_pass_vs_snapshot_only": 0.8907619019711017,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 699151,
+            "source_reuse_speedup": 1.6292338681422007,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 773434,
+                "snapshot_only_ns": 705630,
+                "two_pass_ns": 1278771
+              },
+              {
+                "one_pass_ns": 780595,
+                "snapshot_only_ns": 708685,
+                "two_pass_ns": 1290699
+              },
+              {
+                "one_pass_ns": 780074,
+                "snapshot_only_ns": 713412,
+                "two_pass_ns": 1245841
+              },
+              {
+                "one_pass_ns": 784891,
+                "snapshot_only_ns": 696728,
+                "two_pass_ns": 1249826
+              },
+              {
+                "one_pass_ns": 769638,
+                "snapshot_only_ns": 697338,
+                "two_pass_ns": 1255185
+              },
+              {
+                "one_pass_ns": 827425,
+                "snapshot_only_ns": 686542,
+                "two_pass_ns": 1303398
+              },
+              {
+                "one_pass_ns": 804731,
+                "snapshot_only_ns": 706692,
+                "two_pass_ns": 1298070
+              },
+              {
+                "one_pass_ns": 821016,
+                "snapshot_only_ns": 699151,
+                "two_pass_ns": 1309437
+              },
+              {
+                "one_pass_ns": 838152,
+                "snapshot_only_ns": 677569,
+                "two_pass_ns": 1267423
+              }
+            ],
+            "two_pass_median_ns": 1278771,
+            "unique_words": 16,
+            "words": 16
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 128,
+                "snapshot_only": 128,
+                "two_pass": 256
+              },
+              "unique_words": 16
+            },
+            "lexemes": 2,
+            "max_parts": 4,
+            "name": "unknown_compound",
+            "one_pass_median_ns": 344873,
+            "one_pass_vs_snapshot_only": 0.8451864889394067,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 291482,
+            "source_reuse_speedup": 1.3754918477236548,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 345384,
+                "snapshot_only_ns": 292404,
+                "two_pass_ns": 480329
+              },
+              {
+                "one_pass_ns": 353276,
+                "snapshot_only_ns": 291833,
+                "two_pass_ns": 477354
+              },
+              {
+                "one_pass_ns": 352926,
+                "snapshot_only_ns": 290461,
+                "two_pass_ns": 469472
+              },
+              {
+                "one_pass_ns": 343862,
+                "snapshot_only_ns": 297241,
+                "two_pass_ns": 472217
+              },
+              {
+                "one_pass_ns": 344873,
+                "snapshot_only_ns": 290611,
+                "two_pass_ns": 474370
+              },
+              {
+                "one_pass_ns": 341999,
+                "snapshot_only_ns": 291101,
+                "two_pass_ns": 476673
+              },
+              {
+                "one_pass_ns": 350933,
+                "snapshot_only_ns": 291482,
+                "two_pass_ns": 470264
+              },
+              {
+                "one_pass_ns": 343732,
+                "snapshot_only_ns": 296670,
+                "two_pass_ns": 470994
+              },
+              {
+                "one_pass_ns": 344072,
+                "snapshot_only_ns": 290541,
+                "two_pass_ns": 475722
+              }
+            ],
+            "two_pass_median_ns": 474370,
+            "unique_words": 16,
+            "words": 16
+          }
+        ],
+        "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+        "source_sha256": {
+          "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+          "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+          "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+          "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+          "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+          "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+          "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+        },
+        "study": "EXP031"
+      }
+    },
+    {
+      "run_id": 49333906989,
+      "run_url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49333906989",
+      "receipt": {
+        "affinity_cores": [
+          0,
+          1
+        ],
+        "all_exact_cases": 440,
+        "all_original_timing_samples": 108,
+        "all_saved_callbacks": 456,
+        "baseline_commit": "41a63b7d633f026ec01214b80daa6ed924a62552",
+        "candidate_commit": "f6dfd284e78b10b2611158cc2039955daeaa051f",
+        "hash_seed": "0",
+        "historical_fixture_sha256": "7889e5e78032c8f28c21a4e8cdc50f50707eb94544641cde44c3830f7e21c5e8",
+        "passes_frozen_reuse_guard": true,
+        "python": "3.11.18",
+        "rounds": 9,
+        "scenarios": [
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 160,
+              "source_callback_counts": {
+                "one_pass": 161,
+                "snapshot_only": 161,
+                "two_pass": 322
+              },
+              "unique_words": 20
+            },
+            "lexemes": 13,
+            "max_parts": 4,
+            "name": "sparse_compound",
+            "one_pass_median_ns": 2118288,
+            "one_pass_vs_snapshot_only": 0.889878524544349,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1885019,
+            "source_reuse_speedup": 1.61561789520594,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 2168437,
+                "snapshot_only_ns": 2172921,
+                "two_pass_ns": 3544941
+              },
+              {
+                "one_pass_ns": 2298949,
+                "snapshot_only_ns": 1890710,
+                "two_pass_ns": 3422344
+              },
+              {
+                "one_pass_ns": 2112217,
+                "snapshot_only_ns": 1860603,
+                "two_pass_ns": 3413888
+              },
+              {
+                "one_pass_ns": 2088593,
+                "snapshot_only_ns": 1884409,
+                "two_pass_ns": 3392037
+              },
+              {
+                "one_pass_ns": 2103090,
+                "snapshot_only_ns": 1891842,
+                "two_pass_ns": 3492576
+              },
+              {
+                "one_pass_ns": 2080678,
+                "snapshot_only_ns": 1885019,
+                "two_pass_ns": 3421181
+              },
+              {
+                "one_pass_ns": 2621285,
+                "snapshot_only_ns": 1891351,
+                "two_pass_ns": 3504730
+              },
+              {
+                "one_pass_ns": 2118288,
+                "snapshot_only_ns": 1867046,
+                "two_pass_ns": 3400873
+              },
+              {
+                "one_pass_ns": 2144708,
+                "snapshot_only_ns": 1839414,
+                "two_pass_ns": 3465075
+              }
+            ],
+            "two_pass_median_ns": 3422344,
+            "unique_words": 20,
+            "words": 20
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 24,
+              "source_callback_counts": {
+                "one_pass": 48,
+                "snapshot_only": 48,
+                "two_pass": 96
+              },
+              "unique_words": 3
+            },
+            "lexemes": 9,
+            "max_parts": 6,
+            "name": "dense_compound",
+            "one_pass_median_ns": 18030951,
+            "one_pass_vs_snapshot_only": 1.00335162576838,
+            "repetitions": 2,
+            "snapshot_only_median_ns": 18091384,
+            "source_reuse_speedup": 1.9669072363404458,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 18030951,
+                "snapshot_only_ns": 17692093,
+                "two_pass_ns": 35820257
+              },
+              {
+                "one_pass_ns": 20876789,
+                "snapshot_only_ns": 18136729,
+                "two_pass_ns": 37359154
+              },
+              {
+                "one_pass_ns": 17790378,
+                "snapshot_only_ns": 18187125,
+                "two_pass_ns": 35465208
+              },
+              {
+                "one_pass_ns": 20217588,
+                "snapshot_only_ns": 22595315,
+                "two_pass_ns": 35599090
+              },
+              {
+                "one_pass_ns": 24274957,
+                "snapshot_only_ns": 18091384,
+                "two_pass_ns": 36939935
+              },
+              {
+                "one_pass_ns": 18218624,
+                "snapshot_only_ns": 17772253,
+                "two_pass_ns": 35446943
+              },
+              {
+                "one_pass_ns": 18029518,
+                "snapshot_only_ns": 17771532,
+                "two_pass_ns": 35183117
+              },
+              {
+                "one_pass_ns": 17824471,
+                "snapshot_only_ns": 20681511,
+                "two_pass_ns": 35224445
+              },
+              {
+                "one_pass_ns": 17592044,
+                "snapshot_only_ns": 17513877,
+                "two_pass_ns": 35304565
+              }
+            ],
+            "two_pass_median_ns": 35465208,
+            "unique_words": 3,
+            "words": 3
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 119,
+                "snapshot_only": 119,
+                "two_pass": 238
+              },
+              "unique_words": 16
+            },
+            "lexemes": 11,
+            "max_parts": 4,
+            "name": "unicode_compound",
+            "one_pass_median_ns": 1658934,
+            "one_pass_vs_snapshot_only": 0.8960561420767794,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 1486498,
+            "source_reuse_speedup": 1.6146597754943837,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 1658934,
+                "snapshot_only_ns": 1478464,
+                "two_pass_ns": 2678614
+              },
+              {
+                "one_pass_ns": 1660577,
+                "snapshot_only_ns": 1497710,
+                "two_pass_ns": 2674015
+              },
+              {
+                "one_pass_ns": 1650548,
+                "snapshot_only_ns": 1503992,
+                "two_pass_ns": 2653346
+              },
+              {
+                "one_pass_ns": 1648744,
+                "snapshot_only_ns": 1500044,
+                "two_pass_ns": 2683983
+              },
+              {
+                "one_pass_ns": 1651259,
+                "snapshot_only_ns": 1481660,
+                "two_pass_ns": 2708149
+              },
+              {
+                "one_pass_ns": 1669203,
+                "snapshot_only_ns": 1486498,
+                "two_pass_ns": 2721485
+              },
+              {
+                "one_pass_ns": 1666959,
+                "snapshot_only_ns": 1481910,
+                "two_pass_ns": 2667602
+              },
+              {
+                "one_pass_ns": 1657441,
+                "snapshot_only_ns": 1477572,
+                "two_pass_ns": 2660530
+              },
+              {
+                "one_pass_ns": 1675555,
+                "snapshot_only_ns": 1952126,
+                "two_pass_ns": 2831973
+              }
+            ],
+            "two_pass_median_ns": 2678614,
+            "unique_words": 16,
+            "words": 16
+          },
+          {
+            "checks": {
+              "full_decision_and_slice_equalities": 128,
+              "source_callback_counts": {
+                "one_pass": 128,
+                "snapshot_only": 128,
+                "two_pass": 256
+              },
+              "unique_words": 16
+            },
+            "lexemes": 2,
+            "max_parts": 4,
+            "name": "unknown_compound",
+            "one_pass_median_ns": 648191,
+            "one_pass_vs_snapshot_only": 0.8544132825046938,
+            "repetitions": 3,
+            "snapshot_only_median_ns": 553823,
+            "source_reuse_speedup": 1.3757812126363989,
+            "timing_triplets_ns": [
+              {
+                "one_pass_ns": 654372,
+                "snapshot_only_ns": 547050,
+                "two_pass_ns": 901497
+              },
+              {
+                "one_pass_ns": 657539,
+                "snapshot_only_ns": 556468,
+                "two_pass_ns": 883463
+              },
+              {
+                "one_pass_ns": 654612,
+                "snapshot_only_ns": 553823,
+                "two_pass_ns": 891769
+              },
+              {
+                "one_pass_ns": 647339,
+                "snapshot_only_ns": 557971,
+                "two_pass_ns": 880658
+              },
+              {
+                "one_pass_ns": 640305,
+                "snapshot_only_ns": 552791,
+                "two_pass_ns": 887021
+              },
+              {
+                "one_pass_ns": 648191,
+                "snapshot_only_ns": 541930,
+                "two_pass_ns": 889494
+              },
+              {
+                "one_pass_ns": 641257,
+                "snapshot_only_ns": 557620,
+                "two_pass_ns": 898592
+              },
+              {
+                "one_pass_ns": 654082,
+                "snapshot_only_ns": 547170,
+                "two_pass_ns": 918399
+              },
+              {
+                "one_pass_ns": 644954,
+                "snapshot_only_ns": 596744,
+                "two_pass_ns": 969325
+              }
+            ],
+            "two_pass_median_ns": 891769,
+            "unique_words": 16,
+            "words": 16
+          }
+        ],
+        "selected_cohort_sha256": "610a9f6de5dc5bfa13a22c1b801acf220038be2374688b75c854206ee1c87dd2",
+        "source_sha256": {
+          "adaptive_compounds": "f12bf750fd2ca01b1956a164da6a1dc8f956224f12ea4302f1196a39b00f084e",
+          "adaptive_prepared_refactored": "d065cc640d36e274b45ebec966d4c932db7598f2cd1c967d52fbd9df3c0a8c1c",
+          "new_shared_factory": "045b51e2b9f89f9ab9be1d66e18724c0393301af874961d07da3a4e06f594ffd",
+          "new_streaming_prepared": "cc085550e47dab113404ce0f683280a3ed9fd57e8c989a4c54af359074e9730e",
+          "original_compounds": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+          "snapshot": "8117ea700d863b94cb608889a8ec647e7a5d26722408c9968ebf8027838ab85a",
+          "streaming_compounds": "8ac7b1e5505636ac2e98ea94d5b8f934c43a469bdef6344fb69b67350c896f6b"
+        },
+        "study": "EXP031"
+      }
+    }
+  ]
+}
