@@ -101,6 +101,10 @@ For **repeated route requests on one unchanged word and one deterministic revers
 
 **Do not enable by default.** The [exact-source, two-core EXP019 benchmark](experiments/route_session/RESULTS_019.md) reduced physical encoder/decoder calls **75%** across four ranks; its artificially CPU-expensive deterministic codec improved **2.269×**, but cheap repeated routing **regressed to 0.853×** and one-off cold use **regressed to 0.577×**. Full raw timing pairs and original negative cases are retained. The [public workflow](docs/COMPOUND_WORKFLOW.md) shows a safe scoped integration. This is component-only work reuse, **not** a new trained/generative tokenizer or semantic-quality improvement.
 
+## EXP021 — Real SentencePiece route-session crossover (measured tradeoff)
+
+[Real-codec benchmark EXP021](experiments/real_codec_routing/RESULTS_021.md) tested existing route reuse against actual SentencePiece 0.2.1 BPE and Unigram models trained **only on authored synthetic forms**, with nine paired timings on two CPU cores per case. Cache hits reduced physical codec calls 75% at four repeated depths, but BPE routing improved just **1.012×** (below the frozen success threshold), Unigram regressed **0.954×**, and both cold single-use controls regressed to **0.546×/0.519×**. All candidate compound routes were dominated. This does **not** establish better real Swedish segmentation or model inference, and does **not** change the default router.
+
 ## Verify
 
 ```bash
