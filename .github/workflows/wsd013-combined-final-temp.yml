@@ -1,0 +1,64 @@
+name: WSD013 final merged-main safety qualification (temporary)
+on:
+  push:
+    branches:
+      - research/wsd013-source-boundary-disjoint-cues
+permissions:
+  contents: read
+jobs:
+  qualify-combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ["0", "123"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check WSD013 and all relevant source/context/spelling compatibility
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s tests -p 'test_source_disjoint_cues.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_cues.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_frames.py' -v
+          python -m unittest discover -s tests -p 'test_context_document_original_encoding.py' -v
+          python -m unittest discover -s tests -p 'test_sense_router.py' -v
+          python -m unittest discover -s tests -p 'test_context_challenge_benchmark.py' -v
+          python -m unittest discover -s tests -p 'test_spelling_variants.py' -v
+          python -m unittest discover -s tests -p 'test_swedish_initial_sound.py' -v
+          python -m unittest discover -s tests -p 'test_swedish_ascii_variants.py' -v
+          python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+          python -m unittest discover -s experiments/source_disjoint_cues -p 'test_audit.py' -v
+      - name: Independently reverify source-frozen 38-case receipts and research catalog
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python experiments/source_disjoint_cues/audit.py
+          python tools/research_ledger.py --require-reviewed
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
+          python - <<'PY'
+          from pathlib import Path
+          from research_ledger import scan_experiments
+          studies={x.key:x for x in scan_experiments(Path('.'))}
+          for name,expected in (
+              ('source_disjoint_cues','WSD013'),
+              ('anchored_cue_evidence','WSD010'),
+              ('wsd010_public_transfer','WSD012'),
+              ('spelling_variant_evidence','EXP051'),
+              ('swedish_initial_sound','EXP052'),
+              ('swedish_ascii_variants','EXP053'),
+          ):
+              s=studies['experiments/'+name]
+              assert s.study_id==expected,(name,s.study_id)
+              assert 'no_experiment_tests_found' not in s.evidence_gaps,(name,s.evidence_gaps)
+              assert s.tests,(name,s.evidence_gaps)
+              print(name,expected,len(s.tests))
+          PY
