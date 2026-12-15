@@ -490,3 +490,8 @@ change or private question-bank material was introduced.
 [full negative and positive results](experiments/wsd010_public_transfer/RESULTS_WSD012.md),
 [seed-0 raw outcome](experiments/wsd010_public_transfer/receipt_WSD012_seed0.json),
 [seed-123 raw outcome](experiments/wsd010_public_transfer/receipt_WSD012_seed123.json).
+
+
+## Spelling-variant candidate evidence (EXP051)
+
+The opt-in `tokenizer_engine.spelling_variants.SpellingVariantIndex` compiles a caller-owned vocabulary and reviewed aliases into reusable lookup buckets. The optional `swedish_variant_keys` profile proposes Swedish-style alternative spellings (Öhrnar → Örnar, Vexthuset/W3xthuset → Växthuset); exact original and unique normalized forms retain precedence. Unreviewed suggestions are never auto-accepted, even when unique. Distinct names and homophones remain distinct, and original UTF-8 bytes are untouched. See the [API guide](docs/SPELLING_VARIANT_EVIDENCE.md) and [69-case authored diagnostic](experiments/spelling_variant_evidence/RESULTS_051.md); no real Swedish classification or pronunciation quality is established.

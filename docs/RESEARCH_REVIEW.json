@@ -365,6 +365,13 @@
       "limitation": "Crucial negative one-cold-pair controls regressed: large overlapping 0.954x/0.933x, large mostly disjoint 0.958x/0.937x, and small overlap 0.851x/0.844x; small overlap at two comparisons remained below qualification at 1.016x/1.028x. Original documents and compact source/mention objects were prepared outside timed arms. Fictional static two-source reuse, no production caching, cold arbitrary topology, memory/RSS, real Swedish sense correctness, learned tokenizer quality, language-model loss or inference improvements are measured.",
       "model_promoted": false
     },
+    "experiments/spelling_variant_evidence": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/spelling_variant_evidence/RESULTS_051.md",
+      "limitation": "69 hand-authored rule-co-designed probes, not independent Swedish gold. Five unreviewed variant misses, four negative/ambiguous inputs with candidates, heuristic candidates never trusted. No verified pronunciation, entity identity, semantic classification, speed or model quality gain.",
+      "model_promoted": false,
+      "takeaway": "EXP051 adds reusable opt-in spelling candidate lookup with exact/NFC/alias precedence and Swedish heuristic traces. All three requested variants and 21/26 unreviewed variants were retrieved; exact identity controls 28/28. Unsafe first-candidate selection falsely accepted 4/13 negative/ambiguous cases; guarded 0/13. Row receipt and deterministic replay preserved."
+    },
     "experiments/stable_compound_rank": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/stable_compound_rank/RESULTS_018.md",

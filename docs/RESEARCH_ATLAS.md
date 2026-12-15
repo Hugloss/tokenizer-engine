@@ -294,3 +294,8 @@ segmentation, memory, tokenizer learning or production LLM latency.
 Promotion of the default `ContextDocument` requires a separate small
 patch and an **independent legacy encoding oracle**, not equality with
 a second implementation of the same ordinal formula.
+
+
+## EXP051 — Swedish spelling-variant candidate evidence
+
+[Protocol](../experiments/spelling_variant_evidence/PROTOCOL_051.md), [results](../experiments/spelling_variant_evidence/RESULTS_051.md), [receipt](../experiments/spelling_variant_evidence/receipt_051.json) and [API guide](SPELLING_VARIANT_EVIDENCE.md) preserve a first-party authored 69-case diagnostic. The reusable `SpellingVariantIndex` retrieved 21/26 unreviewed variants, including Öhrnar/Örnar and W3xthuset/Vexthuset/Växthuset, versus 0/26 for normalized exact matching. All 28 exact controls retained their original lexical forms; 4/13 negative/ambiguous cases raised candidate evidence but none were automatically accepted (unsafe first candidate accepted all four). Five misses remain frozen. No independent Swedish gold, calibrated semantic or legal identity equivalence, downstream classification gain, or runtime speedup was shown.

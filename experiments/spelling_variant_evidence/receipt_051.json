@@ -1,0 +1,2326 @@
+{
+  "experiment": "EXP051",
+  "scope": "authored_public_diagnostic_not_independent_gold",
+  "vocabulary_size": 52,
+  "reviewed_alias_pairs": 5,
+  "groups": {
+    "all": {
+      "exact": {
+        "rows": 69,
+        "positive_rows": 56,
+        "candidate_hit_at_1": 28,
+        "candidate_hit_at_3": 28,
+        "negative_rows": 13,
+        "negative_candidate_rows": 1,
+        "false_accepted_negative": 0,
+        "trusted_rows": 30,
+        "trusted_correct": 28,
+        "accepted": 28,
+        "policy_agreement": 67
+      },
+      "unsafe_first": {
+        "rows": 69,
+        "positive_rows": 56,
+        "candidate_hit_at_1": 51,
+        "candidate_hit_at_3": 51,
+        "negative_rows": 13,
+        "negative_candidate_rows": 4,
+        "false_accepted_negative": 4,
+        "trusted_rows": 30,
+        "trusted_correct": 30,
+        "accepted": 55,
+        "policy_agreement": 44
+      },
+      "guarded": {
+        "rows": 69,
+        "positive_rows": 56,
+        "candidate_hit_at_1": 51,
+        "candidate_hit_at_3": 51,
+        "negative_rows": 13,
+        "negative_candidate_rows": 4,
+        "false_accepted_negative": 0,
+        "trusted_rows": 30,
+        "trusted_correct": 30,
+        "accepted": 30,
+        "policy_agreement": 69
+      }
+    },
+    "requested": {
+      "exact": {
+        "rows": 3,
+        "positive_rows": 3,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 3
+      },
+      "unsafe_first": {
+        "rows": 3,
+        "positive_rows": 3,
+        "candidate_hit_at_1": 3,
+        "candidate_hit_at_3": 3,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 3,
+        "policy_agreement": 0
+      },
+      "guarded": {
+        "rows": 3,
+        "positive_rows": 3,
+        "candidate_hit_at_1": 3,
+        "candidate_hit_at_3": 3,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 3
+      }
+    },
+    "transfer": {
+      "exact": {
+        "rows": 18,
+        "positive_rows": 18,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 18
+      },
+      "unsafe_first": {
+        "rows": 18,
+        "positive_rows": 18,
+        "candidate_hit_at_1": 18,
+        "candidate_hit_at_3": 18,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 18,
+        "policy_agreement": 0
+      },
+      "guarded": {
+        "rows": 18,
+        "positive_rows": 18,
+        "candidate_hit_at_1": 18,
+        "candidate_hit_at_3": 18,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 18
+      }
+    },
+    "unsupported": {
+      "exact": {
+        "rows": 5,
+        "positive_rows": 5,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 5
+      },
+      "unsafe_first": {
+        "rows": 5,
+        "positive_rows": 5,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 5
+      },
+      "guarded": {
+        "rows": 5,
+        "positive_rows": 5,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 5
+      }
+    },
+    "positive_variants": {
+      "exact": {
+        "rows": 26,
+        "positive_rows": 26,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 26
+      },
+      "unsafe_first": {
+        "rows": 26,
+        "positive_rows": 26,
+        "candidate_hit_at_1": 21,
+        "candidate_hit_at_3": 21,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 21,
+        "policy_agreement": 5
+      },
+      "guarded": {
+        "rows": 26,
+        "positive_rows": 26,
+        "candidate_hit_at_1": 21,
+        "candidate_hit_at_3": 21,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 26
+      }
+    },
+    "exact_identity": {
+      "exact": {
+        "rows": 28,
+        "positive_rows": 28,
+        "candidate_hit_at_1": 28,
+        "candidate_hit_at_3": 28,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 28,
+        "trusted_correct": 28,
+        "accepted": 28,
+        "policy_agreement": 28
+      },
+      "unsafe_first": {
+        "rows": 28,
+        "positive_rows": 28,
+        "candidate_hit_at_1": 28,
+        "candidate_hit_at_3": 28,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 28,
+        "trusted_correct": 28,
+        "accepted": 28,
+        "policy_agreement": 28
+      },
+      "guarded": {
+        "rows": 28,
+        "positive_rows": 28,
+        "candidate_hit_at_1": 28,
+        "candidate_hit_at_3": 28,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 28,
+        "trusted_correct": 28,
+        "accepted": 28,
+        "policy_agreement": 28
+      }
+    },
+    "homophone_collisions": {
+      "exact": {
+        "rows": 12,
+        "positive_rows": 12,
+        "candidate_hit_at_1": 12,
+        "candidate_hit_at_3": 12,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 12,
+        "trusted_correct": 12,
+        "accepted": 12,
+        "policy_agreement": 12
+      },
+      "unsafe_first": {
+        "rows": 12,
+        "positive_rows": 12,
+        "candidate_hit_at_1": 12,
+        "candidate_hit_at_3": 12,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 12,
+        "trusted_correct": 12,
+        "accepted": 12,
+        "policy_agreement": 12
+      },
+      "guarded": {
+        "rows": 12,
+        "positive_rows": 12,
+        "candidate_hit_at_1": 12,
+        "candidate_hit_at_3": 12,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 12,
+        "trusted_correct": 12,
+        "accepted": 12,
+        "policy_agreement": 12
+      }
+    },
+    "negative_or_ambiguous": {
+      "exact": {
+        "rows": 13,
+        "positive_rows": 0,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 13,
+        "negative_candidate_rows": 1,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 13
+      },
+      "unsafe_first": {
+        "rows": 13,
+        "positive_rows": 0,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 13,
+        "negative_candidate_rows": 4,
+        "false_accepted_negative": 4,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 4,
+        "policy_agreement": 9
+      },
+      "guarded": {
+        "rows": 13,
+        "positive_rows": 0,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 13,
+        "negative_candidate_rows": 4,
+        "false_accepted_negative": 0,
+        "trusted_rows": 0,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 13
+      }
+    },
+    "reviewed_alias": {
+      "exact": {
+        "rows": 2,
+        "positive_rows": 2,
+        "candidate_hit_at_1": 0,
+        "candidate_hit_at_3": 0,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 2,
+        "trusted_correct": 0,
+        "accepted": 0,
+        "policy_agreement": 0
+      },
+      "unsafe_first": {
+        "rows": 2,
+        "positive_rows": 2,
+        "candidate_hit_at_1": 2,
+        "candidate_hit_at_3": 2,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 2,
+        "trusted_correct": 2,
+        "accepted": 2,
+        "policy_agreement": 2
+      },
+      "guarded": {
+        "rows": 2,
+        "positive_rows": 2,
+        "candidate_hit_at_1": 2,
+        "candidate_hit_at_3": 2,
+        "negative_rows": 0,
+        "negative_candidate_rows": 0,
+        "false_accepted_negative": 0,
+        "trusted_rows": 2,
+        "trusted_correct": 2,
+        "accepted": 2,
+        "policy_agreement": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "query": "Öhrnar",
+      "cohort": "requested",
+      "acceptable_candidates": [
+        "Örnar"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "guarded": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "W3xthuset",
+      "cohort": "requested",
+      "acceptable_candidates": [
+        "Växthuset"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": "Växthuset"
+        },
+        "guarded": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "Vexthuset",
+      "cohort": "requested",
+      "acceptable_candidates": [
+        "Växthuset"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": "Växthuset"
+        },
+        "guarded": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "Växthuset",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "Växthuset"
+      ],
+      "expected_trusted": "Växthuset",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": "Växthuset"
+        },
+        "unsafe_first": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": "Växthuset"
+        },
+        "guarded": {
+          "top3": [
+            "Växthuset"
+          ],
+          "selected": "Växthuset"
+        }
+      }
+    },
+    {
+      "query": "Örnar",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "Örnar"
+      ],
+      "expected_trusted": "Örnar",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "unsafe_first": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "guarded": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        }
+      }
+    },
+    {
+      "query": "hvem",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "vem"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "vem"
+          ],
+          "selected": "vem"
+        },
+        "guarded": {
+          "top3": [
+            "vem"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "hvad",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "vad"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "vad"
+          ],
+          "selected": "vad"
+        },
+        "guarded": {
+          "top3": [
+            "vad"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "hvit",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "vit"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "vit"
+          ],
+          "selected": "vit"
+        },
+        "guarded": {
+          "top3": [
+            "vit"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "afdelning",
+      "cohort": "unsupported",
+      "acceptable_candidates": [
+        "avdelning"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "lifvet",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "livet"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "livet"
+          ],
+          "selected": "livet"
+        },
+        "guarded": {
+          "top3": [
+            "livet"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "qvarn",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "kvarn"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "kvarn"
+          ],
+          "selected": "kvarn"
+        },
+        "guarded": {
+          "top3": [
+            "kvarn"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "qvist",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "kvist"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "kvist"
+          ],
+          "selected": "kvist"
+        },
+        "guarded": {
+          "top3": [
+            "kvist"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "röhr",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "rör"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "rör"
+          ],
+          "selected": "rör"
+        },
+        "guarded": {
+          "top3": [
+            "rör"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "förhöhr",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "förhör"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "förhör"
+          ],
+          "selected": "förhör"
+        },
+        "guarded": {
+          "top3": [
+            "förhör"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "godt",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "gott"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "gott"
+          ],
+          "selected": "gott"
+        },
+        "guarded": {
+          "top3": [
+            "gott"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "bredt",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "brett"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "brett"
+          ],
+          "selected": "brett"
+        },
+        "guarded": {
+          "top3": [
+            "brett"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wagn",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "vagn"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "vagn"
+          ],
+          "selected": "vagn"
+        },
+        "guarded": {
+          "top3": [
+            "vagn"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wegverk",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "vägverk"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "vägverk"
+          ],
+          "selected": "vägverk"
+        },
+        "guarded": {
+          "top3": [
+            "vägverk"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wexel",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "växel"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "växel"
+          ],
+          "selected": "växel"
+        },
+        "guarded": {
+          "top3": [
+            "växel"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "werkstad",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "verkstad"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "verkstad"
+          ],
+          "selected": "verkstad"
+        },
+        "guarded": {
+          "top3": [
+            "verkstad"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "weder",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "väder"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "väder"
+          ],
+          "selected": "väder"
+        },
+        "guarded": {
+          "top3": [
+            "väder"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wexthus",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "växthus"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "växthus"
+          ],
+          "selected": "växthus"
+        },
+        "guarded": {
+          "top3": [
+            "växthus"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "w3ntil",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "ventil"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "ventil"
+          ],
+          "selected": "ventil"
+        },
+        "guarded": {
+          "top3": [
+            "ventil"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wattentank",
+      "cohort": "transfer",
+      "acceptable_candidates": [
+        "vattentank"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "vattentank"
+          ],
+          "selected": "vattentank"
+        },
+        "guarded": {
+          "top3": [
+            "vattentank"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "vaexthuset",
+      "cohort": "unsupported",
+      "acceptable_candidates": [
+        "Växthuset"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "oernar",
+      "cohort": "unsupported",
+      "acceptable_candidates": [
+        "Örnar"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "ornar",
+      "cohort": "unsupported",
+      "acceptable_candidates": [
+        "Örnar"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "roer",
+      "cohort": "unsupported",
+      "acceptable_candidates": [
+        "rör"
+      ],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "ÖRNAR",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "Örnar"
+      ],
+      "expected_trusted": "Örnar",
+      "guarded_reason": "normalized_exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "unsafe_first": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "guarded": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        }
+      }
+    },
+    {
+      "query": "Örnar",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "Örnar"
+      ],
+      "expected_trusted": "Örnar",
+      "guarded_reason": "normalized_exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "unsafe_first": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        },
+        "guarded": {
+          "top3": [
+            "Örnar"
+          ],
+          "selected": "Örnar"
+        }
+      }
+    },
+    {
+      "query": "ÅKERI",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "Åkeri"
+      ],
+      "expected_trusted": "Åkeri",
+      "guarded_reason": "normalized_exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "Åkeri"
+          ],
+          "selected": "Åkeri"
+        },
+        "unsafe_first": {
+          "top3": [
+            "Åkeri"
+          ],
+          "selected": "Åkeri"
+        },
+        "guarded": {
+          "top3": [
+            "Åkeri"
+          ],
+          "selected": "Åkeri"
+        }
+      }
+    },
+    {
+      "query": "försäljning",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "försäljning"
+      ],
+      "expected_trusted": "försäljning",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": "försäljning"
+        },
+        "unsafe_first": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": "försäljning"
+        },
+        "guarded": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": "försäljning"
+        }
+      }
+    },
+    {
+      "query": "Elmotor",
+      "cohort": "exact",
+      "acceptable_candidates": [
+        "Elmotor"
+      ],
+      "expected_trusted": "Elmotor",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "Elmotor"
+          ],
+          "selected": "Elmotor"
+        },
+        "unsafe_first": {
+          "top3": [
+            "Elmotor"
+          ],
+          "selected": "Elmotor"
+        },
+        "guarded": {
+          "top3": [
+            "Elmotor"
+          ],
+          "selected": "Elmotor"
+        }
+      }
+    },
+    {
+      "query": "hjul",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "hjul"
+      ],
+      "expected_trusted": "hjul",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "hjul"
+          ],
+          "selected": "hjul"
+        },
+        "unsafe_first": {
+          "top3": [
+            "hjul",
+            "jul"
+          ],
+          "selected": "hjul"
+        },
+        "guarded": {
+          "top3": [
+            "hjul",
+            "jul"
+          ],
+          "selected": "hjul"
+        }
+      }
+    },
+    {
+      "query": "jul",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "jul"
+      ],
+      "expected_trusted": "jul",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "jul"
+          ],
+          "selected": "jul"
+        },
+        "unsafe_first": {
+          "top3": [
+            "jul",
+            "hjul"
+          ],
+          "selected": "jul"
+        },
+        "guarded": {
+          "top3": [
+            "jul",
+            "hjul"
+          ],
+          "selected": "jul"
+        }
+      }
+    },
+    {
+      "query": "värk",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "värk"
+      ],
+      "expected_trusted": "värk",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "värk"
+          ],
+          "selected": "värk"
+        },
+        "unsafe_first": {
+          "top3": [
+            "värk",
+            "verk"
+          ],
+          "selected": "värk"
+        },
+        "guarded": {
+          "top3": [
+            "värk",
+            "verk"
+          ],
+          "selected": "värk"
+        }
+      }
+    },
+    {
+      "query": "verk",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "verk"
+      ],
+      "expected_trusted": "verk",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "verk"
+          ],
+          "selected": "verk"
+        },
+        "unsafe_first": {
+          "top3": [
+            "verk",
+            "värk"
+          ],
+          "selected": "verk"
+        },
+        "guarded": {
+          "top3": [
+            "verk",
+            "värk"
+          ],
+          "selected": "verk"
+        }
+      }
+    },
+    {
+      "query": "värka",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "värka"
+      ],
+      "expected_trusted": "värka",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "värka"
+          ],
+          "selected": "värka"
+        },
+        "unsafe_first": {
+          "top3": [
+            "värka",
+            "verka"
+          ],
+          "selected": "värka"
+        },
+        "guarded": {
+          "top3": [
+            "värka",
+            "verka"
+          ],
+          "selected": "värka"
+        }
+      }
+    },
+    {
+      "query": "verka",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "verka"
+      ],
+      "expected_trusted": "verka",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "verka"
+          ],
+          "selected": "verka"
+        },
+        "unsafe_first": {
+          "top3": [
+            "verka",
+            "värka"
+          ],
+          "selected": "verka"
+        },
+        "guarded": {
+          "top3": [
+            "verka",
+            "värka"
+          ],
+          "selected": "verka"
+        }
+      }
+    },
+    {
+      "query": "häl",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "häl"
+      ],
+      "expected_trusted": "häl",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "häl"
+          ],
+          "selected": "häl"
+        },
+        "unsafe_first": {
+          "top3": [
+            "häl",
+            "hel"
+          ],
+          "selected": "häl"
+        },
+        "guarded": {
+          "top3": [
+            "häl",
+            "hel"
+          ],
+          "selected": "häl"
+        }
+      }
+    },
+    {
+      "query": "hel",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "hel"
+      ],
+      "expected_trusted": "hel",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "hel"
+          ],
+          "selected": "hel"
+        },
+        "unsafe_first": {
+          "top3": [
+            "hel",
+            "häl"
+          ],
+          "selected": "hel"
+        },
+        "guarded": {
+          "top3": [
+            "hel",
+            "häl"
+          ],
+          "selected": "hel"
+        }
+      }
+    },
+    {
+      "query": "sätt",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "sätt"
+      ],
+      "expected_trusted": "sätt",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "sätt"
+          ],
+          "selected": "sätt"
+        },
+        "unsafe_first": {
+          "top3": [
+            "sätt",
+            "sett"
+          ],
+          "selected": "sätt"
+        },
+        "guarded": {
+          "top3": [
+            "sätt",
+            "sett"
+          ],
+          "selected": "sätt"
+        }
+      }
+    },
+    {
+      "query": "sett",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "sett"
+      ],
+      "expected_trusted": "sett",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "sett"
+          ],
+          "selected": "sett"
+        },
+        "unsafe_first": {
+          "top3": [
+            "sett",
+            "sätt"
+          ],
+          "selected": "sett"
+        },
+        "guarded": {
+          "top3": [
+            "sett",
+            "sätt"
+          ],
+          "selected": "sett"
+        }
+      }
+    },
+    {
+      "query": "lera",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "lera"
+      ],
+      "expected_trusted": "lera",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "lera"
+          ],
+          "selected": "lera"
+        },
+        "unsafe_first": {
+          "top3": [
+            "lera",
+            "lära"
+          ],
+          "selected": "lera"
+        },
+        "guarded": {
+          "top3": [
+            "lera",
+            "lära"
+          ],
+          "selected": "lera"
+        }
+      }
+    },
+    {
+      "query": "lära",
+      "cohort": "exact_collision",
+      "acceptable_candidates": [
+        "lära"
+      ],
+      "expected_trusted": "lära",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "lära"
+          ],
+          "selected": "lära"
+        },
+        "unsafe_first": {
+          "top3": [
+            "lära",
+            "lera"
+          ],
+          "selected": "lära"
+        },
+        "guarded": {
+          "top3": [
+            "lära",
+            "lera"
+          ],
+          "selected": "lära"
+        }
+      }
+    },
+    {
+      "query": "wärk",
+      "cohort": "ambiguous",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "värk",
+            "verk"
+          ],
+          "selected": "värk"
+        },
+        "guarded": {
+          "top3": [
+            "värk",
+            "verk"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wärka",
+      "cohort": "ambiguous",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "heuristic_only",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "värka",
+            "verka"
+          ],
+          "selected": "värka"
+        },
+        "guarded": {
+          "top3": [
+            "värka",
+            "verka"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "mf",
+      "cohort": "ambiguous",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "ambiguous_normalized",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "MF",
+            "mF"
+          ],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "MF",
+            "mF"
+          ],
+          "selected": "MF"
+        },
+        "guarded": {
+          "top3": [
+            "MF",
+            "mF"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "Dubbelnamn",
+      "cohort": "ambiguous",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "ambiguous_alias",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "Grönhuset",
+            "Växthuset"
+          ],
+          "selected": "Grönhuset"
+        },
+        "guarded": {
+          "top3": [
+            "Grönhuset",
+            "Växthuset"
+          ],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "Grönhus_special",
+      "cohort": "reviewed_alias",
+      "acceptable_candidates": [
+        "Grönhuset"
+      ],
+      "expected_trusted": "Grönhuset",
+      "guarded_reason": "reviewed_alias",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "Grönhuset"
+          ],
+          "selected": "Grönhuset"
+        },
+        "guarded": {
+          "top3": [
+            "Grönhuset"
+          ],
+          "selected": "Grönhuset"
+        }
+      }
+    },
+    {
+      "query": "Reservdelshallen",
+      "cohort": "reviewed_alias",
+      "acceptable_candidates": [
+        "Reservdelsverkstad"
+      ],
+      "expected_trusted": "Reservdelsverkstad",
+      "guarded_reason": "reviewed_alias",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [
+            "Reservdelsverkstad"
+          ],
+          "selected": "Reservdelsverkstad"
+        },
+        "guarded": {
+          "top3": [
+            "Reservdelsverkstad"
+          ],
+          "selected": "Reservdelsverkstad"
+        }
+      }
+    },
+    {
+      "query": "M8",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "M8"
+      ],
+      "expected_trusted": "M8",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "M8"
+          ],
+          "selected": "M8"
+        },
+        "unsafe_first": {
+          "top3": [
+            "M8"
+          ],
+          "selected": "M8"
+        },
+        "guarded": {
+          "top3": [
+            "M8"
+          ],
+          "selected": "M8"
+        }
+      }
+    },
+    {
+      "query": "mF",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "mF"
+      ],
+      "expected_trusted": "mF",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "mF",
+            "MF"
+          ],
+          "selected": "mF"
+        },
+        "unsafe_first": {
+          "top3": [
+            "mF",
+            "MF"
+          ],
+          "selected": "mF"
+        },
+        "guarded": {
+          "top3": [
+            "mF",
+            "MF"
+          ],
+          "selected": "mF"
+        }
+      }
+    },
+    {
+      "query": "MF",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "MF"
+      ],
+      "expected_trusted": "MF",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 2,
+      "arms": {
+        "exact": {
+          "top3": [
+            "MF",
+            "mF"
+          ],
+          "selected": "MF"
+        },
+        "unsafe_first": {
+          "top3": [
+            "MF",
+            "mF"
+          ],
+          "selected": "MF"
+        },
+        "guarded": {
+          "top3": [
+            "MF",
+            "mF"
+          ],
+          "selected": "MF"
+        }
+      }
+    },
+    {
+      "query": "SKF-6205",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "SKF-6205"
+      ],
+      "expected_trusted": "SKF-6205",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "SKF-6205"
+          ],
+          "selected": "SKF-6205"
+        },
+        "unsafe_first": {
+          "top3": [
+            "SKF-6205"
+          ],
+          "selected": "SKF-6205"
+        },
+        "guarded": {
+          "top3": [
+            "SKF-6205"
+          ],
+          "selected": "SKF-6205"
+        }
+      }
+    },
+    {
+      "query": "AB123",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "AB123"
+      ],
+      "expected_trusted": "AB123",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "AB123"
+          ],
+          "selected": "AB123"
+        },
+        "unsafe_first": {
+          "top3": [
+            "AB123"
+          ],
+          "selected": "AB123"
+        },
+        "guarded": {
+          "top3": [
+            "AB123"
+          ],
+          "selected": "AB123"
+        }
+      }
+    },
+    {
+      "query": "3M",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "3M"
+      ],
+      "expected_trusted": "3M",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "3M"
+          ],
+          "selected": "3M"
+        },
+        "unsafe_first": {
+          "top3": [
+            "3M"
+          ],
+          "selected": "3M"
+        },
+        "guarded": {
+          "top3": [
+            "3M"
+          ],
+          "selected": "3M"
+        }
+      }
+    },
+    {
+      "query": "X3",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "X3"
+      ],
+      "expected_trusted": "X3",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "X3"
+          ],
+          "selected": "X3"
+        },
+        "unsafe_first": {
+          "top3": [
+            "X3"
+          ],
+          "selected": "X3"
+        },
+        "guarded": {
+          "top3": [
+            "X3"
+          ],
+          "selected": "X3"
+        }
+      }
+    },
+    {
+      "query": "V3X",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "V3X"
+      ],
+      "expected_trusted": "V3X",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "V3X"
+          ],
+          "selected": "V3X"
+        },
+        "unsafe_first": {
+          "top3": [
+            "V3X"
+          ],
+          "selected": "V3X"
+        },
+        "guarded": {
+          "top3": [
+            "V3X"
+          ],
+          "selected": "V3X"
+        }
+      }
+    },
+    {
+      "query": "B3L",
+      "cohort": "identifier",
+      "acceptable_candidates": [
+        "B3L"
+      ],
+      "expected_trusted": "B3L",
+      "guarded_reason": "exact",
+      "guarded_total_candidates": 1,
+      "arms": {
+        "exact": {
+          "top3": [
+            "B3L"
+          ],
+          "selected": "B3L"
+        },
+        "unsafe_first": {
+          "top3": [
+            "B3L"
+          ],
+          "selected": "B3L"
+        },
+        "guarded": {
+          "top3": [
+            "B3L"
+          ],
+          "selected": "B3L"
+        }
+      }
+    },
+    {
+      "query": "M80",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "SKF-6206",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "AB124",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "V4xthuset",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "W33xthuset",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "4M",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "X4",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "wеrk",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    },
+    {
+      "query": "okäntord",
+      "cohort": "negative",
+      "acceptable_candidates": [],
+      "expected_trusted": null,
+      "guarded_reason": "no_candidate",
+      "guarded_total_candidates": 0,
+      "arms": {
+        "exact": {
+          "top3": [],
+          "selected": null
+        },
+        "unsafe_first": {
+          "top3": [],
+          "selected": null
+        },
+        "guarded": {
+          "top3": [],
+          "selected": null
+        }
+      }
+    }
+  ]
+}
