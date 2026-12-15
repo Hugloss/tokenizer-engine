@@ -13,3 +13,7 @@ Raw text plus exact focus span; use EXP060 Unicode tokenization and bounded afte
 ## Reproducibility
 
 Ready PR and exact commit before training; pin all prerequisites and source blobs. Local 2 CPU affinity cores with numerical threads 2. Verify offsets, balanced factorial cells, family disjointness, role source-only features, finite difference and prior checkpoints. Two exact full reruns under distinct hash seeds and archive every row/prediction/candidate probability, audit aggregate and corrupted evidence rejection. No hosted CI or production promotion; record failures and negative results.
+
+### Premeasurement amendment (before implementation freeze and any fit)
+
+Because the crossed layouts deliberately yield identical bounded local tokens for the same wording and cue identities, bounded prediction invariance is a structural control, not a learned repetition achievement. Add separately retrained EXP060 unbounded structured arm, with identical group-softmax training/cutoff policy, to quantify the consequence of exposing distractor tokens. Audit exact source scope for all arms and full cross-tabs; test OOV wording is fixed by family across all layouts, so lexical content does not confound paired layout comparisons. Operator categories are declared by hand, include some known connective synonyms, and are not learned POS or independently unseen grammatical categories. No test fitting or results consulted.
