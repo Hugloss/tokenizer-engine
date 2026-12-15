@@ -470,6 +470,13 @@
       "takeaway": "One frozen eight-feature train-only logistic combined WSD006's seven word-context features with WSD014's char-IDF cosine. On the fixed 224-case (already public) DEV audit subset, fusion increased same-sense recall 23/111→54/111 but lowered different-sense recall 106/113→69/113, and balanced accuracy 57.26%→54.86%, failing preregistered >=2pp balanced-gain gate. All 11 fixed calibration thresholds, 500 original DEV raw scores/decisions and a full negative result are preserved. No original publisher TEST JSONL member was parsed/scored.",
       "limitation": "Exploratory previously observed SweWiC DEV source, not a prospective independent blinded test. Full source ZIP contained TEST bytes for verification but no TEST member was opened. Train Wiktionary vs DEV SALDO, unqualified lemma/source disjointness and no actual Swedish per-occurrence lexical senses or compound/metaphor/synonym result. Positive recall alone does not justify deployment because false positives increase. No trained weights or publisher text committed; existing WSD014/WSD015 and production tokenizer unchanged."
     },
+    "experiments/swewic_lexical_exposure": {
+      "assessment": "source_preflight_only",
+      "evidence": "experiments/swewic_lexical_exposure/PROTOCOL_WSD019.md",
+      "model_promoted": false,
+      "takeaway": "WSD019 pre-registered a source-only exact NFC/casefolded focal-surface overlap/error-strata audit for pinned SweWiC WSD014 original word/character predictions. A runtime TRAIN form set identifies both/one/neither seen without exporting original words, publisher sentences or per-form hashes. The original source-verified experiment has not yet run.",
+      "limitation": "Unmeasured preflight. Exposed historical original DEV/TEST prediction and gold records will be used only for descriptive grouping; old TEST labels have been repeatedly viewed. Exact form membership is not true lemma/source/semantic sense identity and cannot prove unseen-language generalization. No threshold, model fit or vocabulary is changed; concurrent WSD018 PR #100 is independent."
+    },
     "experiments/swewic_paired_comparison": {
       "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_paired_comparison/RESULTS_WSD007.md",
