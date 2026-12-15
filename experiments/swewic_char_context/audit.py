@@ -18,7 +18,7 @@ from tokenizer_engine.context_pair import PairOutcome
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
-SUMMARY = HERE / "receipt_WSD014_summary.json"
+SUMMARY = HERE / "receipt_WSD014.json"
 TRACES = HERE / "receipt_WSD014_cases.json"
 VIEW_COUNT = {"full_test": 1000, "clean_test": 999}
 TEST_DUPLICATE_ID = "test:455"
