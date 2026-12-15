@@ -1,0 +1,24 @@
+# EXP056 — Six-view trainable neural fusion for lexical classification and word sense
+
+Preregistered 2026-12-15 before code, fixture, training or evaluation. Base main ed8c88179b95186cfa74e7bd6b097f3282c98e80. Preserve all prior experiments and package behavior.
+
+## Goal
+
+Test an actual small supervised neural model using six complementary input views, not six mandatory rewriting stages. Package remains standard-library-only; the NumPy reference MLP lives **only in this experiment** (Torch not installed at preflight). No checkpoints, private taxonomy/data, downloads, or default promotion. Synthetic examples are first-party authored, rule-co-designed probes, not an independent Swedish dataset. Labels are experiment-only. Compare activity/parts classes and focused word-sense classes as separate tasks, not actual SNI codes or supplier taxonomy.
+
+## Frozen architecture and input views
+
+Use caller-tokenized text with typed natural words and verbatim literal identifiers and an explicit focus position (author-supplied; not automatic WSD mention detection). Each view extracts input-only features; learned vocabularies, BPE merge statistics, root frequencies and feature dimensions fit only on TRAIN, separately per task. Feature vector binary presence L2-normalized per view; distinct feature spaces. Cap each at 512 features ordered by train document frequency then lexical key.
+
+1. Statistical: deterministic TRAIN-fitted character BPE, 96 weighted adjacent pair merges within natural words, greedy merge ranks and exact literal IDs, feature bag over all tokens. No SentencePiece/Unigram claim.
+2. Compound: existing CompoundTokenizer exact root hypotheses, lexicon TRAIN natural-word frequencies, expose recognized pieces only; no fuzzy segmentation or gold boundaries.
+3. Spelling: extract EXP053 spelling/ascii_digraph/ascii_mark_loss key signatures, no rewriting source, skip literal tokens.
+4. Sound: extract EXP052 initial_sound and EXP051 loose_sound signatures, separately, skip literal tokens. Overlap with spelling deliberate; not complete pronunciation.
+5. Semantic: caller-authored, direct SenseLexicon lexical graph (fixed independently of training and test execution; lexical resources and authored probes co-designed). All candidate sense identities plus direct synonym/related neighbor identities as separate evidence, no class-coded IDs or selected gold senses, no replacement. Resource may cover unseen surfaces; explicitly report this external lexical prior and no independent quality claim.
+6. Context: directional caller-token features up to three positions each side of the focus, side-specific adjacent bigrams and word context; no target label, no gold sense, no focus surface in this branch. Literal IDs remain separate and exact.
+
+Trainable parallel branch projections (12 ReLU units each), concatenate into shared 24-unit ReLU fusion and softmax output; full-batch Adam, categorical cross-entropy, L2=0.0001 on weights, lr=0.02, 120 epochs, same initialization seeds 0/17/123, two CPU cores/BLAS threads two. Choose checkpoint by lowest DEV log loss (ties earlier), no test-based tuning. Training output classes derived from TRAIN labels. Fit all views and masks with the same architecture and initial parameter shapes; omitted views receive zero inputs and are not informative. Report stored vs active branch parameter counts, exact top-1, macro top-1, multiclass log loss (clip evaluation probability to 1e-15), per-phenomenon accuracy, paired changes and all three seeds. Architecture controls: BPE-only, full six-view MLP, each leave-one-out (six), all-view linear softmax control trained with same optimizer and epoch/checkpoint policy. BPE-only is learned, not a rule baseline. No performance/speed claims and no single lucky seed selection.
+
+## Split construction and replay
+
+Generate deterministic authored training combinations of explicitly listed roots and contexts, distinct development and test sources with deliberately varied spellings, novel compounds made of TRAIN roots, synonyms, protected literal identifiers, same-focus ambiguous senses, and noise/multi-topic controls. Typed token-set and sequence overlap across splits forbidden; don't silently drop rows. Group identifiers always split-disjoint; root/family overlap deliberate for generalization to variants of known roots; no claim of root-disjoint or real-world gold. External lexical graph authored in fixture may cover test words but must not contain gold CLASS labels or test context labels. Freeze exact fixture source before running. Report class support, feature coverage including all-zero view rows, all held-out rows and every arm/seed prediction with probabilities and selected dev epoch. Model generated anew on each replay; preserve receipts, source pin hashes, finite-difference gradient control, deterministic repeated seed, split/vocabulary leakage and mask invariance tests. No hosted CI or full Torch suite.

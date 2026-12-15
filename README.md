@@ -575,6 +575,11 @@ model changed. [Original numeric receipt](experiments/swewic_char_context/receip
 [verification record](experiments/swewic_char_context/VERIFICATION_WSD014.json)
 preserve both improvements and failures without publishing original sentences.
 
+
+### Six-view trainable neural fusion (EXP056)
+
+[EXP056](experiments/six_view_neural_fusion/RESULTS_056.md) implements an experiment-local NumPy supervised neural model with parallel BPE, compound, spelling, sound-inspired, semantic and contextual feature branches feeding a trainable fusion layer. On 600 authored probes across nine configurations and three seeds, the full model improved mean test accuracy over BPE-only (activity 58.73% → 88.89%, parts 29.37% → 71.43%, sense 85.42% → 100%). Linear six-view slightly outperformed full on parts and dropping BPE helped both classification tasks. Not independent Swedish gold or actual taxonomy evaluation; full row receipts and ablations retained. No package dependency, default or byte codec changes.
+
 ## WSD015 — Quality tradeoff: same-sense recall versus false matches
 
 An opt-in, standard-library `tokenizer_engine.recall_guard` API exposes
