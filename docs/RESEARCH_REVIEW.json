@@ -365,6 +365,13 @@
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
     },
+    "experiments/siamese_lexical_embeddings": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/siamese_lexical_embeddings/RESULTS_058.md",
+      "takeaway": "EXP058 jointly trains character, sound-inspired and ordered-context shared tanh projections, 384 authored pairs/120 new test pairs plus 96 historical pairs. Fresh scalar 83.33%, prior fixed 83.33%, all embeddings 81.67%, context-only extension 84.17%, minus sound 84.72% exploratory. Rich observable features reduce unavoidable exact collisions 5→0 on fresh and 5→1 on legacy, but models still confuse contexts. Legacy Örnar/Öhrnar and Växthuset variants correct across all three rich seeds; new scalar fit already solves W3xthuset. All 33 fits reproduced exactly.",
+      "limitation": "Synthetic co-designed scenarios, common context cues, authored graph; no independent pronunciation, sense or taxonomy gold, no acoustic or pretrained model. Historical test viewed, not prospective validation. Full rich regresses overall and semantic accuracy; context accepts all incompatible pairs in full model. Representation oracle bound not learned accuracy. No default/model promotion, trained weights or speed claim.",
+      "model_promoted": false
+    },
     "experiments/six_view_neural_fusion": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/six_view_neural_fusion/RESULTS_056.md",
