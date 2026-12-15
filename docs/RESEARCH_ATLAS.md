@@ -422,3 +422,28 @@ The [full results](../experiments/swewic_recall_guard/RESULTS_WSD015.md),
 recall gain but **negative overall/safety tradeoff**. The previously
 viewed SweWiC test is exploratory; no actual compound meaning, idiom,
 metaphor or synonym precision was measured.
+
+## WSD017 — Calibrated same-sense certainty does not guarantee audited precision
+
+The [WSD017 source-free study](../experiments/positive_equivalence_gate/RESULTS_WSD017.md)
+used only 500 original previously audited WSD015 **DEV** scores
+and no publisher TEST rows, words, contexts or private records.
+The deterministic 300/200 source-ID partition admitted a positive-only
+cutoff 0.15 on calibration (14/16 correct, **87.5% selected precision**)
+instead of baseline 0.05 (30/39, 76.92%).
+
+The separately held 200 DEV audit cases showed an important **negative**
+transfer: both policies had exactly **76.92% selected precision**
+(20/26 vs 10/13 correct), while stricter cutoff halved predictions
+and same-sense recall 19.8%→9.9%. The frozen >=10pp audit gain
+criterion failed. This rejects automatic synonym expansion from a
+similarity cutoff and preserves the distinction between *abstention*
+and incorrectly asserting a different meaning.
+
+[Source/redacted original receipt](../experiments/positive_equivalence_gate/receipt_WSD017.json),
+[complete DEV decisions](../experiments/positive_equivalence_gate/receipt_WSD017_cases.json),
+[independent audit](../experiments/positive_equivalence_gate/audit.py),
+[source-independent policy](../src/tokenizer_engine/positive_only_gate.py).
+Historical DEV labels were already viewed; this is exploratory
+calibration transfer and **not** a source/lemma-disjoint Swedish
+compound, metaphor, synonym or language-model accuracy benchmark.
