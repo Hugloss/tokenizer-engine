@@ -1,0 +1,50 @@
+name: SEM003 public local vLLM adapter — temporary mocked CI qualification
+
+on:
+  push:
+    branches:
+      - research/sem003-public-local-vllm
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: SEM003 mocked local HTTP privacy and complete-result tests under two hash seeds
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_semantic_counterbalance_local.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_semantic_counterbalance_local.py' -v
+      - name: Original SEM002/SEM001 and BENCH051 public-only transport regressions
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_semantic_counterbalance.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s benchmarks/semantic_counterbalance -p 'test_audit.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_local_chat_choice.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_semantic_choices.py' -v
+      - name: Read-only research catalog and full standard-library suite
+        run: |
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+          PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+          PYTHONHASHSEED=0 python - <<'PY'
+          import pathlib,sys,unittest
+          sys.path.insert(0,"tests")
+          optional={"test_components.py","test_legacy_algorithms.py","test_neural.py"}
+          selected=sorted(p.stem for p in pathlib.Path("tests").glob("test_*.py")
+                          if p.name not in optional)
+          print("OPTIONAL TORCH MODULES NOT RUN:",sorted(optional),flush=True)
+          print("STDLIB MODULES:",len(selected),flush=True)
+          suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n)
+                                   for n in selected)
+          result=unittest.TextTestRunner(verbosity=1).run(suite)
+          print("STDLIB_TESTS",result.testsRun,"FAILURES",len(result.failures),
+                "ERRORS",len(result.errors),"SKIPS",len(result.skipped))
+          if not result.wasSuccessful() or result.testsRun==0: raise SystemExit(1)
+          PY
