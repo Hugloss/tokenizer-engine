@@ -22,6 +22,7 @@ PACKAGE_TEST_FALLBACK = {
     'context_reuse': 'tests/test_context_reuse.py',
     'context_set_reuse': 'tests/test_context_sets.py',
     'anchored_cue_evidence': 'tests/test_contextual_cues.py',
+    'source_disjoint_cues': 'tests/test_source_disjoint_cues.py',
     'contextual_frames': 'tests/test_contextual_frames.py',
     'semantic_alignment': 'tests/test_semantic_alignment.py',
     'compact_context': 'tests/test_compact_context.py',
