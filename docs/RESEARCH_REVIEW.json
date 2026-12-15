@@ -148,6 +148,13 @@
       "model_promoted": false,
       "takeaway": "EXP032 introduces opt-in immutable CompiledContextSets to expose four reusable source-backed context frozensets, alongside compare_compiled_contexts. Four reused consumers sometimes gain modest warm performance, but cold construction and one-off comparisons regress; exact nine-feature WSD006 vectors are preserved, no default promotion."
     },
+    "experiments/contextual_variant_retrieval": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/contextual_variant_retrieval/RESULTS_054.md",
+      "limitation": "20 authored TRAIN rows and 46 rule-co-designed evaluation rows in two fictitious domains, caller-typed tokens and no real taxonomy or supplier gold. Context gating regressed versus ungated by one answerable no-context case per domain, no abstention improvement; all three modes failed three conflicting-context/identifier controls and two unsupported variants. No calibrated probabilities, independent semantic accuracy, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP054 exposes train-only typed IDF and reusable OOV spelling candidate evidence for document retrieval. Activity exact 14/24 vs ungated 22/24 vs contextual 21/24; parts exact 14/22 vs ungated 19/22 vs contextual 18/22. No exact-relative regression on this fixture, 4/4 exact homophones and 4/4 exact IDs retained; contextual gate did not improve abstention. Full per-case/document scores and negative tradeoffs retained."
+    },
     "experiments/contextual_frames": {
       "assessment": "provisional_synthetic",
       "evidence": "experiments/contextual_frames/RESULTS_WSD008.md",
@@ -427,6 +434,13 @@
       "takeaway": "An independently preregistered WSD006 family trained train-only window-IDF cosine and seven-feature logistic models on original SweWiC 2.0 pair labels. On the exact 999-case clean test, window cosine scored 542/999 (54.25%), same-surface 519/999 and logistic 531/999, versus a 499/999 always-different baseline. Complete original 1,500 development/test predictions were independently source-audited and numerically replayed, retaining source/fit/prediction identity and a strict byte/object comparison failure limited to JSON arrays versus in-memory interval tuples.",
       "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
       "model_promoted": false
+    },
+    "experiments/swedish_ascii_variants": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_ascii_variants/RESULTS_053.md",
+      "limitation": "63 fresh rule-co-designed authored probes, not independent gold. Five mixed/short/other-accent misses; negative/ambiguous candidate coverage 3/12 versus 2/12; no trusted fuzzy selection. Whole-word vocabulary required; no semantic, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP053 composes unchanged EXP052 keys with weaker Swedish ASCII digraph and missing-mark signatures. Variant retrieval 26/31 vs 0/31, 20/20 exact words/IDs retained. Unsafe first candidate accepts 3/12 negative-or-ambiguous queries; guarded 0/12. Full receipt and replay retained."
     },
     "experiments/swedish_initial_sound": {
       "assessment": "mixed_synthetic",
