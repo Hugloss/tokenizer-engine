@@ -83,9 +83,9 @@ because three model names are present. Three methods trained
 on similar features may share errors, and a blend may be
 mathematically derived from the other two scores.
 
-## Evidence from real Swedish SweWiC WSD015
+## Evidence from real Swedish SweWiC WSD018
 
-The [WSD015 preregistered study](../experiments/swewic_binary_portfolio/PROTOCOL_WSD015.md)
+The [WSD018 preregistered study](../experiments/swewic_binary_portfolio/PROTOCOL_WSD018.md)
 ran eight fixed source-neutral policies on original publisher
 SweWiC 2.0 *binary same/different usage* decisions from WSD014.
 The original publisher sentences were never copied to this
@@ -106,10 +106,10 @@ threshold also makes its vote exactly equal to the majority
 of the three Boolean methods, so it provides **no
 independent third voting source**.
 
-Read [complete negative and positive results](../experiments/swewic_binary_portfolio/RESULTS_WSD015.md),
+Read [complete negative and positive results](../experiments/swewic_binary_portfolio/RESULTS_WSD018.md),
 [full original seed-0 archive](../experiments/swewic_binary_portfolio/original_WSD015_seed0.json.xz.b64),
 [seed-123 archive](../experiments/swewic_binary_portfolio/original_WSD015_seed123.json.xz.b64),
-[lossless source metadata receipts](../experiments/swewic_binary_portfolio/receipt_WSD015_seed0.json)
+[lossless source metadata receipts](../experiments/swewic_binary_portfolio/original_manifest_WSD015_seed0.json)
 and [independent source/score auditor](../experiments/swewic_binary_portfolio/audit.py).
 
 **Do not interpret these post-existing-test comparisons as
@@ -118,3 +118,12 @@ semantic rewrite engine.** SweWiC labels had already been
 examined by earlier WSD researchers. No claim follows about
 unseen compounds, metaphors, idioms, synonyms, inferred senses,
 production model decoding, vLLM throughput or peak RSS.
+
+## Source identity amendment
+
+The original source-frozen Boolean portfolio was first measured under
+historical WSD015 before a separately implemented WSD015 recall-guard
+study was merged. Its canonical name is now **WSD018**, recorded in
+[AMENDMENT_WSD018_01.md](../experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.md).
+Original LZMA/base64 source bytes, case IDs, Boolean decisions and
+negative evaluations were not changed during renumbering.
