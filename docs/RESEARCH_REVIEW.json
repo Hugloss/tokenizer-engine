@@ -68,7 +68,8 @@
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/char_ngram_specificity/RESULTS_CHARREF002.md",
       "takeaway": "CHARREF002 preregistered a train-only class-exclusive character n-gram gate on the unchanged, first-party-authored WORD001/CHARREF001 12-case validation examples in each SNI-inspired and spare-parts-inspired domain. The gate preserves the original 10/10 clear-case positives and corrects both original unsafe ambiguity decisions, improving exact overall 10/12→12/12 for each domain; all original negative data and post-result adversarial counterexamples are archived. No default/model promotion.",
-      "limitation": "Authored retrospective validation and a co-designed class-exclusive n-gram condition; not independently held-out Swedish SNI, supplier or compound accuracy. One n-gram's class exclusivity in tiny TRAIN sets is not semantic equivalence, calibrated ambiguity confidence or guaranteed robustness. New posthoc adversarial cases explicitly exhibit this limitation; no production deployment or private data."
+      "limitation": "Authored retrospective validation and a co-designed class-exclusive n-gram condition; not independently held-out Swedish SNI, supplier or compound accuracy. One n-gram's class exclusivity in tiny TRAIN sets is not semantic equivalence, calibrated ambiguity confidence or guaranteed robustness. New posthoc adversarial cases explicitly exhibit this limitation; no production deployment or private data.",
+      "model_promoted": false
     },
     "experiments/compact_context": {
       "assessment": "positive_component_synthetic",
