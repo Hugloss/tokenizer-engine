@@ -19,6 +19,11 @@ class TrainExclusiveSpecificityTests(unittest.TestCase):
         self.assertEqual(len(self.held), 24)
         self.assertFalse({x['group'] for x in self.train} & {x['group'] for x in self.held})
 
+    def test_frozen_aggregate_receipt_replays_without_source_text(self):
+        receipt = json.loads((Path(candidate.__file__).with_name(
+            "RECEIPT_CHARREF002.json")).read_text(encoding="utf-8"))
+        self.assertEqual(receipt, candidate.evaluate(self.train, self.held))
+
     def test_reference_prediction_remains_exactly_the_same(self):
         for domain, fold_case in reference.DOMAIN_CASEFOLD.items():
             train = tuple(x for x in self.train if x['domain'] == domain)
