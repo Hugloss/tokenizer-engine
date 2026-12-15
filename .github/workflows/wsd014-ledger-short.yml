@@ -1,0 +1,22 @@
+name: WSD014 ledger review short verification
+on:
+  push:
+    branches: [research/wsd014-ledger-qualification]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Require every original study reviewed
+        run: |
+          python tools/research_ledger.py --require-reviewed --json > /tmp/wsd014-review-ledger.json
+          python -c "import json; d=json.load(open('/tmp/wsd014-review-ledger.json')); print('STUDIES', d['study_count'], 'UNREVIEWED', len(d['unreviewed']))"
+      - name: Research catalog synthetic validation
+        run: |
+          python -m unittest discover -s tools -p test_research_ledger.py -v
