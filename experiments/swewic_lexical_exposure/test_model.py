@@ -181,9 +181,9 @@ class OriginalSurfaceExposureTests(unittest.TestCase):
             flags.dev_any_seen)))
 
     def test_original_subsets_do_not_misrepresent_source_eligibility(self):
-        entry=self.test.cases[0]
-        self.assertTrue(entry.first.router_compatible)
-        self.assertTrue(entry.second.router_compatible)
+        pair=self.test.cases[0]
+        self.assertTrue(pair.first.router_compatible)
+        self.assertTrue(pair.second.router_compatible)
         bad=entry("Vi såg bilade.","ilad",
                   "Hon bilade till landet.","bilade",same=False)
         partial=split("train",[bad]).cases[0]
