@@ -93,3 +93,44 @@ It saves a single source-bound complete result. Then assess paired
 joint correctness, order consistency, abstention and error/coverage
 under the *public, nonblind* 36-case limitation. Do not call a mock
 36/36 oracle actual language understanding or a heldout Swedish metric.
+
+## Final latest-main qualification and recorded research-inventory blocker
+
+SEM003 was reconciled with merged independent WSD013 cue-safety and
+WSD014 train-only Swedish WiC accuracy studies on upstream main
+`081fe96937cbcc76516bef92625c420b769e112b`.
+The original SEM002 public source, scorer and its two complete seeded
+receipts retain their exact prior Git source blobs.
+
+The first combined [workflow #49473005264](https://github.com/Hugloss/tokenizer-engine/actions/runs/49473005264)
+**FAILED** at the read-only research inventory: the independently merged
+WSD014 directory was not yet present in the editable review registry
+on that older checkout. SEM003's mocked HTTP and prior SEM002
+score/source controls **passed** before the inventory gate stopped the
+job. That unsuccessful combined verification is retained rather than
+claimed as a complete pass or confused with a model error.
+
+Upstream main subsequently gained the reviewed WSD014 evidence.
+The SEM003 branch was reconciled by overlaying **only its own seven
+new source/docs/workflow paths** over current main, retaining all
+WSD013 and WSD014 implementation, data-receipt and review files.
+
+The [final combined exact-checkout run #49473334304](https://github.com/Hugloss/tokenizer-engine/actions/runs/49473334304)
+**SUCCEEDED** at commit
+`648bea33cab8b78c51ba5813d7adee8435473d35`:
+SEM003 fake-HTTP tests **14/14** under *each* hash seed 0/123,
+old SEM002 evaluator **18/18**, original SEM002 receipt and tamper
+auditor **14/14**, BENCH051 public-only local HTTP privacy **9/9**,
+SEM001 **11/11**, research-ledger tests **54/54**,
+**69/69 reviewed study directories**, and the standard-library
+package suite **522/522**, **zero failures, errors or skips**.
+Three named optional PyTorch-dependent modules were **not run** on
+the lightweight Python 3.11 checkout and are not represented as a
+passing neural suite.
+
+No additional fake-model parameters were tuned after the original
+source check. The original source candidate and the unchanged SEM002
+scoring semantics are version-pinned; **no real model query, GPU or
+publisher-data evaluation was performed**. The temporary branch-only
+GitHub Actions workflow was **removed after** combined verification
+so no permanent hosted CI is added.
