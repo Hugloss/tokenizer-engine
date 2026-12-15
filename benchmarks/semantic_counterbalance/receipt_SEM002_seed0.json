@@ -1,0 +1,163 @@
+{
+  "cases": 36,
+  "cohort": "original_public_sem001_nonblind",
+  "controls": {
+    "abstain_all_both": {
+      "answerable_both_coverage": 0.0,
+      "both_correct": 6,
+      "original_accuracy": 0.16666666666666666,
+      "per_phenomenon": {
+        "compound_interpretation": {
+          "both_correct": 2,
+          "n": 12,
+          "semantic_consistent": 12
+        },
+        "literal_figurative": {
+          "both_correct": 2,
+          "n": 12,
+          "semantic_consistent": 12
+        },
+        "sense_paraphrase": {
+          "both_correct": 2,
+          "n": 12,
+          "semantic_consistent": 12
+        }
+      },
+      "same_raw_position_selected": 0,
+      "semantic_consistent": 36,
+      "swapped_semantic_accuracy": 0.16666666666666666,
+      "underspecified_both_abstained": 6
+    },
+    "always_a_both": {
+      "answerable_both_coverage": 1.0,
+      "both_correct": 0,
+      "original_accuracy": 0.4166666666666667,
+      "per_phenomenon": {
+        "compound_interpretation": {
+          "both_correct": 0,
+          "n": 12,
+          "semantic_consistent": 0
+        },
+        "literal_figurative": {
+          "both_correct": 0,
+          "n": 12,
+          "semantic_consistent": 0
+        },
+        "sense_paraphrase": {
+          "both_correct": 0,
+          "n": 12,
+          "semantic_consistent": 0
+        }
+      },
+      "same_raw_position_selected": 36,
+      "semantic_consistent": 0,
+      "swapped_semantic_accuracy": 0.4166666666666667,
+      "underspecified_both_abstained": 0
+    },
+    "always_b_both": {
+      "answerable_both_coverage": 1.0,
+      "both_correct": 0,
+      "original_accuracy": 0.4166666666666667,
+      "per_phenomenon": {
+        "compound_interpretation": {
+          "both_correct": 0,
+          "n": 12,
+          "semantic_consistent": 0
+        },
+        "literal_figurative": {
+          "both_correct": 0,
+          "n": 12,
+          "semantic_consistent": 0
+        },
+        "sense_paraphrase": {
+          "both_correct": 0,
+          "n": 12,
+          "semantic_consistent": 0
+        }
+      },
+      "same_raw_position_selected": 36,
+      "semantic_consistent": 0,
+      "swapped_semantic_accuracy": 0.4166666666666667,
+      "underspecified_both_abstained": 0
+    },
+    "same_meaning_a_both": {
+      "answerable_both_coverage": 1.0,
+      "both_correct": 15,
+      "original_accuracy": 0.4166666666666667,
+      "per_phenomenon": {
+        "compound_interpretation": {
+          "both_correct": 5,
+          "n": 12,
+          "semantic_consistent": 12
+        },
+        "literal_figurative": {
+          "both_correct": 5,
+          "n": 12,
+          "semantic_consistent": 12
+        },
+        "sense_paraphrase": {
+          "both_correct": 5,
+          "n": 12,
+          "semantic_consistent": 12
+        }
+      },
+      "same_raw_position_selected": 0,
+      "semantic_consistent": 36,
+      "swapped_semantic_accuracy": 0.4166666666666667,
+      "underspecified_both_abstained": 0
+    },
+    "scorer_oracle_not_a_model": {
+      "answerable_both_coverage": 1.0,
+      "both_correct": 36,
+      "original_accuracy": 1.0,
+      "per_phenomenon": {
+        "compound_interpretation": {
+          "both_correct": 12,
+          "n": 12,
+          "semantic_consistent": 12
+        },
+        "literal_figurative": {
+          "both_correct": 12,
+          "n": 12,
+          "semantic_consistent": 12
+        },
+        "sense_paraphrase": {
+          "both_correct": 12,
+          "n": 12,
+          "semantic_consistent": 12
+        }
+      },
+      "same_raw_position_selected": 0,
+      "semantic_consistent": 36,
+      "swapped_semantic_accuracy": 1.0,
+      "underspecified_both_abstained": 6
+    }
+  },
+  "external_model_predictions_tested": false,
+  "gold_balance": {
+    "a": 15,
+    "abstain": 6,
+    "b": 15
+  },
+  "learned_model_accuracy_claim": false,
+  "original_inputs_sha256": "cadab7c54dcded01370d992f11a00cebefb77d890aee1aa606e7d3220231a081",
+  "phenomena": [
+    "compound_interpretation",
+    "literal_figurative",
+    "sense_paraphrase"
+  ],
+  "preregistered": "d939a644d5eee12fe4c793fcadf504f449010f06",
+  "private_source_rows_loaded": false,
+  "python": "3.11.18",
+  "seed": "0",
+  "source": {
+    "original_cases": "51ef2b9ef5f9eb12e095cc2e037889168948bf1aac292c5f3727c024f6b9d689",
+    "original_sem001_scorer": "d44c0dde7d9c2bff7016b1676e1349ade7253c383406fc68f80f10abdc3d5333",
+    "paired_sem002_scorer": "2b8db2b2a5b871bd0a49f0bcccb46c5cb12d1386251091885a14075487035d94",
+    "paired_sem002_tests": "c095d29b0b8389a2875d67ca99fe57419a435694107c1800d6839230a0c67ec0",
+    "receipt_runner": "17b8d88a894769651ced1c8c4bf6f860c9a88a4134cae88ff72acfd815914456"
+  },
+  "source_commit": "6f8b32ff09d0e4164b28ce8d9be62078e681ed6d",
+  "study": "SEM002",
+  "swapped_inputs_sha256": "4bd73410330f932266b2ec09e0d74eff141e652f93d35a4532108e11843b9752"
+}
