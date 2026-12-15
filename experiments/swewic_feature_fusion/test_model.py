@@ -202,12 +202,12 @@ class PublishedSourceBoundaryTests(unittest.TestCase):
         self.assertEqual(
             [sum(dev.cases[i].gold_same for i in indices)
              for indices in (selection,audit)],
-            [140,110],
+            [136,114],
         )
         self.assertEqual(
             [sum(not dev.cases[i].gold_same for i in indices)
              for indices in (selection,audit)],
-            [136,114],
+            [140,110],
         )
         self.assertEqual(
             (selection,audit),exp.dev_partition(dev))
