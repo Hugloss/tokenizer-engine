@@ -491,3 +491,8 @@ and incorrectly asserting a different meaning.
 Historical DEV labels were already viewed; this is exploratory
 calibration transfer and **not** a source/lemma-disjoint Swedish
 compound, metaphor, synonym or language-model accuracy benchmark.
+
+
+## EXP057 — Input-conditioned pair fusion and exact representation collisions
+
+[Protocol](../experiments/adaptive_pair_fusion/PROTOCOL_057.md), [results](../experiments/adaptive_pair_fusion/RESULTS_057.md), [summary](../experiments/adaptive_pair_fusion/receipt_057.json), [collision audit](../experiments/adaptive_pair_fusion/COLLISION_ANALYSIS_057.json): 264 authored pairs, 24 entirely held-out typed focus families, 33 fits. Accuracy BPE 70.83%, fixed 77.08%, adaptive gate 76.04%, matched residual 77.43%. Gate fails W3xthuset, confuses sound-alikes and contextual senses; two mixed-label identical feature groups imply at least five errors for *any* deterministic classifier on these 96 archived feature vectors. No default/model promotion, real classification, independent pronunciation gold or runtime claim. All failure cases retained.

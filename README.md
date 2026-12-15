@@ -669,3 +669,8 @@ originally preregistered as WSD015 before independent WSD015
 recall-guard PR #97 merged. The original source/git and
 WSD015-labeled redacted seed receipts are unmodified and pinned;
 see [WSD018 amendment](experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.md).
+
+
+### Adaptive pair fusion on unseen lexical families (EXP057)
+
+[EXP057](experiments/adaptive_pair_fusion/RESULTS_057.md) extends the experiment-local six-view architecture with input-conditioned softmax branch weights and an exactly parameter-matched additive residual control. On 96 held-out synthetic pairs, BPE 70.83%, fixed 77.08%, gated 76.04%, residual 77.43% over three seeds. More neural capacity alone does not resolve identical feature-vector collisions: five unavoidable errors on the archived representations. Explicit Örnar/Öhrnar, Växthuset/Vexthuset/W3xthuset, homophones, ambiguous context and literal controls retained, including negative results. No confirmed entity matching, real Swedish/classification accuracy or default promotion.
