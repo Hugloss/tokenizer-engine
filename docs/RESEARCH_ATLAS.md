@@ -510,3 +510,27 @@ domain). This is a material negative selectivity finding, not independent
 Swedish generalization or a production model. Eleven Python-only tests
 passed under each of three hash seeds in an exact-source local subset;
 full native suites and authentic rights-cleared original data remain open.
+
+## CHARREF002 — TRAIN-exclusive n-gram gate, with retained false-positive counterexample
+
+[Preimplementation protocol](../experiments/char_ngram_specificity/PROTOCOL_CHARREF002.md),
+[measured results and adversarial negatives](../experiments/char_ngram_specificity/RESULTS_CHARREF002.md),
+and [full paired 24-row aggregate receipt](../experiments/char_ngram_specificity/RECEIPT_CHARREF002.json).
+The preregistered character-gram exclusivity gate reuses frozen CHARREF001
+TRAIN scores and accepts its selected class only if the query shares
+at least one gram observed in no other TRAIN label. On the *same already
+visible authored* 8/12 SNI-style and 8/12 parts-style cohorts, exact
+correctness changes from 10/12 to **12/12 per domain**, including 2/2
+abstentions; the original char reference was 0/2 on abstentions.
+This is not independent generalization and no production challenger
+was promoted. Postimplementation stress cases remain negative:
+`bolaget erbjuder` can still falsely trigger the painting class
+from class-exclusive boilerplate, while `axel` can lose coverage when
+all observed grams are shared. 14 focused local tests passed under
+each of three hash seeds (42 executions). Private real-original model
+accuracy and full native suites remain unqualified.
+
+
+## EXP058 — Learned shared lexical embeddings and representation ceiling
+
+[Protocol](../experiments/siamese_lexical_embeddings/PROTOCOL_058.md), [results](../experiments/siamese_lexical_embeddings/RESULTS_058.md), [summary](../experiments/siamese_lexical_embeddings/receipt_058.json), [input evidence](../experiments/siamese_lexical_embeddings/INPUTS_058.json): 384 authored pairs, 120 fresh focus-family-disjoint tests and separate historical 96-case transfer. Exact scalar collision ceiling 115/120 to rich input 120/120, legacy 91/96 to 95/96. Learned full rich 81.67% fresh vs scalar/fixed 83.33%, context-only extension 84.17% and minus-sound 84.72% are exploratory. Full contextual score 30/60 across seeds; same-form dominance persists. Legacy explicit aliases improved but W3xthuset also solved by new scalar fit, no independent historical-test claim. 33 fits replayed; no production promotion or real classification evidence.
