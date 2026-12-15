@@ -57,6 +57,20 @@
       "model_promoted": false,
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
+    "experiments/char_ngram_reference": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/char_ngram_reference/RESULTS_CHARREF001.md",
+      "takeaway": "CHARREF001 uses train-only binary character 3/4/5-gram IDF cosine to compare with the historical WORD001 word-IDF on unchanged first-party authored SNI- and spare-parts-inspired examples. Each domain scored the SAME 10/12 overall exact accuracy as WORD001; clear Top-1 improves from 8/10 to 10/10 but both required underspecified abstentions regress from 2/2 to 0/2. All negative abstention findings and full original source fingerprints are retained; no classifier promoted.",
+      "limitation": "Original authored development examples were already visible and were designed for WORD001, not independent real Swedish SNI, supplier or compound labels. Higher positive-only hit counts do not improve complete-denominator correctness or safe abstention. Character-level matches can overtrust ambiguous inputs, and there is no independently held-out semantic generalization, calibrated ambiguity threshold, external model, publisher corpus or production deployment claim.",
+      "model_promoted": false
+    },
+    "experiments/char_ngram_specificity": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/char_ngram_specificity/RESULTS_CHARREF002.md",
+      "takeaway": "CHARREF002 preregistered a train-only class-exclusive character n-gram gate on the unchanged, first-party-authored WORD001/CHARREF001 12-case validation examples in each SNI-inspired and spare-parts-inspired domain. The gate preserves the original 10/10 clear-case positives and corrects both original unsafe ambiguity decisions, improving exact overall 10/12→12/12 for each domain; all original negative data and post-result adversarial counterexamples are archived. No default/model promotion.",
+      "limitation": "Authored retrospective validation and a co-designed class-exclusive n-gram condition; not independently held-out Swedish SNI, supplier or compound accuracy. One n-gram's class exclusivity in tiny TRAIN sets is not semantic equivalence, calibrated ambiguity confidence or guaranteed robustness. New posthoc adversarial cases explicitly exhibit this limitation; no production deployment or private data.",
+      "model_promoted": false
+    },
     "experiments/compact_context": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/compact_context/RESULTS_042.md",
@@ -330,6 +344,13 @@
       "model_promoted": false,
       "takeaway": "WSD004's opt-in fixed provenance/family-conflict veto reuses derived evidence without refitting WSD002. The original source-identified 300-case receipt preserves both ordinary accuracy regressions and shifted selective-risk tradeoffs."
     },
+    "experiments/role_context_metric": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/role_context_metric/RESULTS_059.md",
+      "takeaway": "EXP059 trains a dedicated 513-parameter shared context metric on 408 controlled caller-role-annotated pairs, 144 fresh tests from 12 held-out focus families. Matched bag 50%, order 58.10%, exact signed overlap 75%, annotated role 90.05%, signed role 91.67% mean. Signed role reaches exact input ceiling 132/144 all three seeds, perfect 120/120 in-vocabulary; all residual errors on OOV candidate cues. All 12 fits replayed exactly.",
+      "limitation": "Synthetic co-designed cue topics/grammar, externally supplied support/exclusion role indices, no automatic natural-language parsing, independent WSD, real taxonomy or semantic gold. Repeated seeds reuse test rows. OOV false accepts persist; structural abstention observation post hoc only. Different task/test from prior joint model; no default change, production promotion or speed claim.",
+      "model_promoted": false
+    },
     "experiments/root_component_split": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/root_component_split/RESULTS_050.md",
@@ -371,6 +392,13 @@
       "limitation": "Synthetic inputs; marker overhead and unequal realized Unigram vocabulary sizes.",
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
+    },
+    "experiments/siamese_lexical_embeddings": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/siamese_lexical_embeddings/RESULTS_058.md",
+      "takeaway": "EXP058 jointly trains character, sound-inspired and ordered-context shared tanh projections, 384 authored pairs/120 new test pairs plus 96 historical pairs. Fresh scalar 83.33%, prior fixed 83.33%, all embeddings 81.67%, context-only extension 84.17%, minus sound 84.72% exploratory. Rich observable features reduce unavoidable exact collisions 5→0 on fresh and 5→1 on legacy, but models still confuse contexts. Legacy Örnar/Öhrnar and Växthuset variants correct across all three rich seeds; new scalar fit already solves W3xthuset. All 33 fits reproduced exactly.",
+      "limitation": "Synthetic co-designed scenarios, common context cues, authored graph; no independent pronunciation, sense or taxonomy gold, no acoustic or pretrained model. Historical test viewed, not prospective validation. Full rich regresses overall and semantic accuracy; context accepts all incompatible pairs in full model. Representation oracle bound not learned accuracy. No default/model promotion, trained weights or speed claim.",
+      "model_promoted": false
     },
     "experiments/six_view_neural_fusion": {
       "assessment": "mixed_synthetic",
