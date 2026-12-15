@@ -1,0 +1,82 @@
+{
+  "experiment": "EXP057",
+  "base_main": "1331b0388c84556cd4da8952b5ca8bbf7a76258a",
+  "preregistration_commit": "ce1a18ca8ab1a76399d5f045fb1f44f0e9cabb01",
+  "measured_source_commit": "1d363eef8f0ef9a4405772992cc4eac69df3c6ed",
+  "pr": 103,
+  "source_checkout": "pinned remote dependency and experiment blobs; not full checkout",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "initialization_seeds": [
+    0,
+    17,
+    123
+  ],
+  "source_blobs": {
+    "src/tokenizer_engine/__init__.py": "c91e28fbb074a87d394c9fb02879601c936a5003",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "src/tokenizer_engine/compounds.py": "e8cd302c06a05907dfda2910c6a80a129a260f49",
+    "src/tokenizer_engine/sense_lexicon.py": "fa0f3ff1a4e33a7745837b7828a33a7ace8df2bb",
+    "src/tokenizer_engine/sense_router.py": "2180a655ffcd4db8e1c8225290148e6bee80ce4d",
+    "src/tokenizer_engine/sense_fusion.py": "b042c52c202130282d76e94189ec2209c2d7aadf",
+    "src/tokenizer_engine/spelling_variants.py": "675517ea14c6760c66bd558f5cd66b8da96e1419",
+    "src/tokenizer_engine/swedish_initial_sound.py": "f980277a7cac8c16f5132d2934907e5505d7682a",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "11dbbd8307b51462c9ac29664624e7e2b3c5ac98",
+    "src/tokenizer_engine/variant_retrieval.py": "c91b34c3a0defec25c97cdac925f27318b918a60",
+    "experiments/six_view_neural_fusion/features.py": "2eed0fa148f98d44201621ec6b629841c8aab9a8",
+    "experiments/six_view_neural_fusion/model.py": "dd2afc28aa78baffd23c86845400c89832a1f7fa",
+    "experiments/adaptive_pair_fusion/PROTOCOL_057.md": "68bfcdd8def25efcd3b2eb36d292d86c9a358eee",
+    "experiments/adaptive_pair_fusion/fixture.py": "770cd23ed2b793b1d4a187fb1c732e28b036e861",
+    "experiments/adaptive_pair_fusion/features.py": "e8d9bf4927991871c35d4c304d5baa604745a692",
+    "experiments/adaptive_pair_fusion/model.py": "ce608698460fe7b8811b922060583cffe1d8f5a0",
+    "experiments/adaptive_pair_fusion/benchmark.py": "a9d8901eef65748682c4e4071f80e05e976be967",
+    "experiments/adaptive_pair_fusion/test_model.py": "2a2ad5c352d2110b4bce5b7e0fd1a16f15f67b44"
+  },
+  "source_sha256": {
+    "src/tokenizer_engine/__init__.py": "252ed80e518042b344c438b9b15908cf4d687ab864e50b4a12c8f2adceb8a1da",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "src/tokenizer_engine/compounds.py": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "src/tokenizer_engine/sense_lexicon.py": "ed4334cfd8c57b60e62a32b011ec451e47c43e5cd35c1e1d4c034a3e94f6bdc3",
+    "src/tokenizer_engine/sense_router.py": "9ccbbfbcc21523afea03c829328646ae853db5d75a20d25411a7e7ea125ecf39",
+    "src/tokenizer_engine/sense_fusion.py": "4da0b2ff12d8f2817969677e86db505f5a13f06eec5b7204c2bcf8c49ea40163",
+    "src/tokenizer_engine/spelling_variants.py": "9c3703d4c22d1c15ce316e6a1f11186b7f94d7f017af3df1bb2bd275f8137707",
+    "src/tokenizer_engine/swedish_initial_sound.py": "a5a4e64c7207c111ccabef6d85c9b14b2d3ca65ea5d04b7ed83c558f21c26422",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "d1d43133a7f98b16390ede87ca3780d95c7e2ad6f46a9b426e1d0fe2d285c054",
+    "src/tokenizer_engine/variant_retrieval.py": "5af34e57dff76f5a939b9a220698481ab9100af977d171066c7701fcb5baa763",
+    "experiments/six_view_neural_fusion/features.py": "37c5f8d96cca8a49ba5354eabfe680aaaa852a8d6ccdb6fc75f01b3bf690952f",
+    "experiments/six_view_neural_fusion/model.py": "0996289f36b36447075c00f159703661a44f9e2343116ed448bcf22446b71197",
+    "experiments/adaptive_pair_fusion/PROTOCOL_057.md": "2541332b94bbbe0fb4888fe8a0614156e8b31d2dde88767acb9bda81c8b471b5",
+    "experiments/adaptive_pair_fusion/fixture.py": "9b55a4f5d3905b5bbfe2c13a478bd40047a09c69da78f5fcb8182053dd9153aa",
+    "experiments/adaptive_pair_fusion/features.py": "1b947053eb20aa58116c5844397ed9e5cf6f04950992d3170963b403c6701abc",
+    "experiments/adaptive_pair_fusion/model.py": "6aa557e19f7f494d57fbc1c9e5eebe926f34ebe0da2095f0b33e6542993b3148",
+    "experiments/adaptive_pair_fusion/benchmark.py": "02eb05de3bda62102ef2e5400d562fcabf41434b811a468f4ae1fe35435cef08",
+    "experiments/adaptive_pair_fusion/test_model.py": "a8289e223a83ef87a82b071ba225cdae90dbc221efd604b7b04ca7052146d174"
+  },
+  "receipt_sha256": {
+    "experiments/adaptive_pair_fusion/receipt_057.json": "6c89ebe214adf0f3444d5cee17e5880d69c36b17c6ff44cb0d1e7e172764c279",
+    "experiments/adaptive_pair_fusion/receipt_057_seed0.json": "09fd3b68d9e414559ae0de341a8b9bf2dda2e7d676ea2e528770e8be17ec3348",
+    "experiments/adaptive_pair_fusion/receipt_057_seed123.json": "21b1bf3998f5d64d3dd2f875f94a3d86154c2db2a5ec9da8410e13a959784cbf",
+    "experiments/adaptive_pair_fusion/receipt_057_seed17.json": "6f11bb657bd575af9b8300c4d3cada5497d87399d97ae3733c5ba85c376570c1",
+    "experiments/adaptive_pair_fusion/COLLISION_ANALYSIS_057.json": "b88b1d31521f6e8e16830fc165e1a6c4b493a61de6141027046a4e5ac5a80bcb"
+  },
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "focused_model_seed0": "9/9 PASS",
+    "full_package": "not run",
+    "optional_torch": "not run",
+    "model_and_audit_seed123": "15/15 PASS",
+    "exact_refit": "33/33 PASS",
+    "corrupt_prediction_weights_pair_digest": "4/4 rejected"
+  },
+  "model_promoted": false,
+  "hosted_ci": false
+}
