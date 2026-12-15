@@ -1,0 +1,33 @@
+name: WSD019 short synthetic lexical-exposure preflight (no publisher data)
+
+on:
+  push:
+    branches:
+      - research/wsd019-lexical-exposure-audit
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: WSD019 original synthetic exposure/Unicode/summary controls under two hash seeds
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_lexical_exposure -p 'test_model.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s experiments/swewic_lexical_exposure -p 'test_model.py' -v
+      - name: Prior original WSD014 redacted no-publisher audit and source tests
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_char_context -p 'test_audit.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_evaluation -p 'test_preflight.py' -v
+      - name: New study registered as UNMEASURED and source-only ledger clean
+        run: |
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+          PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v
