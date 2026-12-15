@@ -8,7 +8,7 @@ Unlike byte-exact tokenization, this is a derived, nonreversible lexical view.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import isfinite, log
 from types import MappingProxyType
 from typing import Iterable, Mapping
@@ -16,15 +16,17 @@ from typing import Iterable, Mapping
 from .sense_fusion import word_spans
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, repr=False)
 class PreparedWords:
-    """Immutable lexical view; contains neither source text nor source offsets."""
+    """Prepared lexical set; retains the fitted profile, never raw source spans."""
 
     words: frozenset[str]
     fold_case: bool
+    # Retain exact profile identity, not a publishable digest of private words.
+    _profile: object | None = field(default=None, repr=False, compare=False)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, repr=False)
 class WordCommonnessProfile:
     """Immutable reuse of one corpus pass; tokens may themselves be private."""
 
@@ -122,7 +124,7 @@ def prepare_words(text: str, profile: WordCommonnessProfile) -> PreparedWords:
     """Parse an approved string once; retain just its reusable lexical set."""
     if type(profile) is not WordCommonnessProfile:
         raise TypeError("expected a fitted WordCommonnessProfile")
-    return PreparedWords(_words(text, profile.fold_case), profile.fold_case)
+    return PreparedWords(_words(text, profile.fold_case), profile.fold_case, profile)
 
 
 def prepared_lexical_overlap(query: PreparedWords, candidate: PreparedWords,
@@ -133,8 +135,10 @@ def prepared_lexical_overlap(query: PreparedWords, candidate: PreparedWords,
         raise TypeError("expected a fitted WordCommonnessProfile")
     if (type(query) is not PreparedWords or type(candidate) is not PreparedWords
             or query.fold_case != profile.fold_case
-            or candidate.fold_case != profile.fold_case):
-        raise ValueError("prepared lexical forms must share the fitted case policy")
+            or candidate.fold_case != profile.fold_case
+            or query._profile is not profile
+            or candidate._profile is not profile):
+        raise ValueError("prepared lexical forms must share the fitted profile and case policy")
     if weighting not in ("uniform", "idf"):
         raise ValueError("weighting must be uniform or idf")
     common = query.words & candidate.words
