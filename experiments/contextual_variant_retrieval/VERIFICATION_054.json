@@ -1,0 +1,67 @@
+{
+  "experiment": "EXP054",
+  "base_main": "b3fd3d3bd4bb049e9d7839b87be55b902e41e9f3",
+  "preregistration_commit": "893c6d7c4b6917d5ab2fe8babec85e4f57b24b03",
+  "measured_source_commit": "22fb6707ac129a712f246cd3230b7e6eed840a75",
+  "pr": 91,
+  "source_checkout": "exact pinned remote file subset; Git blob hashes checked, not full checkout",
+  "python": "3.12.16",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "source_blobs": {
+    "src/tokenizer_engine/spelling_variants.py": "675517ea14c6760c66bd558f5cd66b8da96e1419",
+    "tests/test_spelling_variants.py": "3d181f83359409f7632ea6167213b30e145e625f",
+    "src/tokenizer_engine/swedish_initial_sound.py": "f980277a7cac8c16f5132d2934907e5505d7682a",
+    "tests/test_swedish_initial_sound.py": "54363a4bb7c52f1307284ff23e0ceffd79282fa6",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "11dbbd8307b51462c9ac29664624e7e2b3c5ac98",
+    "tests/test_swedish_ascii_variants.py": "2565d4dd1ddf56ece11a0504a3df1ffe63407cd7",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "src/tokenizer_engine/__init__.py": "c91e28fbb074a87d394c9fb02879601c936a5003",
+    "experiments/contextual_variant_retrieval/PROTOCOL_054.md": "b5d704f3103ec3a03d770b3d42931009a1ebade3",
+    "src/tokenizer_engine/variant_retrieval.py": "c91b34c3a0defec25c97cdac925f27318b918a60",
+    "tests/test_variant_retrieval.py": "dba62b30b5fef4f7a35ca9c20bb17e7b1b81cd53",
+    "experiments/contextual_variant_retrieval/fixture.py": "773fe35b6c3ba073f13b69f2ef5a22cfc7fb780d",
+    "experiments/contextual_variant_retrieval/benchmark.py": "72611322f21f0c0b1a2c67bc2a19eb7083ebc5dc"
+  },
+  "source_sha256": {
+    "src/tokenizer_engine/spelling_variants.py": "9c3703d4c22d1c15ce316e6a1f11186b7f94d7f017af3df1bb2bd275f8137707",
+    "tests/test_spelling_variants.py": "069ac7fba336f386f4783af7ab761750549432f9393ff9559556c593533aa333",
+    "src/tokenizer_engine/swedish_initial_sound.py": "a5a4e64c7207c111ccabef6d85c9b14b2d3ca65ea5d04b7ed83c558f21c26422",
+    "tests/test_swedish_initial_sound.py": "e01caab99557be6a0d937b930f3b2f0eee0a88121532c023eb43826f6f5b4640",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "d1d43133a7f98b16390ede87ca3780d95c7e2ad6f46a9b426e1d0fe2d285c054",
+    "tests/test_swedish_ascii_variants.py": "d2457d5a0e61fd8ca95313bd95a3baa77857304431310cfae146936b9772d2e8",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "src/tokenizer_engine/__init__.py": "252ed80e518042b344c438b9b15908cf4d687ab864e50b4a12c8f2adceb8a1da",
+    "experiments/contextual_variant_retrieval/PROTOCOL_054.md": "4cb587c301ef8e696656b895d2a6ac8ed40773ea02a73675cfdc1cad1694c9fa",
+    "src/tokenizer_engine/variant_retrieval.py": "5af34e57dff76f5a939b9a220698481ab9100af977d171066c7701fcb5baa763",
+    "tests/test_variant_retrieval.py": "c0e383a184df49a45f00cb6f28fd713aee49af11b425ed84238e3a2c32f3a59a",
+    "experiments/contextual_variant_retrieval/fixture.py": "b16e438208dcd950dae6c274bf0ab8869a2e437362aa6fb92b77d9771f9fa499",
+    "experiments/contextual_variant_retrieval/benchmark.py": "85393f643c34a9e5b871047427d6fb57b31316d04bd72ab0922fca0f7296c733"
+  },
+  "receipt_sha256": "8a518b8d99e785292f176ec03adfcac27d02a7bef94d336851e856af58f1cc02",
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "seed0": "10 new + 9 EXP053 + 8 EXP052 + 16 EXP051 PASS",
+    "seed123": "10 new + 9 EXP053 + 8 EXP052 + 16 EXP051 PASS",
+    "full_package": "not run",
+    "optional_neural": "not run"
+  },
+  "fixture_scope": "first-party authored rule-co-designed train/evaluation retrieval probes; no independent Swedish gold or real classification",
+  "model_promoted": false,
+  "hosted_ci": false,
+  "archive_checks": {
+    "receipt_replay_and_corruption_controls": "5/5 PASS",
+    "research_ledger_unit_tests": "54/54 PASS",
+    "verify_experiments_unit_tests": "14/14 PASS",
+    "prior_EXP051_EXP052_EXP053_receipt_source_replay": "PASS",
+    "new_study_no_evidence_gaps_on_subset": true,
+    "full_repository_inventory": "not run on partial checkout"
+  }
+}
