@@ -467,7 +467,22 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
         if known[key].derived_status == 'documented_experiment' and judgment['assessment'] == 'source_preflight_only':
             raise ValueError(f'{key}: completed result mislabelled as preflight')
         expected_evidence = known[key].result or known[key].protocol
-        if judgment['evidence'] != expected_evidence:
+        # The reviewed lexical-exposure study has exactly one historical
+        # WSD019 measurement and one transparently linked WSD020 secondary.
+        # Its curated public landing may be the *secondary* result, but no
+        # other experiment can claim a component/foreign family as primary.
+        sanctioned_secondary = (
+            ADMINISTRATIVE_SECONDARY.get(key) is not None
+            and known[key].protocol == f"{key}/PROTOCOL_WSD019.md"
+            and judgment['evidence'] == f"{key}/RESULTS_WSD020.md"
+            and any(
+                family.identity == 'WSD020'
+                and family.role == 'secondary_study'
+                and family.result == judgment['evidence']
+                for family in known[key].evidence_families
+            )
+        )
+        if judgment['evidence'] != expected_evidence and not sanctioned_secondary:
             raise ValueError(f'{key}: curated evidence must reference its frozen primary result or preflight protocol')
         evidence = root / judgment['evidence']
         if (evidence.is_symlink() or not evidence.is_file() or
