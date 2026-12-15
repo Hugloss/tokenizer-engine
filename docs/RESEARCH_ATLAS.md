@@ -224,6 +224,52 @@ Do not promote a default semantic model, automatic sense substitutions,
 transitive synonyms, generalized compounds, causal LM-quality or
 production inference gain from these authored controls.
 
+## WSD013 — Cues cannot acquire independent support from another source line
+
+[WSD013 exact source-boundary research](../experiments/source_disjoint_cues/)
+is a new **source-integrity and evidence independence** engineering
+control on WSD010's public per-occurrence reviewed cue provider.
+The original [WSD010](../experiments/anchored_cue_evidence/) and
+[WSD012](../experiments/wsd010_public_transfer/) source and
+predictions remain immutable reference evidence.
+
+A frozen 38-case first-party authored counterfactual source
+compared original unchanged WSD010 before implementation against
+stricter source boundaries and an opt-in `CueSpanAudit`
+duplicate/competing-cue suppression adapter. Original source code
+and complete baseline output SHA256s were recorded under two
+hash seeds **before** the patch. WSD010 originally made
+**10** unsafe selections across vertical separators, **7**
+across punctuation or other nonwhitespace gaps, and **4**
+additional selections caused by independently named but
+source-overlapping cues. The corrected default preserved
+**12/12** positive same-line cases and passed **38/38**
+authored boundary checks. The opt-in strict adapter passed
+**38/38** overlap-safety checks. Historical original WSD010
+44-case and WSD012 56-case output digests remained identical.
+All original and revised per-case predictions, source spans,
+original byte offsets, independent source hashes and negative
+outcomes are retained in four complete baseline/candidate receipts.
+
+Connected original source spans are necessary but not sufficient
+to establish **independence of semantic evidence**, and none of
+these synthetic safety cases estimate natural Swedish WSD,
+metaphor, compound-boundary or sense-specific synonym accuracy.
+No original external source data or private question-bank content
+was added. The original WSD001 score/margin thresholds,
+WSD008 frames, WSD009 phrase renderer and WSD011 direct-only
+synonym logic stay unchanged. Real lexical coverage and
+source-adjudicated blind evaluation remain separate requirements.
+
+[Original preregistration](../experiments/source_disjoint_cues/PROTOCOL_WSD013.md),
+[full results](../experiments/source_disjoint_cues/RESULTS_WSD013.md),
+[baseline full originals](../experiments/source_disjoint_cues/legacy_013_seed0.json),
+[candidate full originals](../experiments/source_disjoint_cues/receipt_WSD013_seed0.json),
+[independent original Git auditor](../experiments/source_disjoint_cues/audit.py)
+and [public consumer guide](SOURCE_CUE_SAFETY.md). Do not
+promote a trained semantic model or automatic synonym replacement
+from these safety-only checks.
+
 ## How to explore and qualify evidence locally
 
 The inventory is read-only and has no model or network dependency:

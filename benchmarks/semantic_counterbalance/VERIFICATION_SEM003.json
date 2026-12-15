@@ -1,0 +1,52 @@
+{
+  "study": "SEM003",
+  "pr": 95,
+  "status": "mock_only_local_public_runner_source_qualified",
+  "preregistration_commit": "6829146e1c32761d564943f72427a02606ae25e2",
+  "original_main": "d6ff13873e15582903e0d36a3a0552549609283b",
+  "original_exact_checkout": "b035182ec2084989c200e21337afd1e58b506679",
+  "original_success_run": 49472683777,
+  "python": "3.11.18",
+  "existing_source_git_blobs": {
+    "public_sem001_cases": "d82748b4943ced5b2e1e89539e09d836afc27c3d",
+    "original_sem002_scorer": "6c301553eb7228eb05c78cc041474619e996a49a",
+    "existing_bench051_http_guards": "95e00d4aab0627fbaa20e4ae711913fc1c103cf0"
+  },
+  "new_source_git_blobs": {
+    "local_public_runner": "f05006e5542d9d5a4701fe6ce29fed829ac573f1",
+    "mocked_http_tests": "8557f1a9a025488560bbd4d23d7ea2072f76b3ac"
+  },
+  "original_public_sem001_sha256": "51ef2b9ef5f9eb12e095cc2e037889168948bf1aac292c5f3727c024f6b9d689",
+  "controls": {
+    "fake_oracle": "72/72 calls; 36/36 jointly correct — test-only gold stub",
+    "fake_always_A": "72/72; 0/36 jointly correct, 0/36 consistent",
+    "fake_abstain_all": "72/72; 6/36 jointly correct, 36/36 consistent, 0/30 clear coverage"
+  },
+  "original_test_counts": {
+    "sem003_hashseed0": "14/14 PASS",
+    "sem003_hashseed123": "14/14 PASS",
+    "original_sem002": "18/18 PASS",
+    "original_sem002_source_receipts": "14/14 PASS",
+    "original_local_bench051_privacy": "9/9 PASS",
+    "original_sem001": "11/11 PASS",
+    "research_ledger": "54/54 PASS",
+    "standard_library_package": "509/509 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "directories": 67,
+    "unreviewed": 0
+  },
+  "optional_pytorch_modules_not_run": [
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py",
+    "tests/test_neural.py"
+  ],
+  "external_model_called": false,
+  "real_accuracy_tested": false,
+  "private_data_loaded": false,
+  "public_case_source_changed": false,
+  "original_sem002_source_changed": false,
+  "temporary_workflow_deleted": false,
+  "combined_main_parent": "3a96476f3ae6e2797eece39f568eeb698fcdc655",
+  "combined_final_verification_status": "pending"
+}
