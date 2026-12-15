@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "study": "WSD021",
+  "type": "synthetic_first_party_reviewed_source_boundary_safety_not_semantic_accuracy",
+  "starting_main": "3e153f18dc7193bc49eeedbe27b9e1766e478842",
+  "protocol_frozen_first_commit": "1b4ccd5b7fcaab0043e1c3dbd15d0a7a4f50f572",
+  "original_input_count": {
+    "cases": 36,
+    "frame_declarations": 7,
+    "rule_groups": 5
+  },
+  "original_input_sha256": {
+    "cases": "c0caebaf10a4eb4f1214c684f409e0db5151739589973b6cf65d38ef6ed7f29b",
+    "reviewed_frames": "8fe57fa2fcc8b069ec27cb8b9a20c0b0721ead5fe2ab944da7beeff1eabf25a2"
+  },
+  "original_legacy_run": {
+    "run_id": 49480578458,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49480578458",
+    "conclusion": "success",
+    "checked_git_head": "e3c2d5ed515e403a95fe5523b8a6cec30ee2d0cd",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "verified_original_source_byte_identical_to_base_main": true,
+    "contextual_frames_source_sha256": "fe4b32b8fde80d41d06351d47e229615db8a44418f406ca23af747dbb78693f0",
+    "full_outcomes_sha256": "8c96b8fff8f483348c52b12d491971467b6fe378d7ffae417c7f4fadab382ee3",
+    "reviewed_matches_correct": 22,
+    "reviewed_matches_wrong": 14,
+    "wrong_cross_mention_matches": 9,
+    "false_sense_conflicts": 4,
+    "false_blocker_vetoes": 1,
+    "archived_original_full_receipts": [
+      "legacy_WSD021_seed0.json",
+      "legacy_WSD021_seed123.json"
+    ]
+  },
+  "original_candidate_run": {
+    "run_id": 49480865254,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49480865254",
+    "conclusion": "success",
+    "checked_git_head": "f6e2f17e5d67f8b81b5f2ec27f2682267c17844c",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions_per_seed": 102,
+    "total_focused_test_executions": 204,
+    "contextual_frames_source_sha256": "1c4e4aa7fbc3b8c8fb08c8a742a9659a8621a97e018e59757d7f830247142eae",
+    "full_outcomes_sha256": "57a0b5b3a0a3f07a3a0703d95b96c091d0da6dce782e1a21223cfae793b77728",
+    "corrected_matches": 36,
+    "preserved_correct": 22,
+    "remaining_false_source_matches": 0,
+    "remaining_false_conflicts": 0,
+    "remaining_false_blocker_vetoes": 0,
+    "archived_full_original_candidate_receipts": [
+      "receipt_WSD021_seed0.json",
+      "receipt_WSD021_seed123.json"
+    ]
+  },
+  "scope_limits": [
+    "All 36 cases and seven reviewed frames are first-party authored source-integrity probes, not a heldout Swedish corpus or random sample.",
+    "The frame evidence is a caller-reviewed hypothesis, not a learned sense identity or independently verified semantic gold.",
+    "Cross-mention source cutoff can intentionally reduce contextual recall in unmeasured constructions; same-form repeated words may be used genuinely as contextual evidence but this policy forbids borrowing it.",
+    "No real Swedish compound meaning, metaphors, idioms, synonym grammatical interchange, supervised/LLM accuracy, throughput, memory or source rights conclusions.",
+    "No change to original WSD001 thresholds, WSD009 phrase templates, WSD010 cue rules, WSD011 direct-only synonym graph or learned WSD014-020 model defaults."
+  ],
+  "model_promoted": false,
+  "temporary_ci_workflows_removed_after_archiving_results": true,
+  "independent_audit_qualification": "pending final original Git-source/case-level auditor run"
+}
