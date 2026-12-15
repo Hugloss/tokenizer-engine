@@ -372,6 +372,13 @@
       "limitation": "Crucial negative one-cold-pair controls regressed: large overlapping 0.954x/0.933x, large mostly disjoint 0.958x/0.937x, and small overlap 0.851x/0.844x; small overlap at two comparisons remained below qualification at 1.016x/1.028x. Original documents and compact source/mention objects were prepared outside timed arms. Fictional static two-source reuse, no production caching, cold arbitrary topology, memory/RSS, real Swedish sense correctness, learned tokenizer quality, language-model loss or inference improvements are measured.",
       "model_promoted": false
     },
+    "experiments/spelling_variant_evidence": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/spelling_variant_evidence/RESULTS_051.md",
+      "limitation": "69 hand-authored rule-co-designed probes, not independent Swedish gold. Five unreviewed variant misses, four negative/ambiguous inputs with candidates, heuristic candidates never trusted. No verified pronunciation, entity identity, semantic classification, speed or model quality gain.",
+      "model_promoted": false,
+      "takeaway": "EXP051 adds reusable opt-in spelling candidate lookup with exact/NFC/alias precedence and Swedish heuristic traces. All three requested variants and 21/26 unreviewed variants were retrieved; exact identity controls 28/28. Unsafe first-candidate selection falsely accepted 4/13 negative/ambiguous cases; guarded 0/13. Row receipt and deterministic replay preserved."
+    },
     "experiments/stable_compound_rank": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/stable_compound_rank/RESULTS_018.md",
@@ -399,6 +406,20 @@
       "limitation": "All timings are authored fictional lexical CPU components, not real Swedish morphology, semantic disambiguation, classifier accuracy, causal LM loss or vLLM throughput. Original 8-path guard failed (81.4% bounded dense speed). Amended 4-path threshold was explicitly frozen only after the first result; its positive synthetic guard does not validate production defaults.",
       "model_promoted": false,
       "takeaway": "State-local streaming rank promotion after four competing paths achieved 5.612x dense, 1.059x sparse, 1.061x Unicode, 1.591x unknown and 1.113x independent authored overlap gains vs original, with 7,776 complete exact parity checks across both runs. The production default is unchanged and all negative original receipts are retained."
+    },
+    "experiments/swedish_ascii_variants": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_ascii_variants/RESULTS_053.md",
+      "limitation": "63 fresh rule-co-designed authored probes, not independent gold. Five mixed/short/other-accent misses; negative/ambiguous candidate coverage 3/12 versus 2/12; no trusted fuzzy selection. Whole-word vocabulary required; no semantic, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP053 composes unchanged EXP052 keys with weaker Swedish ASCII digraph and missing-mark signatures. Variant retrieval 26/31 vs 0/31, 20/20 exact words/IDs retained. Unsafe first candidate accepts 3/12 negative-or-ambiguous queries; guarded 0/12. Full receipt and replay retained."
+    },
+    "experiments/swedish_initial_sound": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_initial_sound/RESULTS_052.md",
+      "limitation": "61 fresh hand-authored, rule-co-designed probes; not independent Swedish gold. Three unsupported prefix/interior spellings missed; candidate-bearing negative/ambiguous inputs increased from 2/14 to 5/14. Strict abstention is a policy, not validated semantic precision. No pronunciation, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP052 composes unchanged EXP051 with initial Swedish j/sj/tj sound groups (separate weak channel). On 24 authored positive variant queries, prior 0/24 vs composed 21/24; 23/23 exact and identifier controls preserved. Unsafe first-candidate selection falsely accepted 5/14 negative/ambiguous queries, guarded 0/14. Full deterministic row receipts and misses retained."
     },
     "experiments/swewic_context_baselines": {
       "assessment": "real_pairwise_provisional",
