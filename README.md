@@ -505,3 +505,8 @@ For wider sound-inspired candidate retrieval, supply `tokenizer_engine.swedish_i
 ### Swedish ASCII spelling evidence (EXP053)
 
 Use `tokenizer_engine.swedish_ascii_variants.swedish_ascii_variant_keys` as the `SpellingVariantIndex` key builder to compose unchanged EXP052 hypotheses with weak ASCII digraph and missing-mark candidates. Example traedgaard → Trädgård, rormokare → rörmokare, waermevaexlare → värmeväxlare. [EXP053](experiments/swedish_ascii_variants/RESULTS_053.md) retrieved 26/31 fresh authored variant probes; prior 0/31, exact controls 20/20. Extra collisions are suggestions only. This is not a transliteration standard, segmentation or real classification evaluation.
+
+
+### Contextual variant lexical retrieval (EXP054)
+
+`tokenizer_engine.variant_retrieval.VariantRetrievalIndex` fits an immutable-in-practice, task-neutral typed vocabulary/DF on caller tokenized TRAIN documents. `LexicalToken(surface, "word")` permits opt-in OOV spelling hypotheses; `LexicalToken(surface, "literal")` preserves exact case, including protected technical IDs. Prepare each query once, then score many training documents with exact, ungated or contextual weak-evidence modes and inspect contributions. Labels and token typing remain caller-owned; there is no classifier or entity resolver in the API. [EXP054](experiments/contextual_variant_retrieval/RESULTS_054.md) found authored activity 14/24 → 22/24 ungated, 21/24 contextual; parts 14/22 → 19/22 ungated, 18/22 contextual, with unchanged negative abstention. Ungated was better on this fixture and all modes missed contradictory context/identifier controls. No model promotion or real classification evidence.
