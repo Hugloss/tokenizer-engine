@@ -1,0 +1,61 @@
+{
+  "study": "WSD019",
+  "status": "real_source_post_existing_test_exposure_diagnostic_only",
+  "preregistration_commit": "f41cbe47e724040cf3f4d71a9cbe8dfcd8b0c4d6",
+  "original_main": "1331b0388c84556cd4da8952b5ca8bbf7a76258a",
+  "original_measured_commit": "4751ef7ac2458779da0144ba7bf0d3f11fb3bfee",
+  "original_run_id": 49478864550,
+  "original_job_id": 152317095356,
+  "original_conclusion": "success",
+  "python": "3.11.18",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "hashseed": "0",
+  "original_full_receipt_sha256": "f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7",
+  "source_git_blobs": {
+    "experiments/swewic_lexical_exposure/PROTOCOL_WSD019.md": "37bc4d8e9c61762385d4e18eb841ec0c18e6eaaf",
+    "experiments/swewic_lexical_exposure/exposure.py": "af764a910f2646949a700a9a7beadf951017b2b8",
+    "experiments/swewic_lexical_exposure/evaluate.py": "3def7c1d1537e7a4e6cea4e9b83149db9b7ed08a",
+    "experiments/swewic_context_baselines/evaluate.py": "f173f88d4308daf90bf2d2648a2a7fa571795197",
+    "experiments/swewic_char_context/audit.py": "eaf8b06fe497d934a74051de39045b6c59381c83"
+  },
+  "original_source_sha256": {
+    "experiments/swewic_char_context/audit.py": "d0d863d293a349993d02ff3bfffeffef635240d2a6c199aa53661211221dca83",
+    "experiments/swewic_context_baselines/evaluate.py": "b8981040df799455c1efe03233009ff91d3f64f5e56f251ddda9d64b3472feba",
+    "experiments/swewic_lexical_exposure/PROTOCOL_WSD019.md": "3e18619ccf04a759cd320fce87b3090ea4b6a9961e5f7608afcaec19d043f997",
+    "experiments/swewic_lexical_exposure/evaluate.py": "26b9246bcd648b86f3f47fa9badb4bc66c26d2a627478374f195ce1f488240ea",
+    "experiments/swewic_lexical_exposure/exposure.py": "f407d348889032d8d94c839c01d04a874ffc311a91c67659fe41e8a030658c09"
+  },
+  "original_wsd014_trace_sha256": {
+    "dev": "358dd3dd537fd397b3009f6e96441c6f4f9b06285878994589f5d148e6ed50cb",
+    "test": "5f59ad002a2a5b9b5bb5c6d318cbf90e8aaaef3dc2c96143a326f8ee26c2d17a"
+  },
+  "train_cases": 4486,
+  "dev_cases": 500,
+  "test_cases": 1000,
+  "clean_cases": 999,
+  "train_unique_original_focal_surfaces": 1768,
+  "dev_unique_original_focal_surfaces": 570,
+  "original_flags_sha256": "6b951acc67160be8b2a7d1d6f8beea35558bae1f6769b70ec14ec54368570541",
+  "original_scorecards_sha256": "2ecea0f2a23ccf208def9d1766ea210c012d39a9581b2c7c219f20cdb7d7dd1f",
+  "original_focused_verification": {
+    "preflight_run": 49478794632,
+    "original_run": 49478864550,
+    "new_wsd019_seed0": "14/14 PASS",
+    "new_wsd019_seed123": "14/14 PASS",
+    "historical_wsd014_audit": "10/10 PASS",
+    "historical_wsd005_preflight": "11/11 PASS",
+    "research_ledger": "54/54 PASS"
+  },
+  "tests_archived": false,
+  "independent_corpus_free_audit_pending": true,
+  "private_corpus_strings_committed": false,
+  "per_word_hashes_committed": false,
+  "original_source_read_passes_per_member": 1,
+  "no_model_fit_or_model_selection": true,
+  "no_independent_heldout_accuracy_claim": true,
+  "no_lemma_disjointness_claim": true,
+  "temporary_ci_removed": false
+}
