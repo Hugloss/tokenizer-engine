@@ -134,7 +134,7 @@ def _check_trace(trace,text,mention,rule_group):
             or type(trace["word_distance"]) is not int
             or not 1<=trace["word_distance"]<=6):
         raise ValueError("Original Unicode/UTF-8 cue location changed")
-    if start<mention.end and end>mention.start:
+    if start<mention.end() and end>mention.start():
         raise ValueError("Cue illegally overlaps annotated focus source")
     if not any(
         rule["sense_id"]==trace["sense_id"]
