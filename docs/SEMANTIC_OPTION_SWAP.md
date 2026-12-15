@@ -97,3 +97,22 @@ PYTHONPATH=src:. python -m benchmarks.semantic_counterbalance.benchmark baseline
 
 [Preregistered SEM002 protocol](../benchmarks/semantic_counterbalance/PROTOCOL_SEM002.md)
 records the hypotheses and required negative results.
+
+## Exact source qualification
+
+[Original two-seed control run #49471198173](https://github.com/Hugloss/tokenizer-engine/actions/runs/49471198173)
+reported unchanged-source, deterministic option-swap and mandatory
+negative-control values. [Final original-receipt audit
+#49471577395](https://github.com/Hugloss/tokenizer-engine/actions/runs/49471577395)
+passed **14/14 independent receipt/source/corruption tests** and
+**464/464 standard-library package tests**, with no new model prediction
+data or private source. The first archival attempt failed on an auditor
+test import typo and is recorded in
+[SEM002 original results](../benchmarks/semantic_counterbalance/RESULTS_SEM002.md).
+
+The original seed-0 and seed-123 complete receipts, independent
+auditor and verification manifest are stored under
+[benchmarks/semantic_counterbalance](../benchmarks/semantic_counterbalance/).
+**No actual LLM evaluation has been run yet**; the next evidence input
+must be the same externally frozen predictor applied to both
+complete JSONL prompt sets.
