@@ -159,3 +159,35 @@ The original real-source fit was executed **once** at
 All subsequent workflows are strictly **no-source-download receipt audits**.
 The WSD016 result has NOT been rerun against publisher TEST; the
 predeclared failed balanced-accuracy gate is final.
+
+## Final exact-checkout latest-main audit and cleanup
+
+The WSD016 branch reconciled the concurrently merged independent
+WSD015 cutoff tradeoff and EXP056 synthetic six-view fusion study,
+without editing either implementation or original research receipts.
+WSD015's merged 999-case original TEST outcome is **565/999 versus
+569/999 prior WSD014**, with positive recall **167/500 vs 109/500**
+but more false-same matches **101 vs 39**; WSD016 performed NO further
+publisher TEST scoring.
+
+[Final no-source combined-main audit #49476922772](https://github.com/Hugloss/tokenizer-engine/actions/runs/49476922772)
+**SUCCEEDED** on exact checked source
+`71167d6e40be8ab7cbd90888bdd40635ae5c930b`:
+independent WSD016 original source/whole-receipt/500-case corruption
+controls **15/15**, original WSD016 source tests **11/11 per hash
+seed 0 and 123**, prior WSD014 **10/10**, prior WSD006 **8/8**,
+research ledger **54/54** over **72/72 reviewed experiment directories**,
+and the package standard-library-only suite **531/531** with
+**zero failures, errors or skips** across 60 tested modules.
+Three optional PyTorch-dependent modules were **not run**, not represented
+as a passing neural suite.
+
+This independent final verification performed **no new real-data
+download, training, threshold search or TEST evaluation** and did
+not alter the original 500 numerical DEV case observations, code
+Git blob identities or preregistered negative admission.
+The temporary branch-only GitHub Actions workflow was
+**deleted after successful verification** so no recurring hosted job
+was added. The original source/fit remains experimental and
+**not promoted to any package default or automatic meaning-equivalence
+selector**.
