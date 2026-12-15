@@ -116,5 +116,50 @@ class PreparedReuseTests(unittest.TestCase):
             self.assertEqual(scanner.call_count, 3)
 
 
+
+class ProfileIdentityTests(unittest.TestCase):
+    def test_prepared_sets_reject_different_train_profiles_even_same_case_policy(self):
+        from tokenizer_engine.word_commonness import (
+            prepare_words, prepared_lexical_overlap,
+        )
+        first = fit_word_commonness(("bolaget bedriver målning", "bolaget säljer rör"))
+        second = fit_word_commonness(("bolaget bedriver målning", "bolaget säljer rör"))
+        assert first is not second
+        q = prepare_words("bolaget målar", first)
+        good = prepare_words("bolaget säljer", first)
+        wrong = prepare_words("bolaget säljer", second)
+        self.assertEqual(prepared_lexical_overlap(q, good, first),
+                         lexical_overlap("bolaget målar", "bolaget säljer", first))
+        with self.assertRaisesRegex(ValueError, "share the fitted"):
+            prepared_lexical_overlap(q, wrong, first)
+        with self.assertRaisesRegex(ValueError, "share the fitted"):
+            prepared_lexical_overlap(q, good, second)
+
+    def test_nonprepared_public_constructor_cannot_bypass_profile_binding(self):
+        from tokenizer_engine.word_commonness import (
+            PreparedWords, prepare_words, prepared_lexical_overlap,
+        )
+        profile = fit_word_commonness(("fabrik målar", "fabrik bygger"))
+        real = prepare_words("målar", profile)
+        manual = PreparedWords(frozenset(("målar",)), True)
+        with self.assertRaises(ValueError):
+            prepared_lexical_overlap(manual, real, profile)
+
+    def test_private_lexical_content_not_exposed_in_debug_repr(self):
+        from tokenizer_engine.word_commonness import prepare_words
+        private_term = "sensitiveinternalvocabularyword"
+        profile = fit_word_commonness((private_term, "anotherprivateword"))
+        prepared = prepare_words(private_term, profile)
+        for value in (profile, prepared, (profile, prepared)):
+            self.assertNotIn(private_term, repr(value))
+            self.assertNotIn("anotherprivateword", repr(value))
+
+    def test_prior_public_sni_parts_benchmark_predictions_unchanged(self):
+        from benchmarks.domain_commonness.benchmark import evaluate, load
+        data = evaluate(*load())["domains"]
+        for domain in ("sni_activity", "spare_parts"):
+            self.assertEqual(data[domain]["uniform"]["correct"], 9)
+            self.assertEqual(data[domain]["idf"]["correct"], 10)
+
 if __name__ == "__main__":
     unittest.main()
