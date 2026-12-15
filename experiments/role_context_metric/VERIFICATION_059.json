@@ -1,0 +1,57 @@
+{
+  "experiment": "EXP059",
+  "base_main": "b103eb77323660e5dcdd926df77a7af63ad2c238",
+  "preregistration_commit": "d9479eca9384fc632b2d0fb145b1ca10162c6099",
+  "measured_source_commit": "75e03f885d671da4711af026ef91e23211b59b2d",
+  "pr": 111,
+  "source_checkout": "pinned remote experiment and prior held-out input audit blobs; not full checkout",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "initialization_seeds": [
+    0,
+    17,
+    123
+  ],
+  "source_blobs": {
+    "experiments/role_context_metric/PROTOCOL_059.md": "5e12c1c5103abc7147f5ac464727943a4f36c24f",
+    "experiments/role_context_metric/experiment.py": "6dc2192a4c2d333e9c2cad2160f825c20ad7be66",
+    "experiments/role_context_metric/test_experiment.py": "e11ea749906482171926185ca09a300ad490fed4",
+    "experiments/adaptive_pair_fusion/receipt_057_seed0.json": "f7e4cbc933f9000b2d1dbfde071609cefe22310c",
+    "experiments/siamese_lexical_embeddings/INPUTS_058.json": "0ad4f0f313aa00c18353a341748e85407b532192"
+  },
+  "source_sha256": {
+    "experiments/role_context_metric/PROTOCOL_059.md": "159e6aba4bef2650a5637980081f4df3918bbbf43889a2bfde7a1ddd5bb270ac",
+    "experiments/role_context_metric/experiment.py": "f29fb3d32762217f246e11033efe512b1c08ae0f507e99e0540e9f050b76e86c",
+    "experiments/role_context_metric/test_experiment.py": "86deada0c7f978b3f719afc9a8cf2e36b552cb879a463e56ca64ee8d107abbf2",
+    "experiments/adaptive_pair_fusion/receipt_057_seed0.json": "09fd3b68d9e414559ae0de341a8b9bf2dda2e7d676ea2e528770e8be17ec3348",
+    "experiments/siamese_lexical_embeddings/INPUTS_058.json": "030ef673627ceeba82760d6baf99b2c9df54e8ec4c50fb132bbf352d5e5226c1"
+  },
+  "receipt_sha256": {
+    "experiments/role_context_metric/receipt_059.json": "965d402c5d0c2174d13656e8acac87b58a5362e5a523300e78ecd16c1190813a",
+    "experiments/role_context_metric/receipt_059_seed0.json": "0c6eab744ff65606b31f19f400c8ca890a986e361eb7d3c632c81f510ee0eb6a",
+    "experiments/role_context_metric/receipt_059_seed123.json": "9c239521e05341bb4ad00b66184228e03a47c024ce6aefa329159a4affe62fa3",
+    "experiments/role_context_metric/receipt_059_seed17.json": "40981e08fd884a03384d00bcf553ed01d36e56365c8da531a42796d49e00570d",
+    "experiments/role_context_metric/INPUTS_059.json.gz": "4a8d736426c397d6b220e3646ad5681d053e65d24f88f927ddfab11f61104646"
+  },
+  "uncompressed_inputs_sha256": "8306cc9bd49c4cb1fd27db4bd5fe13820688d6761ec9599ca3279f2198663519",
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "focused_prefit": "6/6 PASS",
+    "full_package": "not run",
+    "optional_torch": "not run",
+    "model_and_audit_seed123": "11/11 PASS",
+    "exact_refit": "12/12 PASS",
+    "corrupt_prediction_score_pair": "3/3 rejected"
+  },
+  "model_promoted": false,
+  "hosted_ci": false
+}
