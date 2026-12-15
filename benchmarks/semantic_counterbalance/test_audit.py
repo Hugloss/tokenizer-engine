@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from audit import audit_data, audit_file, ORIGINAL_SHA256, RECEIPT_SHA256
+from audit import audit_data, audit_file, FIXED_GOLD_SHA256, RECEIPT_SHA256
 
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -86,7 +86,7 @@ class AuditedPublicCounterbalance(unittest.TestCase):
 
     def test_source_pins_include_original_unchanged_sem001(self):
         self.assertEqual(self.raw["0"]["source"]["original_cases"],
-                         ORIGINAL_SHA256)
+                         FIXED_GOLD_SHA256)
         self.assertEqual(
             self.raw["0"]["original_inputs_sha256"],
             self.raw["123"]["original_inputs_sha256"])
