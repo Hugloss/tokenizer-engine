@@ -226,12 +226,54 @@ def _paired_clean(rows,selected):
     }
 
 
+def _working_blob(path):
+    return subprocess.check_output(
+        ["git","hash-object",str(path)],cwd=ROOT,text=True,
+    ).strip()
+
+
+def inspect_canonical_wrapper(wrapper,seed):
+    """Audit the unique WSD018 family without changing historical WSD015 bytes."""
+    require(type(wrapper) is dict and wrapper.get("schema_version")==1 and
+            wrapper.get("study")=="WSD018" and
+            wrapper.get("historical_original_study_id")==
+                "WSD015_binary_decision_portfolios" and
+            wrapper.get("canonical_experiment_directory")==
+                "experiments/swewic_binary_portfolio" and
+            wrapper.get("original_hash_seed")==seed and
+            wrapper.get("original_workflow_run")==RUN and
+            wrapper.get("original_measured_head")==MEASURED_HEAD and
+            wrapper.get("model_promoted") is False and
+            wrapper.get("original_receipts_renamed_without_reencoding") is True,
+            "canonical WSD018 identifier or historical provenance was forged")
+    manifest=HERE/f"original_manifest_WSD015_seed{seed}.json"
+    archive=HERE/f"original_WSD015_seed{seed}.json.xz.b64"
+    require(wrapper.get("original_numeric_manifest_path")==
+                f"experiments/swewic_binary_portfolio/{manifest.name}" and
+            wrapper.get("original_lossless_case_archive_path")==
+                f"experiments/swewic_binary_portfolio/{archive.name}" and
+            wrapper.get("original_numeric_manifest_git_blob")==_working_blob(manifest) and
+            wrapper.get("original_lossless_case_archive_git_blob")==_working_blob(archive) and
+            wrapper.get("original_1500_predictions_sha256")==ORIGINAL_OUTCOME_SHA and
+            wrapper.get("original_development_selected")=="char_reference" and
+            wrapper.get("original_dev_gate_passed") is False and
+            wrapper.get("original_clean_char_correct")==569 and
+            wrapper.get("original_clean_union_correct")==567 and
+            wrapper.get("original_clean_same_TP")=={"char":109,"union":130} and
+            wrapper.get("original_clean_false_positives")=={"char":39,"union":62} and
+            wrapper.get("source_publisher_text_and_private_data_included") is False,
+            "canonical WSD018 wrapper does not match exact original raw source receipts")
+
+
 def read_receipt(seed):
     require(seed in JOBS,"unknown seed")
-    manifest=json.loads((HERE/f"receipt_WSD015_seed{seed}.json").read_text(
+    manifest=json.loads((HERE/f"original_manifest_WSD015_seed{seed}.json").read_text(
         encoding="utf-8"))
     b64=(HERE/f"original_WSD015_seed{seed}.json.xz.b64").read_text(
         encoding="ascii").strip()
+    wrapper=json.loads((HERE/f"receipt_WSD018_seed{seed}.json").read_text(
+        encoding="utf-8"))
+    inspect_canonical_wrapper(wrapper,seed)
     require(manifest.get("archive_encoding","").startswith("base64 RFC4648") and
             manifest.get("complete_envelope_bytes")==len(b64),
             "compressed complete-original archive envelope mismatch")
@@ -304,8 +346,16 @@ def inspect(seed,manifest,payload,*,original_source=None):
         b=git_original(MEASURED_HEAD,path)
         require(files[path]==hashlib.sha256(b).hexdigest(),
                 "original exact source Git code/blob digest drift: "+path)
-        require((ROOT/path).read_bytes()==b,
-                "working source differs from measured model or input: "+path)
+        # Protocol and evaluator were administratively RENAMED/updated
+        # only AFTER the first real measurement. The original source
+        # remains pinned at MEASURED_HEAD; requiring its CURRENT filename
+        # here would misrepresent this source-trace history.
+        if path not in (
+            "experiments/swewic_binary_portfolio/PROTOCOL_WSD015.md",
+            "experiments/swewic_binary_portfolio/benchmark.py",
+        ):
+            require((ROOT/path).read_bytes()==b,
+                    "working original model/source differs from measured input: "+path)
     complete=payload.get("complete_predictions")
     require(type(complete) is dict and set(complete)=={"dev","test"} and
             sha(complete)==ORIGINAL_OUTCOME_SHA,
