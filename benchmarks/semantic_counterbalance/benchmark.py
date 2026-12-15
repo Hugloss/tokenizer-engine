@@ -7,6 +7,7 @@ submitted* choices on the unchanged SEM001 first-party public cases.
 from __future__ import annotations
 
 import argparse
+import io
 from collections import defaultdict
 from hashlib import sha256
 import json
@@ -40,8 +41,9 @@ def load_public_cases() -> tuple[dict, ...]:
     raw = sem001.CASES.read_bytes()
     if sha256(raw).hexdigest() != PUBLIC_CASES_SHA256:
         raise ValueError("the original public SEM001 source has changed")
-    with sem001.CASES.open(encoding="utf-8") as stream:
-        return sem001.load_cases(stream)
+    # Parse the *same* original bytes that were fingerprinted, not a second
+    # mutable filesystem read (TOCTOU prevention even in local evaluation).
+    return sem001.load_cases(io.StringIO(raw.decode("utf-8", errors="strict")))
 
 
 def _require_original_cases(cases: tuple[dict, ...]) -> None:
@@ -234,8 +236,16 @@ def baseline_controls(cases: tuple[dict, ...]) -> dict[str, dict]:
     }
 
 
+class _QuietArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        # Even rejected --cases / --private paths or incidental unknown
+        # options must not be echoed into CI logs or error transcripts.
+        print("SEM002 invalid command", file=sys.stderr)
+        raise SystemExit(2)
+
+
 def run(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
+    parser = _QuietArgumentParser(
         description="SEM002 paired public semantic option swap, no model server")
     parser.add_argument("mode", choices=("inputs", "baselines", "score"))
     parser.add_argument("--order", choices=(ORIGINAL, SWAPPED))
