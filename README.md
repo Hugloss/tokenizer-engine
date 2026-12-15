@@ -511,6 +511,11 @@ Use `tokenizer_engine.swedish_ascii_variants.swedish_ascii_variant_keys` as the 
 
 `tokenizer_engine.variant_retrieval.VariantRetrievalIndex` fits an immutable-in-practice, task-neutral typed vocabulary/DF on caller tokenized TRAIN documents. `LexicalToken(surface, "word")` permits opt-in OOV spelling hypotheses; `LexicalToken(surface, "literal")` preserves exact case, including protected technical IDs. Prepare each query once, then score many training documents with exact, ungated or contextual weak-evidence modes and inspect contributions. Labels and token typing remain caller-owned; there is no classifier or entity resolver in the API. [EXP054](experiments/contextual_variant_retrieval/RESULTS_054.md) found authored activity 14/24 → 22/24 ungated, 21/24 contextual; parts 14/22 → 19/22 ungated, 18/22 contextual, with unchanged negative abstention. Ungated was better on this fixture and all modes missed contradictory context/identifier controls. No model promotion or real classification evidence.
 
+
+### Typed source-support evidence (EXP055)
+
+`tokenizer_engine.variant_source_support.VariantSourceSupportIndex` compiles immutable typed document postings from a fitted `VariantRetrievalIndex`. Prepare each query once; inspect one support group per distinct exact or OOV spelling source, with alternative target postings unioned, not counted as independent sources. Literal identifiers remain exact; truncated and zero-IDF contributions are excluded. [EXP055](experiments/variant_source_agreement/RESULTS_055.md) tested experiment-only exact/all-source agreement guards on separate 20-case activity/parts cohorts. All-source abstention rose to 7/7 and 9/9 but lost two answerable noisy cases in each domain. No default classifier, statistical independence, calibrated confidence, or real-world accuracy claim.
+
 ## WSD013 — Source-bounded meaning evidence and overlap safety
 
 WSD013 corrected a concrete WSD010 source-evidence error: its
