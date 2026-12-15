@@ -263,6 +263,7 @@ class LedgerTests(unittest.TestCase):
             ('compact_context','042','test_compact_context.py'),
             ('mention_source_index','037','test_context_document_index.py'),
             ('anchored_cue_evidence','WSD010','test_contextual_cues.py'),
+            ('source_disjoint_cues','WSD013','test_source_disjoint_cues.py'),
             ('contextual_frames','WSD008','test_contextual_frames.py'),
             ('semantic_alignment','WSD011','test_semantic_alignment.py'),
         ):
