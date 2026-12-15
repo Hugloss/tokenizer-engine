@@ -79,6 +79,12 @@ class FrozenCharNgramBenchmarkTests(unittest.TestCase):
             self.assertEqual(row["abstention_accuracy"], 0)
             self.assertEqual(row["failures_by_phenomenon"], {"underspecified": 2})
 
+    def test_archived_public_aggregate_receipt_replays_exactly(self):
+        receipt = json.loads((Path(bench.__file__).with_name(
+            "RECEIPT_CHARREF001.json")).read_text(encoding="utf-8"))
+        self.assertEqual(receipt, bench.evaluate(self.train, self.held))
+        self.assertEqual(set(receipt["domains"]), set(bench.DOMAIN_CASEFOLD))
+
     def test_permutation_and_hash_stability(self):
         expected = bench.evaluate(self.train, self.held)
         self.assertEqual(expected, bench.evaluate(tuple(reversed(self.train)),
