@@ -398,3 +398,27 @@ abstention measured; do not retune against the already viewed 999 cases.
 ## EXP056 — Six-view trainable neural fusion
 
 [Protocol](../experiments/six_view_neural_fusion/PROTOCOL_056.md), [results](../experiments/six_view_neural_fusion/RESULTS_056.md), [summary](../experiments/six_view_neural_fusion/receipt_056.json): six parallel learned branch projections and shared softmax classifier trained on 600 first-party authored probes, with three seeds and nine arms per task. Activity 58.73% BPE → 88.89% full; parts 29.37% → 71.43%; sense 85.42% → 100%. All-view linear beats full on parts (73.02%) and dropping BPE helps both classification domains. Full parameter budget is larger than BPE-only; synthetic co-designed lexical evidence, not independent gold. All seed-level predictions preserved, no default promotion or production classifier claim.
+
+## WSD015 — Do not trade semantic equivalence safety for recall without evidence
+
+The [frozen DEV-only recall guard](../experiments/swewic_recall_guard/PROTOCOL_WSD015.md)
+applied the unchanged WSD014 character context model to original
+SweWiC 2.0 pair labels. It selected a lower cutoff **0.03** (prior 0.05)
+after a preregistered 21-point DEV cutoff grid and a DEV minimum
+negative specificity, accuracy-loss and TP gain guard.
+
+On the original **999 exact-pair-clean real Swedish** TEST, the
+candidate increased same-sense TP **109→167** (recall 21.8→33.4%)
+but also increased false same-sense matches **39→101**, reducing
+different-sense specificity **92.18→79.76%** and overall correct
+**569→565**. Exact paired p≈0.784; the DEV 80% specificity guard
+**did not meet its threshold on TEST**. No production model promoted.
+
+The [full results](../experiments/swewic_recall_guard/RESULTS_WSD015.md),
+[numeric receipt](../experiments/swewic_recall_guard/receipt_WSD015.json),
+[1,500 complete decisions with DEV numeric scores](../experiments/swewic_recall_guard/receipt_WSD015_cases.json),
+[independent auditor](../experiments/swewic_recall_guard/audit.py) and
+[policy API guide](RECALL_GUARD.md) preserve this as a positive-class
+recall gain but **negative overall/safety tradeoff**. The previously
+viewed SweWiC test is exploratory; no actual compound meaning, idiom,
+metaphor or synonym precision was measured.

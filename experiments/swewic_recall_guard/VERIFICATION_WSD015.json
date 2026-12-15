@@ -1,0 +1,87 @@
+{
+  "study": "WSD015",
+  "scientific_status": "mixed_negative_overall_and_safety_tradeoff",
+  "model_promoted_to_default": false,
+  "preimplementation_protocol_commit": "c950cd47dfbe29e063799ecd7c61f0cb25d1c09f",
+  "original_execution": {
+    "commit_sha": "05fdc2e5477cbb564f974402c1c38ade5343d350",
+    "workflow_run_id": 49475044502,
+    "job_id": 152304458349,
+    "conclusion": "success",
+    "tests_passed": 31,
+    "python": "3.11",
+    "cpu_cores": 2,
+    "publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1"
+  },
+  "original_experiment_results": {
+    "dev_baseline_correct": 285,
+    "dev_guarded_correct": 286,
+    "dev_selected_threshold": 0.03,
+    "primary_test_n": 999,
+    "baseline_test_correct": 569,
+    "guarded_test_correct": 565,
+    "baseline_tp": 109,
+    "guarded_tp": 167,
+    "baseline_fp": 39,
+    "guarded_fp": 101,
+    "baseline_only_correct": 62,
+    "guarded_only_correct": 58,
+    "paired_two_sided_p": 0.7843281773322767,
+    "development_min_negative_correct": 200,
+    "observed_clean_test_negative_specificity": 0.7975951903807615,
+    "test_guard_80_percent_met": false
+  },
+  "initial_independent_audit_failure": {
+    "workflow_run_id": 49475455632,
+    "conclusion": "failure",
+    "cause": "JS JSON serializer normalized some original Python floating-point score tokens 0.0 into integer JSON 0, changing original source-bound DEV digest",
+    "not_model_accuracy_failure": true
+  },
+  "archive_correction": {
+    "commit_sha": "8bed8fe69c49fe6f31456742401e537ed2a92049",
+    "action": "restore exact Python JSON bytes from original verified workflow log, no predictions or scores changed"
+  },
+  "successful_independent_audit": {
+    "workflow_run_id": 49475592095,
+    "job_id": 152306273013,
+    "conclusion": "success",
+    "unit_tests_passed": 52,
+    "ledger_tests_passed": 54,
+    "reviewed_research_directories": 70,
+    "unreviewed_directories": 0,
+    "source_independent_verified_dev_records": 500,
+    "source_independent_verified_test_records": 1000,
+    "primary_999_view_verified": true,
+    "router_eligible_997_view_independently_verified": false
+  },
+  "archived_files": [
+    "experiments/swewic_recall_guard/receipt_WSD015.json",
+    "experiments/swewic_recall_guard/receipt_WSD015_cases.json",
+    "experiments/swewic_recall_guard/RESULTS_WSD015.md"
+  ],
+  "limitations": [
+    "publisher test previously observed by WSD006/WSD014",
+    "original 997 router-eligible subset requires publisher focus offsets",
+    "DEV 80% negative specificity guard regressed to 79.76% on TEST",
+    "binary WiC labels do not establish safe word-sense/synonym/compound/metaphor interpretation"
+  ],
+  "recurring_ci_added": false,
+  "final_integrated_main_check": {
+    "concurrent_main_commit": "4cc830ce6200cfddb37a94843f18beaecd9e0bbd",
+    "concurrent_research": "EXP056 six-view lexical neural fusion (kept in merged main)",
+    "merged_branch_reconciliation_commit": "adfefdbd33d5d7a6cba5d99e69d54b41962f245b",
+    "exact_verification_head": "a3b9813b474a5cad4268b0035299921e04c358e2",
+    "original_verified_run_id": 49476070174,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49476070174",
+    "conclusion": "success",
+    "standard_library_relevant_tests_passed": 81,
+    "research_ledger_tests_passed": 54,
+    "research_directories_reviewed": 71,
+    "research_directories_unreviewed": 0,
+    "WSD014_original_source_free_auditor": "pass",
+    "WSD015_original_source_free_auditor": "pass",
+    "original_model_protocol_evaluation_source_sha_unchanged": true,
+    "temporary_verification_workflow_removed_after_success": true,
+    "optional_torch_neural_suite_run": false
+  }
+}
