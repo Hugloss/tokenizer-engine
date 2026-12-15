@@ -148,5 +148,32 @@
     "cause": "All WSD018 source/receipt tests and complete 1500 case replay passed. Only branch-scoped verification workflow asserted the unrelated EXP056 study ID should be 056 instead of the canonical EXP056, causing workflow failure.",
     "fix_commit": "414263300fe5fe19ebd86b9c2eb66393dd2a6872",
     "predictor_or_original_receipts_modified": false
+  },
+  "final_with_WSD017_merged_main": {
+    "run_id": 49478517889,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49478517889",
+    "status": "success",
+    "checked_head": "2281f4be9c8cd828e23a24f9b3d522c66927d1ea",
+    "source_main_parent": "1331b0388c84556cd4da8952b5ca8bbf7a76258a",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions": 246,
+    "original_1500_predictions_replayed": true,
+    "complete_original_prediction_sha256": "aa96430ad5cbaadb3986b605a4b25c57c3bbbfbdc2a9bcd49f65aa8cc21a14f8",
+    "exact_original_WSD015_labeled_numeric_and_case_archive_sha_verified": true,
+    "distinct_coexisting_studies": [
+      "WSD014",
+      "WSD015",
+      "WSD016",
+      "WSD017",
+      "WSD018",
+      "EXP056"
+    ],
+    "reviewed_study_directories": 74,
+    "branch_only_workflow_removed_after_success": true,
+    "original_model_promoted": false
   }
 }
