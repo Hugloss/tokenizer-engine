@@ -163,3 +163,40 @@ No publisher/private dataset inputs were used.
 The study must keep all prechange failures and
 original receipts, including any failed verification,
 and remove temporary GitHub Actions after success.
+
+
+## Independent auditor and unrelated research-index blocker
+
+The first [independent source/score qualification run
+#49481458237](https://github.com/Hugloss/tokenizer-engine/actions/runs/49481458237)
+**FAILED as a whole workflow**, but the two-seed
+WSD021 focused source tests and independent complete
+receipt auditor **PASSED** before that failure:
+**114/114 focused test executions per seed (228/228
+total)**, plus independent full 36-case original and
+candidate matching reconstruction. The source-independent
+auditor verifies original Git source identities,
+frame-source SHA256s, original Unicode/UTF-8 offsets,
+all source-local cue/anchor/blocker witnesses and
+both original 36-case digests. Deliberate fabricated
+cases, senses, coordinates, frame IDs and aggregate
+score mutation tests passed.
+
+The workflow then failed in the **unrelated preexisting
+project-wide research navigator**: its strict
+`scan_experiments` loader did not recognize the already
+merged `experiments/char_ngram_reference/PROTOCOL_CHARREF001.md`
+naming convention. The separately opened
+[Quality PR #107](https://github.com/Hugloss/tokenizer-engine/pull/107)
+addresses that registry issue. It does **not** require
+altering WSD008, the WSD021 original evaluation,
+the source/case/label inventory or the audited
+uncorrected negative outcomes. The failed run
+and separate passing steps remain recorded in
+[VERIFICATION_WSD021.json](VERIFICATION_WSD021.json).
+
+**The research navigator was not qualified by that first
+run.** Once the independent registry update is merged,
+a combined latest-main verification must recheck both
+original-source receipts and the strict study catalog
+before claiming a fully passing workflow.
