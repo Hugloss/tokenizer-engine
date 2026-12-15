@@ -141,3 +141,21 @@ classifier was changed. Do not import benchmark code as a new
 production tokenizer; classification-specific gate policy belongs
 in a private, source-reviewed consumer after true independent
 validation against stronger existing baselines.
+
+## CHAREVID001 — Prepared public character evidence, no classifier labels
+
+The new general `tokenizer_engine.char_evidence.compile_char_evidence`
+method exposes reusable, label-free TRAIN character grams, smoothed IDF
+norms and cosine scores with one original source-document pass. It does
+**not** embed the CHARREF002 class-specificity gate or SNI/parts domain
+labels. A private consumer may decide how to compare its scores
+against group-disjoint SNI and supplier-family reference classes
+without duplicating source parsing and feature preparation.
+
+[Public protocol](CHAREVID001_PREPARED_CHARACTER_EVIDENCE.md) and
+[verification results](CHAREVID001_VERIFICATION.md) show exact
+192/192 frozen CHARREF001 score parity plus the important negative
+that unrelated part terms can share incidental character grams.
+No rights-approved original-data classification improvement has been
+measured, no deployment default changed, and source/label/privacy
+policy remains in `classification-engine`.
