@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 ORIGINAL_PATH=ROOT/"experiments/swewic_lexical_exposure/receipt_WSD019.json"
 ORIGINAL_SHA256="f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7"
 WRAPPER=ROOT/"experiments/swewic_lexical_exposure/receipt_WSD020.json"
-EXPECTED={
+EXPECTED=json.loads(r'''{
     "canonical_study": "WSD020",
     "original_measurement_study_label": "WSD019",
     "administrative_identity_only": true,
@@ -28,7 +28,7 @@ EXPECTED={
     "new_model_qualified": false,
     "separate_other_study": "WSD019 source-gap safety, merged PR #104",
     "new_experiment_performed_for_renumbering": false
-}
+}''')
 
 
 def verify_wrapper(record):
