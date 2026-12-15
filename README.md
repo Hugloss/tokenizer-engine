@@ -495,3 +495,8 @@ change or private question-bank material was introduced.
 ## Spelling-variant candidate evidence (EXP051)
 
 The opt-in `tokenizer_engine.spelling_variants.SpellingVariantIndex` compiles a caller-owned vocabulary and reviewed aliases into reusable lookup buckets. The optional `swedish_variant_keys` profile proposes Swedish-style alternative spellings (Öhrnar → Örnar, Vexthuset/W3xthuset → Växthuset); exact original and unique normalized forms retain precedence. Unreviewed suggestions are never auto-accepted, even when unique. Distinct names and homophones remain distinct, and original UTF-8 bytes are untouched. See the [API guide](docs/SPELLING_VARIANT_EVIDENCE.md) and [69-case authored diagnostic](experiments/spelling_variant_evidence/RESULTS_051.md); no real Swedish classification or pronunciation quality is established.
+
+
+### Swedish initial-sound evidence (EXP052)
+
+For wider sound-inspired candidate retrieval, supply `tokenizer_engine.swedish_initial_sound.swedish_initial_sound_keys` as the `SpellingVariantIndex` key builder. It composes all EXP051 spelling keys unchanged with a separate lower-priority initial j/sj/tj hypothesis. [EXP052](experiments/swedish_initial_sound/RESULTS_052.md) retrieved 21/24 fresh authored variant probes, versus 0/24 for EXP051 on that same diagnostic, while retaining 23/23 literal word/identifier controls. More ambiguous candidates were observed; fuzzy suggestions still never authorize a trusted form. This is not a full pronunciation model or production quality claim.

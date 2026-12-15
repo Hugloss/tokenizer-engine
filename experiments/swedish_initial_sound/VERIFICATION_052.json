@@ -1,0 +1,59 @@
+{
+  "experiment": "EXP052",
+  "base_main": "d2000836963b6296f5faa317db5856544f1451ef",
+  "preregistration_commit": "ac2a90da2603e3fe59243edc97a9042c8f85d5e8",
+  "measured_source_commit": "2f1f6bd9a59c17fd3c0f90fa079c02274e871516",
+  "pr": 88,
+  "source_checkout": "exact pinned remote file subset; Git blob hashes checked, not full checkout",
+  "python": "3.12.16",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "source_blobs": {
+    "src/tokenizer_engine/spelling_variants.py": "675517ea14c6760c66bd558f5cd66b8da96e1419",
+    "tests/test_spelling_variants.py": "3d181f83359409f7632ea6167213b30e145e625f",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "src/tokenizer_engine/__init__.py": "c91e28fbb074a87d394c9fb02879601c936a5003",
+    "experiments/swedish_initial_sound/PROTOCOL_052.md": "3f99858a13959d6cf1faef4911309624ec0590f0",
+    "src/tokenizer_engine/swedish_initial_sound.py": "f980277a7cac8c16f5132d2934907e5505d7682a",
+    "tests/test_swedish_initial_sound.py": "54363a4bb7c52f1307284ff23e0ceffd79282fa6",
+    "experiments/swedish_initial_sound/fixture.py": "ce19981bf45ba1a5f5b97d18c8b9234f29ec6526",
+    "experiments/swedish_initial_sound/benchmark.py": "357dbcb7ff3bcfd6a148a62976a4abafca9cc0c6"
+  },
+  "source_sha256": {
+    "src/tokenizer_engine/spelling_variants.py": "9c3703d4c22d1c15ce316e6a1f11186b7f94d7f017af3df1bb2bd275f8137707",
+    "tests/test_spelling_variants.py": "069ac7fba336f386f4783af7ab761750549432f9393ff9559556c593533aa333",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "src/tokenizer_engine/__init__.py": "252ed80e518042b344c438b9b15908cf4d687ab864e50b4a12c8f2adceb8a1da",
+    "experiments/swedish_initial_sound/PROTOCOL_052.md": "c6e51999445446c863a38af5abf167cdfcd9b3c67e6fa95aa23f93d3082fc0fd",
+    "src/tokenizer_engine/swedish_initial_sound.py": "a5a4e64c7207c111ccabef6d85c9b14b2d3ca65ea5d04b7ed83c558f21c26422",
+    "tests/test_swedish_initial_sound.py": "e01caab99557be6a0d937b930f3b2f0eee0a88121532c023eb43826f6f5b4640",
+    "experiments/swedish_initial_sound/fixture.py": "9d06adae1f2241c596777ae91934d3a91f99ca15c855abf45aada04f88a9adc8",
+    "experiments/swedish_initial_sound/benchmark.py": "9501d765c25850a775be52fc8333a6a70e37378a01c1aff4f072c22e437a743e"
+  },
+  "receipt_sha256": "134e487d6c223adda4b8e5558892b80ffa999db206e4ea3b055d726005676aa4",
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "seed0": "8 new + 16 EXP051 PASS",
+    "seed123": "8 new + 16 EXP051 PASS",
+    "full_package": "not run",
+    "optional_neural": "not run"
+  },
+  "fixture_scope": "first-party authored rule-coverage probes; no independent Swedish gold",
+  "model_promoted": false,
+  "hosted_ci": false,
+  "archive_checks": {
+    "receipt_replay_and_corruption_controls": "5/5 PASS",
+    "research_ledger_unit_tests": "54/54 PASS",
+    "verify_experiments_unit_tests": "14/14 PASS",
+    "prior_EXP051_receipt_source_replay": "PASS",
+    "both_studies_no_evidence_gaps_on_subset": true,
+    "full_repository_inventory": "not run on partial checkout"
+  }
+}
