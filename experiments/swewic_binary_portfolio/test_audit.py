@@ -1,4 +1,4 @@
-"""Independent WSD015 full-source and forged-outcome rejection checks.
+"""Independent WSD018 full-source and forged-outcome rejection checks.
 
 No publisher text is opened or published: only WSD014's existing
 redacted 1,500 label/Boolean-decision original evidence is inspected.
@@ -13,7 +13,7 @@ from audit import (
 )
 
 
-class WSD015IndependentAuditTests(unittest.TestCase):
+class WSD018IndependentAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.m0,cls.p0=read_receipt("0")
