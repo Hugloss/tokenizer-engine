@@ -33,8 +33,9 @@
     "standard_library_package": "509/509 PASS, 0 failures, 0 errors, 0 skips"
   },
   "research_inventory": {
-    "directories": 67,
-    "unreviewed": 0
+    "directories": 69,
+    "unreviewed": 0,
+    "run_id": 49473334304
   },
   "optional_pytorch_modules_not_run": [
     "tests/test_components.py",
@@ -46,7 +47,30 @@
   "private_data_loaded": false,
   "public_case_source_changed": false,
   "original_sem002_source_changed": false,
-  "temporary_workflow_deleted": false,
+  "temporary_workflow_deleted": true,
   "combined_main_parent": "3a96476f3ae6e2797eece39f568eeb698fcdc655",
-  "combined_final_verification_status": "pending"
+  "combined_final_verification_status": "pending",
+  "final_combined_main_parent": "081fe96937cbcc76516bef92625c420b769e112b",
+  "final_combined_exact_checkout_before_workflow_removal": "648bea33cab8b78c51ba5813d7adee8435473d35",
+  "final_combined_verification_run": 49473334304,
+  "final_combined_verification_status": "success",
+  "failed_prior_integration_check": {
+    "run_id": 49473005264,
+    "conclusion": "failure",
+    "cause": "prior checkout missing independently merged WSD014 review entry; all SEM003 and SEM002 focused source tests passed before inventory stopped run"
+  },
+  "final_test_counts": {
+    "sem003_hashseed0": "14/14 PASS",
+    "sem003_hashseed123": "14/14 PASS",
+    "original_sem002": "18/18 PASS",
+    "original_sem002_receipt_audit": "14/14 PASS",
+    "original_local_model_safety": "9/9 PASS",
+    "original_sem001": "11/11 PASS",
+    "research_ledger": "54/54 PASS",
+    "package_standard_library": "522/522 PASS; 0 failures, 0 errors, 0 skips"
+  },
+  "actual_local_vllm_model_called": false,
+  "real_swedish_meaning_accuracy_measured": false,
+  "original_sem002_receipts_changed": false,
+  "private_source_material_used": false
 }

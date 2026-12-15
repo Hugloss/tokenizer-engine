@@ -103,3 +103,19 @@ weights/revision, prompt, source input digests, inference options and
 hardware separately. The source is still publicly visible,
 first-party editorial and nonblind, so the results are a diagnostic,
 not held-out Swedish compound/metaphor/synonym generalization.
+
+## Final exact-checkout qualification
+
+[Original SEM003 mock-only run #49472683777](https://github.com/Hugloss/tokenizer-engine/actions/runs/49472683777)
+successfully ran the public-case fake HTTP oracle and negative controls
+under two seeded Python processes. [Final combined-main audit
+#49473334304](https://github.com/Hugloss/tokenizer-engine/actions/runs/49473334304)
+passed **522/522 standard-library tests**, **54/54 research-ledger
+tests**, all source/privacy controls and **69/69 reviewed research
+directories** after integrating the independent WSD013/WSD014 studies.
+The intermediate source-inventory failure from an outdated checkout is
+preserved in [RESULTS_SEM003](../benchmarks/semantic_counterbalance/RESULTS_SEM003.md).
+
+The final merged artifact retains the **exact code tested** and removes
+the temporary verification workflow. Local user-operated vLLM model
+accuracy is still **not measured** here.
