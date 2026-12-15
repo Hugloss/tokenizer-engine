@@ -38,7 +38,7 @@ class ContextFrame:
 
     before and after are ordered word anchors nearest the focus;
     at most max_gap unmentioned words may occur between anchors. Punctuation
-    and line breaks break matching. Any cue_* is required in that local
+    and line breaks break matching, as does a second occurrence of the same\n    focus word. Any cue_* is required in that local
     window; any block_* vetoes it. Compound lexemes, when specified, must
     match the safe reversible morphology (never guessed from surface text).
     """
@@ -120,7 +120,8 @@ def _links(document: ContextDocument, start: int, end: int) -> bool:
 
 
 def _ordered(document: ContextDocument, focus_idx: int,
-             anchors: tuple[str, ...], direction: int, gap: int) -> bool:
+             anchors: tuple[str, ...], direction: int, gap: int,
+             focus_casefold: str) -> bool:
     if not anchors:
         return True
     words = document.words
@@ -138,6 +139,13 @@ def _ordered(document: ContextDocument, focus_idx: int,
                     break
                 if not _links(document, min(cursor, index), max(cursor, index)):
                     break
+                # A nonzero max_gap must NEVER jump over another focus
+                # occurrence. Check every skipped word, not just the anchor.
+                intervening = (range(cursor + 1, index + 1) if direction > 0
+                               else range(index, cursor))
+                if any(words[k].surface.casefold() == focus_casefold
+                       for k in intervening):
+                    break
                 if words[index].surface == expected:
                     next_candidates.add(index)
         candidates = next_candidates
@@ -147,7 +155,7 @@ def _ordered(document: ContextDocument, focus_idx: int,
 
 
 def _window(document: ContextDocument, focus_idx: int,
-            direction: int, limit: int) -> frozenset[str]:
+            direction: int, limit: int, focus_casefold: str) -> frozenset[str]:
     words = document.words
     found: set[str] = set()
     position = focus_idx
@@ -156,6 +164,10 @@ def _window(document: ContextDocument, focus_idx: int,
         if not 0 <= next_position < len(words):
             break
         if not _links(document, min(position, next_position), max(position, next_position)):
+            break
+        # The next same-form mention owns its own evidence; do not borrow
+        # positive cues or blockers across it, even with other case.
+        if words[next_position].surface.casefold() == focus_casefold:
             break
         found.add(words[next_position].surface)
         position = next_position
@@ -174,11 +186,14 @@ def _matches(frame: ContextFrame, document: ContextDocument,
                 not compound.safe.verify_round_trip() or
                 tuple(piece.lexeme for piece in compound.safe.pieces) != frame.compound_lexemes):
             return False
-    if not (_ordered(document, focus_idx, frame.before, -1, frame.max_gap) and
-            _ordered(document, focus_idx, frame.after, 1, frame.max_gap)):
+    focus_casefold = mention.surface.casefold()
+    if not (_ordered(document, focus_idx, frame.before, -1, frame.max_gap,
+                     focus_casefold) and
+            _ordered(document, focus_idx, frame.after, 1, frame.max_gap,
+                     focus_casefold)):
         return False
-    left = _window(document, focus_idx, -1, frame.cue_window)
-    right = _window(document, focus_idx, 1, frame.cue_window)
+    left = _window(document, focus_idx, -1, frame.cue_window, focus_casefold)
+    right = _window(document, focus_idx, 1, frame.cue_window, focus_casefold)
     return (not frame.cue_before_any or bool(left.intersection(frame.cue_before_any))) and (
         not frame.cue_after_any or bool(right.intersection(frame.cue_after_any))) and (
         not left.intersection(frame.block_before_any)) and (
