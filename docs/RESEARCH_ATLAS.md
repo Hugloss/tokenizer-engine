@@ -617,3 +617,22 @@ support/exclusion cue extraction failures retained. Nine new fits and three
 exact prior metric reconstructions per pass; two byte-identical passes and
 full receipt audit. Template-co-designed scenario task, not independent
 Swedish WSD, classification, or deployed model evidence.
+
+
+## EXP061 — Factorized polarity and crossed mention layouts
+
+[Protocol](../experiments/factorized_context_roles/PROTOCOL_061.md),
+[results](../experiments/factorized_context_roles/RESULTS_061.md),
+[receipt](../experiments/factorized_context_roles/receipt_061.json),
+[manifest](../experiments/factorized_context_roles/MANIFEST_061.json).
+990 authored mentions, 396 held-out and 384 pair decisions reused across
+three seeds. Raw text plus target span only. Exact role/null structured
+972/1188 → category-factorized 1188/1188; safe pair decisions 984/1152 →
+1140/1152 (oracle). Explicit bounded scope outperforms unbounded refit
+768/1188; identical scoped input across layouts is a construction control.
+DEV-selected factorized cutoff drops to 756/1188 and 822/1152; hard guard
+changes zero outputs. Known pair errors (12/648) persist with oracle in
+one seed; OOV abstention leaves raw 924/1152. Hand-authored categories,
+co-designed templates and topic reuse, no independent Swedish gold or
+taxonomy accuracy. Exact legacy fit replays, three seeds, full rows,
+negative results and audit preserved, no promotion.

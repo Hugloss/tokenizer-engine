@@ -1,0 +1,40 @@
+{
+  "archive_corruption_rejected": true,
+  "audit_full_refit": {
+    "arms": 14,
+    "pair_rows": 16128,
+    "refit": true,
+    "role_rows": 16632,
+    "seeds": 3
+  },
+  "byte_identical_files": 5,
+  "experiment": "EXP061",
+  "fit_replay_hash_seeds": [
+    0,
+    123
+  ],
+  "focused_tests": {
+    "including_archive_audit": 9,
+    "pre_result": 7,
+    "pre_result_hash_seeds": [
+      0,
+      123
+    ]
+  },
+  "frozen_source_commit": "c1273559ad31afecd0d2ae2cbea9caf7109ca755",
+  "local_only": true,
+  "manifest_sha256": "62fda6c5a486fe2e04ffde359b7b368e75c8719e955a75d3e8230c6a6abbb1a9",
+  "new_ranker_fits_per_pass": 12,
+  "prior_metric_exact_reconstructions_per_pass": 3,
+  "prior_metric_probabilities_verified_per_pass": 432,
+  "prior_role_candidate_probabilities_verified_per_pass": 10188,
+  "prior_role_exact_reconstructions_per_pass": 3,
+  "raw_replay_sha256": {
+    "INPUTS_061.json": "c7af80fe180a1722854ae5c9869f0f606117dfcfbfa1df9877500803e86a7c1b",
+    "receipt_061.json": "981c5ac81be3cef9d17435c90ef64a57a2bec8c542cd10e76da4c8d2cac4597e",
+    "receipt_061_seed0.json": "c1e681936f1e07a4f97f5855f05eb4c798191faad13b3c7a667e347b30ef8dab",
+    "receipt_061_seed123.json": "1eb8e55aac80fbbcdc3f461f12c8e6e91a898c37bab996471305dbe1dd7cc923",
+    "receipt_061_seed17.json": "9097f3f4603631d992ff2a05d220fba742b519e5f65a56dd7a839282f26e9f31"
+  },
+  "tool_self_tests": 68
+}
