@@ -92,5 +92,23 @@
     "tests/test_legacy_algorithms.py"
   ],
   "original_receipts_mutated": false,
-  "model_promoted": false
+  "model_promoted": false,
+  "final_combined_main_parent": "fcd74f4a1faaf1e3f170ae0a7effa4821da518eb",
+  "final_combined_checkout_before_cleanup": "69d8a3e42d702ddbca98f8ee7b3f314fff7979ad",
+  "final_combined_run": 49471834271,
+  "final_combined_result": "success",
+  "final_integrated_test_counts": {
+    "independent_receipt_and_tamper": "14/14 PASS",
+    "sem002_seed0": "18/18 PASS",
+    "sem002_seed123": "18/18 PASS",
+    "original_sem001": "11/11 PASS",
+    "original_meaning_choice": "10/10 PASS",
+    "local_public_vllm_privacy": "9/9 PASS",
+    "research_ledger": "54/54 PASS",
+    "package_stdlib": "483/483 PASS; 0 failures, 0 errors, 0 skips"
+  },
+  "final_research_inventory": {
+    "study_directories": 66,
+    "unreviewed": 0
+  }
 }
