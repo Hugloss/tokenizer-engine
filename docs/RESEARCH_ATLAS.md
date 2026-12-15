@@ -496,3 +496,17 @@ compound, metaphor, synonym or language-model accuracy benchmark.
 ## EXP057 — Input-conditioned pair fusion and exact representation collisions
 
 [Protocol](../experiments/adaptive_pair_fusion/PROTOCOL_057.md), [results](../experiments/adaptive_pair_fusion/RESULTS_057.md), [summary](../experiments/adaptive_pair_fusion/receipt_057.json), [collision audit](../experiments/adaptive_pair_fusion/COLLISION_ANALYSIS_057.json): 264 authored pairs, 24 entirely held-out typed focus families, 33 fits. Accuracy BPE 70.83%, fixed 77.08%, adaptive gate 76.04%, matched residual 77.43%. Gate fails W3xthuset, confuses sound-alikes and contextual senses; two mixed-label identical feature groups imply at least five errors for *any* deterministic classifier on these 96 archived feature vectors. No default/model promotion, real classification, independent pronunciation gold or runtime claim. All failure cases retained.
+
+## CHARREF001 — Character n-gram baseline for common-word evaluation
+
+[Predeclared protocol](../experiments/char_ngram_reference/PROTOCOL_CHARREF001.md),
+[fully replayable results](../experiments/char_ngram_reference/RESULTS_CHARREF001.md),
+and [aggregate receipt](../experiments/char_ngram_reference/RECEIPT_CHARREF001.json).
+On the unchanged 16 TRAIN / 24 VALIDATION first-party-authored SNI/parts
+stress cohort, train-only 3–5-gram IDF cosine ties word-IDF at 10/12 per
+domain, recovering unseen compound/synonym clear examples but wrongly
+forcing a label in every underspecified case (0/2 correct abstentions per
+domain). This is a material negative selectivity finding, not independent
+Swedish generalization or a production model. Eleven Python-only tests
+passed under each of three hash seeds in an exact-source local subset;
+full native suites and authentic rights-cleared original data remain open.
