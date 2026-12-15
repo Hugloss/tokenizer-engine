@@ -1,0 +1,81 @@
+{
+  "study": "WSD017_positive_only_equivalence_from_WSD015_DEV",
+  "scientific_status": "negative_calibration_to_development_audit_no_precision_gain",
+  "production_model_promoted": false,
+  "preimplementation_protocol_commit": "f7cbc82f724dbfbe765cfde9f09278f550996b2a",
+  "original_source_dev_sha256": "8c3cdee0d917c227094c9ca7910b03320c0870cbd55c4983dca8c015e6da8eb9",
+  "source_dev_file_sha256": "12f7517fc375e67570dd01c54e922a7c76a024e923cb9ecd1f3a578a435fd228",
+  "original_outcome_sha256": "74d53aa96d71019d999c900cbe230c14816f4d74b97194f671304164919c1b25",
+  "first_verification_failure": {
+    "run_id": 49476851223,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49476851223",
+    "cause": "Incorrect literal copied DEV source SHA-256 reference in evaluator. Source validation refused before any evaluation.",
+    "model_accuracy_finding": false
+  },
+  "source_reference_correction_commit": "2ba47e30256db500a8df3311e615293c4c2da61a",
+  "original_measurement": {
+    "head_sha": "2ba47e30256db500a8df3311e615293c4c2da61a",
+    "run_id": 49477082743,
+    "job_id": 152311171214,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49477082743",
+    "conclusion": "success",
+    "focused_tests_passed": 37,
+    "python": "3.11",
+    "publisher_original_test_cases_evaluated": 0,
+    "dev_calibration_count": 300,
+    "dev_audit_count": 200
+  },
+  "original_results": {
+    "baseline_cutoff": 0.05,
+    "calibration_selected_cutoff": 0.15,
+    "calibration_baseline": {
+      "tp": 30,
+      "fp": 9,
+      "precision": 0.7692307692307693
+    },
+    "calibration_candidate": {
+      "tp": 14,
+      "fp": 2,
+      "precision": 0.875
+    },
+    "dev_audit_baseline": {
+      "tp": 20,
+      "fp": 6,
+      "precision": 0.7692307692307693
+    },
+    "dev_audit_candidate": {
+      "tp": 10,
+      "fp": 3,
+      "precision": 0.7692307692307693
+    },
+    "dev_audit_success": false,
+    "same_sense_dev_audit_recall_baseline": 0.19801980198019803,
+    "same_sense_dev_audit_recall_candidate": 0.09900990099009901
+  },
+  "independent_source_free_audit": {
+    "head_sha": "d54a8b604a1f0879c47e2a0380119589b0614510",
+    "run_id": 49477520453,
+    "job_id": 152312637218,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49477520453",
+    "conclusion": "success",
+    "focused_tests_passed": 46,
+    "ledger_tests_passed": 54,
+    "reviewed_studies": 72,
+    "unreviewed_studies": 0,
+    "original_500_dev_scores_replayed": true,
+    "original_200_dev_audit_replayed": true,
+    "publisher_test_rows_parsed": 0
+  },
+  "archived_files": [
+    "experiments/positive_equivalence_gate/WSD017_dev_source.json",
+    "experiments/positive_equivalence_gate/receipt_WSD017.json",
+    "experiments/positive_equivalence_gate/receipt_WSD017_cases.json"
+  ],
+  "limitations": [
+    "Original DEV gold already reviewed by earlier WSD014/015; calibration vs audit not independently blind to model development.",
+    "No independent Swedish synonym, idiom, metaphor, or compound interpretation labels.",
+    "No test publisher contexts or TEST scores used, no new model training.",
+    "The candidate did not achieve audit precision improvement and halves recall/positive coverage."
+  ],
+  "temporary_workflows_removed": true
+}
