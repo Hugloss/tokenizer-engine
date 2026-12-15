@@ -36,6 +36,8 @@ DEV_SPLIT_SALT = "WSD016-dev-calibration-v1|"
 GRID = tuple(round(i * .05, 2) for i in range(5, 16))
 CANDIDATES = ("word_logit_fixed_050", "char_cosine_fixed_005", "fused_logit")
 MIN_CLASS_SUPPORT = 100
+PINNED_ZIP_BYTES = 601758
+EXPECTED_TRAIN_DEV_COUNTS = (4486, 500)
 RECALL_GATE = .40
 SPECIFICITY_GATE = .60
 BALANCED_GAIN_GATE = .02
@@ -44,7 +46,7 @@ BALANCED_GAIN_GATE = .02
 def load_train_dev_only(raw: bytes) -> dict[str, ReadSplit]:
     """Verify whole original publisher ZIP; NEVER read/parse TEST member."""
     if (type(raw) is not bytes
-            or len(raw) != 601758
+            or len(raw) != PINNED_ZIP_BYTES
             or len(raw) > publisher.MAX_ZIP_BYTES
             or sha256(raw).hexdigest() != publisher.ZIP_SHA256):
         raise ValueError("unapproved original SweWiC archive bytes")
@@ -83,7 +85,7 @@ def load_train_dev_only(raw: bytes) -> dict[str, ReadSplit]:
             )
     if set(splits) != {"train", "dev"} or (
         splits["train"].size, splits["dev"].size
-    ) != (4486, 500):
+    ) != EXPECTED_TRAIN_DEV_COUNTS:
         raise AssertionError("train/dev source counts changed")
     return splits
 
