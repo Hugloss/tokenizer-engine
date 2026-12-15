@@ -309,3 +309,8 @@ a second implementation of the same ordinal formula.
 ## EXP053 — Swedish ASCII spellings and missing diacritics
 
 [Protocol](../experiments/swedish_ascii_variants/PROTOCOL_053.md), [results](../experiments/swedish_ascii_variants/RESULTS_053.md) and [receipt](../experiments/swedish_ascii_variants/receipt_053.json) preserve a new 63-case authored diagnostic. Opt-in digraph and missing-mark hypotheses compose unchanged EXP052 to retrieve 26/31 new variant queries versus 0/31; all 20 exact word/identifier controls preserved. Ambiguous/negative proposals increased from 2/12 to 3/12; no heuristic acceptance. Five unsupported cases remain. No independent Swedish gold, semantic entity equivalence, classification or speed result.
+
+
+## EXP054 — Reusable contextual variant evidence for retrieval
+
+[Protocol](../experiments/contextual_variant_retrieval/PROTOCOL_054.md), [results](../experiments/contextual_variant_retrieval/RESULTS_054.md) and [full per-document receipt](../experiments/contextual_variant_retrieval/receipt_054.json) compare exact vs ungated vs context-anchored weak variant IDF on caller-typed TRAIN vocabulary. In separate authored activity (24 queries) and parts (22 queries) cohorts, exact 14/24 and 14/22, ungated 22/24 and 19/22, contextual 21/24 and 18/22. All exact homophone and protected identifier controls held; contextual gating lost one no-context answer per domain versus ungated with no abstention gain. Three conflicting context/identifier failures persist in all arms. No independent classification gold, calibrated probabilities, entity identity or speed claim.
