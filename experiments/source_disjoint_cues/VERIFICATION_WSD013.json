@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "study": "WSD013",
+  "category": "source_integrity_and_conservative_evidence_safety",
+  "parent_main": "6de23b8fabd26e67fe492b4a4475929cbdd4b61c",
+  "hypothesis_preregistered_before_implementation": true,
+  "original_preimplementation_run": {
+    "run_id": 49469861004,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49469861004",
+    "status": "success",
+    "checked_git_head": "1eb807d438cda9063fecdd5b3f00cbed828f630c",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "cases": 38,
+    "original_wsd010_code_sha256": "c62f37c312661d49a845729ccfa2947604d2482f7b183f31b34c21985a483fb6",
+    "raw_outcome_sha256": "5a4044e89c5236ae8224890d3a4daa7405e74c20fea3b8407ad11e5ed8d3a04a",
+    "original_strict_safety_correct": 17,
+    "original_boundary_safety_correct": 21
+  },
+  "original_preflight_failure": {
+    "run_id": 49469721627,
+    "cause": "Pre-measurement JSONL fixture loader used Python splitlines() and incorrectly split Unicode NEL/LINE/PARAGRAPH characters embedded inside JSON strings.",
+    "resolution": "Replaced with exact JSONL U+000A delimiter, preserving original case/rule file bytes and original code untouched."
+  },
+  "candidate_original_run": {
+    "run_id": 49470244785,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49470244785",
+    "status": "success",
+    "checked_git_head": "b257103884d10f77b697d5ed8942016238b1cf5c",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions": 190,
+    "raw_outcome_sha256": "18733f277204a8b48376effdf44d8360b0af115e4b9f57ef549de688d2397442",
+    "corrected_boundary_safety_correct": 38,
+    "strict_opt_in_safety_correct": 38,
+    "old_false_vertical_selections": 10,
+    "old_false_punctuation_selections": 7,
+    "old_false_overlap_selections": 4,
+    "positive_preserved": 12
+  },
+  "original_inputs": {
+    "rule_sha256": "0c94e0e4c071c778dcba3ab0b9f841dd04a1496571adaf474af7fb75190ecaf4",
+    "case_sha256": "36ffb7f0943d4ef6f91fdb8f634e23f32a6a95223e8ee71df9b44e8d56ce9f58",
+    "case_count": 38,
+    "groups": {
+      "positive": 12,
+      "vertical": 10,
+      "punctuation": 8,
+      "alias": 3,
+      "nested": 2,
+      "conflict": 3
+    },
+    "rights": "original first-party authored synthetic source-evidence safety controls, not publisher case gold"
+  },
+  "independent_final_audit": {
+    "run_id": 49470904040,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49470904040",
+    "status": "success",
+    "two_hash_seeds": true,
+    "focused_test_executions": 264,
+    "audits_all_four_complete_original_receipts": true,
+    "includes_tamper_checks": true,
+    "research_index_passed": true
+  },
+  "failed_audit_preflight": {
+    "run_id": 49470807188,
+    "cause": "Standalone independent auditor treated an independently parsed regex match .start/.end method as an integer rather than calling it. Fixed auditor only; original candidate implementation and receipts untouched."
+  },
+  "historical_compatibility": {
+    "WSD010_original_44_case_predictions_sha256": "9d909a3260445b9b0527e4bb20e2a64dc2220b51d6ee7bdb8b4d36eab8257d7d",
+    "WSD012_original_56_case_predictions_sha256": "1295006c0433184f2e9de6592c8bd712d06ed414a0fe953d371ddea654ea7f3c",
+    "both_unchanged_under_new_source_boundary_tests": true,
+    "original_WSD001_WSD008_WSD009_WSD011_APIs_unchanged": true
+  },
+  "release_decision": "Correct default WSD010 same-line boundaries; publish stricter source-span overlap audit as opt-in only.",
+  "limitations": [
+    "Source-overlap is a necessary but insufficient test for statistically independent linguistic evidence.",
+    "This test suite contains constructed first-party safety contrasts, not blind independent Swedish word-sense accuracy.",
+    "The source-boundary fix intentionally reduces some matches across punctuation and may lower recall outside the frozen reviewed fixture.",
+    "No new lexicon, model training, causal LLM metrics, production inference throughput or peak RSS memory measured."
+  ],
+  "model_promoted": false,
+  "temporary_github_workflows_removed": true
+}
