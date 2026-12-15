@@ -428,6 +428,13 @@
       "model_promoted": false,
       "takeaway": "EXP052 composes unchanged EXP051 with initial Swedish j/sj/tj sound groups (separate weak channel). On 24 authored positive variant queries, prior 0/24 vs composed 21/24; 23/23 exact and identifier controls preserved. Unsafe first-candidate selection falsely accepted 5/14 negative/ambiguous queries, guarded 0/14. Full deterministic row receipts and misses retained."
     },
+    "experiments/swewic_char_context": {
+      "assessment": "real_pairwise_provisional",
+      "evidence": "experiments/swewic_char_context/RESULTS_WSD014.md",
+      "takeaway": "WSD014 preregistered a train-only character 3–5-gram contextual cosine to test real Swedish binary same/different word usage on source-pinned SweWiC 2.0. The original 2-core run replayed WSD006 word-IDF 542/999 (54.25%) and achieved 569/999 (56.96%) for char-IDF, correcting 60 baseline errors while introducing 33 (net +27 / +2.70 percentage points, unadjusted exact paired p=0.006695). Development-only selection was 285/500 vs 273/500. The separately tested fixed 50/50 blend scored 555/999, paired p=0.0919. Full 1,500 original Boolean decisions, failed cases, source/model digests and complete confusion matrices are retained; independent no-publisher audit passed 38/38 tests.",
+      "limitation": "This test's publisher labels were already viewed by the WSD006/WSD007 projects: the matched comparison is exploratory post-existing-test evidence, not a prospective unseen-test superiority finding. Train Wiktionary versus dev/test SALDO source-domain shift, unproven lemma/domain/source disjointness and unadjusted candidate multiplicity remain. Same-sense recall is poor: only 109/500 (21.8%) versus 460/499 different-sense correctly identified. These are binary WiC pairs, not explicit Swedish compound interpretation, idiom/metaphor meaning, synonym/phrase replacement precision, learned sense IDs, causal LM loss or model throughput. Full original publisher text/weights not stored; 997 eligibility subset requires original source offsets to re-audit. Candidate remains experimental, not default.",
+      "model_promoted": false
+    },
     "experiments/swewic_context_baselines": {
       "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_context_baselines/RESULTS_WSD006.md",
