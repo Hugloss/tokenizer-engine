@@ -1,4 +1,4 @@
-name: WSD019 original exposure receipt audit only — temporary
+name: WSD020 canonical source exposure audit — temporary no-publisher combined verification
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 8
     env:
       PYTHONPATH: "src:."
     steps:
@@ -19,16 +19,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Independently rederive all 1500 original redacted exposure metrics and corruptions without publisher source
+      - name: Original WSD019-measured source audit + canonical WSD020 identity/tamper checks, no publisher source download
         run: |
-          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_lexical_exposure -p 'test_audit.py' -v
-      - name: WSD019 original synthetic source isolation and WSD014 provenance gates under two hash seeds
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_lexical_exposure -p 'test_audit*.py' -v
+      - name: WSD020 original Unicode, surface and source integrity under two deterministic hash seeds
         run: |
           PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_lexical_exposure -p 'test_model.py' -v
           PYTHONHASHSEED=123 python -m unittest discover -s experiments/swewic_lexical_exposure -p 'test_model.py' -v
           PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_char_context -p 'test_audit.py' -v
           PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_evaluation -p 'test_preflight.py' -v
-      - name: Complete read-only catalog and standard-library package qualification
+      - name: Research catalog and full standard-library package qualification
         run: |
           PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
           PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v

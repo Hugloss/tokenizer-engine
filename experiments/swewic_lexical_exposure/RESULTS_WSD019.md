@@ -113,3 +113,51 @@ auditor verifies their immutability and the statistics derived from
 them. This limitation is explicit in the machine verification
 record, not hidden under a misleading 'independent lexical audit'
 claim.
+
+## Source-free auditor verification and administrative collision
+
+The completed original 500+1000 source-flag receipt was immediately
+committed without editing its original full SHA256
+`f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7`.
+
+[Incidental workflow #49479214668](https://github.com/Hugloss/tokenizer-engine/actions/runs/49479214668)
+**FAILED** before original publisher execution at the research ledger:
+the previous preflight-only record had not yet been updated to its
+measured research assessment. Its source-only unit/source checks
+passed and **it did NOT rerun the original publisher ZIP**.
+That review was corrected to supported
+`real_pairwise_provisional` without altering original model evidence.
+
+[First original no-source audit #49479295596](https://github.com/Hugloss/tokenizer-engine/actions/runs/49479295596)
+**FAILED** because one corruption unit test attempted to replace an
+original source-exposure value with the **same** value already
+recorded. The test did not actually tamper with evidence. The test
+case was corrected to choose an alternate category deliberately;
+no original publisher source, saved flag, original model decision,
+new observation, metric, implementation or previous receipt changed.
+
+[Repaired original no-publisher audit #49479454573](https://github.com/Hugloss/tokenizer-engine/actions/runs/49479454573)
+**SUCCEEDED**: independent original source/whole-receipt/1,500-flag
+corruption controls **15/15**; WSD020 original source-neutral exposure
+unit tests **14/14 at each hash seed 0 and 123**, prior WSD014 redacted
+archive **10/10**, original WSD005 preflight **11/11**,
+research ledger **54/54** over **74/74 reviewed study directories**,
+and the entire selected package standard-library suite **540/540**,
+**zero failures, errors or skips**. Three named optional PyTorch
+modules were **not run**, not represented as a passing neural suite.
+
+Separately merged [source-gap WSD019 PR #104](https://github.com/Hugloss/tokenizer-engine/pull/104)
+uses the same WSD019 label for **a different source-boundary fix**.
+This original lexical-exposure study is therefore **administratively
+WSD020**. The preimplementation WSD019-labeled protocol, source code,
+original WSD019-named receipt and 1,500 outcome flags are untouched;
+the explicit [identity amendment](AMENDMENT_WSD020_01.md) and
+[canonical WSD020 evidence](RESULTS_WSD020.md) link the original SHA
+without inventing a second experiment.
+
+The original source-verified membership decisions cannot be
+independently reconstructed without original publisher focus forms;
+the separate no-network auditor verifies the *integrity and all
+arithmetic of immutable redacted original flags*, not those
+membership labels de novo. No model gain or source-/lemma-disjoint
+independent accuracy is claimed.
