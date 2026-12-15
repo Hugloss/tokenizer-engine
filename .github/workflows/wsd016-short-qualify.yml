@@ -1,0 +1,33 @@
+name: WSD016 temporary source-neutral unit verification (no publisher ZIP)
+
+on:
+  push:
+    branches:
+      - research/wsd016-train-only-feature-fusion
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: WSD016 frozen train-only model and no TEST source read tests (two hash seeds)
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_feature_fusion -p 'test_model.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s experiments/swewic_feature_fusion -p 'test_model.py' -v
+      - name: Existing WSD014 and WSD006 source-neutral model tests
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_char_context -p 'test_model.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s experiments/swewic_prediction -p 'test_baselines.py' -v
+      - name: No-network source-neutral research inventory
+        run: |
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+          PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v
