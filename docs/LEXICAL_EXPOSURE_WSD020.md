@@ -45,3 +45,21 @@ gram features, so the observed +24/27 gain on pairs with different
 focus spellings is *correlation*, not a learned focal-spelling model.
 No tuned classifier, model accuracy improvement or automatic synonym
 substitution is implemented here.
+
+## Final source-bound verification and consumer scope
+
+[Combined no-publisher audit #49482200430](https://github.com/Hugloss/tokenizer-engine/actions/runs/49482200430)
+passed **21/21** exact original WSD019/WSD020 alias tests, lexical
+exposure source tests **14/14** under both seeded interpreters,
+**60/60** strict research-family tests and **585/585**
+standard-library package tests, with **80 reviewed studies**.
+The original publisher was not reacquired in this verification.
+
+The original full receipt remains fixed at
+`f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7`.
+The corresponding source and result should not be relabeled as
+a new heldout model gain. A reviewer's source-verified membership
+determination can be rederived only by obtaining the original
+publisher bytes lawfully. The no-download auditor reconstructs
+the arithmetic from preserved source-ID Boolean flags and already
+frozen WSD014 decisions, not the membership truth from private words.
