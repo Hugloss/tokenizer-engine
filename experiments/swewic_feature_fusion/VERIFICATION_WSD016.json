@@ -1,0 +1,113 @@
+{
+  "study": "WSD016",
+  "status": "real_train_fused_dev_audit_failed_balanced_gate",
+  "preregistration_commit": "c2b5c4558d0b725f2da0a45096e83fc554257ee1",
+  "original_main": "ed8c88179b95186cfa74e7bd6b097f3282c98e80",
+  "original_measured_commit": "6ffb54cb4422ff5e040ba69347b3656105f8c0b5",
+  "original_workflow_run": 49476085375,
+  "original_conclusion": "success",
+  "python": "3.11.18",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "hashseed": "0",
+  "source_git_blobs": {
+    "experiments/swewic_feature_fusion/model.py": "285d6e35d454b7262fc80bb0d09c23447d07dbac",
+    "experiments/swewic_feature_fusion/evaluate.py": "f90cd4ad779edd46c0b4cbe850d332f2d8b0e975",
+    "experiments/swewic_feature_fusion/test_model.py": "0604a686e3a046bec31a93f4d8aabc3b5f46fa5b",
+    "experiments/swewic_feature_fusion/PROTOCOL_WSD016.md": "84a713628c598f3b57734cdbe80927613481c436",
+    "experiments/swewic_prediction/baselines.py": "9e13bb7914098aaf3ba158c2c344572986984538",
+    "experiments/swewic_char_context/model.py": "c1762610d4afbc07d2de8b09511058a93320145b",
+    "experiments/swewic_evaluation/inspect_publisher_zip.py": "4f469048112f644d124ac138b3b34e12a398cc1b",
+    "experiments/swewic_evaluation/source_preflight.py": "163ef189ea41b1d33f803621d86252fe9533e4dd"
+  },
+  "original_receipt_sha256": "cd88d507dbd085748c18902f3f071dce053e91a508abd1969068f7093a5c6bb5",
+  "source_sha256": {
+    "experiments/swewic_char_context/model.py": "ffad1122cde08b5be6a2c7fea7ad298b2c9a33c956a782931d298a7c4effe0b5",
+    "experiments/swewic_feature_fusion/PROTOCOL_WSD016.md": "0da8437af850cd89b9fed735567ef1b969a0dfcbf48ee77fb0978bff6eb04825",
+    "experiments/swewic_feature_fusion/evaluate.py": "bc333e38ce24ba5d20b495026b53fb8eb746dd8d3d981f35f05537c1ca5ac061",
+    "experiments/swewic_feature_fusion/model.py": "b8eaed099eeb06f26307ce38d26d9f61fe35df5e6ea0197a36d31b6f348124cb",
+    "experiments/swewic_prediction/baselines.py": "677b4cec9778ce686fd32512e4e58763af2d46a144044fcb0b2d593c63f9a790"
+  },
+  "original_train_pairs": 4486,
+  "original_dev_pairs": 500,
+  "selection_dev_cases": 276,
+  "audit_dev_cases": 224,
+  "selected_threshold": 0.45,
+  "gate": {
+    "balanced_accuracy_plus_002_over_stronger_control": false,
+    "different_recall_at_least_060": true,
+    "same_recall_at_least_040": true
+  },
+  "gate_passed": false,
+  "cases_preserved": 500,
+  "test_jsonl_member_parsed": false,
+  "original_source_bytes_committed": false,
+  "original_model_weights_committed": false,
+  "package_source_modified": false,
+  "model_promoted": false,
+  "initial_unit_failure_run": 49475737416,
+  "corrected_unit_ledger_failure_run": 49475830638,
+  "focused_original_tests": {
+    "wsd016_seed0": "11/11 PASS",
+    "wsd016_seed123": "11/11 PASS",
+    "wsd014": "10/10 PASS",
+    "wsd006": "8/8 PASS",
+    "ledger": "54/54 PASS"
+  },
+  "independent_audit_status": "PASS: original source/receipt SHA256 and all 500 DEV numerical predictions, 11 grid cutoffs, subset IDs/metrics/corruption guards verified",
+  "optional_pytorch_suite": "not run",
+  "original_test_outcome_claimed": false,
+  "failed_first_archive_audit": {
+    "run_id": 49476411837,
+    "conclusion": "failure",
+    "cause": "unsupported research-review assessment label; original WSD016 independent 15/15 evidence audits passed before ledger refusal"
+  },
+  "successful_source_free_audit": {
+    "run_id": 49476535287,
+    "conclusion": "success",
+    "checked_out_commit": "dede91072d93211884b8e5bb9459b121d82bc69a",
+    "source_downloaded": false,
+    "original_receipt_mutated": false,
+    "tests": {
+      "independent_original_audit": "15/15 PASS",
+      "wsd016_seed0": "11/11 PASS",
+      "wsd016_seed123": "11/11 PASS",
+      "original_wsd014": "10/10 PASS",
+      "original_wsd006": "8/8 PASS",
+      "ledger": "54/54 PASS",
+      "standard_library": "522/522 PASS 0 errors/failures/skips"
+    }
+  },
+  "first_main_reconciled": "06aa598ef50a5102c43a515426083767730eb9cb",
+  "research_inventory_studies_after_merge": 72,
+  "original_receipt_mutated": false,
+  "final_main_parent": "06aa598ef50a5102c43a515426083767730eb9cb",
+  "final_exact_checkout_before_ci_removal": "71167d6e40be8ab7cbd90888bdd40635ae5c930b",
+  "final_combined_audit_run": 49476922772,
+  "final_combined_conclusion": "success",
+  "final_test_counts": {
+    "independent_original_dev_receipt_and_tamper": "15/15 PASS",
+    "wsd016_seed0": "11/11 PASS",
+    "wsd016_seed123": "11/11 PASS",
+    "historical_wsd014": "10/10 PASS",
+    "historical_wsd006": "8/8 PASS",
+    "research_ledger": "54/54 PASS",
+    "package_standard_library": "531/531 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "study_directories": 72,
+    "unreviewed": 0,
+    "run_id": 49476922772
+  },
+  "optional_pytorch_modules_not_run": [
+    "tests/test_neural.py",
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py"
+  ],
+  "temporary_workflow_deleted": true,
+  "original_wsd016_receipt_unchanged": true,
+  "original_source_code_unchanged": true,
+  "no_original_test_member_scored": true
+}
