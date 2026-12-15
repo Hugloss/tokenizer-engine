@@ -251,13 +251,14 @@ def read_receipt(seed):
             continue
         require(manifest.get(field)==original[field],
                 "original numeric manifest differs from complete archive: "+field)
-    require(set(manifest)==set(original)|{
+    expected_fields=(set(original)-{"complete_predictions"})|{
         "complete_envelope_bytes","original_measured_head",
         "original_workflow_run","original_job_id",
         "complete_original_archive","archive_encoding",
         "post_existing_test_exploratory_not_blind",
-    }-{"complete_predictions"},
-    "unrecognized original manifest metadata")
+    }
+    require(set(manifest)==expected_fields,
+            "unrecognized original manifest metadata")
     return manifest,original
 
 
