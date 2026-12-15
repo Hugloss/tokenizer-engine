@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "study": "WSD021",
+  "type": "synthetic_first_party_reviewed_source_boundary_safety_not_semantic_accuracy",
+  "starting_main": "3e153f18dc7193bc49eeedbe27b9e1766e478842",
+  "protocol_frozen_first_commit": "1b4ccd5b7fcaab0043e1c3dbd15d0a7a4f50f572",
+  "original_input_count": {
+    "cases": 36,
+    "frame_declarations": 7,
+    "rule_groups": 5
+  },
+  "original_input_sha256": {
+    "cases": "c0caebaf10a4eb4f1214c684f409e0db5151739589973b6cf65d38ef6ed7f29b",
+    "reviewed_frames": "8fe57fa2fcc8b069ec27cb8b9a20c0b0721ead5fe2ab944da7beeff1eabf25a2"
+  },
+  "original_legacy_run": {
+    "run_id": 49480578458,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49480578458",
+    "conclusion": "success",
+    "checked_git_head": "e3c2d5ed515e403a95fe5523b8a6cec30ee2d0cd",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "verified_original_source_byte_identical_to_base_main": true,
+    "contextual_frames_source_sha256": "fe4b32b8fde80d41d06351d47e229615db8a44418f406ca23af747dbb78693f0",
+    "full_outcomes_sha256": "8c96b8fff8f483348c52b12d491971467b6fe378d7ffae417c7f4fadab382ee3",
+    "reviewed_matches_correct": 22,
+    "reviewed_matches_wrong": 14,
+    "wrong_cross_mention_matches": 9,
+    "false_sense_conflicts": 4,
+    "false_blocker_vetoes": 1,
+    "archived_original_full_receipts": [
+      "legacy_WSD021_seed0.json",
+      "legacy_WSD021_seed123.json"
+    ]
+  },
+  "original_candidate_run": {
+    "run_id": 49480865254,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49480865254",
+    "conclusion": "success",
+    "checked_git_head": "f6e2f17e5d67f8b81b5f2ec27f2682267c17844c",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions_per_seed": 102,
+    "total_focused_test_executions": 204,
+    "contextual_frames_source_sha256": "1c4e4aa7fbc3b8c8fb08c8a742a9659a8621a97e018e59757d7f830247142eae",
+    "full_outcomes_sha256": "57a0b5b3a0a3f07a3a0703d95b96c091d0da6dce782e1a21223cfae793b77728",
+    "corrected_matches": 36,
+    "preserved_correct": 22,
+    "remaining_false_source_matches": 0,
+    "remaining_false_conflicts": 0,
+    "remaining_false_blocker_vetoes": 0,
+    "archived_full_original_candidate_receipts": [
+      "receipt_WSD021_seed0.json",
+      "receipt_WSD021_seed123.json"
+    ]
+  },
+  "scope_limits": [
+    "All 36 cases and seven reviewed frames are first-party authored source-integrity probes, not a heldout Swedish corpus or random sample.",
+    "The frame evidence is a caller-reviewed hypothesis, not a learned sense identity or independently verified semantic gold.",
+    "Cross-mention source cutoff can intentionally reduce contextual recall in unmeasured constructions; same-form repeated words may be used genuinely as contextual evidence but this policy forbids borrowing it.",
+    "No real Swedish compound meaning, metaphors, idioms, synonym grammatical interchange, supervised/LLM accuracy, throughput, memory or source rights conclusions.",
+    "No change to original WSD001 thresholds, WSD009 phrase templates, WSD010 cue rules, WSD011 direct-only synonym graph or learned WSD014-020 model defaults."
+  ],
+  "model_promoted": false,
+  "temporary_ci_workflows_removed_after_archiving_results": true,
+  "independent_audit_qualification": "Passed original two-seed full original-vs-candidate independent source interpreter and 80-dir strict research-ledger audit in GitHub Actions #49482311911",
+  "original_independent_source_audit": {
+    "run_id": 49481458237,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49481458237",
+    "final_workflow_conclusion": "failure",
+    "source_frame_tests_per_seed": 114,
+    "source_frame_tests_total": 228,
+    "source_witness_auditor_result": "pass on both original 36-case legacy/candidate receipts",
+    "source_outcome_sha256_legacy": "8c96b8fff8f483348c52b12d491971467b6fe378d7ffae417c7f4fadab382ee3",
+    "source_outcome_sha256_corrected": "57a0b5b3a0a3f07a3a0703d95b96c091d0da6dce782e1a21223cfae793b77728",
+    "audit_reconstructed_matcher_without_importing_wsd008_or_wsd021_benchmark": true,
+    "source_case_and_utf8_provenance_corruption_tests_passed": true,
+    "post_audit_failure": "Unrelated research_ledger.py rejected the independently merged experiments/char_ngram_reference PROTOCOL_CHARREF001.md because its strict protocol name matcher did not support CHARREF families; no WSD021 source or case measurement failed.",
+    "independent_upstream_fix_pr": "https://github.com/Hugloss/tokenizer-engine/pull/107",
+    "producer_inputs_or_results_modified": false,
+    "final_combined_main_catalog_not_yet_qualified": true
+  },
+  "final_combined_latest_main_qualification": {
+    "run_id": 49482311911,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49482311911",
+    "conclusion": "success",
+    "checked_source_git_head": "e9348b78daf11903cf9d74656d993f8dbdcff712",
+    "combined_main_parent": "3c968dcb977ec4de11b174b72e4fe72e9a635ce4",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "python": "3.11.18",
+    "focused_test_executions_per_seed": 114,
+    "total_focused_test_executions": 228,
+    "source_case_denominator": 36,
+    "source_case_legacy_correct": 22,
+    "source_case_corrected_correct": 36,
+    "original_correct_preserved": 22,
+    "original_full_case_sha256": "8c96b8fff8f483348c52b12d491971467b6fe378d7ffae417c7f4fadab382ee3",
+    "candidate_full_case_sha256": "57a0b5b3a0a3f07a3a0703d95b96c091d0da6dce782e1a21223cfae793b77728",
+    "independent_original_and_new_frame_interpreter_passed": true,
+    "immutable_reviewed_frame_source_and_UTF8_anchors_passed": true,
+    "deliberate_result_and_source_provenance_corruption_tests_passed": true,
+    "historical_WSD008_WSD010_WSD013_WSD019_semantic_gap_and_phrase_tests_passed": true,
+    "reviewed_research_directories": 80,
+    "unreviewed_research_directories": 0,
+    "unrelated_charref_family_ledger_fixed_by_independent_pr107": true,
+    "temporary_branch_only_GitHub_Actions_workflow_removed_after_success": true,
+    "model_or_lexical_rules_promoted": false
+  }
+}

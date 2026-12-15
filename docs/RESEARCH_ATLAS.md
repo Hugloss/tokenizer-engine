@@ -98,6 +98,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [swewic_prediction](../experiments/swewic_prediction/RESULTS_WSD006.md) | **Independent provisional Level 2 WSD006** | Original SweWiC 2.0 train-only window-IDF cosine **542/999 (54.25%)** versus always-different **499/999 (49.95%)**, exploratory exact paired p≈0.000406; its seven-feature logistic scored 531/999. **All-abstain** selective 15%-risk policy (0% coverage). Source, frozen model identity and all 1,500 per-case predictions replay exactly; full Python object comparison initially failed due to tuple/list Wilson interval representation. No head-to-head significance versus the separate 538/999 WSD006 result, no per-mention sense IDs or generative tokenizer claim. |
 | [swewic_feature_fusion](../experiments/swewic_feature_fusion/RESULTS_WSD016.md) | **Negative real DEV-only WSD016; no TEST scoring** | Train-only eight-feature word+character logistic used original verified SweWiC **4,486 TRAIN/500 DEV** pairs, a fixed 276/224 DEV calibration/audit split and **0.45** DEV-selected threshold. On 224 audit rows, same recall improved **23/111→54/111**, but different recall fell **106/113→69/113**, balanced accuracy **57.26%→54.86%**: preregistered +2pp gate **failed**. Full 500 DEV numeric predictions and all negative cases are archived; publisher TEST member unopened. |
 | [swewic_recall_guard](../experiments/swewic_recall_guard/RESULTS_WSD015.md) | **Mixed real Swedish WSD015; not promoted** | Guarded DEV-only char-IDF cutoff **0.05→0.03** raised 999 clean test same recall **109/500→167/500**, but false-same matches **39→101**, specificity **92.18%→79.76%** and overall correct **569→565/999**. Original test already exposed; preserve negative paired **58 corrected/62 harmed**, no semantic equivalence or default promotion. |
+| [swewic_lexical_exposure](../experiments/swewic_lexical_exposure/RESULTS_WSD020.md) | **WSD020 real-Swedish lexical-surface audit; no model promotion** | One original pinned 4,486 TRAIN/500 DEV/1,000 TEST SweWiC source read found **552/999** clean TEST pairs with neither exact NFC+casefolded observed focal spelling in TRAIN. Original WSD014 frozen character-context cosine scored **307/552 vs word-context 293/552** on those; **24/27** net char gains occurred among 547 pairs with different focal spellings. Char features encode *context*, not focus. All 1,500 source-ID Boolean exposure flags archived; no new model fit, no independent unseen lemma/sense evidence. Original exposure measured as WSD019 before unrelated WSD019 source-gap PR #104; [amendment](../experiments/swewic_lexical_exposure/AMENDMENT_WSD020_01.md) preserves original bytes. |
 | [swewic_paired_comparison](../experiments/swewic_paired_comparison/RESULTS_WSD007.md) | **Exploratory post hoc real Swedish WSD007** | Same original 999 exact-pair-clean SweWiC cases, both frozen WSD006 models: **359 both correct, 179 nine-feature-only correct, 183 IDF-cosine-only correct, 278 both wrong**. Exact two-sided paired **p=0.87474**; **no head-to-head winner established**. Immutable public binary-evidence snapshots reuse the original caller-owned per-case index, but no speedup is measured. Oracle 721/999 is **not deployable**. |
 | [binary_gold_reuse](../experiments/binary_gold_reuse/RESULTS_029.md) | **Tradeoff synthetic EXP029** | Explicit immutable original case-ID/gold evidence reused across independently prepared binary model snapshots. Original 999-case synthetic cold results: **1.111×** for four models, **1.387×** for eight, **1.550×** for sixteen, but a severe **0.521× regression for one model**. Four source-pinned complete timing receipts preserve **144 original paired rounds** and all adverse cold costs; no Swedish sense accuracy or language-model gain. |
 
@@ -313,6 +314,62 @@ accuracy remains unmeasured by WSD018.
 [seed123](../experiments/swewic_binary_portfolio/original_WSD015_seed123.json.xz.b64),
 [independent auditor](../experiments/swewic_binary_portfolio/audit.py)
 and [consumer API](BINARY_VOTE_PORTFOLIO.md).
+
+## WSD021 — Mention-local context frames and repeated identical-word evidence
+
+[WSD021 original vs corrected WSD008 source isolation](../experiments/mention_local_frames/)
+is an opt-in **source-evidence correctness** update, not a learned
+morphology, word-sense or paraphrase model. WSD008 reviewed
+`ContextFrameIndex` matching previously allowed a cue,
+blocker or bounded ordered anchor to cross another occurrence
+of the focus word in the same punctuation-free source stretch.
+Unlike WSD010 per-occurrence cues, frame evidence might be
+attributed to the wrong mention or be suppressed by a
+different occurrence's negative context.
+
+The WSD021 protocol, exactly 36 first-party-authored
+reviewed `(source, focus, occurrence)` assertions and
+seven explicit frame rules were frozen **before**
+the baseline or candidate source code changes.
+The unchanged original WSD008 first two-seed run
+[#49480578458](https://github.com/Hugloss/tokenizer-engine/actions/runs/49480578458)
+made **22/36** correct reviewed source-local matches:
+**9** false borrowed matches, **4** false conflicts,
+**1** false blocker veto. Two original full source
+prediction receipts and exact Git code SHA are preserved.
+
+The corrected WSD008 `_ordered` refuses to skip across
+a casefold-identical original focus and `_window`
+stops before the next/previous focus when assembling
+required cues or blockers. All **22 previously correct**
+source controls were preserved; candidate
+[#49480865254](https://github.com/Hugloss/tokenizer-engine/actions/runs/49480865254)
+returned **36/36** reviewed matches and passed **204/204**
+focused WSD008/WSD010/WSD013/WSD019/phrase/synonym
+test executions across independent hash seeds 0/123.
+All 36 old and new exact source, byte-offset, frame and
+reason outcomes remain available in four original
+source-fingerprinted files.
+
+This correction does not change original Swedish
+sense-fusion family thresholds, WSD009 whole-phrase
+rendering, the WSD011 direct-synonym graph, trained
+WSD014–WSD018 predictors, or any compound
+semantic inventory. These 36 purpose-authored
+cases are **not** linguistically blind/source-disjoint
+Swedish text and cannot estimate real compound
+meaning, metaphor recognition, synonym correctness
+or calibrated LLM inference reliability.
+Original source-independent audit and negative
+receipt corruption checks qualify source integrity,
+not publisher-gold accuracy.
+
+[Pre-registered protocol](../experiments/mention_local_frames/PROTOCOL_WSD021.md),
+[full results](../experiments/mention_local_frames/RESULTS_WSD021.md),
+[old original seeded evidence](../experiments/mention_local_frames/legacy_WSD021_seed0.json),
+[corrected complete comparison](../experiments/mention_local_frames/receipt_WSD021_seed0.json),
+[independent source auditor](../experiments/mention_local_frames/audit.py)
+and [consumer guide](CONTEXTUAL_FRAMES.md).
 
 ## How to explore and qualify evidence locally
 
@@ -539,3 +596,24 @@ accuracy and full native suites remain unqualified.
 ## EXP059 — Dedicated role-conditioned contextual compatibility
 
 [Protocol](../experiments/role_context_metric/PROTOCOL_059.md), [results](../experiments/role_context_metric/RESULTS_059.md), [receipt](../experiments/role_context_metric/receipt_059.json): matched 513-parameter metric controls on 408 synthetic supplied-role pairs. Fresh 144-pair bag 50%, order 58.10%, exact signed overlap 75%, learned role 90.05%, learned signed role 91.67%. Signed role attains exact input ceiling 132/144 all seeds; 120/120 in-vocabulary, 24 OOV pairs per seed indeterminate on the representation. Caller-provided support/exclusion positions, not inferred natural semantics. Legacy contextual focus disjoint; no full parser, natural WSD/classification, default promotion or runtime claim.
+
+
+## EXP060 — Learned raw contextual support/exclusion role spans
+
+[Protocol](../experiments/automatic_context_roles/PROTOCOL_060.md),
+[results](../experiments/automatic_context_roles/RESULTS_060.md),
+[receipt](../experiments/automatic_context_roles/receipt_060.json),
+[manifest](../experiments/automatic_context_roles/MANIFEST_060.json).
+442 authored mentions, 156 held-out from 12 fresh focus families, 144
+pair decisions reused across three seeds. Inference uses raw text and exact
+focus span, not externally supplied cues. Conservative rule 216/468,
+raw argmax 237/468, structured argmax 414/468, unbounded argmax 421/468
+exact role/null decisions. Safe pair decisions 240/432, 273/432, 381/432,
+385/432 against supplied oracle 432/432; raw oracle 360/432 due to OOV
+abstention. Structured known-cue coverage 165/216, all emitted known pairs
+correct. Explicit locality shows no improvement in this controlled set,
+DEV thresholds do not improve TEST, repeated clauses and identical
+support/exclusion cue extraction failures retained. Nine new fits and three
+exact prior metric reconstructions per pass; two byte-identical passes and
+full receipt audit. Template-co-designed scenario task, not independent
+Swedish WSD, classification, or deployed model evidence.

@@ -1,0 +1,38 @@
+{
+  "archive_corruption_rejected": true,
+  "audit_full_refit": {
+    "arms": 8,
+    "pair_rows": 3456,
+    "refit": true,
+    "role_rows": 3744,
+    "seeds": 3
+  },
+  "byte_identical_files": 5,
+  "experiment": "EXP060",
+  "fit_replay_hash_seeds": [
+    0,
+    123
+  ],
+  "focused_tests": {
+    "including_archive_audit": 11,
+    "pre_result": 9,
+    "pre_result_hash_seeds": [
+      0,
+      123
+    ]
+  },
+  "frozen_source_commit": "e95a3c008a4ed63cd3a56409fc70d796351bb879",
+  "local_only": true,
+  "manifest_sha256": "e53ae449145df221d1f6cd9106d178312d56e32332cfdb98589650189c87e99a",
+  "new_ranker_fits_per_pass": 9,
+  "prior_metric_exact_reconstructions_per_pass": 3,
+  "prior_probabilities_verified_per_pass": 432,
+  "raw_replay_sha256": {
+    "INPUTS_060.json": "820e309e3c58ef5eba411ca8cfc784dcc5f892e8f863efaaba77d27ff3563f31",
+    "receipt_060.json": "a7cb5791da5c6562eec085660ca8ba8a6a0002a9c466dc4acc43a19c7ce2538c",
+    "receipt_060_seed0.json": "cb42a9d4073902e7e0cd3f00519ab0c798482f67af6db88c91a3f3d8c9a03166",
+    "receipt_060_seed123.json": "ecf94b1999da57220b4183e463fc440d4030051914ea2927900b91af282ca954",
+    "receipt_060_seed17.json": "ebdc76935b78cc032975d8ea872f66eef0385a695fbb3ca35e0ebd7c509fc6a0"
+  },
+  "tool_self_tests": 68
+}
