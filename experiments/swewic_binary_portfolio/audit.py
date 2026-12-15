@@ -6,6 +6,7 @@ access, model fitting or mutable test-set threshold selection.
 """
 
 import base64
+import binascii
 from collections import Counter
 from fractions import Fraction
 import hashlib
@@ -237,7 +238,7 @@ def read_receipt(seed):
     try:
         raw=lzma.decompress(base64.b64decode(b64,validate=True))
         original=json.loads(raw)
-    except (ValueError,lzma.LZMAError,json.JSONDecodeError) as exc:
+    except (ValueError,binascii.Error,lzma.LZMAError,json.JSONDecodeError) as exc:
         raise ValueError("WSD015 original compressed archive invalid") from exc
     require(raw==canonical(original),"noncanonical original source archive JSON")
     require(manifest.get("hash_seed")==seed and original.get("hash_seed")==seed,
@@ -268,6 +269,10 @@ def inspect(seed,manifest,payload,*,original_source=None):
             "invalid independent audit input")
     if original_source is None:
         original_source=original_wsd014()
+    require(type(original_source) is dict and
+            sha(original_source.get("complete_dev_trace"))==DEV_SHA and
+            sha(original_source.get("complete_test_trace"))==TEST_SHA,
+            "original immutable WSD014 source trace input changed")
     require(manifest.get("hash_seed")==payload.get("hash_seed")==seed and
             manifest.get("original_workflow_run")==RUN and
             manifest.get("original_job_id")==JOBS[seed] and
