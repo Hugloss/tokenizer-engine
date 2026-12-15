@@ -18,6 +18,20 @@ from .sense_fusion import SenseCandidate, TextSpan
 from .sense_router import ContextDocument, EvidenceSignal, RoutedDecision, route_evidence
 
 _BARRIERS = frozenset(".,;!?:")
+# Deliberate same-line *source* boundary. A punctuation list alone
+# incorrectly lets reviewed cues cross slash/quotes/dashes and paragraph
+# separators. Keep horizontal Unicode whitespace (including NBSP and tab),
+# but never cross Unicode NEL/LINE/PARAGRAPH or ASCII vertical controls.
+_VERTICAL_SEPARATORS = frozenset("\r\n\v\f\x85\u2028\u2029")
+
+
+def _same_line_gap(gap: str) -> bool:
+    """Only original same-line horizontal whitespace joins cue words."""
+    return bool(gap) and all(
+        char.isspace() and char not in _VERTICAL_SEPARATORS
+        for char in gap
+    )
+
 _DIRECTIONS = frozenset(("before", "after"))
 _MODES = frozenset(("exact", "suffix"))
 
@@ -204,7 +218,7 @@ def _window(
         token = words[position]
         gap = (document.text[token.end:current.start] if step < 0
                else document.text[current.end:token.start])
-        if any(c in _BARRIERS for c in gap):
+        if not _same_line_gap(gap):
             break
         if token.surface.casefold() == focus:
             break
@@ -247,8 +261,9 @@ def collect_cue_evidence(
 ) -> tuple[CueObservation, ...]:
     """Collect original-codepoint and UTF-8-anchored cues for ONE occurrence.
 
-    A comma/period/semicolon/!/?/: or another occurrence of the same
-    focus is a hard boundary; context evidence never leaks over it.
+    A non-horizontal-whitespace gap (including punctuation, slash, quotes,
+    CR/LF, Unicode NEL/U+2028/U+2029) or another identical focus is a
+    hard source boundary; cue evidence cannot leak across it.
     """
     if not isinstance(document, ContextDocument):
         raise TypeError("expected ContextDocument")
