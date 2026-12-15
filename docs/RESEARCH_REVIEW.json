@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/adaptive_pair_fusion": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/adaptive_pair_fusion/RESULTS_057.md",
+      "takeaway": "EXP057 compares fixed, linear, input-gated and exactly parameter-matched residual fusion plus gate ablations on 264 authored binary pairs, 24 held-out focus-disjoint families/96 test pairs. At three seeds: BPE 70.83%, fixed 77.08%, gate 76.04%, residual 77.43%; dropping compounds 78.47% is exploratory. Gate misses W3xthuset in all seeds and accepts both skäl/själ and skäl/stjäl. Exact collision analysis finds 75 distinct vectors/96 rows, two mixed groups and unavoidable 5 errors; representation, not capacity alone, limits classification. All 33 fits replayed exactly.",
+      "limitation": "Synthetic first-party scenarios and co-designed lexical prior covering some test forms; no verified historical names, independent pronunciation/semantic gold, actual SNI or supplier classification, entity resolution, or speed. No test-based selection or promotion. Literal guard changes no decisions; all models can confuse homophones and contexts. Exact feature oracle bound only within this fixture; not a deployable result.",
+      "model_promoted": false
+    },
     "experiments/anchored_cue_evidence": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/anchored_cue_evidence/RESULTS_WSD010.md",
@@ -442,6 +449,13 @@
       "model_promoted": false,
       "takeaway": "EXP052 composes unchanged EXP051 with initial Swedish j/sj/tj sound groups (separate weak channel). On 24 authored positive variant queries, prior 0/24 vs composed 21/24; 23/23 exact and identifier controls preserved. Unsafe first-candidate selection falsely accepted 5/14 negative/ambiguous queries, guarded 0/14. Full deterministic row receipts and misses retained."
     },
+    "experiments/swewic_binary_portfolio": {
+      "assessment": "real_pairwise_provisional",
+      "evidence": "experiments/swewic_binary_portfolio/RESULTS_WSD018.md",
+      "limitation": "Purely post-existing-test reanalysis of WSD014 redacted Boolean predictions from SweWiC 2.0; original test labels were observed in prior WSD006/WSD007/WSD014 research and the publisher contexts/lemmas/source IDs are not independently inspected here. No new training, independent features, blinded source-disjoint test or prospective statistical superiority evidence. The three votes are algebraically dependent at a common threshold because blend_50_50 is the original mean of word and character scores. Selected-only abstention cannot hide 93/999 abstentions or claim better precision; unanimity selected accuracy 509/906 (56.18%) was below reference 569/999 (56.96%). Positive union raised true same-sense detections by 21 (109 to 130/500) but raised false positives by 23 (39 to 62/499), reducing total correct from 569 to 567/999. This is binary same/different usage, not compound, metaphor, idiom, synonym or per-occurrence sense-ID accuracy. No model or default promoted. Original protocol and both 1,500-row redacted receipts were first recorded as WSD015 in the original Git commits; after independent guarded-recall WSD015 PR #97 merged, this distinct vote-portfolio research was administratively renamed WSD018 without model changes, test retuning, data loss or promotion. See AMENDMENT_WSD018_01.md.",
+      "model_promoted": false,
+      "takeaway": "WSD018 preregistered eight gold-blind, reusable three-vote Boolean portfolios and an explicit DEV-only full-coverage admission guard over exact original WSD014 source-pinned 500 DEV/1000 TEST redacted predictions. None of union, intersection or majority exceeded B1 character-IDF on DEV under the frozen recall/false-positive gates, so B1 remained the selected reference. On exact clean 999 TEST, char B1 scored 569, positive union 567, intersection 544, majority/blend 555, and abstention-unanimity selected 906 with 509 correct. Fixed equal-weight blend votes provably coincide with three-vote majority at equal thresholds, demonstrating false independence. Both original seeded 1500-case decisions and negative outcomes are archived losslessly and independently source-audited; no model promotion."
+    },
     "experiments/swewic_char_context": {
       "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_char_context/RESULTS_WSD014.md",
@@ -472,10 +486,10 @@
     },
     "experiments/swewic_lexical_exposure": {
       "assessment": "real_pairwise_provisional",
-      "evidence": "experiments/swewic_lexical_exposure/RESULTS_WSD019.md",
+      "evidence": "experiments/swewic_lexical_exposure/RESULTS_WSD020.md",
       "model_promoted": false,
-      "takeaway": "One real pinned SweWiC 2.0 source-only WSD019 audit found 1,768 distinct exact NFC+casefolded TRAIN focal spellings and 552/999 clean TEST pairs with neither original form seen in TRAIN. On the fixed previous WSD014 predictions, word cosine vs character-context cosine scored 293 vs 307 correct among those 552; 547/999 pairs have different original observed focal spellings and account for 24 of the net +27 character-model correct. Full 1,500 original DEV+TEST case IDs and exposure-only flags, source identities and every positive/negative stratum are archived. No model fit or source/threshold change.",
-      "limitation": "Exploratory post-existing-test stratification after repeated WSD006/007/014/015/018 exposure to original TEST gold. Exact observed target surface unseen in TRAIN is NOT unseen lemma, grammatical form family, lexical sense, domain, meaning or independent source. WSD014 character grams encode only surrounding context, excluding the focal word, so the 24/27 gain among different focal spellings is correlational, NOT direct morphological generalization. Source-verified original run parsed publisher ZIP; source-free independent auditor can rederive all metrics from redacted flags but cannot independently recreate word memberships without original publisher data. No model/threshold promotion, no per-word hashes, private source, trained weights or real compound/metaphor/synonym accuracy established."
+      "takeaway": "Canonical WSD020 (original measured WSD019 label, administratively renamed to avoid merged PR #104's unrelated source-gap WSD019) audits one original pinned SweWiC source and fixed historical WSD014 predictions. Of 999 clean TEST rows, 552 have neither exact observed focal spelling in TRAIN; character-context IDF correct is 307/552 vs word-IDF 293/552. On 547 cases with different observed focal spelling, char-context gained +24 correct vs word; total original 569 vs 542 correct. All original 500 DEV+1000 TEST exposure Boolean flags, prior source/decision hashes, positive and negative original cohorts and one no-publisher complete numeric audit retained. No model was trained/selected.",
+      "limitation": "Administrative WSD020 renumbering is NOT a second preregistered experiment; original preimplementation WSD019 protocol, exact source commit 4751ef7 and full original WSD019-named receipt SHA256 f994f5d8 remain immutable. PR #104's distinct WSD019 source-gap work remains untouched. Already-viewed historical SweWiC TEST; exact NFC+casefolded surface exposure is not unseen lemma/domain/sense; WSD014 character features use context only (excluding focus), so mixed-surface gains are correlational, not morphological proof. Original source run verified lexeme memberships, while independent no-source audit can recompute only from redacted immutable Boolean flags. No private text or per-lexeme hash, new model, threshold, compound/synonym/metaphor interpretation or production promotion."
     },
     "experiments/swewic_paired_comparison": {
       "assessment": "real_pairwise_provisional",

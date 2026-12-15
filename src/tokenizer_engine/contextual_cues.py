@@ -16,21 +16,14 @@ from typing import Iterable
 
 from .sense_fusion import SenseCandidate, TextSpan
 from .sense_router import ContextDocument, EvidenceSignal, RoutedDecision, route_evidence
+from .source_gaps import horizontal_word_gap
 
 _BARRIERS = frozenset(".,;!?:")
-# Deliberate same-line *source* boundary. A punctuation list alone
-# incorrectly lets reviewed cues cross slash/quotes/dashes and paragraph
-# separators. Keep horizontal Unicode whitespace (including NBSP and tab),
-# but never cross Unicode NEL/LINE/PARAGRAPH or ASCII vertical controls.
-_VERTICAL_SEPARATORS = frozenset("\r\n\v\f\x85\u2028\u2029")
-
-
+# The shared source-gap contract rejects both vertical separators and
+# record controls, preserving all horizontal Unicode source spaces.
 def _same_line_gap(gap: str) -> bool:
     """Only original same-line horizontal whitespace joins cue words."""
-    return bool(gap) and all(
-        char.isspace() and char not in _VERTICAL_SEPARATORS
-        for char in gap
-    )
+    return horizontal_word_gap(gap)
 
 _DIRECTIONS = frozenset(("before", "after"))
 _MODES = frozenset(("exact", "suffix"))

@@ -98,6 +98,7 @@ Each row links the **original experiment-owned evidence**. The classification is
 | [swewic_prediction](../experiments/swewic_prediction/RESULTS_WSD006.md) | **Independent provisional Level 2 WSD006** | Original SweWiC 2.0 train-only window-IDF cosine **542/999 (54.25%)** versus always-different **499/999 (49.95%)**, exploratory exact paired p≈0.000406; its seven-feature logistic scored 531/999. **All-abstain** selective 15%-risk policy (0% coverage). Source, frozen model identity and all 1,500 per-case predictions replay exactly; full Python object comparison initially failed due to tuple/list Wilson interval representation. No head-to-head significance versus the separate 538/999 WSD006 result, no per-mention sense IDs or generative tokenizer claim. |
 | [swewic_feature_fusion](../experiments/swewic_feature_fusion/RESULTS_WSD016.md) | **Negative real DEV-only WSD016; no TEST scoring** | Train-only eight-feature word+character logistic used original verified SweWiC **4,486 TRAIN/500 DEV** pairs, a fixed 276/224 DEV calibration/audit split and **0.45** DEV-selected threshold. On 224 audit rows, same recall improved **23/111→54/111**, but different recall fell **106/113→69/113**, balanced accuracy **57.26%→54.86%**: preregistered +2pp gate **failed**. Full 500 DEV numeric predictions and all negative cases are archived; publisher TEST member unopened. |
 | [swewic_recall_guard](../experiments/swewic_recall_guard/RESULTS_WSD015.md) | **Mixed real Swedish WSD015; not promoted** | Guarded DEV-only char-IDF cutoff **0.05→0.03** raised 999 clean test same recall **109/500→167/500**, but false-same matches **39→101**, specificity **92.18%→79.76%** and overall correct **569→565/999**. Original test already exposed; preserve negative paired **58 corrected/62 harmed**, no semantic equivalence or default promotion. |
+| [swewic_lexical_exposure](../experiments/swewic_lexical_exposure/RESULTS_WSD020.md) | **WSD020 real-Swedish lexical-surface audit; no model promotion** | One original pinned 4,486 TRAIN/500 DEV/1,000 TEST SweWiC source read found **552/999** clean TEST pairs with neither exact NFC+casefolded observed focal spelling in TRAIN. Original WSD014 frozen character-context cosine scored **307/552 vs word-context 293/552** on those; **24/27** net char gains occurred among 547 pairs with different focal spellings. Char features encode *context*, not focus. All 1,500 source-ID Boolean exposure flags archived; no new model fit, no independent unseen lemma/sense evidence. Original exposure measured as WSD019 before unrelated WSD019 source-gap PR #104; [amendment](../experiments/swewic_lexical_exposure/AMENDMENT_WSD020_01.md) preserves original bytes. |
 | [swewic_paired_comparison](../experiments/swewic_paired_comparison/RESULTS_WSD007.md) | **Exploratory post hoc real Swedish WSD007** | Same original 999 exact-pair-clean SweWiC cases, both frozen WSD006 models: **359 both correct, 179 nine-feature-only correct, 183 IDF-cosine-only correct, 278 both wrong**. Exact two-sided paired **p=0.87474**; **no head-to-head winner established**. Immutable public binary-evidence snapshots reuse the original caller-owned per-case index, but no speedup is measured. Oracle 721/999 is **not deployable**. |
 | [binary_gold_reuse](../experiments/binary_gold_reuse/RESULTS_029.md) | **Tradeoff synthetic EXP029** | Explicit immutable original case-ID/gold evidence reused across independently prepared binary model snapshots. Original 999-case synthetic cold results: **1.111×** for four models, **1.387×** for eight, **1.550×** for sixteen, but a severe **0.521× regression for one model**. Four source-pinned complete timing receipts preserve **144 original paired rounds** and all adverse cold costs; no Swedish sense accuracy or language-model gain. |
 
@@ -271,6 +272,48 @@ source-adjudicated blind evaluation remain separate requirements.
 and [public consumer guide](SOURCE_CUE_SAFETY.md). Do not
 promote a trained semantic model or automatic synonym replacement
 from these safety-only checks.
+
+## WSD018 — Same-sense recall and false-positive tradeoffs in real Swedish WiC
+
+[WSD018's original decision portfolio experiment](../experiments/swewic_binary_portfolio/)
+compares eight **label-blind**, source-fingerprinted Boolean
+combinations on the redacted original WSD014 publisher SweWiC
+2.0 observations. The original 500 DEV/1000 TEST gold+Boolean
+predictions and all source-fingerprinted original WSD014
+model votes were archived before WSD018. No original publisher
+sentence, external model, publisher weights or private corpus
+was imported, and no new training/score threshold optimization
+was performed.
+
+The frozen DEV-only gate selected **the existing character-IDF
+reference**, not any competing union, intersection or majority
+policy. On the exact 999 clean test pairs, the character
+reference was **569/999 (56.96%)**, union **567/999**, majority
+**555/999**, intersection **544/999**, and unanimous agreement
+**509/999 (906 selected; 93 abstained)**. Union improved
+same-sense recall from **109/500 to 130/500**, but also increased
+false positives from **39 to 62**. Its two net lost correct
+answers are retained as a **negative outcome**, not optimized away.
+
+The original 50/50 blended score uses the same fixed threshold
+as the word and character components, making its Boolean
+prediction algebraically equal to the majority vote;
+unanimous vote selection equals original word/character
+agreement. Three names here **cannot establish independent
+linguistic knowledge**. Every original case and negative
+abstention is retained under source-bounded case IDs and
+full independently validated archives (compressed only to
+avoid publishing large repeated case-log lines). This
+historically observed real source does not establish a
+blinded, source-disjoint test; real compound/metaphor/synonym
+accuracy remains unmeasured by WSD018.
+
+[Preregistered protocol](../experiments/swewic_binary_portfolio/PROTOCOL_WSD018.md),
+[full original results](../experiments/swewic_binary_portfolio/RESULTS_WSD018.md),
+[lossless seed0](../experiments/swewic_binary_portfolio/original_WSD015_seed0.json.xz.b64),
+[seed123](../experiments/swewic_binary_portfolio/original_WSD015_seed123.json.xz.b64),
+[independent auditor](../experiments/swewic_binary_portfolio/audit.py)
+and [consumer API](BINARY_VOTE_PORTFOLIO.md).
 
 ## How to explore and qualify evidence locally
 
@@ -449,3 +492,22 @@ and incorrectly asserting a different meaning.
 Historical DEV labels were already viewed; this is exploratory
 calibration transfer and **not** a source/lemma-disjoint Swedish
 compound, metaphor, synonym or language-model accuracy benchmark.
+
+
+## EXP057 — Input-conditioned pair fusion and exact representation collisions
+
+[Protocol](../experiments/adaptive_pair_fusion/PROTOCOL_057.md), [results](../experiments/adaptive_pair_fusion/RESULTS_057.md), [summary](../experiments/adaptive_pair_fusion/receipt_057.json), [collision audit](../experiments/adaptive_pair_fusion/COLLISION_ANALYSIS_057.json): 264 authored pairs, 24 entirely held-out typed focus families, 33 fits. Accuracy BPE 70.83%, fixed 77.08%, adaptive gate 76.04%, matched residual 77.43%. Gate fails W3xthuset, confuses sound-alikes and contextual senses; two mixed-label identical feature groups imply at least five errors for *any* deterministic classifier on these 96 archived feature vectors. No default/model promotion, real classification, independent pronunciation gold or runtime claim. All failure cases retained.
+
+## CHARREF001 — Character n-gram baseline for common-word evaluation
+
+[Predeclared protocol](../experiments/char_ngram_reference/PROTOCOL_CHARREF001.md),
+[fully replayable results](../experiments/char_ngram_reference/RESULTS_CHARREF001.md),
+and [aggregate receipt](../experiments/char_ngram_reference/RECEIPT_CHARREF001.json).
+On the unchanged 16 TRAIN / 24 VALIDATION first-party-authored SNI/parts
+stress cohort, train-only 3–5-gram IDF cosine ties word-IDF at 10/12 per
+domain, recovering unseen compound/synonym clear examples but wrongly
+forcing a label in every underspecified case (0/2 correct abstentions per
+domain). This is a material negative selectivity finding, not independent
+Swedish generalization or a production model. Eleven Python-only tests
+passed under each of three hash seeds in an exact-source local subset;
+full native suites and authentic rights-cleared original data remain open.

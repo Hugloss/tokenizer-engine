@@ -57,5 +57,38 @@
   "no_model_fit_or_model_selection": true,
   "no_independent_heldout_accuracy_claim": true,
   "no_lemma_disjointness_claim": true,
-  "temporary_ci_removed": false
+  "temporary_ci_removed": false,
+  "no_source_original_audit": {
+    "first_run": 49479295596,
+    "first_conclusion": "failure",
+    "first_cause": "a mutation control replaced one original exposure flag with the same value; not a genuine tamper",
+    "corrected_run": 49479454573,
+    "conclusion": "success",
+    "checked_out_commit": "ff377e177c1b2cc983f443ddaecb6e79fcf9a2d3",
+    "tests": {
+      "original_redacted_receipt_and_tamper": "15/15 PASS",
+      "source_neutral_hashseed0": "14/14 PASS",
+      "source_neutral_hashseed123": "14/14 PASS",
+      "WSD014_prior_archive": "10/10 PASS",
+      "WSD005_original_preflight": "11/11 PASS",
+      "research_ledger": "54/54 PASS",
+      "selected_stdlib": "540/540 PASS, 0 failures, 0 errors, 0 skips"
+    },
+    "publisher_downloaded": false,
+    "original_receipt_mutated": false
+  },
+  "incidental_completed_workflow": {
+    "run_id": 49479214668,
+    "conclusion": "failure",
+    "cause": "completed original study was still reviewed as preflight_only; research inventory gate stopped before publisher reexecution",
+    "source_reexecuted": false
+  },
+  "canonical_study": "WSD020",
+  "original_measurement_label": "WSD019",
+  "administrative_renumbering_only": true,
+  "original_source_receipt_sha256": "f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7",
+  "distinct_source_gap_WSD019": "PR #104 merged independent work",
+  "first_combined_main_parent": "3e153f18dc7193bc49eeedbe27b9e1766e478842",
+  "independent_word_membership_reverification_without_publisher": false,
+  "original_case_flags_unchanged": true
 }
