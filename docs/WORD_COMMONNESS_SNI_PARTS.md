@@ -102,3 +102,18 @@ publish private word lists, example text, MPNs, IDs, labels, score traces or
 unaudited aggregates. Unclear compounds and synonyms must remain unresolved
 or pass through separately reviewed context-sensitive evidence; never add a
 global synonym map based on this frequency signal.
+
+## CHARREF001 — A stronger character baseline changes the failure pattern
+
+The fixed [CHARREF001 protocol](../experiments/char_ngram_reference/PROTOCOL_CHARREF001.md)
+and [negative result/receipt](../experiments/char_ngram_reference/RESULTS_CHARREF001.md)
+compare a standard-library within-word character 3–5-gram IDF cosine
+reference with the historical literal word-IDF diagnostic on the **same
+unchanged authored** TRAIN/VALIDATION files. Both achieve **10/12 exact**
+in both fictional domains. The char baseline correctly labels all **10/10**
+answerable cases per domain but **fails both 2/2 abstention controls**;
+literal IDF labels 8/10 answerable and correctly abstains on 2/2 controls.
+Do not treat the char gain on compounds/synonyms as proof of semantics or
+improved real-world SNI/parts accuracy. No thresholds were tuned against
+these already-known public validation cases. The original source and
+WORD001 benchmark files remain byte-for-byte unchanged.
