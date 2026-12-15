@@ -270,14 +270,14 @@ and [public consumer guide](SOURCE_CUE_SAFETY.md). Do not
 promote a trained semantic model or automatic synonym replacement
 from these safety-only checks.
 
-## WSD015 — Same-sense recall and false-positive tradeoffs in real Swedish WiC
+## WSD018 — Same-sense recall and false-positive tradeoffs in real Swedish WiC
 
-[WSD015's original decision portfolio experiment](../experiments/swewic_binary_portfolio/)
+[WSD018's original decision portfolio experiment](../experiments/swewic_binary_portfolio/)
 compares eight **label-blind**, source-fingerprinted Boolean
 combinations on the redacted original WSD014 publisher SweWiC
 2.0 observations. The original 500 DEV/1000 TEST gold+Boolean
 predictions and all source-fingerprinted original WSD014
-model votes were archived before WSD015. No original publisher
+model votes were archived before WSD018. No original publisher
 sentence, external model, publisher weights or private corpus
 was imported, and no new training/score threshold optimization
 was performed.
@@ -303,10 +303,10 @@ full independently validated archives (compressed only to
 avoid publishing large repeated case-log lines). This
 historically observed real source does not establish a
 blinded, source-disjoint test; real compound/metaphor/synonym
-accuracy remains unmeasured by WSD015.
+accuracy remains unmeasured by WSD018.
 
-[Preregistered protocol](../experiments/swewic_binary_portfolio/PROTOCOL_WSD015.md),
-[full original results](../experiments/swewic_binary_portfolio/RESULTS_WSD015.md),
+[Preregistered protocol](../experiments/swewic_binary_portfolio/PROTOCOL_WSD018.md),
+[full original results](../experiments/swewic_binary_portfolio/RESULTS_WSD018.md),
 [lossless seed0](../experiments/swewic_binary_portfolio/original_WSD015_seed0.json.xz.b64),
 [seed123](../experiments/swewic_binary_portfolio/original_WSD015_seed123.json.xz.b64),
 [independent auditor](../experiments/swewic_binary_portfolio/audit.py)
@@ -435,3 +435,8 @@ Original publisher text, publisher metadata rows and trained weights
 are not retained. The next unblocked semantic research target is a new
 rights-reviewed, truly independent test set with same-sense recall and
 abstention measured; do not retune against the already viewed 999 cases.
+
+**Administrative amendment:** historical WSD015-labelled preregistration
+and unchanged first-run source receipts are preserved in Git; WSD018 is
+the canonical study identity after independent merged recall-guard
+WSD015 PR #97. [See the source identifier amendment](../experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.md).
