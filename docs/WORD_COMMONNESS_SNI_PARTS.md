@@ -117,3 +117,45 @@ Do not treat the char gain on compounds/synonyms as proof of semantics or
 improved real-world SNI/parts accuracy. No thresholds were tuned against
 these already-known public validation cases. The original source and
 WORD001 benchmark files remain byte-for-byte unchanged.
+
+## CHARREF002 — Training-class-specific evidence gate (nonpromoted)
+
+[CHARREF002 protocol](../experiments/char_ngram_specificity/PROTOCOL_CHARREF002.md)
+was committed before implementing its fixed candidate. An opt-in,
+experiment-only gate retains CHARREF001's selected label only if a
+query n-gram is shared with TRAIN text from that label and with no
+other TRAIN class. The same 24 public authored cases improve from
+10/12 to **12/12 per domain** by rejecting the two generic
+underspecified inputs without losing any of the ten answerable
+examples. The original baseline is unchanged.
+
+**Do not generalize from 12/12.** The evaluation corpus and its
+answers were visible before model design; [posthoc adversarial cases](../experiments/char_ngram_specificity/RESULTS_CHARREF002.md)
+show that a class-exclusive generic phrase such as `bolaget
+erbjuder` still causes a false label and that some valid-looking
+cosine choices are abstained when no exclusive grams are present.
+The complete [aggregate receipt](../experiments/char_ngram_specificity/RECEIPT_CHARREF002.json)
+contains gains and all denominators, not source sentences.
+No validation threshold was fitted and no actual SNI or parts
+classifier was changed. Do not import benchmark code as a new
+production tokenizer; classification-specific gate policy belongs
+in a private, source-reviewed consumer after true independent
+validation against stronger existing baselines.
+
+## CHAREVID001 — Prepared public character evidence, no classifier labels
+
+The new general `tokenizer_engine.char_evidence.compile_char_evidence`
+method exposes reusable, label-free TRAIN character grams, smoothed IDF
+norms and cosine scores with one original source-document pass. It does
+**not** embed the CHARREF002 class-specificity gate or SNI/parts domain
+labels. A private consumer may decide how to compare its scores
+against group-disjoint SNI and supplier-family reference classes
+without duplicating source parsing and feature preparation.
+
+[Public protocol](CHAREVID001_PREPARED_CHARACTER_EVIDENCE.md) and
+[verification results](CHAREVID001_VERIFICATION.md) show exact
+192/192 frozen CHARREF001 score parity plus the important negative
+that unrelated part terms can share incidental character grams.
+No rights-approved original-data classification improvement has been
+measured, no deployment default changed, and source/label/privacy
+policy remains in `classification-engine`.

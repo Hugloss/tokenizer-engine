@@ -41,8 +41,8 @@ PACKAGE_TEST_FALLBACK = {
     'variant_source_agreement': 'tests/test_variant_source_support.py',
 }
 
-PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
-RESULT = re.compile(r'^RESULTS_(\d{3}|WSD\d{3})\.md$')
+PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3}|CHARREF\d{3})\.md$')
+RESULT = re.compile(r'^RESULTS_(\d{3}|WSD\d{3}|CHARREF\d{3})\.md$')
 # WSD003 froze the inverse WSD-prefixed naming convention before merging.
 # Neither naming convention may be silently renamed after its experiment.
 PROTOCOL_WSD_FIRST = re.compile(r'^(WSD\d{3})_PROTOCOL\.md$')
@@ -55,6 +55,11 @@ STUDY = re.compile(r'^experiments/[a-z][a-z0-9_]*$')
 # arbitrary PROTOCOL.md files or invent a historical numeric experiment ID.
 UNNUMBERED_PRIMARY = {
     'experiments/context_reuse': ('PROTOCOL.md', 'RESULTS.md', 'receipt.json'),
+}
+# Frozen original WSD019 exposure study, with its WSD020 administrative alias.
+# Only this exact directory may carry two classic numbered protocols.
+ADMINISTRATIVE_SECONDARY = {
+    'experiments/swewic_lexical_exposure': ('WSD019', 'WSD020'),
 }
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
@@ -114,6 +119,8 @@ def _receipt_belongs_to_family(filename: str, stem: str) -> bool:
     qualified. Every accepted path is still visible to downstream callers.
     """
     if any(filename == stem + ext for ext in _RECEIPT_EXTENSIONS):
+        return True
+    if stem.startswith('receipt_') and filename == ('RECEIPT_' + stem[len('receipt_'):] + '.json'):
         return True
     if stem.startswith('receipt_'):
         plural = 'RECEIPTS_' + stem[len('receipt_'):]
@@ -299,29 +306,44 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
             results = (frozen_result,) if frozen_result in top_level else ()
             suffix = study_dir.name
         else:
-            # EXP012 contextual_senses carries a later WSD001 family.
-            # Keep its original EXP012 primary; secondary identities still
-            # belong to derive_evidence_families.
-            protocols = classic_protocols or inverted_protocols
-            if (len(protocols) != 1 or
-                    (classic_protocols and any(
-                        primary_identity(Path(p).name, 'protocol') ==
-                        primary_identity(Path(protocols[0]).name, 'protocol')
-                        for p in inverted_protocols))):
-                raise ValueError(f'{key}: expected one numbered frozen protocol')
-            suffix = primary_identity(Path(protocols[0]).name, 'protocol')
-            results = classic_results if classic_protocols else inverted_results
-            other_results = inverted_results if classic_protocols else classic_results
-            if (len(results) > 1 or
-                    (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
-                    any(primary_identity(Path(p).name, 'result') == suffix
-                        for p in other_results)):
-                raise ValueError(f'{key}: mismatched or multiple result identities')
+            alias = ADMINISTRATIVE_SECONDARY.get(key)
+            if alias is not None:
+                expected_protocols = tuple(f'{key}/PROTOCOL_{x}.md' for x in alias)
+                expected_results = tuple(f'{key}/RESULTS_{x}.md' for x in alias)
+                if (set(classic_protocols) != set(expected_protocols)
+                        or len(classic_protocols) != len(expected_protocols)
+                        or inverted_protocols
+                        or set(classic_results) != set(expected_results)
+                        or len(classic_results) != len(expected_results)
+                        or inverted_results):
+                    raise ValueError(f'{key}: immutable WSD019/WSD020 identity pair changed')
+                protocols = (expected_protocols[0],)
+                results = (expected_results[0],)
+                suffix = alias[0]
+            else:
+                # EXP012 contextual_senses carries a later WSD001 family.
+                # Keep its original EXP012 primary; secondary identities still
+                # belong to derive_evidence_families.
+                protocols = classic_protocols or inverted_protocols
+                if (len(protocols) != 1 or
+                        (classic_protocols and any(
+                            primary_identity(Path(p).name, 'protocol') ==
+                            primary_identity(Path(protocols[0]).name, 'protocol')
+                            for p in inverted_protocols))):
+                    raise ValueError(f'{key}: expected one numbered frozen protocol')
+                suffix = primary_identity(Path(protocols[0]).name, 'protocol')
+                results = classic_results if classic_protocols else inverted_results
+                other_results = inverted_results if classic_protocols else classic_results
+                if (len(results) > 1 or
+                        (results and primary_identity(Path(results[0]).name, 'result') != suffix) or
+                        any(primary_identity(Path(p).name, 'result') == suffix
+                            for p in other_results)):
+                    raise ValueError(f'{key}: mismatched or multiple result identities')
         study_id = f'EXP{suffix}' if suffix.isdigit() else suffix
         verification = tuple(p for p in files if Path(p).name.lower().startswith('verification_')
                              and p.endswith('.json'))
         receipts = tuple(p for p in files
-                         if (Path(p).name.startswith(('receipt_', 'RECEIPTS_')) or
+                         if (Path(p).name.startswith(('receipt_', 'RECEIPTS_', 'RECEIPT_')) or
                              (unnumbered and Path(p).name == unnumbered[2]))
                          and (p.endswith('.xz') or p.endswith('.json')))
         tests = tuple(p for p in files if Path(p).name.startswith('test_') and p.endswith('.py'))
@@ -445,7 +467,22 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
         if known[key].derived_status == 'documented_experiment' and judgment['assessment'] == 'source_preflight_only':
             raise ValueError(f'{key}: completed result mislabelled as preflight')
         expected_evidence = known[key].result or known[key].protocol
-        if judgment['evidence'] != expected_evidence:
+        # The reviewed lexical-exposure study has exactly one historical
+        # WSD019 measurement and one transparently linked WSD020 secondary.
+        # Its curated public landing may be the *secondary* result, but no
+        # other experiment can claim a component/foreign family as primary.
+        sanctioned_secondary = (
+            ADMINISTRATIVE_SECONDARY.get(key) is not None
+            and known[key].protocol == f"{key}/PROTOCOL_WSD019.md"
+            and judgment['evidence'] == f"{key}/RESULTS_WSD020.md"
+            and any(
+                family.identity == 'WSD020'
+                and family.role == 'secondary_study'
+                and family.result == judgment['evidence']
+                for family in known[key].evidence_families
+            )
+        )
+        if judgment['evidence'] != expected_evidence and not sanctioned_secondary:
             raise ValueError(f'{key}: curated evidence must reference its frozen primary result or preflight protocol')
         evidence = root / judgment['evidence']
         if (evidence.is_symlink() or not evidence.is_file() or
