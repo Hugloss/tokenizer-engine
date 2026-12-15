@@ -54,7 +54,7 @@ def read_source():
             CueRule(**{**row,"cue":tuple(row["cue"])}) for row in rows
         )
     cases=tuple(json.loads(line) for line in
-                (HERE/"cases_013.jsonl").read_text(encoding="utf-8").splitlines())
+                (HERE/"cases_013.jsonl").read_text(encoding="utf-8").split("\n") if line)
     if (len(cases)!=38 or len({c["id"] for c in cases})!=38
             or not all(c["rule_set"] in by_group for c in cases)):
         raise ValueError("Frozen original 38-case source cohort changed")
