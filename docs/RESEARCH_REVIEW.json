@@ -8,6 +8,13 @@
       "model_promoted": false,
       "takeaway": "One lexical scan can expose immutable adaptive strategy and full conservative decision evidence for reuse. The frozen fixed-density strategy preserves 6,576 reference-equal public outputs but regresses ~8–9% on sparse/Unicode, so it remains opt-in and does not replace the original default."
     },
+    "experiments/adaptive_pair_fusion": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/adaptive_pair_fusion/RESULTS_057.md",
+      "takeaway": "EXP057 compares fixed, linear, input-gated and exactly parameter-matched residual fusion plus gate ablations on 264 authored binary pairs, 24 held-out focus-disjoint families/96 test pairs. At three seeds: BPE 70.83%, fixed 77.08%, gate 76.04%, residual 77.43%; dropping compounds 78.47% is exploratory. Gate misses W3xthuset in all seeds and accepts both skäl/själ and skäl/stjäl. Exact collision analysis finds 75 distinct vectors/96 rows, two mixed groups and unavoidable 5 errors; representation, not capacity alone, limits classification. All 33 fits replayed exactly.",
+      "limitation": "Synthetic first-party scenarios and co-designed lexical prior covering some test forms; no verified historical names, independent pronunciation/semantic gold, actual SNI or supplier classification, entity resolution, or speed. No test-based selection or promotion. Literal guard changes no decisions; all models can confuse homophones and contexts. Exact feature oracle bound only within this fixture; not a deployable result.",
+      "model_promoted": false
+    },
     "experiments/anchored_cue_evidence": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/anchored_cue_evidence/RESULTS_WSD010.md",
