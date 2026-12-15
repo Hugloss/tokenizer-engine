@@ -105,3 +105,31 @@ requalified. This model scores *binary usage of a word in two
 contexts*, not Swedish compound interpretation, creative metaphors,
 idioms, or grammatical synonym replacement. No new model trained or
 default method promoted.
+
+## Independent no-publisher audit and closure
+
+[GitHub Actions #49477520453](https://github.com/Hugloss/tokenizer-engine/actions/runs/49477520453)
+**SUCCEEDED** on the exact source/test checkout
+`d54a8b604a1f0879c47e2a0380119589b0614510`:
+**46/46** focused original source, positive-only, WSD015
+compatibility and corruption tests passed, including an independently
+rederived 300/200 split and complete audit of all three original
+positive/abstain policies. The research-ledger suite passed **54/54**
+and all **72/72** study directories were reviewed with **zero**
+unreviewed. The public numeric receipt remained identical.
+
+The independent auditor reproduced calibration selection cutoff
+**0.15** and on the 200-case DEV audit the original baseline
+**20 correct / 6 wrong** positive claims and stricter candidate
+**10 correct / 3 wrong**. It independently confirmed the
+**failed** prespecified audit improvement and parsed **zero
+publisher TEST cases**. The first provenance-SHA typo failure
+[#49476851223](https://github.com/Hugloss/tokenizer-engine/actions/runs/49476851223)
+remains retained separately from the original successful numeric
+experiment and later audit.
+
+The [machine verification record](VERIFICATION_WSD017.json) pins
+all original and independent Git checkouts, workflow IDs, source
+fingerprints, negative results, and permissions boundaries.
+The temporary branch CI was removed after verification. No recurring
+hosted jobs or model-default changes were introduced.
