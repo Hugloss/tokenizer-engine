@@ -1,0 +1,58 @@
+{
+  "study": "WSD014",
+  "qualification": "real_swedish_binary_WiC_exploratory_after_prior_test_exposure",
+  "protocol_preimplementation_commit": "baf05043bcef720d161acde852e4be8ecb68164e",
+  "original_model_code_commits": [
+    "12109d0f3d78c22d0420d3e8fb59e252ff646030",
+    "350a94bd137da1c47d7c2ca5aa9b52e4a4936df1"
+  ],
+  "original_execution": {
+    "head_sha": "ee16f8445d93d5bd793ca0672b7bdd63c4457177",
+    "run_id": 49471900037,
+    "job_id": 152294060472,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49471900037",
+    "conclusion": "success",
+    "focused_tests_passed": 18,
+    "python": "3.11",
+    "cpu_cores": 2,
+    "original_source_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1"
+  },
+  "original_accuracy": {
+    "baseline_clean_correct": 542,
+    "char_clean_correct": 569,
+    "clean_test_n": 999,
+    "dev_baseline_correct": 273,
+    "dev_char_correct": 285,
+    "dev_n": 500,
+    "paired_baseline_only": 33,
+    "paired_char_only": 60,
+    "two_sided_exact_p": 0.006695018134217244,
+    "selected_challenger": "char_idf",
+    "dev_promotion_gate_passed": true
+  },
+  "independent_no_source_audit": {
+    "head_sha": "16a7ad45ef9b6a4a7e564675430b05389f0ea29e",
+    "run_id": 49472438690,
+    "job_id": 152295869376,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49472438690",
+    "conclusion": "success",
+    "tests_passed": 38,
+    "status": "pass",
+    "original_full_traces_checked": 1500,
+    "test_primary_clean_checked": 999,
+    "test_router_eligible_independent_check": false
+  },
+  "receipt_files": [
+    "experiments/swewic_char_context/receipt_WSD014.json",
+    "experiments/swewic_char_context/receipt_WSD014_cases.json"
+  ],
+  "research_limits": [
+    "post-existing-test exploratory; no prospective independent heldout",
+    "source/lemma/domain disjointness unverified",
+    "same-sense recall 109/500 still low",
+    "no direct compound/metaphor/synonym sense-ID improvement established",
+    "no publisher text or trained weights stored",
+    "no recurring Github Actions introduced"
+  ],
+  "model_promoted_to_default": false
+}
