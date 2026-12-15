@@ -428,6 +428,13 @@
       "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
       "model_promoted": false
     },
+    "experiments/swedish_ascii_variants": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_ascii_variants/RESULTS_053.md",
+      "limitation": "63 fresh rule-co-designed authored probes, not independent gold. Five mixed/short/other-accent misses; negative/ambiguous candidate coverage 3/12 versus 2/12; no trusted fuzzy selection. Whole-word vocabulary required; no semantic, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP053 composes unchanged EXP052 keys with weaker Swedish ASCII digraph and missing-mark signatures. Variant retrieval 26/31 vs 0/31, 20/20 exact words/IDs retained. Unsafe first candidate accepts 3/12 negative-or-ambiguous queries; guarded 0/12. Full receipt and replay retained."
+    },
     "experiments/swedish_initial_sound": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/swedish_initial_sound/RESULTS_052.md",
