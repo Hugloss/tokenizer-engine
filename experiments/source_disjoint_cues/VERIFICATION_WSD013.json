@@ -84,5 +84,33 @@
     "No new lexicon, model training, causal LLM metrics, production inference throughput or peak RSS memory measured."
   ],
   "model_promoted": false,
-  "temporary_github_workflows_removed": true
+  "temporary_github_workflows_removed": true,
+  "final_latest_main_integration": {
+    "run_id": 49471999939,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49471999939",
+    "status": "success",
+    "combined_main_parent": "e4575193f27d49a10d6bfda4ff299ee60a83af22",
+    "exact_source_qualified_head": "80f7afc3551bc460ece6ca6646eda28ee49534a5",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions_per_seed": 163,
+    "total_focused_test_executions": 326,
+    "research_directories_reviewed": 67,
+    "original_preimplementation_and_candidate_receipts_audited": 4,
+    "synthetic_original_strict_correct": 17,
+    "new_strict_correct": 38,
+    "historical_WSD010_WSD012_output_sha_unchanged": true,
+    "preserved_parallel_studies": [
+      "EXP051",
+      "EXP052",
+      "EXP053",
+      "EXP054",
+      "word commonness"
+    ],
+    "temporary_workflow_removed": true,
+    "qualification_scope": "Focused deterministic correctness and source integrity, not full optional heavy neural suite or real heldout language accuracy"
+  }
 }
