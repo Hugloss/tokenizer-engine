@@ -450,7 +450,7 @@
       "limitation": "This is Level 1 source qualification, not Level 2 learned Swedish sense accuracy. One identical original pair dev:4/test:455 requires a 999-pair exact-pair-clean cohort (997 router-compatible); the original 1,000-case inventory remains. Forty-seven focus occurrences are not whole-word-router compatible. Literal pairwise same/different labels are not per-occurrence sense IDs. Rights require publisher attribution and CC BY-SA 4.0 for the complete dataset. No training predictions, licensed sentence bytes or model weights are in Git."
     },
     "experiments/swewic_feature_fusion": {
-      "assessment": "negative_real_development_exploratory",
+      "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_feature_fusion/RESULTS_WSD016.md",
       "model_promoted": false,
       "takeaway": "One frozen eight-feature train-only logistic combined WSD006's seven word-context features with WSD014's char-IDF cosine. On the fixed 224-case (already public) DEV audit subset, fusion increased same-sense recall 23/111→54/111 but lowered different-sense recall 106/113→69/113, and balanced accuracy 57.26%→54.86%, failing preregistered >=2pp balanced-gain gate. All 11 fixed calibration thresholds, 500 original DEV raw scores/decisions and a full negative result are preserved. No original publisher TEST JSONL member was parsed/scored.",
