@@ -262,9 +262,21 @@ def read_receipt(seed):
     return manifest,original
 
 
-def audit(seed):
-    original_source=original_wsd014()
-    manifest,payload=read_receipt(seed)
+def inspect(seed,manifest,payload,*,original_source=None):
+    """Audit caller-supplied copies, so tamper tests need not modify Git files."""
+    require(seed in JOBS and type(manifest) is dict and type(payload) is dict,
+            "invalid independent audit input")
+    if original_source is None:
+        original_source=original_wsd014()
+    require(manifest.get("hash_seed")==payload.get("hash_seed")==seed and
+            manifest.get("original_workflow_run")==RUN and
+            manifest.get("original_job_id")==JOBS[seed] and
+            manifest.get("original_measured_head")==MEASURED_HEAD,
+            "archival source/job/seed identity changed")
+    for field in payload:
+        if field!="complete_predictions":
+            require(manifest.get(field)==payload[field],
+                    "numeric manifest diverges from original full receipt: "+field)
     require(payload.get("study")=="WSD015_binary_decision_portfolios" and
             payload.get("scope")=="post_existing_test_exploratory_no_model_refit" and
             payload.get("source_main")==BASE and
@@ -376,6 +388,11 @@ def audit(seed):
         "unanimous_selected":unanimous["selected"],
         "full_outcomes_sha256":ORIGINAL_OUTCOME_SHA,
     }
+
+
+def audit(seed):
+    manifest,payload=read_receipt(seed)
+    return inspect(seed,manifest,payload)
 
 
 if __name__=="__main__":
