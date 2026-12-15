@@ -1,0 +1,82 @@
+{
+  "architecture": "x86_64",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "experiment": "EXP061",
+  "files": {
+    "INPUTS_061.json.xz": {
+      "bytes": 47744,
+      "sha256": "856fd1a97eca4e843a9d03ff538680ea53e920651229df255f593093f88193e4",
+      "uncompressed_bytes": 1382279,
+      "uncompressed_sha256": "c7af80fe180a1722854ae5c9869f0f606117dfcfbfa1df9877500803e86a7c1b"
+    },
+    "receipt_061.json": {
+      "bytes": 56028,
+      "sha256": "981c5ac81be3cef9d17435c90ef64a57a2bec8c542cd10e76da4c8d2cac4597e",
+      "uncompressed_bytes": 56028,
+      "uncompressed_sha256": "981c5ac81be3cef9d17435c90ef64a57a2bec8c542cd10e76da4c8d2cac4597e"
+    },
+    "receipt_061_seed0.json.xz": {
+      "bytes": 197688,
+      "sha256": "53359a1b17f66f4a2d2cebd1415e0eec0bb8f658dbb587f7c25b0cf189b9c7e1",
+      "uncompressed_bytes": 2841279,
+      "uncompressed_sha256": "c1e681936f1e07a4f97f5855f05eb4c798191faad13b3c7a667e347b30ef8dab"
+    },
+    "receipt_061_seed123.json.xz": {
+      "bytes": 198268,
+      "sha256": "bd7c059df043f437e8b846b6765d2745c3bebdffe999af6e8a0269fed0411735",
+      "uncompressed_bytes": 2840816,
+      "uncompressed_sha256": "1eb8e55aac80fbbcdc3f461f12c8e6e91a898c37bab996471305dbe1dd7cc923"
+    },
+    "receipt_061_seed17.json.xz": {
+      "bytes": 197980,
+      "sha256": "2b6542a16252bbddd2b3360d90de5ca447bb8e7eb74848613aea82a6f1a9c418",
+      "uncompressed_bytes": 2841388,
+      "uncompressed_sha256": "9097f3f4603631d992ff2a05d220fba742b519e5f65a56dd7a839282f26e9f31"
+    }
+  },
+  "frozen_source_commit": "c1273559ad31afecd0d2ae2cbea9caf7109ca755",
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "numpy": "2.3.5",
+  "prior_source_git_blobs": {
+    "experiments/adaptive_pair_fusion/receipt_057_seed0.json": "f7e4cbc933f9000b2d1dbfde071609cefe22310c",
+    "experiments/automatic_context_roles/benchmark.py": "21ef9ae79aac667e6ba27fb3f684c1474d2fdadc",
+    "experiments/automatic_context_roles/extractor.py": "0b41e271ad25875e529ca9181ef6a9af43e39ae2",
+    "experiments/automatic_context_roles/fixture.py": "37f486c9474329cbe3f287005e9692d3a72762b9",
+    "experiments/automatic_context_roles/receipt_060_seed0.json.gz": "3675588c503b32fd7641b5a95ffc898db22ff460",
+    "experiments/automatic_context_roles/receipt_060_seed123.json.gz": "82689b20bc20d91305540769bc11a51e1f54b0ca",
+    "experiments/automatic_context_roles/receipt_060_seed17.json.gz": "a00938376ba00ac59628521f96b60debc885daea",
+    "experiments/role_context_metric/experiment.py": "6dc2192a4c2d333e9c2cad2160f825c20ad7be66",
+    "experiments/role_context_metric/receipt_059_seed0.json": "d5f1dd377aa8e95ac850845bbe1e3a5b49d133f7",
+    "experiments/role_context_metric/receipt_059_seed123.json": "7cea164960495a8879730f76bfbb052e92d64427",
+    "experiments/role_context_metric/receipt_059_seed17.json": "f0ea18bd1e96d305cf2941de8a27817659a3a297",
+    "experiments/siamese_lexical_embeddings/INPUTS_058.json": "0ad4f0f313aa00c18353a341748e85407b532192"
+  },
+  "protocol_commit": "70f48a859892753916c031b90c1b90c2c646f5f5",
+  "python": "3.12.16",
+  "source_sha256": {
+    "experiments/adaptive_pair_fusion/receipt_057_seed0.json": "09fd3b68d9e414559ae0de341a8b9bf2dda2e7d676ea2e528770e8be17ec3348",
+    "experiments/automatic_context_roles/benchmark.py": "d5e009eb0b8d28b708675d17fcb8b7bc99cab73469b273572741714fdc6283e5",
+    "experiments/automatic_context_roles/extractor.py": "40b0c0fcc4979820f76ed7edb5ca82ae118ce534ca1403f0ab684f6743750dfd",
+    "experiments/automatic_context_roles/fixture.py": "6ade810773891792de5a3b5c3061260769348498adacc6322803ef385a5cd9ee",
+    "experiments/automatic_context_roles/receipt_060_seed0.json.gz": "2b413f806ef7673e3f6d8d11db073338b5c685e0691adcc3637f1f86d76d226e",
+    "experiments/automatic_context_roles/receipt_060_seed123.json.gz": "96f00151bdbb3f1775095505f1a30ca3482f86b312b44ef1c5e8f6e383036916",
+    "experiments/automatic_context_roles/receipt_060_seed17.json.gz": "68d1395c94773d8e2c7a59e87bb172dbbb0602e3d77a8676e5bd0c9619c51e06",
+    "experiments/factorized_context_roles/PROTOCOL_061.md": "c3f8eedc24d675852ce21bb245e49ca595a533f1d848e761eadfdd4003545051",
+    "experiments/factorized_context_roles/cases.py": "cc2d1a7bc541b07d8d1788e4f935632aba07051e98fdbc8dae685ffc1967ac5d",
+    "experiments/factorized_context_roles/model.py": "80987c9d9499c5438236fcb907d6162320b05cef812d7abb2ad121942310ad30",
+    "experiments/factorized_context_roles/runner.py": "971cb17afa0f0f3532a5c380d4619dabb8f87e2794c852c10377b572a73c1411",
+    "experiments/factorized_context_roles/test_experiment.py": "4a246a03d8dca48a30b616361805b79853929a81d0ef637e2f29cbb387502b50",
+    "experiments/role_context_metric/experiment.py": "f29fb3d32762217f246e11033efe512b1c08ae0f507e99e0540e9f050b76e86c",
+    "experiments/role_context_metric/receipt_059_seed0.json": "0c6eab744ff65606b31f19f400c8ca890a986e361eb7d3c632c81f510ee0eb6a",
+    "experiments/role_context_metric/receipt_059_seed123.json": "9c239521e05341bb4ad00b66184228e03a47c024ce6aefa329159a4affe62fa3",
+    "experiments/role_context_metric/receipt_059_seed17.json": "40981e08fd884a03384d00bcf553ed01d36e56365c8da531a42796d49e00570d",
+    "experiments/siamese_lexical_embeddings/INPUTS_058.json": "030ef673627ceeba82760d6baf99b2c9df54e8ec4c50fb132bbf352d5e5226c1"
+  },
+  "threads": 2
+}

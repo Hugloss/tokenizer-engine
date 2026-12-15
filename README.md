@@ -764,3 +764,17 @@ argmax reaches 89.96%/89.12%, so explicit boundary benefit is not demonstrated;
 the DEV-selected thresholds also fail to improve TEST. Repeated mentions,
 conflicting roles and OOV limits remain. All model/receipt replays exact,
 no default promotion or independent real-language accuracy claim.
+
+
+### Factorized contextual polarity (EXP061)
+
+[EXP061](experiments/factorized_context_roles/RESULTS_061.md) independently
+crosses wording, roles and mention layouts. On 396 held-out authored
+mentions and 384 pair decisions (three seeds), bounded structured argmax
+gets 81.82% role/null and 85.42% safe decisions, while category-factorized
+argmax gets 100% and 98.96% (matches supplied-role oracle). OOV binary
+meanings remain unrecognized; the DEV-selected factorized cutoff causes
+large test coverage loss, all 12 oracle failures are from the unchanged
+semantic metric in seed 17, and hand-authored operator categories plus
+identical scoped layout tokens limit interpretation. Full replay/evidence
+retained; no default promotion or independent natural-language claim.
