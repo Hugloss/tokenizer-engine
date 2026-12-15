@@ -274,6 +274,13 @@
       "model_promoted": false,
       "takeaway": "Reusing immutable lexical source edges and score atoms across policies cuts repeated rescans: 1.630x sparse, 3.237x medium and 10.080x dense warm component speedups; first-build cost matters."
     },
+    "experiments/positive_equivalence_gate": {
+      "assessment": "real_pairwise_provisional",
+      "evidence": "experiments/positive_equivalence_gate/RESULTS_WSD017.md",
+      "takeaway": "WSD017 evaluates an opt-in source-neutral positive-only True/abstain gate on the already audited 500 original SweWiC WSD015 DEV similarity scores, without publisher sentences, TEST source rows or further model training. An immutable SHA256-ranked case-ID split reserved 300 DEV cases for threshold calibration and 200 for a separate numerical audit. A frozen 10-threshold grid admitted cutoff 0.15 vs baseline 0.05, improving calibration selected precision 30/39=76.92% to 14/16=87.5%. On the untouched-within-this-study DEV audit, however, both policies achieved identical selected precision 76.92% (20/26 vs 10/13), while 0.15 halved positive predictions and same-sense coverage 19.8% to 9.9%. No required >=10pp audit precision improvement occurred. All original source-redacted case decisions and failed calibration-to-audit transfer are retained; policy never emits a false negative judgment or authorizes synonym rewriting.",
+      "limitation": "Negative precision evidence with strong coverage cost. All original DEV source labels were already viewed in prior WSD014/015 research and the 300/200 ID-only split is not publisher/lemma/frame/domain-disjoint or genuinely blinded. The early WSD017 code initially mistyped the pinned source digest and failed before measurement, then was corrected against the unchanged original archive. This is a binary word-usage confidence experiment, not actual Swedish compound, metaphor, idiom or synonym interpretation/grammatical replacement. No publisher original contexts, private bank questions, new pretrained weights or original TEST records were read; no model default/automatic rewrite promoted.",
+      "model_promoted": false
+    },
     "experiments/prepared_lexical_reuse": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/prepared_lexical_reuse/RESULTS_031.md",
