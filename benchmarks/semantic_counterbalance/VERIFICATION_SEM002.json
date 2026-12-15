@@ -56,9 +56,41 @@
   },
   "external_predictions_tested": false,
   "trained_model_measured": false,
-  "independent_audit_status": "pending exact-checkout original receipt/corruption qualification",
+  "independent_audit_status": "PASS: original source/receipt SHA256 and all five independently recomputed controls; 14/14 tamper tests",
   "protected_private_content_loaded": false,
   "original_sem001_source_changed": false,
   "original_sem001_benchmark_changed": false,
-  "temporary_workflow_deleted": false
+  "temporary_workflow_deleted": true,
+  "first_archive_workflow_run": {
+    "id": 49471490690,
+    "conclusion": "failure",
+    "cause": "test_audit imported nonexistent ORIGINAL_SHA256 constant; no original data or scorer failure"
+  },
+  "corrected_archive_workflow_run": {
+    "id": 49471577395,
+    "conclusion": "success",
+    "checked_out_commit": "536602923e51db27e1677809333ffbdfda942e3a"
+  },
+  "final_verification_tests": {
+    "independent_receipt_and_tamper": "14/14 PASS",
+    "new_sem002_hashseed0": "18/18 PASS",
+    "new_sem002_hashseed123": "18/18 PASS",
+    "original_sem001": "11/11 PASS",
+    "original_meaning_choice": "10/10 PASS",
+    "original_local_model_public_input_privacy": "9/9 PASS",
+    "research_ledger": "54/54 PASS",
+    "standard_library_package": "464/464 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "directories": 64,
+    "unreviewed": 0,
+    "run_id": 49471577395
+  },
+  "optional_torch_modules_not_run": [
+    "tests/test_neural.py",
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py"
+  ],
+  "original_receipts_mutated": false,
+  "model_promoted": false
 }

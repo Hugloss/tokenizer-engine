@@ -86,3 +86,36 @@ prediction files **without any gold fields**, then run the
 Report both-correct accuracy, semantic consistency, both-arm coverage
 and all unsafe abstentions. Further evaluation requires
 independently reviewed, rights-cleared and source-disjoint Swedish data.
+
+## Final exact-checkout archive audit and failure chronology
+
+The initial [archival workflow #49471490690](https://github.com/Hugloss/tokenizer-engine/actions/runs/49471490690)
+**FAILED** before executing its independent corruption tests because
+`test_audit.py` imported a misnamed `ORIGINAL_SHA256` identifier instead
+of the correctly defined `FIXED_GOLD_SHA256`. That was an **audit-test
+import error**, not evidence of semantic data drift or model inference.
+The test import was corrected at
+`536602923e51db27e1677809333ffbdfda942e3a`,
+without changing the original SEM002 scorer, SEM001 source, protocol,
+fixture or **either frozen original receipt**.
+
+The subsequent [exact-checkout audit #49471577395](https://github.com/Hugloss/tokenizer-engine/actions/runs/49471577395)
+**SUCCEEDED**: independent original source/receipt/corruption checks
+**14/14**; SEM002 both hash-seed focused suites **18/18 each**;
+historical SEM001 **11/11**, prior public meaning-choice **10/10**,
+and local vLLM public-input privacy tests **9/9**; research ledger
+**54/54**, **64 reviewed research directories**, and the package
+standard-library suite **464/464** with **zero failures, errors or
+skips**. Three named optional PyTorch-dependent modules were
+**not executed**, not mislabeled as passing.
+
+The auditor independently reconstructs original and swapped public
+model inputs from unchanged SEM001 source, recalculates each required
+arithmetic baseline without using the measured SEM002 baseline runner,
+checks every original source Git blob and frozen JSON receipt hash, and
+rejects altered source identities, false perfect position invariance,
+overclaimed all-abstain accuracy and falsely reported model inference.
+
+The temporary branch-only GitHub Actions workflow was **removed
+after** successful qualification. No recurring hosted CI added;
+the SEM001 dataset remains byte-identical.
