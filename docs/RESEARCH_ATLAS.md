@@ -510,3 +510,22 @@ domain). This is a material negative selectivity finding, not independent
 Swedish generalization or a production model. Eleven Python-only tests
 passed under each of three hash seeds in an exact-source local subset;
 full native suites and authentic rights-cleared original data remain open.
+
+## CHARREF002 — TRAIN-exclusive n-gram gate, with retained false-positive counterexample
+
+[Preimplementation protocol](../experiments/char_ngram_specificity/PROTOCOL_CHARREF002.md),
+[measured results and adversarial negatives](../experiments/char_ngram_specificity/RESULTS_CHARREF002.md),
+and [full paired 24-row aggregate receipt](../experiments/char_ngram_specificity/RECEIPT_CHARREF002.json).
+The preregistered character-gram exclusivity gate reuses frozen CHARREF001
+TRAIN scores and accepts its selected class only if the query shares
+at least one gram observed in no other TRAIN label. On the *same already
+visible authored* 8/12 SNI-style and 8/12 parts-style cohorts, exact
+correctness changes from 10/12 to **12/12 per domain**, including 2/2
+abstentions; the original char reference was 0/2 on abstentions.
+This is not independent generalization and no production challenger
+was promoted. Postimplementation stress cases remain negative:
+`bolaget erbjuder` can still falsely trigger the painting class
+from class-exclusive boilerplate, while `axel` can lose coverage when
+all observed grams are shared. 14 focused local tests passed under
+each of three hash seeds (42 executions). Private real-original model
+accuracy and full native suites remain unqualified.
