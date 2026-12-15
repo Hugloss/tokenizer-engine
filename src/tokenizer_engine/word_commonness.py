@@ -18,7 +18,7 @@ from .sense_fusion import word_spans
 
 @dataclass(frozen=True, repr=False)
 class PreparedWords:
-    """Immutable lexical view; contains neither source text nor source offsets."""
+    """Prepared lexical set; retains the fitted profile, never raw source spans."""
 
     words: frozenset[str]
     fold_case: bool
@@ -138,7 +138,7 @@ def prepared_lexical_overlap(query: PreparedWords, candidate: PreparedWords,
             or candidate.fold_case != profile.fold_case
             or query._profile is not profile
             or candidate._profile is not profile):
-        raise ValueError("prepared lexical forms must share the fitted case policy")
+        raise ValueError("prepared lexical forms must share the fitted profile and case policy")
     if weighting not in ("uniform", "idf"):
         raise ValueError("weighting must be uniform or idf")
     common = query.words & candidate.words
