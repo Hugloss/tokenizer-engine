@@ -31,7 +31,7 @@ jobs:
       - name: Research catalog and full standard-library package qualification
         run: |
           PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
-          PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+          PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger*.py' -v
           PYTHONHASHSEED=0 python - <<'PY'
           import pathlib,sys,unittest
           sys.path.insert(0,"tests")
