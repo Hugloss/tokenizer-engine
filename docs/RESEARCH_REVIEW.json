@@ -323,6 +323,13 @@
       "model_promoted": false,
       "takeaway": "WSD004's opt-in fixed provenance/family-conflict veto reuses derived evidence without refitting WSD002. The original source-identified 300-case receipt preserves both ordinary accuracy regressions and shifted selective-risk tradeoffs."
     },
+    "experiments/role_context_metric": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/role_context_metric/RESULTS_059.md",
+      "takeaway": "EXP059 trains a dedicated 513-parameter shared context metric on 408 controlled caller-role-annotated pairs, 144 fresh tests from 12 held-out focus families. Matched bag 50%, order 58.10%, exact signed overlap 75%, annotated role 90.05%, signed role 91.67% mean. Signed role reaches exact input ceiling 132/144 all three seeds, perfect 120/120 in-vocabulary; all residual errors on OOV candidate cues. All 12 fits replayed exactly.",
+      "limitation": "Synthetic co-designed cue topics/grammar, externally supplied support/exclusion role indices, no automatic natural-language parsing, independent WSD, real taxonomy or semantic gold. Repeated seeds reuse test rows. OOV false accepts persist; structural abstention observation post hoc only. Different task/test from prior joint model; no default change, production promotion or speed claim.",
+      "model_promoted": false
+    },
     "experiments/root_component_split": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/root_component_split/RESULTS_050.md",
