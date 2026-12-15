@@ -133,3 +133,34 @@ all original and independent Git checkouts, workflow IDs, source
 fingerprints, negative results, and permissions boundaries.
 The temporary branch CI was removed after verification. No recurring
 hosted jobs or model-default changes were introduced.
+
+## Final combined-main qualification including independently merged WSD016
+
+The separately merged WSD016 model-fusion research advanced main during
+WSD017's original source-free audit. WSD016's own DEV-only study is a
+distinct **negative balanced-accuracy** result and was not edited,
+retrained, or used to select WSD017's original cutoff.
+
+WSD017 was reconciled with current main by preserving the original
+protocol/source/measurement history and merging only its isolated new
+paths and reviewed shared documentation into the newer tree.
+Both Git parents were retained at
+`4766cdbebad232d12f4c31987c64ade50af9b48e`.
+
+[Final combined exact checkout #49477848059](https://github.com/Hugloss/tokenizer-engine/actions/runs/49477848059)
+**SUCCEEDED** at `1fb9765877c16a51dfd9c8050ec7fd3b0c913533`:
+**75/75** focused old/new source-bound semantic/receipt/corruption
+tests, the no-publisher WSD017, WSD015 and WSD014 original auditors,
+and **54/54** research-ledger tests all passed. The repository reported
+**73 reviewed research directories, zero unreviewed**.
+
+The WSD017 auditor again independently reproduced **0.15** as the
+calibration-selected cutoff and the failed DEV-audit precision gain
+(20/26 vs 10/13 correct positive selections), without parsing a
+single SweWiC original publisher TEST case.
+
+The final temporary CI workflow was removed after verification.
+No WSD017 production default, new fitted model, source-rights
+admission or synonym/compound/metaphor interpretation promotion
+is claimed. The [machine verification record](VERIFICATION_WSD017.json)
+links original failed provenance checks and all subsequent successes.
