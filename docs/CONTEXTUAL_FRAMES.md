@@ -92,6 +92,61 @@ This avoids equating a physical towel with giving up solely because its
 nearby words form the same surface pattern. Rules can still be wrong outside
 their review domain; annotation and proper independent evaluation are required.
 
+## WSD021 — One occurrence must not borrow another occurrence's cue
+
+The original WSD008 context-frame matcher had a source-locality gap:
+when two occurrences of the **same word** were present without punctuation
+on one line, cue/block windows and gapped `before`/`after` anchors
+could cross the second occurrence. This could select a wrong
+sense, introduce an unrelated conflict, or suppress a valid frame.
+
+WSD021 corrects this by treating another **casefold-identical
+original focus occurrence** as a hard evidence boundary. The
+existing exact-case frame lookup, reviewed cue inventories,
+punctuation/Unicode gap rule, UTF-8 original offsets, legitimate
+other words and ordered-anchor backtracking all remain unchanged.
+
+~~~python
+from tokenizer_engine.contextual_frames import ContextFrame, ContextFrameIndex
+from tokenizer_engine.sense_router import ContextDocument
+
+source = "first-party-reviewed-WSD021"
+frames = ContextFrameIndex((
+    ContextFrame(
+        "travel", "drive", "bilade", "motion", source,
+        cue_after_any=("ner",),
+    ),
+    ContextFrame(
+        "construction", "demolish", "bilade", "motion", source,
+        cue_after_any=("upp",),
+    ),
+))
+document = ContextDocument.from_text(
+    "Eva bilade ner till Lund och Bo bilade upp köksgolvet."
+)
+first, second = document.mentions("bilade")
+assert frames.match(document, first).matched_senses == ("drive",)
+assert frames.match(document, second).matched_senses == ("demolish",)
+~~~
+
+The example above is **a reviewed frame-evidence match only**,
+not a trained model's prediction or an independent semantic sense
+gold label. Both frames share one declared evidence family and
+WSD001's normal `min_sources=2` policy still abstains rather than
+treating either example as proven by two independent sources.
+The WSD009 whole-phrase renderer and WSD011 direct-only synonym
+relations remain separately reviewed and opt-in.
+
+The source-frozen [WSD021 original vs corrected 36-case results](../experiments/mention_local_frames/RESULTS_WSD021.md)
+document **22/36→36/36** authored evidence-locality
+agreement, including prevention of nine false matches, four
+unjustified conflicts and one false blocker veto. Two original
+seeded full-result archives and an independent exact-source auditor
+preserve all failures; this does **not** measure real Swedish
+compound, metaphor, idiom or synonym accuracy. See the
+[frozen protocol](../experiments/mention_local_frames/PROTOCOL_WSD021.md)
+and [auditor](../experiments/mention_local_frames/audit.py).
+
 ## Accuracy evidence and next experiment
 
 The new tests are **authored functional/oracle controls**: they check

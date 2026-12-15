@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "study": "WSD021",
+  "rights": "first_party_authored_synthetic_only",
+  "source_main": "3e153f18dc7193bc49eeedbe27b9e1766e478842",
+  "rule_groups": {
+    "movement_window": [
+      {
+        "frame_id": "motion.drive",
+        "sense_id": "drive",
+        "focus": "bilade",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [],
+        "after": [],
+        "cue_before_any": [],
+        "cue_after_any": [
+          "ner"
+        ],
+        "block_before_any": [],
+        "block_after_any": [],
+        "compound_lexemes": [],
+        "max_gap": 0,
+        "cue_window": 16,
+        "strength": 2
+      },
+      {
+        "frame_id": "motion.demolish",
+        "sense_id": "demolish",
+        "focus": "bilade",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [],
+        "after": [],
+        "cue_before_any": [],
+        "cue_after_any": [
+          "upp"
+        ],
+        "block_before_any": [],
+        "block_after_any": [],
+        "compound_lexemes": [],
+        "max_gap": 0,
+        "cue_window": 16,
+        "strength": 2
+      }
+    ],
+    "key_before_window": [
+      {
+        "frame_id": "key.solution",
+        "sense_id": "solution",
+        "focus": "nyckeln",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [],
+        "after": [],
+        "cue_before_any": [
+          "Gåtan",
+          "gåtan"
+        ],
+        "cue_after_any": [],
+        "block_before_any": [],
+        "block_after_any": [],
+        "compound_lexemes": [],
+        "max_gap": 0,
+        "cue_window": 16,
+        "strength": 2
+      },
+      {
+        "frame_id": "key.literal",
+        "sense_id": "physical",
+        "focus": "nyckeln",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [],
+        "after": [],
+        "cue_before_any": [
+          "Dörren",
+          "dörren"
+        ],
+        "cue_after_any": [],
+        "block_before_any": [],
+        "block_after_any": [],
+        "compound_lexemes": [],
+        "max_gap": 0,
+        "cue_window": 16,
+        "strength": 2
+      }
+    ],
+    "ordered_direction": [
+      {
+        "frame_id": "order.travel",
+        "sense_id": "drive",
+        "focus": "bilade",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [],
+        "after": [
+          "ner",
+          "till"
+        ],
+        "cue_before_any": [],
+        "cue_after_any": [],
+        "block_before_any": [],
+        "block_after_any": [],
+        "compound_lexemes": [],
+        "max_gap": 3,
+        "cue_window": 16,
+        "strength": 2
+      }
+    ],
+    "ordered_towel": [
+      {
+        "frame_id": "towel.ordered",
+        "sense_id": "give_up",
+        "focus": "handduken",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [
+          "kastade",
+          "in"
+        ],
+        "after": [],
+        "cue_before_any": [],
+        "cue_after_any": [],
+        "block_before_any": [],
+        "block_after_any": [],
+        "compound_lexemes": [],
+        "max_gap": 3,
+        "cue_window": 16,
+        "strength": 2
+      }
+    ],
+    "towel_blocker": [
+      {
+        "frame_id": "towel.block",
+        "sense_id": "give_up",
+        "focus": "handduken",
+        "family": "reviewed_safety_WSD021",
+        "provenance": "first_party_authored_source_only_WSD021",
+        "before": [
+          "kastade",
+          "in"
+        ],
+        "after": [],
+        "cue_before_any": [],
+        "cue_after_any": [],
+        "block_before_any": [],
+        "block_after_any": [
+          "inte"
+        ],
+        "compound_lexemes": [],
+        "max_gap": 1,
+        "cue_window": 16,
+        "strength": 2
+      }
+    ]
+  }
+}
