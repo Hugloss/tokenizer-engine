@@ -69,5 +69,21 @@
   ],
   "model_promoted": false,
   "temporary_ci_workflows_removed_after_archiving_results": true,
-  "independent_audit_qualification": "pending final original Git-source/case-level auditor run"
+  "independent_audit_qualification": "original independent source/frame/receipt auditor passed; full workflow stopped at unrelated existing CHARREF001 research-catalog naming incompatibility",
+  "original_independent_source_audit": {
+    "run_id": 49481458237,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49481458237",
+    "final_workflow_conclusion": "failure",
+    "source_frame_tests_per_seed": 114,
+    "source_frame_tests_total": 228,
+    "source_witness_auditor_result": "pass on both original 36-case legacy/candidate receipts",
+    "source_outcome_sha256_legacy": "8c96b8fff8f483348c52b12d491971467b6fe378d7ffae417c7f4fadab382ee3",
+    "source_outcome_sha256_corrected": "57a0b5b3a0a3f07a3a0703d95b96c091d0da6dce782e1a21223cfae793b77728",
+    "audit_reconstructed_matcher_without_importing_wsd008_or_wsd021_benchmark": true,
+    "source_case_and_utf8_provenance_corruption_tests_passed": true,
+    "post_audit_failure": "Unrelated research_ledger.py rejected the independently merged experiments/char_ngram_reference PROTOCOL_CHARREF001.md because its strict protocol name matcher did not support CHARREF families; no WSD021 source or case measurement failed.",
+    "independent_upstream_fix_pr": "https://github.com/Hugloss/tokenizer-engine/pull/107",
+    "producer_inputs_or_results_modified": false,
+    "final_combined_main_catalog_not_yet_qualified": true
+  }
 }
