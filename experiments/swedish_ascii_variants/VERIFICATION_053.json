@@ -1,0 +1,63 @@
+{
+  "experiment": "EXP053",
+  "base_main": "123134c75c480c09aba71f80f98b155987e71251",
+  "preregistration_commit": "2830a60764d0ca8ed6614acfc375f3d77cbd33e5",
+  "measured_source_commit": "d3ac33bc99c7de8ad73d5fe87bb928fa3dd44ebf",
+  "pr": 89,
+  "source_checkout": "exact pinned remote file subset; Git blob hashes checked, not full checkout",
+  "python": "3.12.16",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "source_blobs": {
+    "src/tokenizer_engine/spelling_variants.py": "675517ea14c6760c66bd558f5cd66b8da96e1419",
+    "tests/test_spelling_variants.py": "3d181f83359409f7632ea6167213b30e145e625f",
+    "src/tokenizer_engine/swedish_initial_sound.py": "f980277a7cac8c16f5132d2934907e5505d7682a",
+    "tests/test_swedish_initial_sound.py": "54363a4bb7c52f1307284ff23e0ceffd79282fa6",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "src/tokenizer_engine/__init__.py": "c91e28fbb074a87d394c9fb02879601c936a5003",
+    "experiments/swedish_ascii_variants/PROTOCOL_053.md": "44e2e777ba1e25a54961286632fdaf7e1db41d7e",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "11dbbd8307b51462c9ac29664624e7e2b3c5ac98",
+    "tests/test_swedish_ascii_variants.py": "2565d4dd1ddf56ece11a0504a3df1ffe63407cd7",
+    "experiments/swedish_ascii_variants/fixture.py": "013a06e9d402fa12cf0006290f3118cc9591b917",
+    "experiments/swedish_ascii_variants/benchmark.py": "c89592303fc3866899b7f2648571d1f9559b18a7"
+  },
+  "source_sha256": {
+    "src/tokenizer_engine/spelling_variants.py": "9c3703d4c22d1c15ce316e6a1f11186b7f94d7f017af3df1bb2bd275f8137707",
+    "tests/test_spelling_variants.py": "069ac7fba336f386f4783af7ab761750549432f9393ff9559556c593533aa333",
+    "src/tokenizer_engine/swedish_initial_sound.py": "a5a4e64c7207c111ccabef6d85c9b14b2d3ca65ea5d04b7ed83c558f21c26422",
+    "tests/test_swedish_initial_sound.py": "e01caab99557be6a0d937b930f3b2f0eee0a88121532c023eb43826f6f5b4640",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "src/tokenizer_engine/__init__.py": "252ed80e518042b344c438b9b15908cf4d687ab864e50b4a12c8f2adceb8a1da",
+    "experiments/swedish_ascii_variants/PROTOCOL_053.md": "8afc9dc48f84838cdb912fce1c1c4b8e2166367af9139f29798eac7359c19b55",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "d1d43133a7f98b16390ede87ca3780d95c7e2ad6f46a9b426e1d0fe2d285c054",
+    "tests/test_swedish_ascii_variants.py": "d2457d5a0e61fd8ca95313bd95a3baa77857304431310cfae146936b9772d2e8",
+    "experiments/swedish_ascii_variants/fixture.py": "2a028f3c2bd61cf2c43568bfe93ebec9160971671c9dfc343e7b589dbe8f7bf6",
+    "experiments/swedish_ascii_variants/benchmark.py": "5c7103341344a2e13ce061f4a663f24a3f03394009afc311ff56374dcf1de950"
+  },
+  "receipt_sha256": "e9a66348546dd644b459810d39a1e6b935e8b8fbfd38fd4ec90d67eecfc67c1b",
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "seed0": "9 new + 8 EXP052 + 16 EXP051 PASS",
+    "seed123": "9 new + 8 EXP052 + 16 EXP051 PASS",
+    "full_package": "not run",
+    "optional_neural": "not run"
+  },
+  "fixture_scope": "first-party authored rule-coverage probes; no independent Swedish gold",
+  "model_promoted": false,
+  "hosted_ci": false,
+  "archive_checks": {
+    "receipt_replay_and_corruption_controls": "5/5 PASS",
+    "research_ledger_unit_tests": "54/54 PASS",
+    "verify_experiments_unit_tests": "14/14 PASS",
+    "prior_EXP051_and_EXP052_receipt_source_replay": "PASS",
+    "new_study_no_evidence_gaps_on_subset": true,
+    "full_repository_inventory": "not run on partial checkout"
+  }
+}
