@@ -344,6 +344,13 @@
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
     },
+    "experiments/source_disjoint_cues": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/source_disjoint_cues/RESULTS_WSD013.md",
+      "limitation": "38 first-party authored counterfactual safety cases with deliberately repeated and source-separated reviewed cues, not blinded natural Swedish sense prediction or a linguistically certified corpus. Original WSD010 code falsely selected 17 cases across vertical/punctuation gaps plus four independently named but overlapping-source cues, but these counts are constructed source-integrity adversarial probes, not a population false-positive rate. Default matching now conservatively stops on all nonhorizontal source gaps and may abstain more on previously traversed punctuation. The opt-in source-span independence check is necessary, not sufficient, for statistically independent semantic families. No real compound meaning, metaphors, approved synonym accuracy, causal LM, vLLM throughput or peak RSS memory evidence.",
+      "model_promoted": false,
+      "takeaway": "WSD013 froze 38 first-party authored cases/four source-declared rule groups and original preimplementation WSD010 SHA before modifying code. The revised WSD010 same-line horizontal whitespace boundary preserved all 12 original positives while correcting 17 unsafe vertical/punctuation selections. New opt-in CueSpanAudit exposes all original cue spans, accepts one source observation per overlap component, suppresses conflicting senses entirely and routes under unchanged WSD001 thresholds; it corrected four further falsely independent cue cases. Original two-seed full baseline/candidate receipts agree (legacy strict-safety 17/38, revised strict 38/38) and historical WSD010 44-case/WSD012 56-case prediction digests remain unchanged. No model promotion."
+    },
     "experiments/source_offset_crossover": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/source_offset_crossover/RESULTS_047.md",
