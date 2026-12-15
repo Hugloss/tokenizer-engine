@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "study": "WSD018",
+  "historical_original_study_id": "WSD015_binary_decision_portfolios",
+  "canonical_experiment_directory": "experiments/swewic_binary_portfolio",
+  "administrative_amendment": "experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.md",
+  "original_measured_head": "551e83ea0dbb29b8991266d0350516fd7d7eef05",
+  "original_workflow_run": 49475451395,
+  "original_hash_seed": "123",
+  "original_numeric_manifest_path": "experiments/swewic_binary_portfolio/original_manifest_WSD015_seed123.json",
+  "original_numeric_manifest_git_blob": "8eb6b58432187928a653bed3ff2c4b732f970847",
+  "original_lossless_case_archive_path": "experiments/swewic_binary_portfolio/original_WSD015_seed123.json.xz.b64",
+  "original_lossless_case_archive_git_blob": "1d5c00061dade92ed132560d22015129248185c8",
+  "original_WSD014_source_blob_git_ids": {
+    "summary": "2022048071fcaddb9196d34906ffa50f41187ffe",
+    "traces": "2e6e4a87ce2de85871582997a40f2d37b862847d"
+  },
+  "original_1500_predictions_sha256": "aa96430ad5cbaadb3986b605a4b25c57c3bbbfbdc2a9bcd49f65aa8cc21a14f8",
+  "original_development_selected": "char_reference",
+  "original_dev_gate_passed": false,
+  "original_clean_char_correct": 569,
+  "original_clean_union_correct": 567,
+  "original_clean_same_TP": {
+    "char": 109,
+    "union": 130
+  },
+  "original_clean_false_positives": {
+    "char": 39,
+    "union": 62
+  },
+  "source_publisher_text_and_private_data_included": false,
+  "model_promoted": false,
+  "original_receipts_renamed_without_reencoding": true
+}
