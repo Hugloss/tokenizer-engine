@@ -710,3 +710,8 @@ is performed by this module.
 focused tests per hash seed** across CHAREVID001, CHARREF001 and
 CHARREF002. The original source benchmarks, full native checkout suites
 and real source-backed SNI/parts accuracy qualification remain separate.
+
+
+### Role-conditioned contextual metric (EXP059)
+
+[EXP059](experiments/role_context_metric/RESULTS_059.md) tests a specialized context-only objective using caller-provided support/exclusion cue roles. Matched 513-parameter learned bag 50%, order 58.10%, role 90.05%, signed role 91.67% on 144 held-out synthetic pairs; fixed exact signed overlap 75%. Signed role gets all 120 known-cue pairs correct per seed, but OOV cases cannot be distinguished and false accepts persist. These are controlled annotations, not a natural-language parser, independent Swedish sense gold or production classifier. All 12 fits and exact input bounds preserved.
