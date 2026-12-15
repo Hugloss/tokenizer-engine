@@ -1,0 +1,2264 @@
+{
+  "experiment": "EXP053",
+  "scope": "authored_rule_coverage_not_independent_gold",
+  "vocabulary_size": 38,
+  "groups": {
+    "all": {
+      "prior": {
+        "rows": 63,
+        "positive_rows": 51,
+        "hit_at_1": 20,
+        "hit_at_3": 20,
+        "exact_rows": 20,
+        "exact_preserved": 20,
+        "negative_rows": 12,
+        "negative_candidates": 2,
+        "negative_accepted": 0,
+        "selected": 20
+      },
+      "extended": {
+        "rows": 63,
+        "positive_rows": 51,
+        "hit_at_1": 46,
+        "hit_at_3": 46,
+        "exact_rows": 20,
+        "exact_preserved": 20,
+        "negative_rows": 12,
+        "negative_candidates": 3,
+        "negative_accepted": 0,
+        "selected": 20
+      },
+      "unsafe": {
+        "rows": 63,
+        "positive_rows": 51,
+        "hit_at_1": 46,
+        "hit_at_3": 46,
+        "exact_rows": 20,
+        "exact_preserved": 20,
+        "negative_rows": 12,
+        "negative_candidates": 3,
+        "negative_accepted": 3,
+        "selected": 49
+      }
+    },
+    "variants": {
+      "prior": {
+        "rows": 31,
+        "positive_rows": 31,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 31,
+        "positive_rows": 31,
+        "hit_at_1": 26,
+        "hit_at_3": 26,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 31,
+        "positive_rows": 31,
+        "hit_at_1": 26,
+        "hit_at_3": 26,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 26
+      }
+    },
+    "digraph": {
+      "prior": {
+        "rows": 10,
+        "positive_rows": 10,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 10,
+        "positive_rows": 10,
+        "hit_at_1": 10,
+        "hit_at_3": 10,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 10,
+        "positive_rows": 10,
+        "hit_at_1": 10,
+        "hit_at_3": 10,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 10
+      }
+    },
+    "mark_loss": {
+      "prior": {
+        "rows": 9,
+        "positive_rows": 9,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 9,
+        "positive_rows": 9,
+        "hit_at_1": 9,
+        "hit_at_3": 9,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 9,
+        "positive_rows": 9,
+        "hit_at_1": 9,
+        "hit_at_3": 9,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 9
+      }
+    },
+    "composed": {
+      "prior": {
+        "rows": 6,
+        "positive_rows": 6,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 6,
+        "positive_rows": 6,
+        "hit_at_1": 6,
+        "hit_at_3": 6,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 6,
+        "positive_rows": 6,
+        "hit_at_1": 6,
+        "hit_at_3": 6,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 6
+      }
+    },
+    "unsupported_pattern": {
+      "prior": {
+        "rows": 5,
+        "positive_rows": 5,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 5,
+        "positive_rows": 5,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 5,
+        "positive_rows": 5,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      }
+    },
+    "exact_and_identifiers": {
+      "prior": {
+        "rows": 20,
+        "positive_rows": 20,
+        "hit_at_1": 20,
+        "hit_at_3": 20,
+        "exact_rows": 20,
+        "exact_preserved": 20,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 20
+      },
+      "extended": {
+        "rows": 20,
+        "positive_rows": 20,
+        "hit_at_1": 20,
+        "hit_at_3": 20,
+        "exact_rows": 20,
+        "exact_preserved": 20,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 20
+      },
+      "unsafe": {
+        "rows": 20,
+        "positive_rows": 20,
+        "hit_at_1": 20,
+        "hit_at_3": 20,
+        "exact_rows": 20,
+        "exact_preserved": 20,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 20
+      }
+    },
+    "negative_and_ambiguous": {
+      "prior": {
+        "rows": 12,
+        "positive_rows": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 12,
+        "negative_candidates": 2,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 12,
+        "positive_rows": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 12,
+        "negative_candidates": 3,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 12,
+        "positive_rows": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 12,
+        "negative_candidates": 3,
+        "negative_accepted": 3,
+        "selected": 3
+      }
+    }
+  },
+  "rows": [
+    {
+      "query": "traedgaard",
+      "cohort": "digraph",
+      "targets": [
+        "Trädgård"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": "Trädgård",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "foersaeljning",
+      "cohort": "digraph",
+      "targets": [
+        "försäljning"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": "försäljning",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "saagverk",
+      "cohort": "digraph",
+      "targets": [
+        "sågverk"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "sågverk"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "sågverk"
+          ],
+          "selected": "sågverk",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "roermokare",
+      "cohort": "digraph",
+      "targets": [
+        "rörmokare"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "rörmokare"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "rörmokare"
+          ],
+          "selected": "rörmokare",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "daecklager",
+      "cohort": "digraph",
+      "targets": [
+        "däcklager"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "däcklager"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "däcklager"
+          ],
+          "selected": "däcklager",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "aakerifoeretag",
+      "cohort": "digraph",
+      "targets": [
+        "åkeriföretag"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "åkeriföretag"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "åkeriföretag"
+          ],
+          "selected": "åkeriföretag",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "graesklippare",
+      "cohort": "digraph",
+      "targets": [
+        "gräsklippare"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gräsklippare"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gräsklippare"
+          ],
+          "selected": "gräsklippare",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "kylvaetska",
+      "cohort": "digraph",
+      "targets": [
+        "kylvätska"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kylvätska"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kylvätska"
+          ],
+          "selected": "kylvätska",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "raeksmoergaas",
+      "cohort": "digraph",
+      "targets": [
+        "räksmörgås"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "räksmörgås"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "räksmörgås"
+          ],
+          "selected": "räksmörgås",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "tradgard",
+      "cohort": "mark_loss",
+      "targets": [
+        "Trädgård"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": "Trädgård",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "forsaljning",
+      "cohort": "mark_loss",
+      "targets": [
+        "försäljning"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "försäljning"
+          ],
+          "selected": "försäljning",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sagverk",
+      "cohort": "mark_loss",
+      "targets": [
+        "sågverk"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "sågverk"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "sågverk"
+          ],
+          "selected": "sågverk",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "rormokare",
+      "cohort": "mark_loss",
+      "targets": [
+        "rörmokare"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "rörmokare"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "rörmokare"
+          ],
+          "selected": "rörmokare",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "dacklager",
+      "cohort": "mark_loss",
+      "targets": [
+        "däcklager"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "däcklager"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "däcklager"
+          ],
+          "selected": "däcklager",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "akeriforetag",
+      "cohort": "mark_loss",
+      "targets": [
+        "åkeriföretag"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "åkeriföretag"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "åkeriföretag"
+          ],
+          "selected": "åkeriföretag",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "grasklippare",
+      "cohort": "mark_loss",
+      "targets": [
+        "gräsklippare"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gräsklippare"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gräsklippare"
+          ],
+          "selected": "gräsklippare",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "kylvatska",
+      "cohort": "mark_loss",
+      "targets": [
+        "kylvätska"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kylvätska"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kylvätska"
+          ],
+          "selected": "kylvätska",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "raksmorgas",
+      "cohort": "mark_loss",
+      "targets": [
+        "räksmörgås"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "räksmörgås"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "räksmörgås"
+          ],
+          "selected": "räksmörgås",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "waermevaexlare",
+      "cohort": "composed",
+      "targets": [
+        "värmeväxlare"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "värmeväxlare"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "värmeväxlare"
+          ],
+          "selected": "värmeväxlare",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "qvarnfoeretag",
+      "cohort": "composed",
+      "targets": [
+        "kvarnföretag"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kvarnföretag"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kvarnföretag"
+          ],
+          "selected": "kvarnföretag",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "wattenroer",
+      "cohort": "composed",
+      "targets": [
+        "vattenrör"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "vattenrör"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "vattenrör"
+          ],
+          "selected": "vattenrör",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "foerhoer",
+      "cohort": "digraph",
+      "targets": [
+        "förhör"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "förhör"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "förhör"
+          ],
+          "selected": "förhör",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "oehrnbo",
+      "cohort": "composed",
+      "targets": [
+        "Örnbo"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "Örnbo"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "Örnbo"
+          ],
+          "selected": "Örnbo",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "hvaermepump",
+      "cohort": "composed",
+      "targets": [
+        "värmepump"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "värmepump"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "värmepump"
+          ],
+          "selected": "värmepump",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "warmepump",
+      "cohort": "composed",
+      "targets": [
+        "värmepump"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "värmepump"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "värmepump"
+          ],
+          "selected": "värmepump",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "raeksmorgaas",
+      "cohort": "unsupported",
+      "targets": [
+        "räksmörgås"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "al",
+      "cohort": "unsupported",
+      "targets": [
+        "ål"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "oel",
+      "cohort": "unsupported",
+      "targets": [
+        "öl"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "haar",
+      "cohort": "unsupported",
+      "targets": [
+        "hår"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "cafe",
+      "cohort": "unsupported",
+      "targets": [
+        "café"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "Trädgård",
+      "cohort": "exact",
+      "targets": [
+        "Trädgård"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": "Trädgård",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": "Trädgård",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "Trädgård"
+          ],
+          "selected": "Trädgård",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "mala",
+      "cohort": "exact",
+      "targets": [
+        "mala"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "mala"
+          ],
+          "selected": "mala",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "mala",
+            "måla"
+          ],
+          "selected": "mala",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "mala",
+            "måla"
+          ],
+          "selected": "mala",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "måla",
+      "cohort": "exact",
+      "targets": [
+        "måla"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "måla"
+          ],
+          "selected": "måla",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "måla",
+            "mala"
+          ],
+          "selected": "måla",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "måla",
+            "mala"
+          ],
+          "selected": "måla",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "bara",
+      "cohort": "exact",
+      "targets": [
+        "bara"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "bara"
+          ],
+          "selected": "bara",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "bara",
+            "bära"
+          ],
+          "selected": "bara",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "bara",
+            "bära"
+          ],
+          "selected": "bara",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "bära",
+      "cohort": "exact",
+      "targets": [
+        "bära"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "bära"
+          ],
+          "selected": "bära",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "bära",
+            "bara"
+          ],
+          "selected": "bära",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "bära",
+            "bara"
+          ],
+          "selected": "bära",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "fora",
+      "cohort": "exact",
+      "targets": [
+        "fora"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "fora"
+          ],
+          "selected": "fora",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "fora",
+            "föra"
+          ],
+          "selected": "fora",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "fora",
+            "föra"
+          ],
+          "selected": "fora",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "föra",
+      "cohort": "exact",
+      "targets": [
+        "föra"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "föra"
+          ],
+          "selected": "föra",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "föra",
+            "fora"
+          ],
+          "selected": "föra",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "föra",
+            "fora"
+          ],
+          "selected": "föra",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "gatan",
+      "cohort": "exact",
+      "targets": [
+        "gatan"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gatan"
+          ],
+          "selected": "gatan",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gatan",
+            "gåtan"
+          ],
+          "selected": "gatan",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gatan",
+            "gåtan"
+          ],
+          "selected": "gatan",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "gåtan",
+      "cohort": "exact",
+      "targets": [
+        "gåtan"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gåtan"
+          ],
+          "selected": "gåtan",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gåtan",
+            "gatan"
+          ],
+          "selected": "gåtan",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gåtan",
+            "gatan"
+          ],
+          "selected": "gåtan",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "gårda",
+      "cohort": "exact",
+      "targets": [
+        "gårda"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gårda"
+          ],
+          "selected": "gårda",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gårda",
+            "gärda"
+          ],
+          "selected": "gårda",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gårda",
+            "gärda"
+          ],
+          "selected": "gårda",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "gärda",
+      "cohort": "exact",
+      "targets": [
+        "gärda"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gärda"
+          ],
+          "selected": "gärda",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gärda",
+            "gårda"
+          ],
+          "selected": "gärda",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gärda",
+            "gårda"
+          ],
+          "selected": "gärda",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "Varga",
+      "cohort": "exact",
+      "targets": [
+        "Varga"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Varga"
+          ],
+          "selected": "Varga",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "Varga",
+            "Vårga"
+          ],
+          "selected": "Varga",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "Varga",
+            "Vårga"
+          ],
+          "selected": "Varga",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "Vårga",
+      "cohort": "exact",
+      "targets": [
+        "Vårga"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Vårga"
+          ],
+          "selected": "Vårga",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "Vårga",
+            "Varga"
+          ],
+          "selected": "Vårga",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "Vårga",
+            "Varga"
+          ],
+          "selected": "Vårga",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "Vaara",
+      "cohort": "exact",
+      "targets": [
+        "Vaara"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Vaara"
+          ],
+          "selected": "Vaara",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "Vaara",
+            "Våra"
+          ],
+          "selected": "Vaara",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "Vaara",
+            "Våra"
+          ],
+          "selected": "Vaara",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "Våra",
+      "cohort": "exact",
+      "targets": [
+        "Våra"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Våra"
+          ],
+          "selected": "Våra",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "Våra",
+            "Vaara"
+          ],
+          "selected": "Våra",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "Våra",
+            "Vaara"
+          ],
+          "selected": "Våra",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "M8",
+      "cohort": "identifier",
+      "targets": [
+        "M8"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "M8"
+          ],
+          "selected": "M8",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "M8"
+          ],
+          "selected": "M8",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "M8"
+          ],
+          "selected": "M8",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "SKF-6215",
+      "cohort": "identifier",
+      "targets": [
+        "SKF-6215"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "SKF-6215"
+          ],
+          "selected": "SKF-6215",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "SKF-6215"
+          ],
+          "selected": "SKF-6215",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "SKF-6215"
+          ],
+          "selected": "SKF-6215",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "24V",
+      "cohort": "identifier",
+      "targets": [
+        "24V"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "24V"
+          ],
+          "selected": "24V",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "24V"
+          ],
+          "selected": "24V",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "24V"
+          ],
+          "selected": "24V",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "Å42",
+      "cohort": "identifier",
+      "targets": [
+        "Å42"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Å42"
+          ],
+          "selected": "Å42",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "Å42"
+          ],
+          "selected": "Å42",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "Å42"
+          ],
+          "selected": "Å42",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "V3X",
+      "cohort": "identifier",
+      "targets": [
+        "V3X"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "V3X"
+          ],
+          "selected": "V3X",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "V3X"
+          ],
+          "selected": "V3X",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "V3X"
+          ],
+          "selected": "V3X",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "garda",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gärda",
+            "gårda"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gärda",
+            "gårda"
+          ],
+          "selected": "gärda",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "warga",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Varga"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "extended": {
+          "top3": [
+            "Varga",
+            "Vårga"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "Varga",
+            "Vårga"
+          ],
+          "selected": "Varga",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "waara",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [
+            "Vaara"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "extended": {
+          "top3": [
+            "Vaara",
+            "Våra"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "Vaara",
+            "Våra"
+          ],
+          "selected": "Vaara",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "maala",
+      "cohort": "variant_control",
+      "targets": [
+        "måla"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "måla"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "måla"
+          ],
+          "selected": "måla",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "a42",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "SKF-6216",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "24W",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "V4X",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "traed-gaard",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "trаdgard",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "tràdgard",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "r0rmokare",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "rorrmokare",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    }
+  ]
+}

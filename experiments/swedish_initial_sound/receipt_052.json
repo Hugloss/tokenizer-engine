@@ -1,0 +1,2166 @@
+{
+  "experiment": "EXP052",
+  "scope": "authored_rule_coverage_not_independent_gold",
+  "vocabulary_size": 46,
+  "groups": {
+    "all": {
+      "prior": {
+        "rows": 61,
+        "positive_rows": 47,
+        "hit_at_1": 23,
+        "hit_at_3": 23,
+        "exact_rows": 23,
+        "exact_preserved": 23,
+        "negative_rows": 14,
+        "negative_candidates": 2,
+        "negative_accepted": 0,
+        "selected": 23
+      },
+      "extended": {
+        "rows": 61,
+        "positive_rows": 47,
+        "hit_at_1": 44,
+        "hit_at_3": 44,
+        "exact_rows": 23,
+        "exact_preserved": 23,
+        "negative_rows": 14,
+        "negative_candidates": 5,
+        "negative_accepted": 0,
+        "selected": 23
+      },
+      "unsafe": {
+        "rows": 61,
+        "positive_rows": 47,
+        "hit_at_1": 44,
+        "hit_at_3": 44,
+        "exact_rows": 23,
+        "exact_preserved": 23,
+        "negative_rows": 14,
+        "negative_candidates": 5,
+        "negative_accepted": 5,
+        "selected": 49
+      }
+    },
+    "variants": {
+      "prior": {
+        "rows": 24,
+        "positive_rows": 24,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 24,
+        "positive_rows": 24,
+        "hit_at_1": 21,
+        "hit_at_3": 21,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 24,
+        "positive_rows": 24,
+        "hit_at_1": 21,
+        "hit_at_3": 21,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 21
+      }
+    },
+    "supported_pattern": {
+      "prior": {
+        "rows": 21,
+        "positive_rows": 21,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 21,
+        "positive_rows": 21,
+        "hit_at_1": 21,
+        "hit_at_3": 21,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 21,
+        "positive_rows": 21,
+        "hit_at_1": 21,
+        "hit_at_3": 21,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 21
+      }
+    },
+    "unsupported_pattern": {
+      "prior": {
+        "rows": 3,
+        "positive_rows": 3,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 3,
+        "positive_rows": 3,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 3,
+        "positive_rows": 3,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 0
+      }
+    },
+    "exact_and_identifiers": {
+      "prior": {
+        "rows": 23,
+        "positive_rows": 23,
+        "hit_at_1": 23,
+        "hit_at_3": 23,
+        "exact_rows": 23,
+        "exact_preserved": 23,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 23
+      },
+      "extended": {
+        "rows": 23,
+        "positive_rows": 23,
+        "hit_at_1": 23,
+        "hit_at_3": 23,
+        "exact_rows": 23,
+        "exact_preserved": 23,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 23
+      },
+      "unsafe": {
+        "rows": 23,
+        "positive_rows": 23,
+        "hit_at_1": 23,
+        "hit_at_3": 23,
+        "exact_rows": 23,
+        "exact_preserved": 23,
+        "negative_rows": 0,
+        "negative_candidates": 0,
+        "negative_accepted": 0,
+        "selected": 23
+      }
+    },
+    "negative_and_ambiguous": {
+      "prior": {
+        "rows": 14,
+        "positive_rows": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 14,
+        "negative_candidates": 2,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "extended": {
+        "rows": 14,
+        "positive_rows": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 14,
+        "negative_candidates": 5,
+        "negative_accepted": 0,
+        "selected": 0
+      },
+      "unsafe": {
+        "rows": 14,
+        "positive_rows": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "exact_rows": 0,
+        "exact_preserved": 0,
+        "negative_rows": 14,
+        "negative_candidates": 5,
+        "negative_accepted": 5,
+        "selected": 5
+      }
+    }
+  },
+  "rows": [
+    {
+      "query": "sjorta",
+      "cohort": "variant",
+      "targets": [
+        "skjorta"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "skjorta"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "skjorta"
+          ],
+          "selected": "skjorta",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sjärnbild",
+      "cohort": "variant",
+      "targets": [
+        "stjärnbild"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "stjärnbild"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "stjärnbild"
+          ],
+          "selected": "stjärnbild",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "schal",
+      "cohort": "variant",
+      "targets": [
+        "sjal"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "sjal"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "sjal"
+          ],
+          "selected": "sjal",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sjeda",
+      "cohort": "variant",
+      "targets": [
+        "skeda"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "skeda"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "skeda"
+          ],
+          "selected": "skeda",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sjärbräda",
+      "cohort": "variant",
+      "targets": [
+        "skärbräda"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "skärbräda"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "skärbräda"
+          ],
+          "selected": "skärbräda",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sjymma",
+      "cohort": "variant",
+      "targets": [
+        "skymma"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "skymma"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "skymma"
+          ],
+          "selected": "skymma",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sjöld",
+      "cohort": "variant",
+      "targets": [
+        "sköld"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "sköld"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "sköld"
+          ],
+          "selected": "sköld",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sjina",
+      "cohort": "variant",
+      "targets": [
+        "skina"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "skina"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "skina"
+          ],
+          "selected": "skina",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "kjöket",
+      "cohort": "variant",
+      "targets": [
+        "köket"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "köket"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "köket"
+          ],
+          "selected": "köket",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "tjärring",
+      "cohort": "variant",
+      "targets": [
+        "kärring"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kärring"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kärring"
+          ],
+          "selected": "kärring",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "tjedja",
+      "cohort": "variant",
+      "targets": [
+        "kedja"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kedja"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kedja"
+          ],
+          "selected": "kedja",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "tjöpa",
+      "cohort": "variant",
+      "targets": [
+        "köpa"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "köpa"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "köpa"
+          ],
+          "selected": "köpa",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "tjyla",
+      "cohort": "variant",
+      "targets": [
+        "kyla"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kyla"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kyla"
+          ],
+          "selected": "kyla",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "tjänna",
+      "cohort": "variant",
+      "targets": [
+        "känna"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "känna"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "känna"
+          ],
+          "selected": "känna",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "kjägel",
+      "cohort": "variant",
+      "targets": [
+        "kägel"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kägel"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kägel"
+          ],
+          "selected": "kägel",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "jymnastik",
+      "cohort": "variant",
+      "targets": [
+        "gymnastik"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gymnastik"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gymnastik"
+          ],
+          "selected": "gymnastik",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "jissa",
+      "cohort": "variant",
+      "targets": [
+        "gissa"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gissa"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gissa"
+          ],
+          "selected": "gissa",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "jömma",
+      "cohort": "variant",
+      "targets": [
+        "gömma"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gömma"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gömma"
+          ],
+          "selected": "gömma",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "jeneral",
+      "cohort": "variant",
+      "targets": [
+        "general"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "general"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "general"
+          ],
+          "selected": "general",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "jift",
+      "cohort": "variant",
+      "targets": [
+        "gift"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "gift"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "gift"
+          ],
+          "selected": "gift",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "jöra",
+      "cohort": "variant",
+      "targets": [
+        "göra"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "göra"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "göra"
+          ],
+          "selected": "göra",
+          "total": 1,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "chorta",
+      "cohort": "unsupported",
+      "targets": [
+        "skjorta"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "stasjon",
+      "cohort": "unsupported",
+      "targets": [
+        "station"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "garasch",
+      "cohort": "unsupported",
+      "targets": [
+        "garage"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "gärna",
+      "cohort": "exact",
+      "targets": [
+        "gärna"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gärna"
+          ],
+          "selected": "gärna",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gärna",
+            "hjärna"
+          ],
+          "selected": "gärna",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gärna",
+            "hjärna"
+          ],
+          "selected": "gärna",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "hjärna",
+      "cohort": "exact",
+      "targets": [
+        "hjärna"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "hjärna"
+          ],
+          "selected": "hjärna",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "hjärna",
+            "gärna"
+          ],
+          "selected": "hjärna",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "hjärna",
+            "gärna"
+          ],
+          "selected": "hjärna",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "jäst",
+      "cohort": "exact",
+      "targets": [
+        "jäst"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "jäst"
+          ],
+          "selected": "jäst",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "jäst",
+            "gäst"
+          ],
+          "selected": "jäst",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "jäst",
+            "gäst"
+          ],
+          "selected": "jäst",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "gäst",
+      "cohort": "exact",
+      "targets": [
+        "gäst"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gäst"
+          ],
+          "selected": "gäst",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gäst",
+            "jäst"
+          ],
+          "selected": "gäst",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gäst",
+            "jäst"
+          ],
+          "selected": "gäst",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "kära",
+      "cohort": "exact",
+      "targets": [
+        "kära"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "kära"
+          ],
+          "selected": "kära",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "kära",
+            "tjära"
+          ],
+          "selected": "kära",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "kära",
+            "tjära"
+          ],
+          "selected": "kära",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "tjära",
+      "cohort": "exact",
+      "targets": [
+        "tjära"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "tjära"
+          ],
+          "selected": "tjära",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "tjära",
+            "kära"
+          ],
+          "selected": "tjära",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "tjära",
+            "kära"
+          ],
+          "selected": "tjära",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "själ",
+      "cohort": "exact",
+      "targets": [
+        "själ"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "själ"
+          ],
+          "selected": "själ",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "själ",
+            "skäl",
+            "stjäl"
+          ],
+          "selected": "själ",
+          "total": 3,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "själ",
+            "skäl",
+            "stjäl"
+          ],
+          "selected": "själ",
+          "total": 3,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "skäl",
+      "cohort": "exact",
+      "targets": [
+        "skäl"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "skäl"
+          ],
+          "selected": "skäl",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "skäl",
+            "själ",
+            "stjäl"
+          ],
+          "selected": "skäl",
+          "total": 3,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "skäl",
+            "själ",
+            "stjäl"
+          ],
+          "selected": "skäl",
+          "total": 3,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "stjäl",
+      "cohort": "exact",
+      "targets": [
+        "stjäl"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "stjäl"
+          ],
+          "selected": "stjäl",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "stjäl",
+            "själ",
+            "skäl"
+          ],
+          "selected": "stjäl",
+          "total": 3,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "stjäl",
+            "själ",
+            "skäl"
+          ],
+          "selected": "stjäl",
+          "total": 3,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "sjön",
+      "cohort": "exact",
+      "targets": [
+        "sjön"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "sjön"
+          ],
+          "selected": "sjön",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "sjön",
+            "skön"
+          ],
+          "selected": "sjön",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "sjön",
+            "skön"
+          ],
+          "selected": "sjön",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "skön",
+      "cohort": "exact",
+      "targets": [
+        "skön"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "skön"
+          ],
+          "selected": "skön",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "skön",
+            "sjön"
+          ],
+          "selected": "skön",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "skön",
+            "sjön"
+          ],
+          "selected": "skön",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "gjord",
+      "cohort": "exact",
+      "targets": [
+        "gjord"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "gjord",
+            "hjord",
+            "jord"
+          ],
+          "selected": "gjord",
+          "total": 3,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "gjord",
+            "hjord",
+            "jord"
+          ],
+          "selected": "gjord",
+          "total": 3,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "gjord",
+            "hjord",
+            "jord"
+          ],
+          "selected": "gjord",
+          "total": 3,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "hjord",
+      "cohort": "exact",
+      "targets": [
+        "hjord"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "hjord",
+            "gjord",
+            "jord"
+          ],
+          "selected": "hjord",
+          "total": 3,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "hjord",
+            "gjord",
+            "jord"
+          ],
+          "selected": "hjord",
+          "total": 3,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "hjord",
+            "gjord",
+            "jord"
+          ],
+          "selected": "hjord",
+          "total": 3,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "jord",
+      "cohort": "exact",
+      "targets": [
+        "jord"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "jord",
+            "gjord",
+            "hjord"
+          ],
+          "selected": "jord",
+          "total": 3,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "jord",
+            "gjord",
+            "hjord"
+          ],
+          "selected": "jord",
+          "total": 3,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "jord",
+            "gjord",
+            "hjord"
+          ],
+          "selected": "jord",
+          "total": 3,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "hjul",
+      "cohort": "exact",
+      "targets": [
+        "hjul"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "hjul",
+            "jul"
+          ],
+          "selected": "hjul",
+          "total": 2,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "hjul",
+            "jul"
+          ],
+          "selected": "hjul",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "hjul",
+            "jul"
+          ],
+          "selected": "hjul",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "jul",
+      "cohort": "exact",
+      "targets": [
+        "jul"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "jul",
+            "hjul"
+          ],
+          "selected": "jul",
+          "total": 2,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "jul",
+            "hjul"
+          ],
+          "selected": "jul",
+          "total": 2,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "jul",
+            "hjul"
+          ],
+          "selected": "jul",
+          "total": 2,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "kabel",
+      "cohort": "exact",
+      "targets": [
+        "kabel"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "kabel"
+          ],
+          "selected": "kabel",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "kabel"
+          ],
+          "selected": "kabel",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "kabel"
+          ],
+          "selected": "kabel",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "golf",
+      "cohort": "exact",
+      "targets": [
+        "golf"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "golf"
+          ],
+          "selected": "golf",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "golf"
+          ],
+          "selected": "golf",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "golf"
+          ],
+          "selected": "golf",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "skor",
+      "cohort": "exact",
+      "targets": [
+        "skor"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "skor"
+          ],
+          "selected": "skor",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "skor"
+          ],
+          "selected": "skor",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "skor"
+          ],
+          "selected": "skor",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "SKF-6210",
+      "cohort": "identifier",
+      "targets": [
+        "SKF-6210"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "SKF-6210"
+          ],
+          "selected": "SKF-6210",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "SKF-6210"
+          ],
+          "selected": "SKF-6210",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "SKF-6210"
+          ],
+          "selected": "SKF-6210",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "K24",
+      "cohort": "identifier",
+      "targets": [
+        "K24"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "K24"
+          ],
+          "selected": "K24",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "K24"
+          ],
+          "selected": "K24",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "K24"
+          ],
+          "selected": "K24",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "G3",
+      "cohort": "identifier",
+      "targets": [
+        "G3"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "G3"
+          ],
+          "selected": "G3",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "G3"
+          ],
+          "selected": "G3",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "G3"
+          ],
+          "selected": "G3",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "TJ42",
+      "cohort": "identifier",
+      "targets": [
+        "TJ42"
+      ],
+      "arms": {
+        "prior": {
+          "top3": [
+            "TJ42"
+          ],
+          "selected": "TJ42",
+          "total": 1,
+          "reason": "exact"
+        },
+        "extended": {
+          "top3": [
+            "TJ42"
+          ],
+          "selected": "TJ42",
+          "total": 1,
+          "reason": "exact"
+        },
+        "unsafe": {
+          "top3": [
+            "TJ42"
+          ],
+          "selected": "TJ42",
+          "total": 1,
+          "reason": "exact"
+        }
+      }
+    },
+    {
+      "query": "järna",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [
+            "hjärna"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "extended": {
+          "top3": [
+            "hjärna",
+            "gärna"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "hjärna",
+            "gärna"
+          ],
+          "selected": "hjärna",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "schäl",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "själ",
+            "skäl",
+            "stjäl"
+          ],
+          "selected": null,
+          "total": 3,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "själ",
+            "skäl",
+            "stjäl"
+          ],
+          "selected": "själ",
+          "total": 3,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "kjära",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "kära",
+            "tjära"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "kära",
+            "tjära"
+          ],
+          "selected": "kära",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "schön",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [
+            "sjön",
+            "skön"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "sjön",
+            "skön"
+          ],
+          "selected": "sjön",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "gjäst",
+      "cohort": "ambiguous",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [
+            "jäst"
+          ],
+          "selected": null,
+          "total": 1,
+          "reason": "heuristic_only"
+        },
+        "extended": {
+          "top3": [
+            "jäst",
+            "gäst"
+          ],
+          "selected": null,
+          "total": 2,
+          "reason": "heuristic_only"
+        },
+        "unsafe": {
+          "top3": [
+            "jäst",
+            "gäst"
+          ],
+          "selected": "jäst",
+          "total": 2,
+          "reason": "heuristic_only"
+        }
+      }
+    },
+    {
+      "query": "sj4l",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "SKF-6211",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "K25",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "G4",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "TJ43",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "tjabel",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "jolf",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "sjor",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    },
+    {
+      "query": "kj",
+      "cohort": "negative",
+      "targets": [],
+      "arms": {
+        "prior": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "extended": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        },
+        "unsafe": {
+          "top3": [],
+          "selected": null,
+          "total": 0,
+          "reason": "no_candidate"
+        }
+      }
+    }
+  ]
+}
