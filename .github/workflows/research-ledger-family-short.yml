@@ -1,0 +1,44 @@
+name: Research ledger family compatibility — temporary exact-checkout qualification
+
+on:
+  push:
+    branches:
+      - quality/research-ledger-custom-and-administrative-families
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: "src:."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Original and new strict research-family tests under two hash seeds
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger*.py' -v
+          PYTHONHASHSEED=123 python -m unittest discover -s tools -p 'test_research_ledger*.py' -v
+      - name: Live current-main source catalog remains complete
+        run: |
+          PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
+      - name: Standard-library package regressions without optional torch
+        run: |
+          PYTHONHASHSEED=0 python - <<'PY'
+          import pathlib,sys,unittest
+          sys.path.insert(0,"tests")
+          optional={"test_components.py","test_legacy_algorithms.py","test_neural.py"}
+          selected=sorted(p.stem for p in pathlib.Path("tests").glob("test_*.py")
+                          if p.name not in optional)
+          suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n)
+                                   for n in selected)
+          result=unittest.TextTestRunner(verbosity=1).run(suite)
+          print("STDLIB_TESTS",result.testsRun,"FAILURES",len(result.failures),
+                "ERRORS",len(result.errors),"SKIPS",len(result.skipped))
+          print("OPTIONAL TORCH MODULES NOT RUN:",sorted(optional))
+          if not result.wasSuccessful() or result.testsRun==0: raise SystemExit(1)
+          PY
