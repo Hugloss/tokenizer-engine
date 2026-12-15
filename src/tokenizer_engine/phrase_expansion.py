@@ -15,6 +15,7 @@ from typing import Iterable, Mapping
 
 from .sense_fusion import TextSpan
 from .sense_router import ContextDocument, RoutedDecision
+from .source_gaps import horizontal_word_gap
 
 
 def _word(value: str) -> None:
@@ -147,13 +148,9 @@ def _same_line_gap(text: str, left_end: int, right_start: int) -> bool:
     """Neighbor words must have a nonempty whitespace-only, same-line gap.
 
     Paragraphs and line breaks can invert discourse scope, so a reviewed
-    local phrase must not silently match across a CR/LF boundary.
+    local phrase must not silently match across any vertical separator.
     """
-    gap = text[left_end:right_start]
-    # Only horizontal spacing is admitted. Unicode NEL/LINE/PARAGRAPH
-    # separators (U+0085, U+2028, U+2029) are not treated as word joins.
-    return bool(gap) and all(c == "\t" or unicodedata.category(c) == "Zs"
-                             for c in gap)
+    return horizontal_word_gap(text[left_end:right_start])
 
 
 def _match(document: ContextDocument, index: int,

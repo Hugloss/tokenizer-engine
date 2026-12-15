@@ -15,6 +15,7 @@ from typing import Iterable, Mapping
 from .compounds import CompoundDecision
 from .sense_fusion import TextSpan
 from .sense_router import ContextDocument, EvidenceSignal
+from .source_gaps import horizontal_word_gap
 
 
 def _string(value: str, *, word: bool = False) -> str:
@@ -109,11 +110,11 @@ def _check_frame(frame: ContextFrame) -> None:
 
 
 def _links(document: ContextDocument, start: int, end: int) -> bool:
-    """All word-to-word gaps in [start,end] must be whitespace, not newlines."""
+    """Original word gaps must contain only horizontal source whitespace."""
     words = document.words
     for i in range(start, end):
         gap = document.text[words[i].end:words[i + 1].start]
-        if not gap or any(not c.isspace() or c in "\r\n" for c in gap):
+        if not horizontal_word_gap(gap):
             return False
     return True
 
