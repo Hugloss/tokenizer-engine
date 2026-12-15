@@ -529,3 +529,8 @@ from class-exclusive boilerplate, while `axel` can lose coverage when
 all observed grams are shared. 14 focused local tests passed under
 each of three hash seeds (42 executions). Private real-original model
 accuracy and full native suites remain unqualified.
+
+
+## EXP058 — Learned shared lexical embeddings and representation ceiling
+
+[Protocol](../experiments/siamese_lexical_embeddings/PROTOCOL_058.md), [results](../experiments/siamese_lexical_embeddings/RESULTS_058.md), [summary](../experiments/siamese_lexical_embeddings/receipt_058.json), [input evidence](../experiments/siamese_lexical_embeddings/INPUTS_058.json): 384 authored pairs, 120 fresh focus-family-disjoint tests and separate historical 96-case transfer. Exact scalar collision ceiling 115/120 to rich input 120/120, legacy 91/96 to 95/96. Learned full rich 81.67% fresh vs scalar/fixed 83.33%, context-only extension 84.17% and minus-sound 84.72% are exploratory. Full contextual score 30/60 across seeds; same-form dominance persists. Legacy explicit aliases improved but W3xthuset also solved by new scalar fit, no independent historical-test claim. 33 fits replayed; no production promotion or real classification evidence.

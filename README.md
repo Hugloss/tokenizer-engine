@@ -674,3 +674,8 @@ see [WSD018 amendment](experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.m
 ### Adaptive pair fusion on unseen lexical families (EXP057)
 
 [EXP057](experiments/adaptive_pair_fusion/RESULTS_057.md) extends the experiment-local six-view architecture with input-conditioned softmax branch weights and an exactly parameter-matched additive residual control. On 96 held-out synthetic pairs, BPE 70.83%, fixed 77.08%, gated 76.04%, residual 77.43% over three seeds. More neural capacity alone does not resolve identical feature-vector collisions: five unavoidable errors on the archived representations. Explicit Örnar/Öhrnar, Växthuset/Vexthuset/W3xthuset, homophones, ambiguous context and literal controls retained, including negative results. No confirmed entity matching, real Swedish/classification accuracy or default promotion.
+
+
+### Shared trainable character, sound-inspired and context embeddings (EXP058)
+
+[EXP058](experiments/siamese_lexical_embeddings/RESULTS_058.md) adds weight-shared trainable 8-unit lexical projections to the existing scalar evidence, with symmetric pair interactions and a supervised fusion head. Fresh 120-pair accuracy: scalar/fixed 83.33%, all embeddings 81.67%, context extension 84.17%, character+context extension 84.72%. Exact observable input collision bound improves from 115/120 to 120/120, but the model still fails ambiguous context hard negatives. Historical spelling examples reproduced separately; no independent Swedish gold, real taxonomy or pronunciation claim. All 33 fits and negative findings preserved, no default change.
