@@ -1,0 +1,66 @@
+{
+  "canonical_study": "WSD020",
+  "original_preregistered_study": "WSD019 lexical exposure (not source-gap WSD019 PR #104)",
+  "original_protocol_commit": "f41cbe47e724040cf3f4d71a9cbe8dfcd8b0c4d6",
+  "original_measured_source_commit": "4751ef7ac2458779da0144ba7bf0d3f11fb3bfee",
+  "original_publisher_source_run_id": 49478864550,
+  "publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+  "original_full_exposure_receipt": "experiments/swewic_lexical_exposure/receipt_WSD019.json",
+  "original_receipt_sha256": "f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7",
+  "original_case_flags_total": 1500,
+  "original_clean_cases": 999,
+  "train_both_seen_cases": 302,
+  "train_one_seen_cases": 145,
+  "train_neither_seen_cases": 552,
+  "word_correct_on_neither_seen": 293,
+  "char_correct_on_neither_seen": 307,
+  "original_source_reexecuted": false,
+  "models_refit": false,
+  "independent_audit_run": 49479454573,
+  "independent_original_audit_tests": "15/15 PASS",
+  "source_isolation_tests": "14/14 PASS per hash seed",
+  "original_stdlib_tests": "540/540 PASS",
+  "original_audit_can_recreate_word_memberships_without_publisher": false,
+  "administrative_wrapper_and_source_collision_tests": "6/6 PASS in earlier partial combined check",
+  "latest_main_parent": "3c968dcb977ec4de11b174b72e4fe72e9a635ce4",
+  "latest_no_publisher_combined_verification": {
+    "run_id": 49482200430,
+    "conclusion": "success",
+    "checked_out_commit": "d6f9bd42598668a8c2b41316177bef46f4d8454c",
+    "combined_tests": {
+      "original_WSD019_plus_canonical_WSD020_auditors": "21/21 PASS",
+      "lexical_exposure_hashseed0": "14/14 PASS",
+      "lexical_exposure_hashseed123": "14/14 PASS",
+      "original_WSD014_archive": "10/10 PASS",
+      "original_WSD005_preflight": "11/11 PASS",
+      "strict_research_ledger": "60/60 PASS",
+      "standard_library_package": "585/585 PASS; 0 failures, 0 errors, 0 skips"
+    },
+    "research_directories_reviewed": 80,
+    "publisher_reacquired": false,
+    "model_refit": false,
+    "original_source_and_receipts_unchanged": true
+  },
+  "optional_torch_modules_not_run": [
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py",
+    "tests/test_neural.py"
+  ],
+  "no_private_content": true,
+  "no_model_promotion": true,
+  "no_new_independent_accuracy_claim": true,
+  "temporary_workflow_deleted": true,
+  "original_source_main_reconciled": "3c968dcb977ec4de11b174b72e4fe72e9a635ce4",
+  "failed_intermediate_runs": [
+    {
+      "run_id": 49480125519,
+      "cause": "administrative auditor embedded JSON boolean as Python literal",
+      "original_source_changed": false
+    },
+    {
+      "run_id": 49480199892,
+      "cause": "already merged CHARREF001 family unsupported by pre-PR107 ledger",
+      "original_source_changed": false
+    }
+  ]
+}
