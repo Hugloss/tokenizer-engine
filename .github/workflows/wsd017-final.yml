@@ -1,0 +1,30 @@
+name: WSD017 final integrated source-free verification
+on:
+  push:
+    branches: [research/wsd017-positive-equivalence-abstention]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install stdlib tokenizer package
+        run: python -m pip install .
+      - name: Verify WSD017 + WSD015/014 original outcomes and semantic safety
+        run: |
+          python -m unittest tests.test_positive_only_gate experiments.positive_equivalence_gate.test_evaluate experiments.positive_equivalence_gate.test_audit tests.test_recall_guard experiments.swewic_recall_guard.test_audit experiments.swewic_char_context.test_audit tests.test_semantic_alignment tests.test_contextual_frames -q
+          python -m experiments.positive_equivalence_gate.audit
+          python -m experiments.swewic_recall_guard.audit
+          python -m experiments.swewic_char_context.audit
+      - name: Research ledger and concurrent WSD016 scope preservation
+        run: |
+          python tools/research_ledger.py --require-reviewed --json > /tmp/ledger.json
+          python -c "import json; d=json.load(open('/tmp/ledger.json')); print('STUDIES', d['study_count'], 'UNREVIEWED', len(d['unreviewed']))"
+          python -m unittest discover -s tools -p test_research_ledger.py -q
