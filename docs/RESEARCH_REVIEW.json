@@ -57,6 +57,13 @@
       "model_promoted": false,
       "takeaway": "Exact byte-string likelihood sums all valid token paths, unlike a chosen-path score."
     },
+    "experiments/char_ngram_reference": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/char_ngram_reference/RESULTS_CHARREF001.md",
+      "takeaway": "CHARREF001 uses train-only binary character 3/4/5-gram IDF cosine to compare with the historical WORD001 word-IDF on unchanged first-party authored SNI- and spare-parts-inspired examples. Each domain scored the SAME 10/12 overall exact accuracy as WORD001; clear Top-1 improves from 8/10 to 10/10 but both required underspecified abstentions regress from 2/2 to 0/2. All negative abstention findings and full original source fingerprints are retained; no classifier promoted.",
+      "limitation": "Original authored development examples were already visible and were designed for WORD001, not independent real Swedish SNI, supplier or compound labels. Higher positive-only hit counts do not improve complete-denominator correctness or safe abstention. Character-level matches can overtrust ambiguous inputs, and there is no independently held-out semantic generalization, calibrated ambiguity threshold, external model, publisher corpus or production deployment claim.",
+      "model_promoted": false
+    },
     "experiments/compact_context": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/compact_context/RESULTS_042.md",
