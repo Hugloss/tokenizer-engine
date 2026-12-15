@@ -428,6 +428,13 @@
       "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
       "model_promoted": false
     },
+    "experiments/swedish_initial_sound": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_initial_sound/RESULTS_052.md",
+      "limitation": "61 fresh hand-authored, rule-co-designed probes; not independent Swedish gold. Three unsupported prefix/interior spellings missed; candidate-bearing negative/ambiguous inputs increased from 2/14 to 5/14. Strict abstention is a policy, not validated semantic precision. No pronunciation, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP052 composes unchanged EXP051 with initial Swedish j/sj/tj sound groups (separate weak channel). On 24 authored positive variant queries, prior 0/24 vs composed 21/24; 23/23 exact and identifier controls preserved. Unsafe first-candidate selection falsely accepted 5/14 negative/ambiguous queries, guarded 0/14. Full deterministic row receipts and misses retained."
+    },
     "experiments/utf8_offset_reuse": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/utf8_offset_reuse/RESULTS_038.md",
