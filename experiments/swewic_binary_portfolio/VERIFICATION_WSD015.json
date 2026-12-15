@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "study": "WSD015",
+  "category": "real_Swedish_binary_WiC_post_existing_test_exploratory",
+  "starting_main_sha": "ed8c88179b95186cfa74e7bd6b097f3282c98e80",
+  "original_protocol_commit": "6cdbf5ed9f0ab3a3152929986f391f329574b8ae",
+  "original_WSD014_git_blobs": {
+    "cases": "2e6e4a87ce2de85871582997a40f2d37b862847d",
+    "summary": "2022048071fcaddb9196d34906ffa50f41187ffe"
+  },
+  "publisher_zip_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+  "publisher_source": "SweWiC 2.0, Bouma/Språkbanken, DOI 10.23695/cxtk-xe95; original train/dev/test license CC BY-SA 4.0; only original source-redacted labels and decisions reused",
+  "original_source_decision_shas": {
+    "dev": "358dd3dd537fd397b3009f6e96441c6f4f9b06285878994589f5d148e6ed50cb",
+    "test": "5f59ad002a2a5b9b5bb5c6d318cbf90e8aaaef3dc2c96143a326f8ee26c2d17a"
+  },
+  "first_original_portfolio_run": {
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49475451395",
+    "run_id": 49475451395,
+    "conclusion": "success",
+    "checked_code_commit": "551e83ea0dbb29b8991266d0350516fd7d7eef05",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_unit_test_executions": 110,
+    "original_complete_prediction_sha256": "aa96430ad5cbaadb3986b605a4b25c57c3bbbfbdc2a9bcd49f65aa8cc21a14f8",
+    "complete_original_cases_per_seed": 1500,
+    "case_archives": [
+      "original_WSD015_seed0.json.xz.b64",
+      "original_WSD015_seed123.json.xz.b64"
+    ],
+    "archived_metadata": [
+      "receipt_WSD015_seed0.json",
+      "receipt_WSD015_seed123.json"
+    ]
+  },
+  "original_preliminary_audit_failure": {
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49476431206",
+    "run_id": 49476431206,
+    "conclusion": "failure",
+    "cause": "Independent auditor transcribed one wrong character in historical WSD014 development-case SHA256 constant; no original source, model, fixture, rule, label, prediction or outcome changed",
+    "fix_commit": "de630e1496e9e1d0b041acc0f64105d5117863e6"
+  },
+  "independent_final_qualification": {
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49476603599",
+    "run_id": 49476603599,
+    "conclusion": "success",
+    "qualified_code_commit": "de630e1496e9e1d0b041acc0f64105d5117863e6",
+    "python": "3.11.18",
+    "both_hash_seeds_tested_separately": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions": 248,
+    "original_WSD014_source_and_two_full_case_archives_audited": true,
+    "deliberate_receipt_golden_source_and_policy_mutation_controls": true,
+    "research_directory_count": 70,
+    "temporary_GitHub_actions_workflow_removed": true,
+    "full_optional_neural_dependency_suite_run": false
+  },
+  "original_DEV_policy": {
+    "selected": "char_reference",
+    "dev_gate_passed": false,
+    "eligible_full_coverage_alternatives": [],
+    "original_reference_correct": 285,
+    "positive_union_correct": 281,
+    "positive_intersection_correct": 277,
+    "majority_correct": 282,
+    "preregistered_gate": {
+      "correct_gain_at_least": 5,
+      "same_sense_TP_gain_at_least": 10,
+      "false_positive_increase_at_most": 10
+    }
+  },
+  "original_clean_TEST": {
+    "n": 999,
+    "original_reference_correct": 569,
+    "reference_same_sense_TP": 109,
+    "reference_FP": 39,
+    "positive_union_correct": 567,
+    "positive_union_same_sense_TP": 130,
+    "positive_union_FP": 62,
+    "majority_correct": 555,
+    "positive_intersection_correct": 544,
+    "unanimous_correct": 509,
+    "unanimous_selected": 906,
+    "unanimous_abstained": 93,
+    "net_union_minus_reference_correct": -2,
+    "exact_paired_selected_policy_minus_reference": 0
+  },
+  "source_safety": [
+    "Only redacted original source case IDs, Boolean gold and archived WSD014 votes; no publisher sentence or lemma in receipts.",
+    "All three model predictions trace to same word/character feature pipeline, with 50/50 blend algebraically dependent on those original scores.",
+    "No full model training or new independent Swedish WiC test set; publisher test labels had been observed in WSD006/WSD007/WSD014.",
+    "No user-private learning knowledge bank rows, private source data or external model prompts loaded.",
+    "The source-neutral vote API does not accept gold labels and does not change original default tokenizer or semantic routing methods."
+  ],
+  "model_promoted": false
+}
