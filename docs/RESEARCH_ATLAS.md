@@ -393,3 +393,8 @@ Original publisher text, publisher metadata rows and trained weights
 are not retained. The next unblocked semantic research target is a new
 rights-reviewed, truly independent test set with same-sense recall and
 abstention measured; do not retune against the already viewed 999 cases.
+
+
+## EXP056 — Six-view trainable neural fusion
+
+[Protocol](../experiments/six_view_neural_fusion/PROTOCOL_056.md), [results](../experiments/six_view_neural_fusion/RESULTS_056.md), [summary](../experiments/six_view_neural_fusion/receipt_056.json): six parallel learned branch projections and shared softmax classifier trained on 600 first-party authored probes, with three seeds and nine arms per task. Activity 58.73% BPE → 88.89% full; parts 29.37% → 71.43%; sense 85.42% → 100%. All-view linear beats full on parts (73.02%) and dropping BPE helps both classification domains. Full parameter budget is larger than BPE-only; synthetic co-designed lexical evidence, not independent gold. All seed-level predictions preserved, no default promotion or production classifier claim.
