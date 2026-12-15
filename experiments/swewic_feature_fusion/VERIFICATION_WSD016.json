@@ -56,7 +56,31 @@
     "wsd006": "8/8 PASS",
     "ledger": "54/54 PASS"
   },
-  "independent_audit_status": "source-pinned offline no-publisher audit pending",
+  "independent_audit_status": "PASS: original source/receipt SHA256 and all 500 DEV numerical predictions, 11 grid cutoffs, subset IDs/metrics/corruption guards verified",
   "optional_pytorch_suite": "not run",
-  "original_test_outcome_claimed": false
+  "original_test_outcome_claimed": false,
+  "failed_first_archive_audit": {
+    "run_id": 49476411837,
+    "conclusion": "failure",
+    "cause": "unsupported research-review assessment label; original WSD016 independent 15/15 evidence audits passed before ledger refusal"
+  },
+  "successful_source_free_audit": {
+    "run_id": 49476535287,
+    "conclusion": "success",
+    "checked_out_commit": "dede91072d93211884b8e5bb9459b121d82bc69a",
+    "source_downloaded": false,
+    "original_receipt_mutated": false,
+    "tests": {
+      "independent_original_audit": "15/15 PASS",
+      "wsd016_seed0": "11/11 PASS",
+      "wsd016_seed123": "11/11 PASS",
+      "original_wsd014": "10/10 PASS",
+      "original_wsd006": "8/8 PASS",
+      "ledger": "54/54 PASS",
+      "standard_library": "522/522 PASS 0 errors/failures/skips"
+    }
+  },
+  "first_main_reconciled": "06aa598ef50a5102c43a515426083767730eb9cb",
+  "research_inventory_studies_after_merge": 72,
+  "original_receipt_mutated": false
 }

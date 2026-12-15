@@ -132,3 +132,30 @@ segmentation or causal-language-model improvements. A new
 publisher-adjudicated, untouched Swedish test (not repeatedly reusing
 the existing 999 WSD014 TEST) would be required to claim an actual
 model-generalization gain.
+
+## Verified original DEV-only receipt/corruption audit
+
+The first archive check [#49476411837](https://github.com/Hugloss/tokenizer-engine/actions/runs/49476411837)
+passed **15/15 independent receipt/source/corruption controls** and
+all original model tests, but failed at the research ledger because its
+provisional study review used an unsupported internal assessment label.
+The original publisher TRAIN/DEV data, trained coefficients, source
+file hashes, original threshold and every one of the 500 archived numeric
+DEV predictions were **not** changed.
+
+The review was corrected to the supported
+`real_pairwise_provisional` assessment without changing the scientific
+outcome or claiming a new independently blinded benchmark.
+The next [audit-only exact checkout #49476535287](https://github.com/Hugloss/tokenizer-engine/actions/runs/49476535287)
+**SUCCEEDED**: independent original WSD016 evidence tests **15/15**,
+WSD016 source/gold isolation tests **11/11 per hash seed** 0/123,
+unchanged WSD014 **10/10**, unchanged WSD006 **8/8**,
+research ledger **54/54**, **70/70 reviewed directories**, and the
+standard-library package suite **522/522** with zero failures/errors/skips.
+Three optional PyTorch-dependent modules were **not run**.
+
+The original real-source fit was executed **once** at
+`6ffb54cb4422ff5e040ba69347b3656105f8c0b5`.
+All subsequent workflows are strictly **no-source-download receipt audits**.
+The WSD016 result has NOT been rerun against publisher TEST; the
+predeclared failed balanced-accuracy gate is final.
