@@ -679,3 +679,34 @@ see [WSD018 amendment](experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.m
 ### Shared trainable character, sound-inspired and context embeddings (EXP058)
 
 [EXP058](experiments/siamese_lexical_embeddings/RESULTS_058.md) adds weight-shared trainable 8-unit lexical projections to the existing scalar evidence, with symmetric pair interactions and a supervised fusion head. Fresh 120-pair accuracy: scalar/fixed 83.33%, all embeddings 81.67%, context extension 84.17%, character+context extension 84.72%. Exact observable input collision bound improves from 115/120 to 120/120, but the model still fails ambiguous context hard negatives. Historical spelling examples reproduced separately; no independent Swedish gold, real taxonomy or pronunciation claim. All 33 fits and negative findings preserved, no default change.
+
+### Reusable prepared character evidence (CHAREVID001)
+
+The standard-library-only `tokenizer_engine.char_evidence` module
+exposes TRAIN-only, source-owned within-word character 3/4/5-gram
+TF-IDF cosine **evidence** without taxonomy/class labels or learned
+weights shipped by the package. This is a general reusable method,
+separate from the classifier-specific `CHARREF002` abstention gate.
+
+```python
+from tokenizer_engine.char_evidence import compile_char_evidence
+profile = compile_char_evidence(approved_train_descriptions, fold_case=False)
+prepared = profile.prepare("axialkullager")
+scores = profile.cosines(prepared)  # score per TRAIN document, no class labels
+```
+
+A prepared query is bound to the exact fitted profile; identical original
+word spans/UTF-8 are never rewritten. Feature sets and exact shared grams
+are accessible on explicit request and may contain private supplier or
+company terminology, so callers must not log or publish them. Fitted
+objects and prepared queries reject pickle export and hide private terms
+from ordinary repr. No source authorization, SNI feature scrubbing,
+supplier identity verification, class ranking or calibrated confidence
+is performed by this module.
+
+[Predeclared contract](docs/CHAREVID001_PREPARED_CHARACTER_EVIDENCE.md) and
+[verification/negative controls](docs/CHAREVID001_VERIFICATION.md) report
+**192/192 exact cosine matches** with frozen CHARREF001 and **34/34 local
+focused tests per hash seed** across CHAREVID001, CHARREF001 and
+CHARREF002. The original source benchmarks, full native checkout suites
+and real source-backed SNI/parts accuracy qualification remain separate.
