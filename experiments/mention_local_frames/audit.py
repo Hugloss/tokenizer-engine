@@ -272,20 +272,14 @@ def inspect(legacy,revised,*,source=None):
                 "original Unicode/UTF-8/source mention identity changed"
             )
             expected_frames=sorted(reviewed_group,key=lambda x:x["frame_id"])
-            manifest=json.dumps([(
-                r["frame_id"],r["sense_id"],r["focus"],r["family"],
-                r["provenance"],tuple(r["before"]),tuple(r["after"]),
-                tuple(r["cue_before_any"]),tuple(r["cue_after_any"]),
-                tuple(r["block_before_any"]),tuple(r["block_after_any"]),
-                tuple(r["compound_lexemes"]),r["max_gap"],
-                r["cue_window"],r["strength"],
-            ) for r in expected_frames],ensure_ascii=False,sort_keys=True,
-                separators=(",",":")).encode("utf-8")
-            # See original ContextFrameIndex SHA serializer format below;
-            # source fingerprint itself also checked from pinned case
-            # outputs, independent of the raw expected sense label.
-            require(len(output["frame_source_sha256"])==64,
-                    "compiled reviewed source fingerprint malformed")
+            # Independent JSON/source digest reconstruction of the original
+            # reviewed frame inventory, without importing frame compiler.
+            frames_bytes=json.dumps(expected_frames,ensure_ascii=False,
+                                    sort_keys=True,separators=(",",":"),
+                                    allow_nan=False).encode("utf-8")
+            compiled_source_sha=hashlib.sha256(frames_bytes).hexdigest()
+            require(output["frame_source_sha256"]==compiled_source_sha,
+                    "original compiled reviewed frame inventory drifted")
         expected_old=independent_frame_match(
             doc,mention,reviewed_group,segment_bound=False,
         )
