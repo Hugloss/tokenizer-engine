@@ -49,15 +49,15 @@
     "historical_wsd005_preflight": "11/11 PASS",
     "research_ledger": "54/54 PASS"
   },
-  "tests_archived": false,
-  "independent_corpus_free_audit_pending": true,
+  "tests_archived": true,
+  "independent_corpus_free_audit_pending": false,
   "private_corpus_strings_committed": false,
   "per_word_hashes_committed": false,
   "original_source_read_passes_per_member": 1,
   "no_model_fit_or_model_selection": true,
   "no_independent_heldout_accuracy_claim": true,
   "no_lemma_disjointness_claim": true,
-  "temporary_ci_removed": false,
+  "temporary_ci_removed": true,
   "no_source_original_audit": {
     "first_run": 49479295596,
     "first_conclusion": "failure",
@@ -90,5 +90,10 @@
   "distinct_source_gap_WSD019": "PR #104 merged independent work",
   "first_combined_main_parent": "3e153f18dc7193bc49eeedbe27b9e1766e478842",
   "independent_word_membership_reverification_without_publisher": false,
-  "original_case_flags_unchanged": true
+  "original_case_flags_unchanged": true,
+  "final_canonical_study": "WSD020",
+  "final_source_free_verification_run": 49482200430,
+  "final_full_stdlib": "585/585 PASS",
+  "original_flags_unchanged": true,
+  "original_receipt_full_sha256": "f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7"
 }

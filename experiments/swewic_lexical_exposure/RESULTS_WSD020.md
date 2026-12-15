@@ -39,3 +39,38 @@ Read [Amendment 01](AMENDMENT_WSD020_01.md) for full provenance.
 The original source-level analysis and no-publisher arithmetic audit
 remain separately verifiable; the WSD020 wrapper receipt certifies
 that no source/result bytes were relabeled or recomputed.
+
+## Final canonical source-free qualification
+
+The narrow source-catalog compatibility fix was separately merged as
+[PR #107](https://github.com/Hugloss/tokenizer-engine/pull/107),
+commit `3c968dcb977ec4de11b174b72e4fe72e9a635ce4`.
+It preserves CHARREF001/002 original identities and recognizes the
+WSD020 secondary *administrative* family while retaining WSD019
+original measured source provenance and rejecting unreviewed
+arbitrary new families.
+
+[Final combined exact checkout #49482200430](https://github.com/Hugloss/tokenizer-engine/actions/runs/49482200430)
+**SUCCEEDED** on code commit
+`d6f9bd42598668a8c2b41316177bef46f4d8454c`,
+with no publisher source access, inference or model refit.
+Original WSD019 source/receipt + canonical WSD020 alias and
+tamper controls **21/21 PASS**; lexical surface/Unicode/source tests
+**14/14 per seed 0 and 123**, prior WSD014 original receipt audit
+**10/10** and WSD005 preflight **11/11**, updated strict research
+ledger **60/60**, **80/80 reviewed research directories**, and
+**585/585 standard-library repository tests** with zero failures,
+errors or skips. Three optional PyTorch-dependent modules were
+**not executed**, not mislabeled as qualified.
+
+Two earlier post-integration failures were preserved:
+[#49480125519](https://github.com/Hugloss/tokenizer-engine/actions/runs/49480125519)
+found a temporary administrative auditor's literal JSON `true`
+inserted as Python code; it was corrected to parse the original
+JSON without modifying original source/receipt.
+[#49480199892](https://github.com/Hugloss/tokenizer-engine/actions/runs/49480199892)
+passed all 21 source/alias tests but detected the independently
+merged CHARREF source-catalog naming incompatibility that PR #107
+resolved. No change to the original 1,500 observation flags or the
+original full SHA256. The short branch-only workflow was deleted
+after the final green qualification.

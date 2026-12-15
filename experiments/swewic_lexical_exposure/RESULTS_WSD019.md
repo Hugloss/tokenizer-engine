@@ -161,3 +161,16 @@ the separate no-network auditor verifies the *integrity and all
 arithmetic of immutable redacted original flags*, not those
 membership labels de novo. No model gain or source-/lemma-disjoint
 independent accuracy is claimed.
+
+## Canonical WSD020 completion note
+
+The immutable original WSD019-labelled lexical-exposure experiment
+is referred to publicly as **WSD020** to avoid collision with the
+unrelated [WSD019 source-gap PR #104](https://github.com/Hugloss/tokenizer-engine/pull/104).
+The original protocol and complete `receipt_WSD019.json` remain
+byte-for-byte identical. The [canonical WSD020 outcome](RESULTS_WSD020.md)
+and [Amendment 01](AMENDMENT_WSD020_01.md) preserve full aliases.
+Final source-free [#49482200430](https://github.com/Hugloss/tokenizer-engine/actions/runs/49482200430)
+passed **21/21 source/canonical receipt checks**, full **80**
+reviewed studies and **585/585** standard-library package tests.
+No publisher acquisition, model refit or new test was run.
