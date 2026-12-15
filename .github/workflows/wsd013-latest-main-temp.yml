@@ -1,0 +1,65 @@
+name: WSD013 final latest-main qualification (temporary)
+on:
+  push:
+    branches:
+      - research/wsd013-source-boundary-disjoint-cues
+permissions:
+  contents: read
+jobs:
+  qualify-latest-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ["0", "123"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check integrated WSD010/013 and merged spelling, variant and commonness APIs
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s tests -p 'test_source_disjoint_cues.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_cues.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_frames.py' -v
+          python -m unittest discover -s tests -p 'test_context_document_original_encoding.py' -v
+          python -m unittest discover -s tests -p 'test_spelling_variants.py' -v
+          python -m unittest discover -s tests -p 'test_swedish_initial_sound.py' -v
+          python -m unittest discover -s tests -p 'test_swedish_ascii_variants.py' -v
+          python -m unittest discover -s tests -p 'test_variant_retrieval.py' -v
+          python -m unittest discover -s tests -p 'test_word_commonness.py' -v
+          python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+          python -m unittest discover -s experiments/source_disjoint_cues -p 'test_audit.py' -v
+      - name: Re-audit four complete original source receipts and exact merged inventory
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python experiments/source_disjoint_cues/audit.py
+          python tools/research_ledger.py --require-reviewed
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
+          python - <<'PY'
+          from pathlib import Path
+          from research_ledger import scan_experiments
+          studies={x.key:x for x in scan_experiments(Path('.'))}
+          for name,expected in (
+              ('source_disjoint_cues','WSD013'),
+              ('anchored_cue_evidence','WSD010'),
+              ('wsd010_public_transfer','WSD012'),
+              ('spelling_variant_evidence','EXP051'),
+              ('swedish_initial_sound','EXP052'),
+              ('swedish_ascii_variants','EXP053'),
+              ('contextual_variant_retrieval','EXP054'),
+          ):
+              x=studies['experiments/'+name]
+              assert x.study_id==expected,(name,x.study_id)
+              assert x.tests,(name,x.evidence_gaps)
+              assert 'no_experiment_tests_found' not in x.evidence_gaps,(name,x.evidence_gaps)
+              print(name,expected,len(x.tests))
+          PY
