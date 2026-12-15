@@ -1,0 +1,29 @@
+name: WSD015 final integrated main safety audit
+on:
+  push:
+    branches: [research/wsd015-guarded-same-sense-recall]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install stdlib tokenizer package
+        run: python -m pip install .
+      - name: Original WSD015/WSD014 source-free evidence and semantic regressions
+        run: |
+          python -m unittest tests.test_recall_guard experiments.swewic_recall_guard.test_model experiments.swewic_recall_guard.test_audit experiments.swewic_char_context.test_model experiments.swewic_char_context.test_audit experiments.swewic_prediction.test_baselines tests.test_paired_binary_eval tests.test_contextual_frames tests.test_semantic_alignment -q
+          python -m experiments.swewic_recall_guard.audit
+          python -m experiments.swewic_char_context.audit
+      - name: Reconciled research inventory + collision evidence tests
+        run: |
+          python tools/research_ledger.py --require-reviewed --json > /tmp/tokenizer-reviews.json
+          python -c "import json; d=json.load(open('/tmp/tokenizer-reviews.json')); print('STUDIES', d['study_count'], 'UNREVIEWED', len(d['unreviewed']))"
+          python -m unittest discover -s tools -p test_research_ledger.py -q
