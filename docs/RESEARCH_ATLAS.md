@@ -304,3 +304,13 @@ a second implementation of the same ordinal formula.
 ## EXP052 — Swedish initial-sound evidence
 
 [Protocol](../experiments/swedish_initial_sound/PROTOCOL_052.md), [results](../experiments/swedish_initial_sound/RESULTS_052.md), and [receipt](../experiments/swedish_initial_sound/receipt_052.json) extend EXP051 via a separate lower-priority initial j/sj/tj channel. On 61 fresh authored, rule-co-designed probes, variant retrieval rose from 0/24 to 21/24; all 23 exact word/identifier controls remained intact. Negative/ambiguous candidate coverage rose from 2/14 to 5/14, and guarded acceptance remained 0/14 (unsafe 5/14). Three unsupported forms remain visible. No pronunciation, independent Swedish gold, classifier or speed claim.
+
+
+## EXP053 — Swedish ASCII spellings and missing diacritics
+
+[Protocol](../experiments/swedish_ascii_variants/PROTOCOL_053.md), [results](../experiments/swedish_ascii_variants/RESULTS_053.md) and [receipt](../experiments/swedish_ascii_variants/receipt_053.json) preserve a new 63-case authored diagnostic. Opt-in digraph and missing-mark hypotheses compose unchanged EXP052 to retrieve 26/31 new variant queries versus 0/31; all 20 exact word/identifier controls preserved. Ambiguous/negative proposals increased from 2/12 to 3/12; no heuristic acceptance. Five unsupported cases remain. No independent Swedish gold, semantic entity equivalence, classification or speed result.
+
+
+## EXP054 — Reusable contextual variant evidence for retrieval
+
+[Protocol](../experiments/contextual_variant_retrieval/PROTOCOL_054.md), [results](../experiments/contextual_variant_retrieval/RESULTS_054.md) and [full per-document receipt](../experiments/contextual_variant_retrieval/receipt_054.json) compare exact vs ungated vs context-anchored weak variant IDF on caller-typed TRAIN vocabulary. In separate authored activity (24 queries) and parts (22 queries) cohorts, exact 14/24 and 14/22, ungated 22/24 and 19/22, contextual 21/24 and 18/22. All exact homophone and protected identifier controls held; contextual gating lost one no-context answer per domain versus ungated with no abstention gain. Three conflicting context/identifier failures persist in all arms. No independent classification gold, calibrated probabilities, entity identity or speed claim.
