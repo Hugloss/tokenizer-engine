@@ -1,0 +1,50 @@
+name: WSD015 final original real-Swedish vote audit (temporary)
+on:
+  push:
+    branches:
+      - research/wsd015-binary-decision-portfolio
+permissions:
+  contents: read
+jobs:
+  qualify-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Independently qualify all fixed original votes and public API under both seeds
+        env:
+          PYTHONPATH: src:tools:.
+        run: |
+          for seed in 0 123; do
+            export PYTHONHASHSEED=$seed
+            python -m unittest discover -s tests -p 'test_binary_vote_portfolio.py' -v
+            python -m unittest discover -s tests -p 'test_binary_portfolio_study.py' -v
+            python -m unittest discover -s tests -p 'test_paired_binary_eval.py' -v
+            python -m unittest discover -s experiments/swewic_binary_portfolio -p 'test_audit.py' -v
+            python -m unittest discover -s experiments/swewic_char_context -p 'test_audit.py' -v
+            python -m unittest discover -s experiments/swewic_char_context -p 'test_model.py' -v
+            python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+          done
+      - name: Recompute two complete 1500-case original archive attestations
+        env:
+          PYTHONPATH: src:tools:.
+          PYTHONHASHSEED: "0"
+        run: |
+          python experiments/swewic_binary_portfolio/audit.py
+          python tools/research_ledger.py --require-reviewed
+          python -m json.tool docs/RESEARCH_REVIEW.json > /dev/null
+          python - <<'PY'
+          from pathlib import Path
+          from research_ledger import scan_experiments
+          studies={x.key:x for x in scan_experiments(Path('.'))}
+          study=studies["experiments/swewic_binary_portfolio"]
+          assert study.study_id=="WSD015",study.study_id
+          assert "original_receipt_not_committed" not in study.evidence_gaps,study.evidence_gaps
+          assert study.tests,study.evidence_gaps
+          print("WSD015 exact source and public suite registered",study.tests)
+          PY
