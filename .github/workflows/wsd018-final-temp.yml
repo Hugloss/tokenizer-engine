@@ -54,7 +54,7 @@ jobs:
               ("swewic_recall_guard","WSD015"),
               ("swewic_char_context","WSD014"),
               ("swewic_feature_fusion","WSD016"),
-              ("six_view_neural_fusion","056"),
+              ("six_view_neural_fusion","EXP056"),
           ):
               x=entries["experiments/"+name]
               assert x.study_id==expected,(name,x.study_id)
