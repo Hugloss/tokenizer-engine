@@ -1,4 +1,4 @@
-"""WSD015: synthetic, gold-blind source-vote and selective abstention controls."""
+"""WSD018: synthetic, gold-blind source-vote and selective abstention controls."""
 
 from dataclasses import FrozenInstanceError
 import inspect
