@@ -18,6 +18,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from types import MappingProxyType
 from urllib import request
 
 from benchmarks.context_challenges.run_local_chat_choice import (
@@ -57,7 +58,10 @@ def _frozen_public_inputs() -> dict[tuple[str, str], dict]:
             result[case["id"], order] = case
     if len(result) != EXPECTED_CALLS:
         raise AssertionError("invalid original public prompt count")
-    return result
+    return MappingProxyType({
+        identity: MappingProxyType(dict(case))
+        for identity,case in result.items()
+    })
 
 
 def require_sem002_public_case(case: dict, order: str) -> None:
@@ -207,16 +211,58 @@ def predict_paired_public(
 
 def save_complete_receipt(path: Path, receipt: dict) -> None:
     """One local atomic, no-overwrite 0600 receipt; never partial JSONL pairs."""
-    if (type(path) is not Path or path.exists()
+    if (not isinstance(path, Path) or path.exists()
             or not path.parent.is_dir()):
         raise ValueError("output must be a new local file in an existing directory")
-    if (type(receipt) is not dict or receipt.get("status") != "complete"
-            or receipt.get("requests_completed") != EXPECTED_CALLS
-            or type(receipt.get("original_predictions")) is not list
-            or type(receipt.get("swapped_predictions")) is not list
-            or len(receipt["original_predictions"]) != 36
-            or len(receipt["swapped_predictions"]) != 36):
+    expected = {
+        "status","scope","source_sha256","model_identifier_sha256",
+        "inference_options","requests_completed","original_inputs_sha256",
+        "swapped_inputs_sha256","original_predictions","swapped_predictions",
+        "score",
+    }
+    if (type(receipt) is not dict or set(receipt) != expected
+            or receipt["status"] != "complete"
+            or receipt["scope"] != "public_nonblind_sem003_local_model_pair"
+            or type(receipt["requests_completed"]) is not int
+            or receipt["requests_completed"] != EXPECTED_CALLS
+            or receipt["source_sha256"] != semantic.PUBLIC_CASES_SHA256
+            or type(receipt["model_identifier_sha256"]) is not str
+            or len(receipt["model_identifier_sha256"]) != 64
+            or any(c not in "0123456789abcdef"
+                   for c in receipt["model_identifier_sha256"])):
         raise ValueError("a complete exact public paired receipt is required")
+    opts = receipt["inference_options"]
+    if (type(opts) is not dict or set(opts) != {
+            "temperature","timeout_seconds","max_tokens","disable_thinking"}
+            or type(opts["temperature"]) is not int
+            or opts["temperature"] != 0):
+        raise ValueError("invalid paired original inference options")
+    _validate_inference_options(
+        "source_pinned_model", opts["timeout_seconds"],
+        opts["max_tokens"], opts["disable_thinking"],
+    )
+    cases = semantic.load_public_cases()
+    choices = {}
+    for kind in ("original","swapped"):
+        rows = receipt[kind + "_predictions"]
+        if type(rows) is not list or len(rows) != len(cases):
+            raise ValueError("incomplete public variant predictions")
+        if any(
+            type(row) is not dict or set(row) != {"id","predicted_choice"}
+            or row["id"] != case["id"]
+            for row,case in zip(rows,cases,strict=True)
+        ):
+            raise ValueError("source IDs or prediction schema changed")
+        choices[kind] = {row["id"]:row["predicted_choice"] for row in rows}
+    evaluated = semantic.score_paired(
+        cases, choices["original"], choices["swapped"],
+    )
+    if (receipt["score"] != evaluated
+            or receipt["original_inputs_sha256"]
+                != evaluated["original_inputs_sha256"]
+            or receipt["swapped_inputs_sha256"]
+                != evaluated["swapped_inputs_sha256"]):
+        raise ValueError("paired public score source identity mismatch")
     temporary = None
     try:
         fd, temporary = tempfile.mkstemp(
