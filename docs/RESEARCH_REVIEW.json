@@ -246,6 +246,13 @@
       "model_promoted": false,
       "takeaway": "Marker-free constituent training preserves bytes but loses whole-word token efficiency."
     },
+    "experiments/mention_local_frames": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/mention_local_frames/RESULTS_WSD021.md",
+      "limitation": "36 first-party-authored controlled repeated-focus source-evidence assertions and seven reviewed frames; not a blind, publisher-adjudicated or natural Swedish language test. Before fix original WSD008 attached another occurrence's cue, blocker or ordered anchor within same sentence; original 22/36 source-locality matches, nine unsafe borrowed nonempty frames, four artificially conflicting senses and one blocked valid frame. After source-boundary fix all 36 authored controls pass with 22/22 previous correct preserved. These counts do not estimate real-world word-sense, compound interpretation, idiom/metaphor or synonym precision; tightening the source window may reduce recall on untested anaphora or iterative constructions. No new lexicon, model, training, source rights, automatic meaning/phrase rewrite or performance claim. The independent Git-source auditor must qualify receipt integrity before merge.",
+      "model_promoted": false,
+      "takeaway": "WSD021 froze 36 first-party authored source-occurrence contrasts, seven explicit reviewed WSD008 context frames, and original main Git identity before measuring. Original byte-identical WSD008 completed 22/36 authored mention-local sense-frame matches; the corrected original horizontal-only cue/block and ordered gapped anchor windows now stop at another casefold-identical original focus. Corrected source match 36/36, original-correct 22/22 preserved; nine wrongly borrowed meaning signals, four false conflicts and one blocker-veto error removed. Existing WSD008/WSD010/WSD013, WSD019 gap, WSD009 phrase and WSD011 semantic alignment focused tests 204/204 across two independent hash seeds. Both full original and candidate source-pinned 36-case receipts and all failures preserved; no model promotion or external Swedish heldout evaluation."
+    },
     "experiments/mention_source_index": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/mention_source_index/RESULTS_037.md",
