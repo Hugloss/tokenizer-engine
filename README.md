@@ -552,3 +552,25 @@ synonym correctness, model compression or vLLM throughput.
 [complete candidate seed-0](experiments/source_disjoint_cues/receipt_WSD013_seed0.json),
 [independent Git-source auditor](experiments/source_disjoint_cues/audit.py)
 and [explicit source-overlap tests](tests/test_source_disjoint_cues.py).
+
+## WSD014 — Measured real Swedish contextual meaning, still exploratory
+
+[WSD014](experiments/swewic_char_context/RESULTS_WSD014.md) reports a
+preregistered train-only **character 3–5-gram contextual-similarity**
+experiment on the original verified SweWiC 2.0 data. On the fixed 999
+exact-pair-clean real-Swedish binary same/different test, frozen WSD006
+word-IDF scored **542/999 (54.25%)**, whereas character-IDF scored
+**569/999 (56.96%)**, correcting 60 baseline errors and introducing 33
+(net +27, exploratory two-sided exact paired p≈0.006695). Development-only
+results were 273/500 versus 285/500. The 50/50 hybrid scored 555/999.
+
+**Scientific limit:** prior WSD006/WSD007 work already viewed this test,
+so WSD014 is *not* a fresh independent superiority test. More importantly,
+character-IDF still misses **391/500 same-sense pairs**; this is not
+production-grade meaning understanding, metaphor/idiom interpretation,
+compound semantic accuracy or safe synonym replacement. No default
+model changed. [Original numeric receipt](experiments/swewic_char_context/receipt_WSD014.json),
+[complete 1,500 case decisions](experiments/swewic_char_context/receipt_WSD014_cases.json),
+[independent audit](experiments/swewic_char_context/audit.py) and
+[verification record](experiments/swewic_char_context/VERIFICATION_WSD014.json)
+preserve both improvements and failures without publishing original sentences.
