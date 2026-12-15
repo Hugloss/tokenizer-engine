@@ -456,6 +456,13 @@
       "model_promoted": false,
       "takeaway": "EXP038 independently measured reuse of already validated UTF-8 bytes for source coordinates and optional redundant-validation removal. ASCII, Swedish and mixed authored text classes improved ~1.08-1.12x in two seeds; heavy multibyte failed the prespecified threshold. Preserve all original two-seed raw receipts and leave defaults unchanged."
     },
+    "experiments/variant_source_agreement": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/variant_source_agreement/RESULTS_055.md",
+      "limitation": "20 authored TRAIN rows and 40 rule-co-designed evaluation rows, no real classification gold. Strict all-source agreement improved abstention but over-abstained on all four noisy answerable descriptions; exact-only had one correction/one regression per domain. Distinct source tokens are not statistically independent. No threshold fitting, default promotion, semantic/corpus or timing claim.",
+      "model_promoted": false,
+      "takeaway": "EXP055 compiles typed source-to-document postings and unioned uncertain spelling candidate alternatives from unchanged EXP054; experimental confidence guards consume independent source groups. Activity ungated 16/20, exact agreement 16/20, all agreement 18/20; parts 17/20, 17/20, 18/20. All-source abstentions 7/7 and 9/9 vs ungated 3/7 and 6/9, with two answerable regressions per domain. Full receipts and conflict/noise tradeoff retained."
+    },
     "experiments/wsd010_public_transfer": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/wsd010_public_transfer/RESULTS_WSD012.md",
