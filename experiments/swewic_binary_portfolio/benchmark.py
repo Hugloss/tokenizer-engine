@@ -1,4 +1,4 @@
-"""WSD015: original source-frozen binary vote, accuracy and risk comparison.
+"""WSD018: renamed from WSD015 original source-frozen vote comparison.
 
 No publisher text, vocabulary, original model training or network access.
 An original WSD014 redacted Boolean receipt is the entire read-only source.
@@ -55,7 +55,7 @@ GATE_SAME_TP=10
 GATE_FP_ADDITIONAL=10
 SOURCE_FILES=(
     "src/tokenizer_engine/binary_vote_portfolio.py",
-    "experiments/swewic_binary_portfolio/PROTOCOL_WSD015.md",
+    "experiments/swewic_binary_portfolio/PROTOCOL_WSD018.md",
     "experiments/swewic_binary_portfolio/benchmark.py",
     "experiments/swewic_char_context/receipt_WSD014_cases.json",
     "experiments/swewic_char_context/receipt_WSD014.json",
@@ -227,7 +227,7 @@ def _paired_clean(rows,selected):
         idx=PORTFOLIOS.index(name)
         return prepare_binary_evaluation(
             (PairOutcome(row["case_id"],row["gold_same"],row["predictions"][idx])
-             for row in rows),"WSD015:original_exact_clean_999",
+             for row in rows),"WSD018:original_exact_clean_999",
         )
     result=compare_binary_evaluations(snapshot("char_reference"),
                                       snapshot(selected))
@@ -276,7 +276,7 @@ def run():
     paired=_paired_clean(clean,selection["selected"])
     all_cases={"dev":dev,"test":test}
     return {
-        "study":"WSD015_binary_decision_portfolios",
+        "study":"WSD018_binary_decision_portfolios",
         "scope":"post_existing_test_exploratory_no_model_refit",
         "source_main":BASE,
         "python":platform.python_version(),"hash_seed":seed,
@@ -321,10 +321,10 @@ if __name__=="__main__":
     compressed=base64.b64encode(
         lzma.compress(canonical(result),preset=9),
     ).decode("ascii")
-    print("WSD015_RECEIPT_B64="+compressed,flush=True)
+    print("WSD018_RECEIPT_B64="+compressed,flush=True)
     public={k:v for k,v in result.items() if k!="complete_predictions"}
     public["complete_envelope_bytes"]=len(compressed)
-    print("WSD015_SUMMARY_JSON="+canonical(public).decode("utf-8"),flush=True)
+    print("WSD018_SUMMARY_JSON="+canonical(public).decode("utf-8"),flush=True)
     for cohort,metrics in result["all_metrics"].items():
         print(f'{cohort}: n={next(iter(metrics.values()))["n"]}; '
               f'B1 {metrics["char_reference"]["correct"]}; '
