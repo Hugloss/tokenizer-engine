@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "study": "WSD013",
+  "rights": "first_party_authored_synthetic_only",
+  "source_scope": "reviewed source-overlap negative and horizontal-positive controls, not sense gold",
+  "rule_sets": {
+    "base": [
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "ner"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "motion_direction",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "till"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "destination_marker",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "demolish",
+        "cue": [
+          "upp"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "demolition_particle",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "demolish",
+        "cue": [
+          "golvet"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "construction_object",
+        "provider": "wsd013_first_party_review",
+        "match": "suffix",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      }
+    ],
+    "alias": [
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "ner"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "alias_source_a",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "ner"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "alias_source_b",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "demolish",
+        "cue": [
+          "upp"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "unrelated_demolition",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      }
+    ],
+    "nested": [
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "ner"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "direction_single",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "ner",
+          "till"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "direction_phrase",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "demolish",
+        "cue": [
+          "upp"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "unrelated_demolition",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      }
+    ],
+    "conflict": [
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "ner"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "travel_ambiguous",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "demolish",
+        "cue": [
+          "ner"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "construction_ambiguous",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "drive",
+        "cue": [
+          "till"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "travel_destination",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      },
+      {
+        "focus": "bilade",
+        "sense_id": "demolish",
+        "cue": [
+          "upp"
+        ],
+        "side": "after",
+        "within_words": 6,
+        "family": "construction_action",
+        "provider": "wsd013_first_party_review",
+        "match": "exact",
+        "strength": 1,
+        "provenance": "first_party_authored_wsd013"
+      }
+    ]
+  }
+}
