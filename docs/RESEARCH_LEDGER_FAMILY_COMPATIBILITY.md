@@ -88,3 +88,21 @@ does not load training corpora, new publisher original sentences,
 model checkpoints, protected learning bank data or semantic labels.
 The branch-only CI workflow was **removed** after the green test run;
 no recurring Actions workflow added.
+
+## Final reconciled 79-study main qualification
+
+The independent model and reference branches advanced main with
+EXP058/059 and CHARREF002 source studies. Preserve their original
+source, negative observations and existing review entries; add
+independent CHARREF001/002 review entries with precise authored
+abstention limitations. The first combined catalog failure due to
+missing CHARREF002's `model_promoted=false` field was fixed before
+acceptance without modifying model/results.
+
+[Final current-main exact checkout #49481664848](https://github.com/Hugloss/tokenizer-engine/actions/runs/49481664848)
+**SUCCEEDED**: old and new **60/60** strict ledger/family tests at
+both hashseed 0 and 123, full **79/79 reviewed research directories**,
+and the entire selected standard-library package suite **585/585**
+with zero errors, failures or skips. Three optional PyTorch-dependent
+modules were explicitly not run. No model fit or original publisher
+data access occurred. Temporary one-shot CI removed afterwards.
