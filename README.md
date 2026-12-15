@@ -715,3 +715,52 @@ and real source-backed SNI/parts accuracy qualification remain separate.
 ### Role-conditioned contextual metric (EXP059)
 
 [EXP059](experiments/role_context_metric/RESULTS_059.md) tests a specialized context-only objective using caller-provided support/exclusion cue roles. Matched 513-parameter learned bag 50%, order 58.10%, role 90.05%, signed role 91.67% on 144 held-out synthetic pairs; fixed exact signed overlap 75%. Signed role gets all 120 known-cue pairs correct per seed, but OOV cases cannot be distinguished and false accepts persist. These are controlled annotations, not a natural-language parser, independent Swedish sense gold or production classifier. All 12 fits and exact input bounds preserved.
+
+## WSD021 — Repeated focus words cannot borrow another occurrence's sense cues
+
+WSD008's reviewed contextual frames previously bounded source matching
+by punctuation, line breaks and declared cue distance, **but not by a
+second occurrence of the very same focus word** in one clause. A
+`max_gap` ordered frame could skip the second `bilade`;
+cue windows could borrow `ner` or `upp` from its context; and
+a later `handduken inte` could block an earlier valid idiom frame.
+
+[**PR #109: WSD021**](https://github.com/Hugloss/tokenizer-engine/pull/109)
+corrects both after/before ordered anchors and source-local cue/block
+windows. A second **casefold-identical original focus** is now a
+hard evidence barrier, while normal exact-case frame lookup, real
+source Unicode/UTF-8 offsets, different intervening words,
+original horizontal punctuation/line gap semantics and
+WSD001 evidence thresholds remain unchanged.
+
+On 36 **predeclared first-party reviewed source-integrity probes**,
+unchanged WSD008 gave **22/36** correct source-local frame matches,
+including 9 incorrect borrowed matches, 4 spurious meaning conflicts
+and 1 wrongly blocked frame. The revised matcher scored **36/36**
+with **22/22 original correct** retained and no incorrect
+borrowed evidence in the authored cohort. The exact original
+two-hash-seed 36-case receipts and all negative original cases are
+preserved. This is not an independently reviewed natural Swedish
+sense/compound/idiom/synonym test, nor an additional learned
+semantic model or a model-default promotion.
+
+[Reviewed frame consumer guide](docs/CONTEXTUAL_FRAMES.md),
+[predeclared protocol](experiments/mention_local_frames/PROTOCOL_WSD021.md),
+[source-pinned results](experiments/mention_local_frames/RESULTS_WSD021.md),
+[old original 36-case seed0 receipt](experiments/mention_local_frames/legacy_WSD021_seed0.json),
+[complete corrected seed0 comparison](experiments/mention_local_frames/receipt_WSD021_seed0.json),
+[independent source auditor](experiments/mention_local_frames/audit.py)
+and [negative mutation tests](experiments/mention_local_frames/test_audit.py).
+
+
+### Automatic contextual role extraction (EXP060)
+
+[EXP060](experiments/automatic_context_roles/RESULTS_060.md) learns ordered
+support/exclusion source spans or null directly from a raw sentence and exact
+focus span. On 156 held-out authored mentions and 144 pair decisions (three
+seeds), role accuracy incl. null rises from raw ranker 50.64% to structured
+88.46%; safe pair accuracy rises from 63.19% to 88.19%. Unbounded structured
+argmax reaches 89.96%/89.12%, so explicit boundary benefit is not demonstrated;
+the DEV-selected thresholds also fail to improve TEST. Repeated mentions,
+conflicting roles and OOV limits remain. All model/receipt replays exact,
+no default promotion or independent real-language accuracy claim.
