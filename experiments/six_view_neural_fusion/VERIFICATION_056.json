@@ -1,0 +1,79 @@
+{
+  "experiment": "EXP056",
+  "base_main": "ed8c88179b95186cfa74e7bd6b097f3282c98e80",
+  "preregistration_commit": "15395e46a74f946cdd4632f9b33d0f4cc7fbd221",
+  "measured_source_commit": "1a8463334f640fc6667d2971b58bb315d62a7e63",
+  "pr": 99,
+  "source_checkout": "exact pinned remote file subset; Git blob hashes checked; not full checkout",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "initialization_seeds": [
+    0,
+    17,
+    123
+  ],
+  "source_blobs": {
+    "src/tokenizer_engine/__init__.py": "c91e28fbb074a87d394c9fb02879601c936a5003",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "src/tokenizer_engine/compounds.py": "e8cd302c06a05907dfda2910c6a80a129a260f49",
+    "src/tokenizer_engine/sense_lexicon.py": "fa0f3ff1a4e33a7745837b7828a33a7ace8df2bb",
+    "src/tokenizer_engine/sense_router.py": "2180a655ffcd4db8e1c8225290148e6bee80ce4d",
+    "src/tokenizer_engine/sense_fusion.py": "b042c52c202130282d76e94189ec2209c2d7aadf",
+    "src/tokenizer_engine/spelling_variants.py": "675517ea14c6760c66bd558f5cd66b8da96e1419",
+    "src/tokenizer_engine/swedish_initial_sound.py": "f980277a7cac8c16f5132d2934907e5505d7682a",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "11dbbd8307b51462c9ac29664624e7e2b3c5ac98",
+    "src/tokenizer_engine/variant_retrieval.py": "c91b34c3a0defec25c97cdac925f27318b918a60",
+    "experiments/six_view_neural_fusion/PROTOCOL_056.md": "e49402c65b67869bb0cff7babd311652de58a54e",
+    "experiments/six_view_neural_fusion/fixture.py": "acae9af14bebb09e503ea5c3f9f1ef92003483d7",
+    "experiments/six_view_neural_fusion/features.py": "2eed0fa148f98d44201621ec6b629841c8aab9a8",
+    "experiments/six_view_neural_fusion/model.py": "dd2afc28aa78baffd23c86845400c89832a1f7fa",
+    "experiments/six_view_neural_fusion/benchmark.py": "23a6bff4d9b7f8cdf6a30c2ea60ee9222ab2a25f",
+    "experiments/six_view_neural_fusion/test_model.py": "598c2f31f721dfb85bb395a854149b1b8477d9cd"
+  },
+  "source_sha256": {
+    "src/tokenizer_engine/__init__.py": "252ed80e518042b344c438b9b15908cf4d687ab864e50b4a12c8f2adceb8a1da",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "src/tokenizer_engine/compounds.py": "4e9910341c799441ef1c7b02bea827d3e29dbba07c57bf687c0a48ceee2b6b72",
+    "src/tokenizer_engine/sense_lexicon.py": "ed4334cfd8c57b60e62a32b011ec451e47c43e5cd35c1e1d4c034a3e94f6bdc3",
+    "src/tokenizer_engine/sense_router.py": "9ccbbfbcc21523afea03c829328646ae853db5d75a20d25411a7e7ea125ecf39",
+    "src/tokenizer_engine/sense_fusion.py": "4da0b2ff12d8f2817969677e86db505f5a13f06eec5b7204c2bcf8c49ea40163",
+    "src/tokenizer_engine/spelling_variants.py": "9c3703d4c22d1c15ce316e6a1f11186b7f94d7f017af3df1bb2bd275f8137707",
+    "src/tokenizer_engine/swedish_initial_sound.py": "a5a4e64c7207c111ccabef6d85c9b14b2d3ca65ea5d04b7ed83c558f21c26422",
+    "src/tokenizer_engine/swedish_ascii_variants.py": "d1d43133a7f98b16390ede87ca3780d95c7e2ad6f46a9b426e1d0fe2d285c054",
+    "src/tokenizer_engine/variant_retrieval.py": "5af34e57dff76f5a939b9a220698481ab9100af977d171066c7701fcb5baa763",
+    "experiments/six_view_neural_fusion/PROTOCOL_056.md": "5cdec0972fae2d4b7d86c518636e04c215d5d58a4b81ee5d53fe85663c136122",
+    "experiments/six_view_neural_fusion/fixture.py": "bfd7d1887a7ff03dbf5042a2bb0fec28ac86231b4d152404ebd129c4bb88ddd5",
+    "experiments/six_view_neural_fusion/features.py": "37c5f8d96cca8a49ba5354eabfe680aaaa852a8d6ccdb6fc75f01b3bf690952f",
+    "experiments/six_view_neural_fusion/model.py": "0996289f36b36447075c00f159703661a44f9e2343116ed448bcf22446b71197",
+    "experiments/six_view_neural_fusion/benchmark.py": "64c214d1f07180cf4ed589262fcf287ce5caf3c402f5b1fbcc48072765f379de",
+    "experiments/six_view_neural_fusion/test_model.py": "644a244c610367357d335302166261a1a4ea89f9018fab4cea62f72064e1bf95"
+  },
+  "receipt_sha256": {
+    "experiments/six_view_neural_fusion/receipt_056.json": "8b1fbd1ec9cfd602d60b586979c100331462f88419c3c0f4b9d2b648b89eb09a",
+    "experiments/six_view_neural_fusion/receipt_056_seed0.json": "2a0a6e6f1b13fdfaca418b61cc89852c3623c878012c4f541b7af5aeecfa5906",
+    "experiments/six_view_neural_fusion/receipt_056_seed123.json": "c2fedede46c6cd58c10260144d391a60ec4486649fdb4ac0062142a2c7bff995",
+    "experiments/six_view_neural_fusion/receipt_056_seed17.json": "4d7f3c7640724b32788eb3e875103ca710c7eebc43bf89ec899cd6ff58f9f908"
+  },
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "focused_model": "8/8 PASS",
+    "full_package": "not run",
+    "optional_torch": "not run",
+    "model_and_audit_seed123": "12/12 PASS",
+    "archive_exact_refit": "81/81 PASS",
+    "corrupt_prediction_metric_digest": "3/3 rejected",
+    "research_ledger_unit_tests": "54/54 PASS (local ledger test suite)"
+  },
+  "fixture_scope": "600 authored rule-co-designed probes; no independent Swedish gold or real classification",
+  "hosted_ci": false,
+  "model_promoted": false
+}
