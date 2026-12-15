@@ -32,7 +32,10 @@ class OriginalLexicalExposureAudits(unittest.TestCase):
 
     def test_original_focal_membership_flags_cannot_change(self):
         self.reject(lambda x:x["case_flags"]["test"][10].update(
-            train_exposure="both_seen"),strict=True)
+            train_exposure=(
+                "neither_seen" if x["case_flags"]["test"][10][
+                    "train_exposure"] != "neither_seen" else "both_seen"
+            )),strict=True)
 
     def test_source_word_or_raw_sentence_cannot_enter_receipt_schema(self):
         self.reject(lambda x:x["case_flags"]["test"][0].update(
