@@ -127,3 +127,36 @@ WSD006, so this is strictly **post-existing-test exploratory** evidence,
 with unadjusted paired p-values and unproven lemma/source/domain
 disjointness. Separate rights-cleared, independently reviewed lexical
 sense, compound and figurative cohorts are still required.
+
+## Independent archived-receipt audit, failure and correction
+
+**Original first audit #49475455632 FAILED**, after the real-source
+experiment and its initial 31/31 correctness tests had already passed.
+The model or its original test numbers were not responsible.
+The case trace had been rewritten using JavaScript JSON serialization:
+some original Python decimal `0.0` score tokens became integer `0`.
+Although these are numerically equal, Python's canonical score/label
+SHA-256 intentionally distinguishes float from integer tokens and
+correctly rejected the inconsistent archived trace. The failure and
+its error transcript remain available in the original workflow run.
+
+The correction at commit `8bed8fe69c49fe6f31456742401e537ed2a92049`
+restored the **unaltered original compact Python JSON** emitted by
+the verified source-bound original run. No model decisions, cutoff,
+gold labels, original numeric results or source code were edited.
+
+[Independent repaired audit #49475592095](https://github.com/Hugloss/tokenizer-engine/actions/runs/49475592095)
+**SUCCEEDED**: **52/52** focused source/numeric/paired/corruption
+tests and **54/54** research-ledger tests passed; the catalog
+reported **70/70 reviewed directories**, **zero unreviewed**.
+The original 500 DEV and 1,000 TEST case IDs and exact decisions
+reproduced the reported 569→565 clean result, the 21-cutoff DEV
+sweep and all exact paired comparisons without downloading publisher
+text. The 997 source-eligibility mask remains only original-source
+verified, not independently reconstructed from redacted traces.
+
+[Machine verification record](VERIFICATION_WSD015.json) separates
+the original successful real-data run, the failed audit, the precise
+JSON encoding correction and the final successful no-source audit.
+Both temporary branch-only GitHub Actions workflows were deleted
+after qualification; no recurring hosted job is introduced.
