@@ -365,3 +365,31 @@ a second implementation of the same ordinal formula.
 ## EXP055 — Typed source-to-document support and agreement tradeoff
 
 [Protocol](../experiments/variant_source_agreement/PROTOCOL_055.md), [results](../experiments/variant_source_agreement/RESULTS_055.md), [receipt](../experiments/variant_source_agreement/receipt_055.json): reusable document postings expose unioned candidate alternatives for each distinct typed query source. Experimental all-source agreement on fresh authored activity/parts cohorts improved overall 16/20→18/20 and 17/20→18/20, correct abstention 3/7→7/7 and 6/9→9/9, while losing two noisy answerable cases in each domain. Exact-only agreement has no net gain. No default promotion, statistically independent evidence, real classification gold, or timing claim.
+
+## WSD014 — Train-only character-context accuracy on SweWiC 2.0
+
+The new [real Swedish WiC result](../experiments/swewic_char_context/RESULTS_WSD014.md)
+extends WSD006 with a *predeclared* train-only Unicode character 3–5-gram
+context IDF cosine. Repeating the unchanged WSD006 baseline gave 542/999
+(54.25%) correct on exact-pair-clean test. Character IDF gave **569/999**
+(56.96%), while a fixed 50/50 word/character blend gave 555/999 (55.56%).
+The exact paired character comparison corrected 60 baseline errors and
+introduced 33 new ones (net +27, exploratory p≈0.006695).
+
+**Positive and negative observations are inseparable.** Character IDF
+identified only 109/500 same-sense pairs while correctly identifying
+460/499 different-sense pairs. The test corpus had already been used by
+WSD006/WSD007, so this is not independently unseen confirmation.
+Furthermore binary same/different usage does not establish compound
+compositionality, figurative interpretation or grammatical synonym accuracy.
+
+The frozen [WSD014 protocol](../experiments/swewic_char_context/PROTOCOL_WSD014.md),
+[numeric receipt](../experiments/swewic_char_context/receipt_WSD014.json),
+[complete 1,500 decisions](../experiments/swewic_char_context/receipt_WSD014_cases.json),
+[no-network auditor](../experiments/swewic_char_context/audit.py), and
+[two-run verification](../experiments/swewic_char_context/VERIFICATION_WSD014.json)
+qualify it as `real_pairwise_provisional` with `model_promoted=false`.
+Original publisher text, publisher metadata rows and trained weights
+are not retained. The next unblocked semantic research target is a new
+rights-reviewed, truly independent test set with same-sense recall and
+abstention measured; do not retune against the already viewed 999 cases.
