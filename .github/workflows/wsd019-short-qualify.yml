@@ -31,3 +31,11 @@ jobs:
         run: |
           PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
           PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v
+      - name: One original pinned publisher ZIP exposure audit — no model fit or threshold tuning
+        env:
+          PYTHONHASHSEED: "0"
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+          MKL_NUM_THREADS: "2"
+        run: |
+          python experiments/swewic_lexical_exposure/evaluate.py --source-commit "$GITHUB_SHA" --output /tmp/wsd019_original_exposure.json
