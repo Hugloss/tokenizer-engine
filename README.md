@@ -605,6 +605,28 @@ expand synonyms/idioms.
 [original source-redacted receipt](experiments/swewic_recall_guard/receipt_WSD015.json)
 and [independent no-network auditor](experiments/swewic_recall_guard/audit.py).
 
+## WSD017 — Positive-only synonym-equivalence abstention (negative audit)
+
+An optional standard-library `tokenizer_engine.positive_only_gate`
+provides immutable calibration-derived positive-candidate or
+**abstain** evidence; it never infers negative/different meaning,
+automatically rewrites source text or asserts that a similarity
+threshold proves a reviewed synonym.
+
+The original WSD017 source-free experiment used only original audited
+WSD015 **DEV numeric** evidence, partitioned by a fixed case-ID hash
+into 300 calibration and 200 separate DEV audit cases. A stricter
+positive cutoff 0.15 improved calibration selected precision to
+**87.5%**, but DEV audit precision remained **76.92%** under both
+cutoffs while positive predictions fell 26→13 and same-sense recall
+19.8%→9.9%. **The prespecified audit improvement failed.**
+No production model/default or approved paraphrase changed.
+
+[Policy and limitations](docs/POSITIVE_EQUIVALENCE_GATE.md),
+[protocol](experiments/positive_equivalence_gate/PROTOCOL_WSD017.md),
+[negative results](experiments/positive_equivalence_gate/RESULTS_WSD017.md)
+and [source-free evidence audit](experiments/positive_equivalence_gate/audit.py).
+
 ## WSD018 — Real Swedish WiC ensemble reliability: negative admission
 
 WSD018 adds an **opt-in, source-neutral and label-blind** reusable
