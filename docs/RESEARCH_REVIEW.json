@@ -218,6 +218,13 @@
       "model_promoted": false,
       "takeaway": "EXP044 correctly rejects strictly worse exact candidate scores from full ordered beams before path-key allocation, saving key calls 970->849 on the representative dense word, but cold full compiler gain was only 2.98%. Preserve original evidence; do not promote new API or change reference/ordered defaults."
     },
+    "experiments/factorized_context_roles": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/factorized_context_roles/RESULTS_061.md",
+      "limitation": "Manual operator categories, co-designed template and TRAIN topic vocabulary, focus spans supplied and identical bounded layout input by construction. Argmax not production-selected; DEV cutoff loses 432 correct role selections. All 12 known-cue residual errors in seed 17 persist with oracle; OOV abstention raw 924/1152. No independent Swedish WSD, real SNI/parts, default promotion or speed claim.",
+      "model_promoted": false,
+      "takeaway": "EXP061 crosses four held-out wording templates with three mention layouts and both compatibility labels, 396 held-out authored mentions and 384 pairs, three seeds. Structured argmax 81.82% role/null and 85.42% safe decisions; category-factorized 100% and 98.96%, matches oracle. Bounded beats unbounded in this set unlike EXP060; frozen EXP060 and refit structured tie. DEV cutoff fails on TEST; full receipts and exact replay preserved."
+    },
     "experiments/finite_state_byte_dp": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/finite_state_byte_dp/RESULTS_013.md",
