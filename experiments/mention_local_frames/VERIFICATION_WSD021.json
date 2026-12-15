@@ -69,7 +69,7 @@
   ],
   "model_promoted": false,
   "temporary_ci_workflows_removed_after_archiving_results": true,
-  "independent_audit_qualification": "original independent source/frame/receipt auditor passed; full workflow stopped at unrelated existing CHARREF001 research-catalog naming incompatibility",
+  "independent_audit_qualification": "Passed original two-seed full original-vs-candidate independent source interpreter and 80-dir strict research-ledger audit in GitHub Actions #49482311911",
   "original_independent_source_audit": {
     "run_id": 49481458237,
     "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49481458237",
@@ -85,5 +85,34 @@
     "independent_upstream_fix_pr": "https://github.com/Hugloss/tokenizer-engine/pull/107",
     "producer_inputs_or_results_modified": false,
     "final_combined_main_catalog_not_yet_qualified": true
+  },
+  "final_combined_latest_main_qualification": {
+    "run_id": 49482311911,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49482311911",
+    "conclusion": "success",
+    "checked_source_git_head": "e9348b78daf11903cf9d74656d993f8dbdcff712",
+    "combined_main_parent": "3c968dcb977ec4de11b174b72e4fe72e9a635ce4",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "python": "3.11.18",
+    "focused_test_executions_per_seed": 114,
+    "total_focused_test_executions": 228,
+    "source_case_denominator": 36,
+    "source_case_legacy_correct": 22,
+    "source_case_corrected_correct": 36,
+    "original_correct_preserved": 22,
+    "original_full_case_sha256": "8c96b8fff8f483348c52b12d491971467b6fe378d7ffae417c7f4fadab382ee3",
+    "candidate_full_case_sha256": "57a0b5b3a0a3f07a3a0703d95b96c091d0da6dce782e1a21223cfae793b77728",
+    "independent_original_and_new_frame_interpreter_passed": true,
+    "immutable_reviewed_frame_source_and_UTF8_anchors_passed": true,
+    "deliberate_result_and_source_provenance_corruption_tests_passed": true,
+    "historical_WSD008_WSD010_WSD013_WSD019_semantic_gap_and_phrase_tests_passed": true,
+    "reviewed_research_directories": 80,
+    "unreviewed_research_directories": 0,
+    "unrelated_charref_family_ledger_fixed_by_independent_pr107": true,
+    "temporary_branch_only_GitHub_Actions_workflow_removed_after_success": true,
+    "model_or_lexical_rules_promoted": false
   }
 }
