@@ -148,13 +148,6 @@
       "model_promoted": false,
       "takeaway": "EXP032 introduces opt-in immutable CompiledContextSets to expose four reusable source-backed context frozensets, alongside compare_compiled_contexts. Four reused consumers sometimes gain modest warm performance, but cold construction and one-off comparisons regress; exact nine-feature WSD006 vectors are preserved, no default promotion."
     },
-    "experiments/contextual_variant_retrieval": {
-      "assessment": "mixed_synthetic",
-      "evidence": "experiments/contextual_variant_retrieval/RESULTS_054.md",
-      "limitation": "20 authored TRAIN rows and 46 rule-co-designed evaluation rows in two fictitious domains, caller-typed tokens and no real taxonomy or supplier gold. Context gating regressed versus ungated by one answerable no-context case per domain, no abstention improvement; all three modes failed three conflicting-context/identifier controls and two unsupported variants. No calibrated probabilities, independent semantic accuracy, or runtime claim.",
-      "model_promoted": false,
-      "takeaway": "EXP054 exposes train-only typed IDF and reusable OOV spelling candidate evidence for document retrieval. Activity exact 14/24 vs ungated 22/24 vs contextual 21/24; parts exact 14/22 vs ungated 19/22 vs contextual 18/22. No exact-relative regression on this fixture, 4/4 exact homophones and 4/4 exact IDs retained; contextual gate did not improve abstention. Full per-case/document scores and negative tradeoffs retained."
-    },
     "experiments/contextual_frames": {
       "assessment": "provisional_synthetic",
       "evidence": "experiments/contextual_frames/RESULTS_WSD008.md",
@@ -168,6 +161,13 @@
       "limitation": "Small hand-authored cases and missed out-of-pattern uses; no real sense-generalization proof.",
       "model_promoted": false,
       "takeaway": "Per-occurrence evidence fusion distinguishes authored ambiguous Swedish uses with abstention."
+    },
+    "experiments/contextual_variant_retrieval": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/contextual_variant_retrieval/RESULTS_054.md",
+      "limitation": "20 authored TRAIN rows and 46 rule-co-designed evaluation rows in two fictitious domains, caller-typed tokens and no real taxonomy or supplier gold. Context gating regressed versus ungated by one answerable no-context case per domain, no abstention improvement; all three modes failed three conflicting-context/identifier controls and two unsupported variants. No calibrated probabilities, independent semantic accuracy, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP054 exposes train-only typed IDF and reusable OOV spelling candidate evidence for document retrieval. Activity exact 14/24 vs ungated 22/24 vs contextual 21/24; parts exact 14/22 vs ungated 19/22 vs contextual 18/22. No exact-relative regression on this fixture, 4/4 exact homophones and 4/4 exact IDs retained; contextual gate did not improve abstention. Full per-case/document scores and negative tradeoffs retained."
     },
     "experiments/exact_beam_insertion": {
       "assessment": "tradeoff_synthetic",
@@ -351,6 +351,13 @@
       "model_promoted": false,
       "takeaway": "Explicit boundary-marker SentencePiece training increased measured held-out token count."
     },
+    "experiments/source_disjoint_cues": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/source_disjoint_cues/RESULTS_WSD013.md",
+      "limitation": "38 first-party authored counterfactual safety cases with deliberately repeated and source-separated reviewed cues, not blinded natural Swedish sense prediction or a linguistically certified corpus. Original WSD010 code falsely selected 17 cases across vertical/punctuation gaps plus four independently named but overlapping-source cues, but these counts are constructed source-integrity adversarial probes, not a population false-positive rate. Default matching now conservatively stops on all nonhorizontal source gaps and may abstain more on previously traversed punctuation. The opt-in source-span independence check is necessary, not sufficient, for statistically independent semantic families. No real compound meaning, metaphors, approved synonym accuracy, causal LM, vLLM throughput or peak RSS memory evidence.",
+      "model_promoted": false,
+      "takeaway": "WSD013 froze 38 first-party authored cases/four source-declared rule groups and original preimplementation WSD010 SHA before modifying code. The revised WSD010 same-line horizontal whitespace boundary preserved all 12 original positives while correcting 17 unsafe vertical/punctuation selections. New opt-in CueSpanAudit exposes all original cue spans, accepts one source observation per overlap component, suppresses conflicting senses entirely and routes under unchanged WSD001 thresholds; it corrected four further falsely independent cue cases. Original two-seed full baseline/candidate receipts agree (legacy strict-safety 17/38, revised strict 38/38) and historical WSD010 44-case/WSD012 56-case prediction digests remain unchanged. No model promotion."
+    },
     "experiments/source_offset_crossover": {
       "assessment": "positive_component_synthetic",
       "evidence": "experiments/source_offset_crossover/RESULTS_047.md",
@@ -407,6 +414,20 @@
       "model_promoted": false,
       "takeaway": "State-local streaming rank promotion after four competing paths achieved 5.612x dense, 1.059x sparse, 1.061x Unicode, 1.591x unknown and 1.113x independent authored overlap gains vs original, with 7,776 complete exact parity checks across both runs. The production default is unchanged and all negative original receipts are retained."
     },
+    "experiments/swedish_ascii_variants": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_ascii_variants/RESULTS_053.md",
+      "limitation": "63 fresh rule-co-designed authored probes, not independent gold. Five mixed/short/other-accent misses; negative/ambiguous candidate coverage 3/12 versus 2/12; no trusted fuzzy selection. Whole-word vocabulary required; no semantic, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP053 composes unchanged EXP052 keys with weaker Swedish ASCII digraph and missing-mark signatures. Variant retrieval 26/31 vs 0/31, 20/20 exact words/IDs retained. Unsafe first candidate accepts 3/12 negative-or-ambiguous queries; guarded 0/12. Full receipt and replay retained."
+    },
+    "experiments/swedish_initial_sound": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/swedish_initial_sound/RESULTS_052.md",
+      "limitation": "61 fresh hand-authored, rule-co-designed probes; not independent Swedish gold. Three unsupported prefix/interior spellings missed; candidate-bearing negative/ambiguous inputs increased from 2/14 to 5/14. Strict abstention is a policy, not validated semantic precision. No pronunciation, classification, or runtime claim.",
+      "model_promoted": false,
+      "takeaway": "EXP052 composes unchanged EXP051 with initial Swedish j/sj/tj sound groups (separate weak channel). On 24 authored positive variant queries, prior 0/24 vs composed 21/24; 23/23 exact and identifier controls preserved. Unsafe first-candidate selection falsely accepted 5/14 negative/ambiguous queries, guarded 0/14. Full deterministic row receipts and misses retained."
+    },
     "experiments/swewic_context_baselines": {
       "assessment": "real_pairwise_provisional",
       "evidence": "experiments/swewic_context_baselines/RESULTS_WSD006.md",
@@ -434,20 +455,6 @@
       "takeaway": "An independently preregistered WSD006 family trained train-only window-IDF cosine and seven-feature logistic models on original SweWiC 2.0 pair labels. On the exact 999-case clean test, window cosine scored 542/999 (54.25%), same-surface 519/999 and logistic 531/999, versus a 499/999 always-different baseline. Complete original 1,500 development/test predictions were independently source-audited and numerically replayed, retaining source/fit/prediction identity and a strict byte/object comparison failure limited to JSON arrays versus in-memory interval tuples.",
       "limitation": "Exploratory paired cosine-vs-always-different exact p=0.00040597 is not evidence of superior generative tokenization or reliable per-mention sense IDs; source/lemma/domain disjointness is unestablished. Logistic regressed from 56.8% development to 53.15% clean test, and the 15% desired selected-error gate abstained on all original/test cases. Window cosine 542/999 versus independently frozen WSD006's 538/999 logistic has no same-case paired comparison and no established superiority. Publisher data CC BY-SA 4.0, original text absent. Strict full-object replay failed only on 16 Wilson tuple-vs-JSON-list representations, not on numerical interval endpoints or any of 1,500 predictions.",
       "model_promoted": false
-    },
-    "experiments/swedish_ascii_variants": {
-      "assessment": "mixed_synthetic",
-      "evidence": "experiments/swedish_ascii_variants/RESULTS_053.md",
-      "limitation": "63 fresh rule-co-designed authored probes, not independent gold. Five mixed/short/other-accent misses; negative/ambiguous candidate coverage 3/12 versus 2/12; no trusted fuzzy selection. Whole-word vocabulary required; no semantic, classification, or runtime claim.",
-      "model_promoted": false,
-      "takeaway": "EXP053 composes unchanged EXP052 keys with weaker Swedish ASCII digraph and missing-mark signatures. Variant retrieval 26/31 vs 0/31, 20/20 exact words/IDs retained. Unsafe first candidate accepts 3/12 negative-or-ambiguous queries; guarded 0/12. Full receipt and replay retained."
-    },
-    "experiments/swedish_initial_sound": {
-      "assessment": "mixed_synthetic",
-      "evidence": "experiments/swedish_initial_sound/RESULTS_052.md",
-      "limitation": "61 fresh hand-authored, rule-co-designed probes; not independent Swedish gold. Three unsupported prefix/interior spellings missed; candidate-bearing negative/ambiguous inputs increased from 2/14 to 5/14. Strict abstention is a policy, not validated semantic precision. No pronunciation, classification, or runtime claim.",
-      "model_promoted": false,
-      "takeaway": "EXP052 composes unchanged EXP051 with initial Swedish j/sj/tj sound groups (separate weak channel). On 24 authored positive variant queries, prior 0/24 vs composed 21/24; 23/23 exact and identifier controls preserved. Unsafe first-candidate selection falsely accepted 5/14 negative/ambiguous queries, guarded 0/14. Full deterministic row receipts and misses retained."
     },
     "experiments/utf8_offset_reuse": {
       "assessment": "tradeoff_synthetic",
