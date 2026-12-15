@@ -200,3 +200,39 @@ run.** Once the independent registry update is merged,
 a combined latest-main verification must recheck both
 original-source receipts and the strict study catalog
 before claiming a fully passing workflow.
+
+
+## Final integrated source and strict research audit
+
+The unrelated research-ledger family incompatibility was fixed by
+[merged Quality PR #107](https://github.com/Hugloss/tokenizer-engine/pull/107),
+without changing WSD021 source, reviewed case data,
+original fitted algorithms or either 36-row outcome digest.
+WSD021 was reconciled with merged independent CHARREF001/002,
+CHAREVID001, EXP058/059 and the strict ledger source changes.
+
+[**Final combined exact-checkout qualification #49482311911**](https://github.com/Hugloss/tokenizer-engine/actions/runs/49482311911)
+**SUCCEEDED** at tested Git head
+`e9348b78daf11903cf9d74656d993f8dbdcff712`,
+Python 3.11.18, both hash seeds **0/123**.
+The original/revised exact-source focused tests and independent
+source-audit corruption controls passed **114/114 per seed
+(228/228 total)**. The separate independent original
+matching interpreter rechecked all **36** original legacy
+and all **36** new source-bound frame witnesses, confirming
+the unchanged original **22/36** and corrected
+**36/36**, with all **22 original correct** retained.
+The strict [research navigator](../../tools/research_ledger.py)
+recognized **80 reviewed experiment directories**, including
+WSD021, with **zero unreviewed** in its registry.
+Every original failure and source receipt was retained.
+
+The temporary branch-only GitHub Actions workflow was
+**deleted after successful verification**, so no recurring
+CI minutes are consumed. This was focused standard-library
+source and documentation verification, not a full optional
+neural/PyTorch training benchmark, natural-text WSD
+evaluation, private question test or language-model run.
+[VERIFICATION_WSD021.json](VERIFICATION_WSD021.json)
+pins the earlier unrelated failed catalog run and this
+independent successful final qualification separately.
