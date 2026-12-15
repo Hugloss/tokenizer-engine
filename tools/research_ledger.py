@@ -34,6 +34,9 @@ PACKAGE_TEST_FALLBACK = {
     'swewic_context_baselines': 'tests/test_context_features.py',
     'swewic_paired_comparison': 'tests/test_paired_binary_eval.py',
     'binary_gold_reuse': 'tests/test_binary_gold_reuse.py',
+    'spelling_variant_evidence': 'tests/test_spelling_variants.py',
+    'swedish_initial_sound': 'tests/test_swedish_initial_sound.py',
+    'swedish_ascii_variants': 'tests/test_swedish_ascii_variants.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
