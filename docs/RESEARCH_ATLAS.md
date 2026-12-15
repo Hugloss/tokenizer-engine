@@ -315,6 +315,62 @@ accuracy remains unmeasured by WSD018.
 [independent auditor](../experiments/swewic_binary_portfolio/audit.py)
 and [consumer API](BINARY_VOTE_PORTFOLIO.md).
 
+## WSD021 — Mention-local context frames and repeated identical-word evidence
+
+[WSD021 original vs corrected WSD008 source isolation](../experiments/mention_local_frames/)
+is an opt-in **source-evidence correctness** update, not a learned
+morphology, word-sense or paraphrase model. WSD008 reviewed
+`ContextFrameIndex` matching previously allowed a cue,
+blocker or bounded ordered anchor to cross another occurrence
+of the focus word in the same punctuation-free source stretch.
+Unlike WSD010 per-occurrence cues, frame evidence might be
+attributed to the wrong mention or be suppressed by a
+different occurrence's negative context.
+
+The WSD021 protocol, exactly 36 first-party-authored
+reviewed `(source, focus, occurrence)` assertions and
+seven explicit frame rules were frozen **before**
+the baseline or candidate source code changes.
+The unchanged original WSD008 first two-seed run
+[#49480578458](https://github.com/Hugloss/tokenizer-engine/actions/runs/49480578458)
+made **22/36** correct reviewed source-local matches:
+**9** false borrowed matches, **4** false conflicts,
+**1** false blocker veto. Two original full source
+prediction receipts and exact Git code SHA are preserved.
+
+The corrected WSD008 `_ordered` refuses to skip across
+a casefold-identical original focus and `_window`
+stops before the next/previous focus when assembling
+required cues or blockers. All **22 previously correct**
+source controls were preserved; candidate
+[#49480865254](https://github.com/Hugloss/tokenizer-engine/actions/runs/49480865254)
+returned **36/36** reviewed matches and passed **204/204**
+focused WSD008/WSD010/WSD013/WSD019/phrase/synonym
+test executions across independent hash seeds 0/123.
+All 36 old and new exact source, byte-offset, frame and
+reason outcomes remain available in four original
+source-fingerprinted files.
+
+This correction does not change original Swedish
+sense-fusion family thresholds, WSD009 whole-phrase
+rendering, the WSD011 direct-synonym graph, trained
+WSD014–WSD018 predictors, or any compound
+semantic inventory. These 36 purpose-authored
+cases are **not** linguistically blind/source-disjoint
+Swedish text and cannot estimate real compound
+meaning, metaphor recognition, synonym correctness
+or calibrated LLM inference reliability.
+Original source-independent audit and negative
+receipt corruption checks qualify source integrity,
+not publisher-gold accuracy.
+
+[Pre-registered protocol](../experiments/mention_local_frames/PROTOCOL_WSD021.md),
+[full results](../experiments/mention_local_frames/RESULTS_WSD021.md),
+[old original seeded evidence](../experiments/mention_local_frames/legacy_WSD021_seed0.json),
+[corrected complete comparison](../experiments/mention_local_frames/receipt_WSD021_seed0.json),
+[independent source auditor](../experiments/mention_local_frames/audit.py)
+and [consumer guide](CONTEXTUAL_FRAMES.md).
+
 ## How to explore and qualify evidence locally
 
 The inventory is read-only and has no model or network dependency:
