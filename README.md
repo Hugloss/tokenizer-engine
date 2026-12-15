@@ -674,3 +674,39 @@ see [WSD018 amendment](experiments/swewic_binary_portfolio/AMENDMENT_WSD018_01.m
 ### Adaptive pair fusion on unseen lexical families (EXP057)
 
 [EXP057](experiments/adaptive_pair_fusion/RESULTS_057.md) extends the experiment-local six-view architecture with input-conditioned softmax branch weights and an exactly parameter-matched additive residual control. On 96 held-out synthetic pairs, BPE 70.83%, fixed 77.08%, gated 76.04%, residual 77.43% over three seeds. More neural capacity alone does not resolve identical feature-vector collisions: five unavoidable errors on the archived representations. Explicit Örnar/Öhrnar, Växthuset/Vexthuset/W3xthuset, homophones, ambiguous context and literal controls retained, including negative results. No confirmed entity matching, real Swedish/classification accuracy or default promotion.
+
+## WSD021 — Repeated focus words cannot borrow another occurrence's sense cues
+
+WSD008's reviewed contextual frames previously bounded source matching
+by punctuation, line breaks and declared cue distance, **but not by a
+second occurrence of the very same focus word** in one clause. A
+`max_gap` ordered frame could skip the second `bilade`;
+cue windows could borrow `ner` or `upp` from its context; and
+a later `handduken inte` could block an earlier valid idiom frame.
+
+[**PR #109: WSD021**](https://github.com/Hugloss/tokenizer-engine/pull/109)
+corrects both after/before ordered anchors and source-local cue/block
+windows. A second **casefold-identical original focus** is now a
+hard evidence barrier, while normal exact-case frame lookup, real
+source Unicode/UTF-8 offsets, different intervening words,
+original horizontal punctuation/line gap semantics and
+WSD001 evidence thresholds remain unchanged.
+
+On 36 **predeclared first-party reviewed source-integrity probes**,
+unchanged WSD008 gave **22/36** correct source-local frame matches,
+including 9 incorrect borrowed matches, 4 spurious meaning conflicts
+and 1 wrongly blocked frame. The revised matcher scored **36/36**
+with **22/22 original correct** retained and no incorrect
+borrowed evidence in the authored cohort. The exact original
+two-hash-seed 36-case receipts and all negative original cases are
+preserved. This is not an independently reviewed natural Swedish
+sense/compound/idiom/synonym test, nor an additional learned
+semantic model or a model-default promotion.
+
+[Reviewed frame consumer guide](docs/CONTEXTUAL_FRAMES.md),
+[predeclared protocol](experiments/mention_local_frames/PROTOCOL_WSD021.md),
+[source-pinned results](experiments/mention_local_frames/RESULTS_WSD021.md),
+[old original 36-case seed0 receipt](experiments/mention_local_frames/legacy_WSD021_seed0.json),
+[complete corrected seed0 comparison](experiments/mention_local_frames/receipt_WSD021_seed0.json),
+[independent source auditor](experiments/mention_local_frames/audit.py)
+and [negative mutation tests](experiments/mention_local_frames/test_audit.py).
