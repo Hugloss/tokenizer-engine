@@ -71,6 +71,8 @@ def fit_train_only(
     """Single deterministic original TRAIN full-batch fit; never cross split."""
     if (not isinstance(train, ReadSplit) or train.name != "train"
             or not 2 <= train.size <= 100_000
+            or not isinstance(word, ContextFeatureCompiler)
+            or not isinstance(char, CharContextCompiler)
             or word.train_source_sha256 != train.source_sha256
             or char.train_source_sha256 != train.source_sha256
             or char.word_compiler is not word):
