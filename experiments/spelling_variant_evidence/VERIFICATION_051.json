@@ -1,0 +1,69 @@
+{
+  "experiment": "EXP051",
+  "base_main": "6de23b8fabd26e67fe492b4a4475929cbdd4b61c",
+  "preregistration_commit": "5e5c74f5cfe98569f7cdf9a7aaba249088458a84",
+  "measured_source_commit": "a5216792b778168d3a7259863f49b0b21fddd4e5",
+  "pr": 87,
+  "source_checkout": "exact pinned remote file subset; Git blob hashes checked, not a full Git checkout",
+  "python": "3.12.16",
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "numerical_threads": 2,
+  "hash_seeds": [
+    0,
+    123
+  ],
+  "source_blobs": {
+    "src/tokenizer_engine/spelling_variants.py": "675517ea14c6760c66bd558f5cd66b8da96e1419",
+    "tests/test_spelling_variants.py": "3d181f83359409f7632ea6167213b30e145e625f",
+    "experiments/spelling_variant_evidence/fixture.py": "64a2877554b761fc88994089c8799299f2a1a2f7",
+    "experiments/spelling_variant_evidence/benchmark.py": "02a27dbd212ec89766d39f1598509cfd58e1ed47",
+    "docs/SPELLING_VARIANT_EVIDENCE.md": "384d5864345361d7d2eac790fba9f1ac1e07cd78",
+    "experiments/spelling_variant_evidence/PROTOCOL_051.md": "8e80bd58af735ad146840124eec4df0c163d9773",
+    "tests/test_utf8.py": "e3281c855bf449c88a84b6ece1ddf8a7babfb41f",
+    "tests/test_sense_fusion.py": "470c564dfc2d94998a02dccc949e24b123581fff",
+    "tests/test_word_commonness.py": "6bf23fd0aa1c3d612296bf01ca3c6ae1674036c9",
+    "src/tokenizer_engine/__init__.py": "c91e28fbb074a87d394c9fb02879601c936a5003",
+    "src/tokenizer_engine/utf8.py": "da130cb7bde58db63295dcc0fb86cdb9d96e1033",
+    "src/tokenizer_engine/sense_fusion.py": "b042c52c202130282d76e94189ec2209c2d7aadf",
+    "src/tokenizer_engine/word_commonness.py": "fc675cefc45e47b30e0875d97dd964dc5187adcf"
+  },
+  "source_sha256": {
+    "src/tokenizer_engine/spelling_variants.py": "9c3703d4c22d1c15ce316e6a1f11186b7f94d7f017af3df1bb2bd275f8137707",
+    "tests/test_spelling_variants.py": "069ac7fba336f386f4783af7ab761750549432f9393ff9559556c593533aa333",
+    "experiments/spelling_variant_evidence/fixture.py": "e7baefd9e26d5d2b697f2fe90f7bb5358b5b9c6644d38e559e3c08d55e81de76",
+    "experiments/spelling_variant_evidence/benchmark.py": "4f0d25bc10397ca8f420202994cf4c86efa5b269a8d02392f417ae3c2975838a",
+    "docs/SPELLING_VARIANT_EVIDENCE.md": "d1ed13dfc454546b79ccc80897c95b1726072976d54265192452a32f19e04343",
+    "experiments/spelling_variant_evidence/PROTOCOL_051.md": "be89a2fb4ba3c78f49420d173bbb39953f59fdd92454fa7beb6dc48ca2b614e7",
+    "tests/test_utf8.py": "3f7abe0ac3fd89e8b0a5f903d246b482b15ca78c943813eb82d48b70943bb1fa",
+    "tests/test_sense_fusion.py": "4a65387ef9f2b3b01e1ee43da6221d5eb72f324486141b1103f3fe0af8563fb4",
+    "tests/test_word_commonness.py": "e253a988ff24a3acba38bb5358919646b1d0d188c44c89c6dd5a82ab36ca0fb8",
+    "src/tokenizer_engine/__init__.py": "252ed80e518042b344c438b9b15908cf4d687ab864e50b4a12c8f2adceb8a1da",
+    "src/tokenizer_engine/utf8.py": "1a6dab8567c479bb258a34342cbb21b997362ea33452c871351cfdf9727d9cf8",
+    "src/tokenizer_engine/sense_fusion.py": "4da0b2ff12d8f2817969677e86db505f5a13f06eec5b7204c2bcf8c49ea40163",
+    "src/tokenizer_engine/word_commonness.py": "03bef315dd4e20320e0b29969fc24812b386c35a1cbe35f8ba32c180239b33e6"
+  },
+  "receipt_sha256": "4228214614beec57c296b4a6f77220b65c78b214857b96e3eb9569992b77d42b",
+  "deterministic_receipts_equal": true,
+  "tests": {
+    "seed0": "16/16 PASS",
+    "seed123": "16/16 PASS",
+    "utf8": "5/5 PASS",
+    "sense_fusion": "9/9 PASS",
+    "word_commonness": "8/8 PASS",
+    "full_package": "not run",
+    "optional_neural": "not run"
+  },
+  "fixture_scope": "first-party authored, rule-co-designed, not independent gold; no private data",
+  "model_promoted": false,
+  "hosted_ci": false,
+  "archive_checks": {
+    "receipt_replay_and_corruption_controls": "5/5 PASS",
+    "research_ledger_unit_tests": "54/54 PASS",
+    "verify_experiments_unit_tests": "14/14 PASS",
+    "new_study_discovered_with_no_evidence_gaps": true,
+    "full_repository_inventory": "not run on partial checkout"
+  }
+}
