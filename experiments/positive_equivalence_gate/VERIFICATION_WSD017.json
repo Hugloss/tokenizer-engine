@@ -77,5 +77,25 @@
     "No test publisher contexts or TEST scores used, no new model training.",
     "The candidate did not achieve audit precision improvement and halves recall/positive coverage."
   ],
-  "temporary_workflows_removed": true
+  "temporary_workflows_removed": true,
+  "final_integrated_review": {
+    "concurrent_upstream_main": "609aa16350fc8521c8f2832f22ee8fe9617b6926",
+    "concurrent_research": "WSD016 train-only word+character feature fusion, original DEV-only negative result",
+    "reconciliation_merge_commit": "4766cdbebad232d12f4c31987c64ade50af9b48e",
+    "verified_exact_head": "1fb9765877c16a51dfd9c8050ec7fd3b0c913533",
+    "run_id": 49477848059,
+    "job_id": 152313708839,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49477848059",
+    "conclusion": "success",
+    "focused_tests_passed": 75,
+    "research_ledger_tests_passed": 54,
+    "reviewed_research_directories": 73,
+    "unreviewed_directories": 0,
+    "WSD017_source_free_auditor": "pass",
+    "WSD015_source_free_auditor": "pass",
+    "WSD014_source_free_auditor": "pass",
+    "original_WSD017_code_and_source_hashes_unchanged": true,
+    "temporary_workflow_removed_after_success": true,
+    "production_model_promoted": false
+  }
 }
