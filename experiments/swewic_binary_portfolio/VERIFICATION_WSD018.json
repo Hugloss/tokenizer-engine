@@ -113,5 +113,40 @@
   },
   "canonical_protocol": "experiments/swewic_binary_portfolio/PROTOCOL_WSD018.md",
   "canonical_results": "experiments/swewic_binary_portfolio/RESULTS_WSD018.md",
-  "original_evidence_reencoded_or_retuned": false
+  "original_evidence_reencoded_or_retuned": false,
+  "final_combined_main_qualification": {
+    "run_id": 49478094914,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49478094914",
+    "conclusion": "success",
+    "checked_git_head": "414263300fe5fe19ebd86b9c2eb66393dd2a6872",
+    "source_parent_main": "609aa16350fc8521c8f2832f22ee8fe9617b6926",
+    "python": "3.11.18",
+    "hash_seeds": [
+      "0",
+      "123"
+    ],
+    "focused_test_executions": 280,
+    "complete_source_redacted_cases_replayed": 1500,
+    "complete_predictions_sha256": "aa96430ad5cbaadb3986b605a4b25c57c3bbbfbdc2a9bcd49f65aa8cc21a14f8",
+    "independent_original_git_source_and_canonical_receipt_audit": true,
+    "reviewed_research_directories": 73,
+    "matched_studies": {
+      "swewic_binary_portfolio": "WSD018",
+      "swewic_recall_guard": "WSD015",
+      "swewic_char_context": "WSD014",
+      "swewic_feature_fusion": "WSD016",
+      "six_view_neural_fusion": "EXP056"
+    },
+    "original_WSD015_labeled_numeric_and_case_archive_bytes_unchanged": true,
+    "temporary_verification_workflow_removed_after_success": true,
+    "no_model_promoted": true,
+    "full_optional_neural_dependency_suite_run": false
+  },
+  "failed_combined_qualification_preflight": {
+    "run_id": 49477862969,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49477862969",
+    "cause": "All WSD018 source/receipt tests and complete 1500 case replay passed. Only branch-scoped verification workflow asserted the unrelated EXP056 study ID should be 056 instead of the canonical EXP056, causing workflow failure.",
+    "fix_commit": "414263300fe5fe19ebd86b9c2eb66393dd2a6872",
+    "predictor_or_original_receipts_modified": false
+  }
 }
