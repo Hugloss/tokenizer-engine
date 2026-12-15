@@ -119,3 +119,30 @@ overclaimed all-abstain accuracy and falsely reported model inference.
 The temporary branch-only GitHub Actions workflow was **removed
 after** successful qualification. No recurring hosted CI added;
 the SEM001 dataset remains byte-identical.
+
+## Final latest-main qualification and workflow cleanup
+
+Independent upstream sources advanced to `fcd74f4a1faaf1e3f170ae0a7effa4821da518eb`
+with merged EXP053 and EXP054 spelling-variant/contextual retrieval
+research. Neither source family modified this standalone SEM002 public
+meaning-choice evaluation.
+
+The complete [combined-main run #49471834271](https://github.com/Hugloss/tokenizer-engine/actions/runs/49471834271)
+**SUCCEEDED** on the exact Git checkout
+`69d8a3e42d702ddbca98f8ee7b3f314fff7979ad`.
+Its independent original 2-seed receipts and corruption controls
+passed **14/14**, both SEM002 deterministic source-only suites passed
+**18/18 per hash seed**, original SEM001 **11/11**, public meaning-choice
+**10/10**, and local model-input privacy **9/9**. The research ledger
+passed **54/54** over **66 fully reviewed study directories**. The
+full package standard-library suite passed **483/483** with **zero
+failures, errors or skips** across 56 included modules. Three named
+optional PyTorch-dependent modules were **not run**, not represented
+as qualified neural compatibility.
+
+No additional option-swap model inference, public input regeneration
+with changed labels, new performance benchmark, training or private
+source access was performed. The source-pinned original seed0/seed123
+receipts and all negative baseline arithmetic remain unchanged.
+The short branch-only verification workflow was removed after
+successful qualification; no recurring hosted CI added.
