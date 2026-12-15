@@ -314,3 +314,8 @@ a second implementation of the same ordinal formula.
 ## EXP054 — Reusable contextual variant evidence for retrieval
 
 [Protocol](../experiments/contextual_variant_retrieval/PROTOCOL_054.md), [results](../experiments/contextual_variant_retrieval/RESULTS_054.md) and [full per-document receipt](../experiments/contextual_variant_retrieval/receipt_054.json) compare exact vs ungated vs context-anchored weak variant IDF on caller-typed TRAIN vocabulary. In separate authored activity (24 queries) and parts (22 queries) cohorts, exact 14/24 and 14/22, ungated 22/24 and 19/22, contextual 21/24 and 18/22. All exact homophone and protected identifier controls held; contextual gating lost one no-context answer per domain versus ungated with no abstention gain. Three conflicting context/identifier failures persist in all arms. No independent classification gold, calibrated probabilities, entity identity or speed claim.
+
+
+## EXP055 — Typed source-to-document support and agreement tradeoff
+
+[Protocol](../experiments/variant_source_agreement/PROTOCOL_055.md), [results](../experiments/variant_source_agreement/RESULTS_055.md), [receipt](../experiments/variant_source_agreement/receipt_055.json): reusable document postings expose unioned candidate alternatives for each distinct typed query source. Experimental all-source agreement on fresh authored activity/parts cohorts improved overall 16/20→18/20 and 17/20→18/20, correct abstention 3/7→7/7 and 6/9→9/9, while losing two noisy answerable cases in each domain. Exact-only agreement has no net gain. No default promotion, statistically independent evidence, real classification gold, or timing claim.
