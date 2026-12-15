@@ -1,4 +1,4 @@
-"""WSD015 authored evaluation-contract tests, no publisher gold access."""
+"""WSD018 authored evaluation-contract tests, no publisher gold access."""
 
 import copy
 import inspect
