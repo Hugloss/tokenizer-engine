@@ -298,6 +298,140 @@ def collect_cue_evidence(
     return tuple(out)
 
 
+@dataclass(frozen=True, slots=True)
+class CueSpanAudit:
+    """Source-local proof of exact cue *span* nonoverlap, never semantic independence.
+
+    Original observations are all retained. `accepted` contains at most one
+    observation per connected component of overlapping codepoint spans.
+    `suppressed` exposes duplicate-span evidence, including conflicting
+    sense declarations; `conflicting` identifies all members of components
+    that claimed different senses from overlapping source words.
+
+    Different source words can still be statistically/semantically correlated:
+    this evidence is a necessary safety check, not an independence theorem.
+    """
+
+    document_sha256: str
+    rules_sha256: str
+    mention: TextSpan
+    observations: tuple[CueObservation, ...]
+    accepted: tuple[CueObservation, ...]
+    suppressed: tuple[CueObservation, ...]
+    conflicting: tuple[CueObservation, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class RoutedNonoverlappingCueDecision:
+    """Audited opt-in cue routing with unchanged original WSD001 thresholds."""
+
+    audit: CueSpanAudit
+    routed: RoutedDecision
+
+    @property
+    def chosen_sense(self) -> str | None:
+        return self.routed.chosen_sense
+
+    @property
+    def abstained(self) -> bool:
+        return self.chosen_sense is None
+
+
+def audit_cue_span_overlap(
+    document: ContextDocument,
+    mention: TextSpan,
+    rules: CompiledCueRules,
+) -> CueSpanAudit:
+    """Audit once-prepared, exact-original source cue overlap transparently.
+
+    Overlap components are transitive. When a component contains
+    different sense IDs, *every* claim from that component is suppressed.
+    Otherwise one strongest observation survives, with deterministic
+    longest-specific-cue then lexicographic source-declaration ties.
+    Nonoverlapping components are accepted independently for downstream
+    existing WSD001 family counting; this alone never proves true
+    linguistic/statistical independence.
+    """
+    observations = collect_cue_evidence(document, mention, rules)
+    ordered = tuple(sorted(observations, key=lambda x: (
+        x.cue_span.start, x.cue_span.end,
+        x.rule.sense_id, x.rule.family, x.rule.provider,
+        x.rule.provenance,
+    )))
+    components: list[tuple[CueObservation, ...]] = []
+    active: list[CueObservation] = []
+    active_end = -1
+    for obs in ordered:
+        if active and obs.cue_span.start >= active_end:
+            components.append(tuple(active))
+            active = []
+        active.append(obs)
+        active_end = max(active_end, obs.cue_span.end)
+    if active:
+        components.append(tuple(active))
+
+    keep: list[CueObservation] = []
+    conflict: list[CueObservation] = []
+    for group in components:
+        if len({x.rule.sense_id for x in group}) > 1:
+            conflict.extend(group)
+            continue
+        survivor = min(group, key=lambda x: (
+            -x.rule.strength,
+            -(x.cue_span.end - x.cue_span.start),
+            x.rule.family, x.rule.provider, x.rule.provenance,
+            x.rule.sense_id, x.cue_span.start, x.cue_span.end,
+        ))
+        keep.append(survivor)
+    # Retain original source-rule order for inspectability and stable
+    # comparisons with the historical WSD010 original observations.
+    accepted = tuple(obs for obs in observations if obs in keep)
+    suppressed = tuple(obs for obs in observations if obs not in keep)
+    conflicting = tuple(obs for obs in observations if obs in conflict)
+    return CueSpanAudit(
+        document_sha256=document.sha256,
+        rules_sha256=rules.source_sha256,
+        mention=mention,
+        observations=observations,
+        accepted=accepted,
+        suppressed=suppressed,
+        conflicting=conflicting,
+    )
+
+
+def route_nonoverlapping_cue_evidence(
+    document: ContextDocument,
+    mention: TextSpan,
+    candidates: Iterable[SenseCandidate],
+    rules: CompiledCueRules,
+    **policy,
+) -> RoutedNonoverlappingCueDecision:
+    """Opt-in evidence selection with exact source-span duplication removed.
+
+    This function deliberately does not admit external unanchored signals:
+    the caller cannot make two providers independent merely by naming
+    different families. To add other evidence, the consumer must first
+    establish its source independence and call original route_evidence
+    explicitly with auditable `audit.accepted` and its own signals.
+    """
+    if "extra_signals" in policy:
+        raise ValueError("unverified external evidence is not admitted to this audit")
+    candidates = tuple(candidates)
+    if (any(not isinstance(candidate, SenseCandidate) for candidate in candidates)
+            or type(rules) is not CompiledCueRules):
+        raise TypeError("expected original sense candidates and compiled rules")
+    audit = audit_cue_span_overlap(document, mention, rules)
+    known = {candidate.sense_id for candidate in candidates}
+    if any(rule.sense_id not in known
+           for rule in rules.for_surface(mention.surface)):
+        raise ValueError("reviewed cue references unknown sense candidate")
+    routed = route_evidence(
+        document, mention, candidates,
+        tuple(x.signal for x in audit.accepted), **policy,
+    )
+    return RoutedNonoverlappingCueDecision(audit, routed)
+
+
 def route_cue_evidence(
     document: ContextDocument, mention: TextSpan,
     candidates: Iterable[SenseCandidate], rules: CompiledCueRules,
