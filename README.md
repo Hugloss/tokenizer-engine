@@ -515,3 +515,40 @@ Use `tokenizer_engine.swedish_ascii_variants.swedish_ascii_variant_keys` as the 
 ### Typed source-support evidence (EXP055)
 
 `tokenizer_engine.variant_source_support.VariantSourceSupportIndex` compiles immutable typed document postings from a fitted `VariantRetrievalIndex`. Prepare each query once; inspect one support group per distinct exact or OOV spelling source, with alternative target postings unioned, not counted as independent sources. Literal identifiers remain exact; truncated and zero-IDF contributions are excluded. [EXP055](experiments/variant_source_agreement/RESULTS_055.md) tested experiment-only exact/all-source agreement guards on separate 20-case activity/parts cohorts. All-source abstention rose to 7/7 and 9/9 but lost two answerable noisy cases in each domain. No default classifier, statistical independence, calibrated confidence, or real-world accuracy claim.
+
+## WSD013 — Source-bounded meaning evidence and overlap safety
+
+WSD013 corrected a concrete WSD010 source-evidence error: its
+original review-cue matcher could cross newlines, Unicode line/paragraph
+separators, slashes, dashes and quotes to assemble two apparently
+independent supports for a sense. The **default WSD010 matcher now
+requires same-line horizontal whitespace between source words**,
+retaining tabs, NBSP and all original word/byte coordinates.
+A **separate opt-in** `audit_cue_span_overlap`/
+`route_nonoverlapping_cue_evidence` API also exposes and suppresses
+duplicate or competing cues matched to overlapping exact source
+characters—even if callers give the overlapping cues different
+source-family names. Raw observations, accepted, suppressed and
+conflicting evidence remain publicly inspectable. Disjoint source
+spans do **not** prove independent linguistic evidence.
+
+The source-frozen first-party authored **38-case** comparison preserved
+**12/12** same-line positives, reduced **17/17** false vertical/
+punctuation selections to abstentions in the corrected default,
+and removed **4/4** additional overlapping-alias/phrase/conflict
+selections through the opt-in strict adapter. Old original safety
+specification: **17/38** correct; new strict: **38/38**.
+Both independently measured hash seeds passed **190/190 focused
+test executions**, and the historical WSD010 44-case and WSD012
+56-case public transfer prediction SHA256s stayed **identical**.
+These are constructed counterfactual **source-integrity controls**,
+not unbiased real Swedish semantic accuracy, compound meaning,
+synonym correctness, model compression or vLLM throughput.
+
+[API guide](docs/SOURCE_CUE_SAFETY.md),
+[frozen protocol](experiments/source_disjoint_cues/PROTOCOL_WSD013.md),
+[full results and negative receipts](experiments/source_disjoint_cues/RESULTS_WSD013.md),
+[original baseline seed-0](experiments/source_disjoint_cues/legacy_013_seed0.json),
+[complete candidate seed-0](experiments/source_disjoint_cues/receipt_WSD013_seed0.json),
+[independent Git-source auditor](experiments/source_disjoint_cues/audit.py)
+and [explicit source-overlap tests](tests/test_source_disjoint_cues.py).
