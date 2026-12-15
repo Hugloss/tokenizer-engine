@@ -1,0 +1,64 @@
+{
+  "study": "SEM002",
+  "status": "source_qualified_public_only_paired_benchmark_integrity",
+  "pr": 90,
+  "protocol_commit": "d939a644d5eee12fe4c793fcadf504f449010f06",
+  "main_at_preregistration": "123134c75c480c09aba71f80f98b155987e71251",
+  "measured_source_commit": "6f8b32ff09d0e4164b28ce8d9be62078e681ed6d",
+  "source_sha256": {
+    "original_cases": "51ef2b9ef5f9eb12e095cc2e037889168948bf1aac292c5f3727c024f6b9d689",
+    "original_sem001_scorer": "d44c0dde7d9c2bff7016b1676e1349ade7253c383406fc68f80f10abdc3d5333",
+    "paired_sem002_scorer": "2b8db2b2a5b871bd0a49f0bcccb46c5cb12d1386251091885a14075487035d94",
+    "paired_sem002_tests": "c095d29b0b8389a2875d67ca99fe57419a435694107c1800d6839230a0c67ec0",
+    "receipt_runner": "17b8d88a894769651ced1c8c4bf6f860c9a88a4134cae88ff72acfd815914456"
+  },
+  "source_git_blobs": {
+    "benchmarks/semantic_choices/cases.jsonl": "d82748b4943ced5b2e1e89539e09d836afc27c3d",
+    "benchmarks/semantic_choices/benchmark.py": "ebed51ffcda46fa07e4371f18f164b8b25d3dd27",
+    "benchmarks/semantic_counterbalance/benchmark.py": "6c301553eb7228eb05c78cc041474619e996a49a",
+    "benchmarks/semantic_counterbalance/record.py": "fd58ff303cb9057db304df596a697d86e0501267",
+    "tests/test_semantic_counterbalance.py": "ecc60b4c2bb4d861c0e5722dff144532e9f1d24e",
+    "benchmarks/semantic_counterbalance/PROTOCOL_SEM002.md": "fa59c3aa37ddef1185e3154fecea5bc20dfdcf4b"
+  },
+  "original_github_run": 49471198173,
+  "run_result": "success",
+  "python": "3.11.18",
+  "hashseeds": [
+    "0",
+    "123"
+  ],
+  "original_receipt_sha256": {
+    "seed0": "0bd8de5eeafa6decffdb6ad91baa3e520ea3057d788a2ef6f2953c92e1a7bf9a",
+    "seed123": "96601e7baaf085dcf3abf7cd87310a5fc2162bb5e5a91fd3b6211d739af4b180"
+  },
+  "cases": 36,
+  "phenomena": 3,
+  "answerable": 30,
+  "abstention_controls": 6,
+  "original_tests": {
+    "new_sem002_seed0": "18/18 PASS",
+    "new_sem002_seed123": "18/18 PASS",
+    "old_sem001": "11/11 PASS",
+    "old_public_meaning_choice": "10/10 PASS",
+    "old_local_vllm_public_privacy": "9/9 PASS",
+    "old_context_challenge": "9/9 PASS",
+    "research_ledger": "54/54 PASS",
+    "stdlib_package": "464/464 PASS, 0 failures, errors or skips"
+  },
+  "static_controls": {
+    "always_a_semantic_consistency": "0/36",
+    "always_a_paired_correct": "0/36",
+    "abstain_all_semantic_consistency": "36/36",
+    "abstain_all_paired_correct": "6/36",
+    "same_meaning_a_consistency": "36/36",
+    "same_meaning_a_correct": "15/36",
+    "scorer_oracle_correct": "36/36, arithmetic only"
+  },
+  "external_predictions_tested": false,
+  "trained_model_measured": false,
+  "independent_audit_status": "pending exact-checkout original receipt/corruption qualification",
+  "protected_private_content_loaded": false,
+  "original_sem001_source_changed": false,
+  "original_sem001_benchmark_changed": false,
+  "temporary_workflow_deleted": false
+}

@@ -1,4 +1,4 @@
-name: SEM002 public option-swap benchmark (temporary source qualification)
+name: SEM002 original public-only receipt and regression audit (temporary)
 
 on:
   push:
@@ -19,39 +19,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: New SEM002 option-swap tests under two hash seeds
+      - name: Independently audit both exact original seeded receipts and corruption controls
+        run: |
+          PYTHONHASHSEED=0 python -m unittest discover -s benchmarks/semantic_counterbalance -p 'test_audit.py' -v
+      - name: Paired output integrity under two deterministic hash seeds
         run: |
           PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_semantic_counterbalance.py' -v
           PYTHONHASHSEED=123 python -m unittest discover -s tests -p 'test_semantic_counterbalance.py' -v
-      - name: SEM001 and old public/private-safety comparator regression tests
+      - name: Original SEM001, public meaning and local model privacy regression controls
         run: |
           PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_semantic_choices.py' -v
           PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_meaning_choice_benchmark.py' -v
           PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_local_chat_choice.py' -v
-          PYTHONHASHSEED=0 python -m unittest discover -s tests -p 'test_context_challenge_benchmark.py' -v
-      - name: Freeze two deterministic source-bound baseline-control receipts
-        run: |
-          PYTHONHASHSEED=0 python benchmarks/semantic_counterbalance/record.py --source-commit "$GITHUB_SHA" --output /tmp/sem002_seed0.json
-          PYTHONHASHSEED=123 python benchmarks/semantic_counterbalance/record.py --source-commit "$GITHUB_SHA" --output /tmp/sem002_seed123.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          a=json.loads(Path('/tmp/sem002_seed0.json').read_text())
-          b=json.loads(Path('/tmp/sem002_seed123.json').read_text())
-          aa={k:v for k,v in a.items() if k!='seed'}
-          bb={k:v for k,v in b.items() if k!='seed'}
-          assert aa == bb, "non-deterministic paired SEM002 control results"
-          assert a['seed']=='0' and b['seed']=='123'
-          assert a['controls']['always_a_both']['both_correct']==0
-          assert a['controls']['always_a_both']['semantic_consistent']==0
-          assert a['controls']['abstain_all_both']['both_correct']==6
-          assert a['controls']['abstain_all_both']['semantic_consistent']==36
-          assert a['controls']['same_meaning_a_both']['both_correct']==15
-          assert a['controls']['scorer_oracle_not_a_model']['both_correct']==36
-          assert a['external_model_predictions_tested'] is False
-          print("SEM002 TWO-SEED CONTROLS PASS: original and reversed inputs, no model tested")
-          PY
-      - name: Read-only research inventory and full standard-library package regression
+      - name: Standard-library and read-only research inventory
         run: |
           PYTHONHASHSEED=0 python tools/research_ledger.py --require-reviewed
           PYTHONHASHSEED=0 python -m unittest discover -s tools -p 'test_research_ledger.py' -v
@@ -62,7 +42,7 @@ jobs:
           selected=sorted(p.stem for p in pathlib.Path("tests").glob("test_*.py")
                           if p.name not in optional)
           print("OPTIONAL TORCH MODULES NOT RUN:",sorted(optional),flush=True)
-          print("STANDARD-LIBRARY MODULES:",len(selected),flush=True)
+          print("STDLIB MODULES:",len(selected),flush=True)
           suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n)
                                    for n in selected)
           result=unittest.TextTestRunner(verbosity=1).run(suite)
