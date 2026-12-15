@@ -1,0 +1,41 @@
+name: WSD013 source-boundary and disjoint-cue qualification (temporary)
+on:
+  push:
+    branches:
+      - research/wsd013-source-boundary-disjoint-cues
+permissions:
+  contents: read
+jobs:
+  qualify-source-safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ["0", "123"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify new source-boundary rules and unchanged WSD010/012 frozen predictions
+        env:
+          PYTHONPATH: src:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python -m unittest discover -s tests -p 'test_source_disjoint_cues.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_cues.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_frames.py' -v
+          python -m unittest discover -s tests -p 'test_sense_router.py' -v
+          python -m unittest discover -s tests -p 'test_sense_fusion.py' -v
+          python -m unittest discover -s tests -p 'test_context_challenge_benchmark.py' -v
+          python -m unittest discover -s tests -p 'test_phrase_expansion.py' -v
+          python -m unittest discover -s tests -p 'test_semantic_alignment.py' -v
+      - name: Execute original source-pinned 38-case candidate without retuning inputs
+        env:
+          PYTHONPATH: src:.
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          python experiments/source_disjoint_cues/benchmark_013.py
