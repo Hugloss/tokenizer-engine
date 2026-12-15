@@ -751,3 +751,16 @@ semantic model or a model-default promotion.
 [complete corrected seed0 comparison](experiments/mention_local_frames/receipt_WSD021_seed0.json),
 [independent source auditor](experiments/mention_local_frames/audit.py)
 and [negative mutation tests](experiments/mention_local_frames/test_audit.py).
+
+
+### Automatic contextual role extraction (EXP060)
+
+[EXP060](experiments/automatic_context_roles/RESULTS_060.md) learns ordered
+support/exclusion source spans or null directly from a raw sentence and exact
+focus span. On 156 held-out authored mentions and 144 pair decisions (three
+seeds), role accuracy incl. null rises from raw ranker 50.64% to structured
+88.46%; safe pair accuracy rises from 63.19% to 88.19%. Unbounded structured
+argmax reaches 89.96%/89.12%, so explicit boundary benefit is not demonstrated;
+the DEV-selected thresholds also fail to improve TEST. Repeated mentions,
+conflicting roles and OOV limits remain. All model/receipt replays exact,
+no default promotion or independent real-language accuracy claim.

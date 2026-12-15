@@ -596,3 +596,24 @@ accuracy and full native suites remain unqualified.
 ## EXP059 — Dedicated role-conditioned contextual compatibility
 
 [Protocol](../experiments/role_context_metric/PROTOCOL_059.md), [results](../experiments/role_context_metric/RESULTS_059.md), [receipt](../experiments/role_context_metric/receipt_059.json): matched 513-parameter metric controls on 408 synthetic supplied-role pairs. Fresh 144-pair bag 50%, order 58.10%, exact signed overlap 75%, learned role 90.05%, learned signed role 91.67%. Signed role attains exact input ceiling 132/144 all seeds; 120/120 in-vocabulary, 24 OOV pairs per seed indeterminate on the representation. Caller-provided support/exclusion positions, not inferred natural semantics. Legacy contextual focus disjoint; no full parser, natural WSD/classification, default promotion or runtime claim.
+
+
+## EXP060 — Learned raw contextual support/exclusion role spans
+
+[Protocol](../experiments/automatic_context_roles/PROTOCOL_060.md),
+[results](../experiments/automatic_context_roles/RESULTS_060.md),
+[receipt](../experiments/automatic_context_roles/receipt_060.json),
+[manifest](../experiments/automatic_context_roles/MANIFEST_060.json).
+442 authored mentions, 156 held-out from 12 fresh focus families, 144
+pair decisions reused across three seeds. Inference uses raw text and exact
+focus span, not externally supplied cues. Conservative rule 216/468,
+raw argmax 237/468, structured argmax 414/468, unbounded argmax 421/468
+exact role/null decisions. Safe pair decisions 240/432, 273/432, 381/432,
+385/432 against supplied oracle 432/432; raw oracle 360/432 due to OOV
+abstention. Structured known-cue coverage 165/216, all emitted known pairs
+correct. Explicit locality shows no improvement in this controlled set,
+DEV thresholds do not improve TEST, repeated clauses and identical
+support/exclusion cue extraction failures retained. Nine new fits and three
+exact prior metric reconstructions per pass; two byte-identical passes and
+full receipt audit. Template-co-designed scenario task, not independent
+Swedish WSD, classification, or deployed model evidence.
