@@ -574,3 +574,28 @@ model changed. [Original numeric receipt](experiments/swewic_char_context/receip
 [independent audit](experiments/swewic_char_context/audit.py) and
 [verification record](experiments/swewic_char_context/VERIFICATION_WSD014.json)
 preserve both improvements and failures without publishing original sentences.
+
+## WSD015 — Quality tradeoff: same-sense recall versus false matches
+
+An opt-in, standard-library `tokenizer_engine.recall_guard` API exposes
+an immutable **DEV-only confusion/threshold sweep** for bounded
+true-positive-recall improvements subject to minimum negative-class
+support, aggregate-accuracy and positive-recall constraints. It never
+fits to test labels or assumes caller-declared source families are
+genuinely independent.
+
+Original SweWiC WSD015 kept the WSD014 model unchanged and chose a
+DEV-only cutoff 0.03 versus previous 0.05. On the *same* 999 exact-pair-clean
+Swedish test, same-sense recall improved **21.8% → 33.4%**, but
+negative specificity declined **92.18% → 79.76%** and overall
+correctness **569 → 565**. The intended 80% DEV specificity guard
+therefore *failed to transport to test*. The paired exact p=0.784
+does not establish an overall accuracy gain. **Do not promote this
+candidate to the production default** or use it to automatically
+expand synonyms/idioms.
+
+[DEV-only policy and adverse-result guide](docs/RECALL_GUARD.md),
+[frozen protocol](experiments/swewic_recall_guard/PROTOCOL_WSD015.md),
+[complete negative outcome](experiments/swewic_recall_guard/RESULTS_WSD015.md),
+[original source-redacted receipt](experiments/swewic_recall_guard/receipt_WSD015.json)
+and [independent no-network auditor](experiments/swewic_recall_guard/audit.py).
