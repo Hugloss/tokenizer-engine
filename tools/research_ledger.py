@@ -37,6 +37,7 @@ PACKAGE_TEST_FALLBACK = {
     'spelling_variant_evidence': 'tests/test_spelling_variants.py',
     'swedish_initial_sound': 'tests/test_swedish_initial_sound.py',
     'swedish_ascii_variants': 'tests/test_swedish_ascii_variants.py',
+    'contextual_variant_retrieval': 'tests/test_variant_retrieval.py',
 }
 
 PROTOCOL = re.compile(r'^PROTOCOL_(\d{3}|WSD\d{3})\.md$')
