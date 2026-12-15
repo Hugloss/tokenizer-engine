@@ -574,3 +574,39 @@ model changed. [Original numeric receipt](experiments/swewic_char_context/receip
 [independent audit](experiments/swewic_char_context/audit.py) and
 [verification record](experiments/swewic_char_context/VERIFICATION_WSD014.json)
 preserve both improvements and failures without publishing original sentences.
+
+## WSD015 — Real Swedish WiC ensemble reliability: negative admission
+
+WSD015 adds an **opt-in, source-neutral and label-blind** reusable
+`binary_vote_portfolio` API to compare fixed Boolean vote
+combinations without retraining a model, seeing gold labels in
+inference, changing existing WSD014/WSD001 defaults, or copying
+publisher sentences. The public prepared snapshot retains all three
+original named votes and a source fingerprint; unanimous or pairwise
+disagreement can produce an explicit abstention rather than a false
+confidence. Three correlated model votes are **not** independent
+semantic sources.
+
+The preregistered WSD015 DEV-only admission gate **rejected all three**
+full-coverage committee alternatives. On original source-pinned
+SweWiC clean 999, the WSD014 char-context reference stays **569/999**.
+Positive union increases same-sense detections from **109/500** to
+**130/500**, but false positives increase from **39** to **62** and
+total correct regresses to **567/999**. Unanimity selects only
+**906/999**, with **509/906 = 56.18% selected accuracy**,
+below the original **56.96%** full-coverage reference. A fixed
+50/50 score blend at the same threshold is algebraically identical
+to the majority vote, and a unanimity vote adds no confidence
+independent of word/character agreement. No ensemble is promoted.
+
+Both original 1,500-case DEV/TEST prediction portfolios are archived
+losslessly under independent hash seeds, with failures, abstentions,
+real publisher original trace digests and an independent auditor.
+This is a **post-existing-test exploratory replication** on already
+observed real Swedish WiC labels, not a fresh blind evaluation or a
+verified new compound, metaphor, idiom or synonym interpreter.
+[Public API](docs/BINARY_VOTE_PORTFOLIO.md),
+[frozen protocol](experiments/swewic_binary_portfolio/PROTOCOL_WSD015.md),
+[complete results](experiments/swewic_binary_portfolio/RESULTS_WSD015.md),
+[original seed-0 data](experiments/swewic_binary_portfolio/original_WSD015_seed0.json.xz.b64)
+and [source-independent auditor](experiments/swewic_binary_portfolio/audit.py).
