@@ -9,7 +9,7 @@ import unittest
 
 from audit import (
     ORIGINAL_OUTCOME_SHA, RUN, MEASURED_HEAD, audit,
-    inspect, original_wsd014, read_receipt,
+    inspect, inspect_canonical_wrapper, original_wsd014, read_receipt,
 )
 
 
@@ -151,6 +151,39 @@ class WSD018IndependentAuditTests(unittest.TestCase):
             "complete_test_trace"][101]["gold_same"]
         with self.assertRaisesRegex(ValueError,"original immutable WSD014 source trace"):
             inspect("0",self.m0,self.p0,original_source=changed)
+
+    def test_canonical_unique_study_receipts_are_source_identical(self):
+        from pathlib import Path
+        import json
+        for seed in ("0","123"):
+            with self.subTest(seed=seed):
+                path=Path(__file__).with_name(f"receipt_WSD018_seed{seed}.json")
+                wrapper=json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(wrapper["study"],"WSD018")
+                self.assertEqual(
+                    wrapper["historical_original_study_id"],
+                    "WSD015_binary_decision_portfolios",
+                )
+                inspect_canonical_wrapper(wrapper,seed)
+
+    def test_forged_canonical_study_number_or_source_blob_rejected(self):
+        from pathlib import Path
+        import json
+        base=json.loads((Path(__file__).with_name(
+            "receipt_WSD018_seed0.json")).read_text(encoding="utf-8"))
+        for key,value in (
+            ("study","WSD015"),
+            ("original_numeric_manifest_git_blob","0"*40),
+            ("original_lossless_case_archive_git_blob","0"*40),
+            ("original_clean_char_correct",999),
+            ("original_hash_seed","123"),
+            ("original_development_selected","positive_union"),
+        ):
+            with self.subTest(key=key):
+                bad=copy.deepcopy(base)
+                bad[key]=value
+                with self.assertRaises(ValueError):
+                    inspect_canonical_wrapper(bad,"0")
 
     def test_mismatched_seed_rejected(self):
         with self.assertRaises(ValueError):
