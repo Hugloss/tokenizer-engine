@@ -270,6 +270,48 @@ and [public consumer guide](SOURCE_CUE_SAFETY.md). Do not
 promote a trained semantic model or automatic synonym replacement
 from these safety-only checks.
 
+## WSD015 — Same-sense recall and false-positive tradeoffs in real Swedish WiC
+
+[WSD015's original decision portfolio experiment](../experiments/swewic_binary_portfolio/)
+compares eight **label-blind**, source-fingerprinted Boolean
+combinations on the redacted original WSD014 publisher SweWiC
+2.0 observations. The original 500 DEV/1000 TEST gold+Boolean
+predictions and all source-fingerprinted original WSD014
+model votes were archived before WSD015. No original publisher
+sentence, external model, publisher weights or private corpus
+was imported, and no new training/score threshold optimization
+was performed.
+
+The frozen DEV-only gate selected **the existing character-IDF
+reference**, not any competing union, intersection or majority
+policy. On the exact 999 clean test pairs, the character
+reference was **569/999 (56.96%)**, union **567/999**, majority
+**555/999**, intersection **544/999**, and unanimous agreement
+**509/999 (906 selected; 93 abstained)**. Union improved
+same-sense recall from **109/500 to 130/500**, but also increased
+false positives from **39 to 62**. Its two net lost correct
+answers are retained as a **negative outcome**, not optimized away.
+
+The original 50/50 blended score uses the same fixed threshold
+as the word and character components, making its Boolean
+prediction algebraically equal to the majority vote;
+unanimous vote selection equals original word/character
+agreement. Three names here **cannot establish independent
+linguistic knowledge**. Every original case and negative
+abstention is retained under source-bounded case IDs and
+full independently validated archives (compressed only to
+avoid publishing large repeated case-log lines). This
+historically observed real source does not establish a
+blinded, source-disjoint test; real compound/metaphor/synonym
+accuracy remains unmeasured by WSD015.
+
+[Preregistered protocol](../experiments/swewic_binary_portfolio/PROTOCOL_WSD015.md),
+[full original results](../experiments/swewic_binary_portfolio/RESULTS_WSD015.md),
+[lossless seed0](../experiments/swewic_binary_portfolio/original_WSD015_seed0.json.xz.b64),
+[seed123](../experiments/swewic_binary_portfolio/original_WSD015_seed123.json.xz.b64),
+[independent auditor](../experiments/swewic_binary_portfolio/audit.py)
+and [consumer API](BINARY_VOTE_PORTFOLIO.md).
+
 ## How to explore and qualify evidence locally
 
 The inventory is read-only and has no model or network dependency:
