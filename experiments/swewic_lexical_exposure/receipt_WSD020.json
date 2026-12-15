@@ -1,0 +1,16 @@
+{
+  "canonical_study": "WSD020",
+  "original_measurement_study_label": "WSD019",
+  "administrative_identity_only": true,
+  "original_protocol_preregistration_commit": "f41cbe47e724040cf3f4d71a9cbe8dfcd8b0c4d6",
+  "original_measured_source_commit": "4751ef7ac2458779da0144ba7bf0d3f11fb3bfee",
+  "original_source_run_id": 49478864550,
+  "original_source_receipt": "experiments/swewic_lexical_exposure/receipt_WSD019.json",
+  "original_receipt_sha256": "f994f5d8be7f5772305ed4ea8288ada9dfb6c90b341cc29fa28a7521ee1d40e7",
+  "original_source_originals_unmodified": true,
+  "raw_swedish_publisher_text_committed": false,
+  "original_model_weights_committed": false,
+  "new_model_qualified": false,
+  "separate_other_study": "WSD019 source-gap safety, merged PR #104",
+  "new_experiment_performed_for_renumbering": false
+}
