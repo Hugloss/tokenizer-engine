@@ -82,5 +82,32 @@
   },
   "first_main_reconciled": "06aa598ef50a5102c43a515426083767730eb9cb",
   "research_inventory_studies_after_merge": 72,
-  "original_receipt_mutated": false
+  "original_receipt_mutated": false,
+  "final_main_parent": "06aa598ef50a5102c43a515426083767730eb9cb",
+  "final_exact_checkout_before_ci_removal": "71167d6e40be8ab7cbd90888bdd40635ae5c930b",
+  "final_combined_audit_run": 49476922772,
+  "final_combined_conclusion": "success",
+  "final_test_counts": {
+    "independent_original_dev_receipt_and_tamper": "15/15 PASS",
+    "wsd016_seed0": "11/11 PASS",
+    "wsd016_seed123": "11/11 PASS",
+    "historical_wsd014": "10/10 PASS",
+    "historical_wsd006": "8/8 PASS",
+    "research_ledger": "54/54 PASS",
+    "package_standard_library": "531/531 PASS, 0 failures, 0 errors, 0 skips"
+  },
+  "research_inventory": {
+    "study_directories": 72,
+    "unreviewed": 0,
+    "run_id": 49476922772
+  },
+  "optional_pytorch_modules_not_run": [
+    "tests/test_neural.py",
+    "tests/test_components.py",
+    "tests/test_legacy_algorithms.py"
+  ],
+  "temporary_workflow_deleted": true,
+  "original_wsd016_receipt_unchanged": true,
+  "original_source_code_unchanged": true,
+  "no_original_test_member_scored": true
 }
