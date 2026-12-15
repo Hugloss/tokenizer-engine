@@ -65,5 +65,23 @@
     "DEV 80% negative specificity guard regressed to 79.76% on TEST",
     "binary WiC labels do not establish safe word-sense/synonym/compound/metaphor interpretation"
   ],
-  "recurring_ci_added": false
+  "recurring_ci_added": false,
+  "final_integrated_main_check": {
+    "concurrent_main_commit": "4cc830ce6200cfddb37a94843f18beaecd9e0bbd",
+    "concurrent_research": "EXP056 six-view lexical neural fusion (kept in merged main)",
+    "merged_branch_reconciliation_commit": "adfefdbd33d5d7a6cba5d99e69d54b41962f245b",
+    "exact_verification_head": "a3b9813b474a5cad4268b0035299921e04c358e2",
+    "original_verified_run_id": 49476070174,
+    "url": "https://github.com/Hugloss/tokenizer-engine/actions/runs/49476070174",
+    "conclusion": "success",
+    "standard_library_relevant_tests_passed": 81,
+    "research_ledger_tests_passed": 54,
+    "research_directories_reviewed": 71,
+    "research_directories_unreviewed": 0,
+    "WSD014_original_source_free_auditor": "pass",
+    "WSD015_original_source_free_auditor": "pass",
+    "original_model_protocol_evaluation_source_sha_unchanged": true,
+    "temporary_verification_workflow_removed_after_success": true,
+    "optional_torch_neural_suite_run": false
+  }
 }
