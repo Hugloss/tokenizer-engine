@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "split": "development",
+  "provenance": "first-party authored; not original classification data",
+  "cases": [
+    {
+      "id": "a1",
+      "group": "paint-trade",
+      "text": "Bolaget säljer målarfärg",
+      "predicates": [
+        [
+          "sälja",
+          "målarfärg",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "a2",
+      "group": "paint-trade",
+      "text": "Bolaget tillverkar målarfärg",
+      "predicates": [
+        [
+          "tillverka",
+          "målarfärg",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "a3",
+      "group": "machine-service",
+      "text": "Bolaget hyr ut målerimaskiner",
+      "predicates": [
+        [
+          "hyra ut",
+          "målerimaskiner",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "a4",
+      "group": "machine-service",
+      "text": "Bolaget reparerar målerimaskiner",
+      "predicates": [
+        [
+          "reparera",
+          "målerimaskiner",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "a5",
+      "group": "incomplete",
+      "text": "Bolaget erbjuder",
+      "predicates": [
+        [
+          "erbjuda",
+          null,
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "n1",
+      "group": "paint-trade",
+      "text": "Bolaget målar inte men säljer färg",
+      "predicates": [
+        [
+          "måla",
+          null,
+          "negated"
+        ],
+        [
+          "sälja",
+          "färg",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "n2",
+      "group": "paint-trade",
+      "text": "Bolaget planerar att sälja färg",
+      "predicates": [
+        [
+          "sälja",
+          "färg",
+          "planned"
+        ]
+      ]
+    },
+    {
+      "id": "h1",
+      "group": "shaft",
+      "text": "Drivaxellager",
+      "head": "lager"
+    },
+    {
+      "id": "h2",
+      "group": "shaft",
+      "text": "Drivaxeltätning",
+      "head": "tätning"
+    },
+    {
+      "id": "h3",
+      "group": "shaft",
+      "text": "Drivaxelskydd",
+      "head": "skydd"
+    },
+    {
+      "id": "h4",
+      "group": "oil-pump",
+      "text": "Motoroljepumpspackning",
+      "head": "packning"
+    },
+    {
+      "id": "u1",
+      "group": "generic-part",
+      "text": "Reservdel till maskin",
+      "insufficient_family_evidence": true
+    }
+  ]
+}
