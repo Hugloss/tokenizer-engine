@@ -1,0 +1,21 @@
+{
+  "status": "Authored after pilot inspection; not independent gold or blind evaluation. Shared closed candidate universe for both splits; null is abstention.",
+  "labels": {
+    "cycle_repair": "Service och underhåll av cyklar",
+    "cycle_sales": "Handel med cyklar",
+    "glass_repair": "Byte och lagning av skadat fönsterglas",
+    "ice_cream": "Produktion av fryst dessert",
+    "filter": "Anordning för avskiljning av partiklar",
+    "pump": "Maskin för transport av vätska",
+    "road_maintenance": "Skötsel och reparation av vägar",
+    "shoe_repair": "Skomakeri och lagning av fotbeklädnad",
+    "shoe_sales": "Detaljhandel med skor",
+    "roof_sheet": "Plåt för taktäckning",
+    "roof_hatch": "Öppningsbar lucka i yttertak",
+    "bird_survey": "Kartläggning av fågelbestånd",
+    "plant_cultivation": "Odling av växter och grönsaker",
+    "car_travel": "Resa med personbil",
+    "concrete_demolition": "Bilning och rivning av betong",
+    "workplace": "Plats för yrkesutövning"
+  }
+}
