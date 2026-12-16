@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "split": "challenge-development",
+  "baseline_commit": "936932ecad5aea09157f601290c2f85bebdf9e84",
+  "provenance": "authored after baseline freeze; not independent or private test data",
+  "cases": [
+    {
+      "id": "p1",
+      "group": "passive",
+      "text": "Målarfärg säljs av bolaget",
+      "predicates": [
+        [
+          "sälja",
+          "målarfärg",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "p2",
+      "group": "passive",
+      "text": "Maskiner repareras av företaget",
+      "predicates": [
+        [
+          "reparera",
+          "maskiner",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "c1",
+      "group": "coordination",
+      "text": "Bolaget säljer och tillverkar färg",
+      "predicates": [
+        [
+          "sälja",
+          "färg",
+          "affirmed"
+        ],
+        [
+          "tillverka",
+          "färg",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "n1",
+      "group": "scope",
+      "text": "Bolaget säljer inte bara färg",
+      "predicates": [
+        [
+          "sälja",
+          "färg",
+          "affirmed"
+        ]
+      ]
+    },
+    {
+      "id": "m1",
+      "group": "modality",
+      "text": "Bolaget kan sälja färg",
+      "predicates": [
+        [
+          "sälja",
+          "färg",
+          "possible"
+        ]
+      ]
+    },
+    {
+      "id": "h1",
+      "group": "nested-head",
+      "text": "Axellagerhus",
+      "head": "hus"
+    },
+    {
+      "id": "h2",
+      "group": "nested-head",
+      "text": "Oljefilterhållare",
+      "head": "hållare"
+    },
+    {
+      "id": "a1",
+      "group": "nominal-activity",
+      "text": "Bolaget bedriver måleriverksamhet",
+      "predicates": [
+        [
+          "måla",
+          null,
+          "affirmed"
+        ]
+      ]
+    }
+  ]
+}
