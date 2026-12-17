@@ -1,0 +1,302 @@
+{
+  "qualification": "Independent JavaScript replay with archived polarity fallback, not native parity.",
+  "source": "6c54869bfc5a9a36125f01cea9fbbd2741e94525",
+  "summary": {
+    "override": {
+      "correct": 13,
+      "wrong": 2,
+      "covered": 11,
+      "unknown": 4
+    },
+    "recovery": {
+      "correct": 12,
+      "wrong": 3,
+      "covered": 11,
+      "unknown": 4
+    },
+    "agreement": {
+      "correct": 9,
+      "wrong": 2,
+      "covered": 7,
+      "unknown": 4
+    },
+    "conflict_guard": {
+      "correct": 12,
+      "wrong": 2,
+      "covered": 10,
+      "unknown": 4
+    }
+  },
+  "rows": [
+    {
+      "id": "XL001",
+      "split": "dev",
+      "gold": "cycle_repair",
+      "baseline": "cycle_sales",
+      "winners": [
+        "cycle_repair"
+      ],
+      "predictions": {
+        "override": "cycle_repair",
+        "recovery": "cycle_sales",
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL002",
+      "split": "dev",
+      "gold": "cycle_sales",
+      "baseline": "cycle_sales",
+      "winners": [
+        "cycle_sales"
+      ],
+      "predictions": {
+        "override": "cycle_sales",
+        "recovery": "cycle_sales",
+        "agreement": "cycle_sales",
+        "conflict_guard": "cycle_sales"
+      }
+    },
+    {
+      "id": "XL003",
+      "split": "dev",
+      "gold": "glass_repair",
+      "baseline": null,
+      "winners": [
+        "glass_repair"
+      ],
+      "predictions": {
+        "override": "glass_repair",
+        "recovery": "glass_repair",
+        "agreement": null,
+        "conflict_guard": "glass_repair"
+      }
+    },
+    {
+      "id": "XL004",
+      "split": "dev",
+      "gold": "ice_cream",
+      "baseline": "bird_survey",
+      "winners": [],
+      "predictions": {
+        "override": "bird_survey",
+        "recovery": "bird_survey",
+        "agreement": "bird_survey",
+        "conflict_guard": "bird_survey"
+      }
+    },
+    {
+      "id": "XL005",
+      "split": "dev",
+      "gold": "filter",
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL006",
+      "split": "dev",
+      "gold": "pump",
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL007",
+      "split": "dev",
+      "gold": null,
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL008",
+      "split": "dev",
+      "gold": "road_maintenance",
+      "baseline": null,
+      "winners": [
+        "road_maintenance"
+      ],
+      "predictions": {
+        "override": "road_maintenance",
+        "recovery": "road_maintenance",
+        "agreement": null,
+        "conflict_guard": "road_maintenance"
+      }
+    },
+    {
+      "id": "XL009",
+      "split": "holdout",
+      "gold": "shoe_repair",
+      "baseline": null,
+      "winners": [
+        "shoe_repair"
+      ],
+      "predictions": {
+        "override": "shoe_repair",
+        "recovery": "shoe_repair",
+        "agreement": null,
+        "conflict_guard": "shoe_repair"
+      }
+    },
+    {
+      "id": "XL010",
+      "split": "holdout",
+      "gold": "shoe_sales",
+      "baseline": "shoe_sales",
+      "winners": [],
+      "predictions": {
+        "override": "shoe_sales",
+        "recovery": "shoe_sales",
+        "agreement": "shoe_sales",
+        "conflict_guard": "shoe_sales"
+      }
+    },
+    {
+      "id": "XL011",
+      "split": "holdout",
+      "gold": "roof_sheet",
+      "baseline": "roof_sheet",
+      "winners": [],
+      "predictions": {
+        "override": "roof_sheet",
+        "recovery": "roof_sheet",
+        "agreement": "roof_sheet",
+        "conflict_guard": "roof_sheet"
+      }
+    },
+    {
+      "id": "XL012",
+      "split": "holdout",
+      "gold": "roof_hatch",
+      "baseline": "roof_hatch",
+      "winners": [],
+      "predictions": {
+        "override": "roof_hatch",
+        "recovery": "roof_hatch",
+        "agreement": "roof_hatch",
+        "conflict_guard": "roof_hatch"
+      }
+    },
+    {
+      "id": "XL013",
+      "split": "holdout",
+      "gold": "bird_survey",
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL014",
+      "split": "holdout",
+      "gold": null,
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL015",
+      "split": "holdout",
+      "gold": "plant_cultivation",
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL016",
+      "split": "holdout",
+      "gold": null,
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL017",
+      "split": "holdout",
+      "gold": "car_travel",
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL018",
+      "split": "holdout",
+      "gold": "concrete_demolition",
+      "baseline": "roof_hatch",
+      "winners": [],
+      "predictions": {
+        "override": "roof_hatch",
+        "recovery": "roof_hatch",
+        "agreement": "roof_hatch",
+        "conflict_guard": "roof_hatch"
+      }
+    },
+    {
+      "id": "XL019",
+      "split": "holdout",
+      "gold": null,
+      "baseline": null,
+      "winners": [],
+      "predictions": {
+        "override": null,
+        "recovery": null,
+        "agreement": null,
+        "conflict_guard": null
+      }
+    },
+    {
+      "id": "XL020",
+      "split": "holdout",
+      "gold": "workplace",
+      "baseline": "workplace",
+      "winners": [],
+      "predictions": {
+        "override": "workplace",
+        "recovery": "workplace",
+        "agreement": "workplace",
+        "conflict_guard": "workplace"
+      }
+    }
+  ]
+}
