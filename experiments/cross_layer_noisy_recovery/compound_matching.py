@@ -7,9 +7,13 @@ def features(source, splitter, *, head_forms=None, mode="heads"):
     if mode not in ("heads", "components", "inflected_heads"):
         raise ValueError("unknown compound matching mode")
     result = words(source.text)
-    for evidence in compound_evidence(source, splitter, head_forms=head_forms):
+    for evidence in compound_evidence(source, splitter,
+                                      head_forms=head_forms if mode == "inflected_heads" else None):
         # Do not expand ambiguous or potentially incomplete literal rankings.
         if evidence.whole_word_present or evidence.ranking_at_capacity:
+            continue
+        if evidence.inflections and evidence.alternatives:
+            # Competing derivation families are not independent support.
             continue
         if len(evidence.alternatives) == 1:
             if mode == "components":
