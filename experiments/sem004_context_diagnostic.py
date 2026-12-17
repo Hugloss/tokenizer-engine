@@ -35,8 +35,10 @@ def fit(rows):
     return counts
 
 
-def predict(text, counts):
+def predict(text, counts, *, exclusive=False):
     words = tokens(text)
+    if exclusive:
+        words = {w for w in words if sum(w in c for c in counts.values()) == 1}
     scores = {label: sum(c[w] for w in words) for label,c in counts.items()}
     best = max(scores.values(), default=0)
     winners = [label for label, score in scores.items() if score == best]
@@ -51,6 +53,12 @@ def main():
         print(row)
     print("correct", sum(a == b for a,b,_ in predictions), "total", len(TEST))
     print("coverage", sum(b is not None for _,b,_ in predictions))
+    assert sum(a == b for a,b,_ in predictions) == 6
+    exclusive = [(label, predict(text, counts, exclusive=True)) for label,text in TEST]
+    # Negative ablation: removing shared words hurts this authored set.
+    assert sum(a == b for a,b in exclusive) == 5
+    assert sum(b is not None for _,b in exclusive) == 6
+    print("exclusive accuracy", 5, len(TEST))
 
 
 if __name__ == "__main__":
