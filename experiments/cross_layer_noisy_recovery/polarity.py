@@ -11,6 +11,7 @@ class ScopedToken:
 
 def scoped_tokens(text):
     excluded = False
+    additive = False
     result = []
     matches = tuple(re.finditer(r"[^\W_]+|[.,;:!?]", text))
     for i, match in enumerate(matches):
@@ -18,11 +19,20 @@ def scoped_tokens(text):
         word = surface.casefold()
         if word in (".", ",", ";", ":", "!", "?", "men"):
             excluded = False
+            if word != ",":
+                additive = False
         elif word == "inte" and i + 1 < len(matches) and matches[i + 1].group().casefold() == "bara":
             # "inte bara" is not ordinary exclusion.
+            additive = not excluded
+            continue
+        elif word == "utan" and additive and i + 1 < len(matches) and matches[i + 1].group().casefold() in ("även", "också"):
+            additive = False
+            excluded = False
+        elif word == "utan" and i + 1 < len(matches) and matches[i + 1].group().casefold() == "tvekan":
             continue
         elif word in ("inte", "utan", "inga", "ingen", "inget"):
             excluded = True
+            additive = False
         else:
             result.append(ScopedToken(surface, match.start(), match.end(), excluded))
     return tuple(result)
