@@ -31,6 +31,8 @@ def relationships(text, activities, objects):
                     if normalized[i] not in activities:
                         continue
                     for j in range(i + 1, end):
+                        if normalized[j] in activities:
+                            break  # do not bind across another reviewed activity
                         if normalized[j] not in objects:
                             continue
                         a, b = tokens[i], tokens[j]
