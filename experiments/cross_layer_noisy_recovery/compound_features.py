@@ -10,6 +10,8 @@ class CompoundEvidence:
     end: int
     heads: tuple[str, ...]
     components: tuple[str, ...]
+    alternatives: tuple[tuple[str, ...], ...]
+    whole_word_present: bool
 
 def compound_evidence(source, splitter: CompoundTokenizer):
     """Retain competing heads as alternatives, never as independent votes."""
@@ -26,6 +28,10 @@ def compound_evidence(source, splitter: CompoundTokenizer):
             continue
         heads = tuple(sorted({a.pieces[-1].lexeme for a in compounds}))
         components = tuple(sorted({p.lexeme for a in compounds for p in a.pieces}))
+        alternatives = tuple(sorted({tuple(p.lexeme for p in a.pieces)
+                                     for a in compounds}))
+        whole = any(a.status == "recognized" and len(a.pieces) == 1
+                    for a in analyses)
         result.append(CompoundEvidence(surface, match.start(), match.end(),
-                                       heads, components))
+                                       heads, components, alternatives, whole))
     return tuple(result)
