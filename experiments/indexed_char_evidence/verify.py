@@ -13,7 +13,7 @@ TESTS = (ROOT / "tests/test_indexed_char_evidence.py",
          EXP / "test_grouped_postings.py", EXP / "test_independent_oracle.py",
          EXP / "test_verify.py")
 EXPECTED = (5, 2, 1, 2)
-SOURCES = TESTS + (ROOT / "src/tokenizer_engine/__init__.py", ROOT / "src/tokenizer_engine/char_evidence.py",
+SOURCES = TESTS + (ROOT / "src/tokenizer_engine/__init__.py", ROOT / "src/tokenizer_engine/utf8.py", ROOT / "src/tokenizer_engine/char_evidence.py",
                    ROOT / "src/tokenizer_engine/sense_fusion.py",
                    ROOT / "src/tokenizer_engine/indexed_char_evidence.py",
                    EXP / "grouped_postings.py", Path(__file__).resolve())
@@ -40,12 +40,13 @@ except SystemExit as exc:
     if exc.code != 0:
         raise
     required = {"tokenizer_engine", "tokenizer_engine.char_evidence",
-                "tokenizer_engine.sense_fusion", "tokenizer_engine.indexed_char_evidence"}
+                "tokenizer_engine.sense_fusion", "tokenizer_engine.indexed_char_evidence",
+                "tokenizer_engine.utf8"}
     if path.name in ("test_grouped_postings.py", "test_independent_oracle.py"):
         required.add("grouped_postings")
     if path.name != "test_verify.py" and not required <= sys.modules.keys():
         raise RuntimeError("required test modules were not imported")
-    for name in ("tokenizer_engine", "tokenizer_engine.char_evidence",
+    for name in ("tokenizer_engine", "tokenizer_engine.utf8", "tokenizer_engine.char_evidence",
                  "tokenizer_engine.sense_fusion",
                  "tokenizer_engine.indexed_char_evidence", "grouped_postings"):
         if name in sys.modules:
