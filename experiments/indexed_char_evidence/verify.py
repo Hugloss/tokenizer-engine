@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -10,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments/indexed_char_evidence"
 TESTS = (ROOT / "tests/test_indexed_char_evidence.py",
          EXP / "test_grouped_postings.py", EXP / "test_independent_oracle.py")
-SOURCES = TESTS + (ROOT / "src/tokenizer_engine/char_evidence.py",
+EXPECTED = (5, 2, 1)
+SOURCES = TESTS + (ROOT / "src/tokenizer_engine/__init__.py", ROOT / "src/tokenizer_engine/char_evidence.py",
                    ROOT / "src/tokenizer_engine/sense_fusion.py",
                    ROOT / "src/tokenizer_engine/indexed_char_evidence.py",
                    EXP / "grouped_postings.py", Path(__file__).resolve())
@@ -25,14 +27,18 @@ def main():
               for p in SOURCES}
     rows = []
     for seed in ("0", "123"):
-        for path in TESTS:
+        for path, expected in zip(TESTS, EXPECTED, strict=True):
             env = dict(os.environ, PYTHONHASHSEED=seed,
                        PYTHONPATH=os.pathsep.join(map(str, (ROOT / "src", EXP))))
             try:
                 result = subprocess.run([sys.executable, str(path), "-v"],
                                         cwd=ROOT, env=env, capture_output=True,
                                         text=True, timeout=60)
+                counts = re.findall(r"^Ran (\d+) tests? in ", result.stderr, re.MULTILINE)
+                valid = (counts == [str(expected)] and
+                         result.stderr.rstrip().endswith("\nOK"))
                 rows.append(dict(seed=seed, test=str(path.relative_to(ROOT)),
+                                 expected=expected, counts=counts, valid=valid,
                                  returncode=result.returncode, stdout=result.stdout,
                                  stderr=result.stderr))
             except subprocess.TimeoutExpired:
@@ -40,7 +46,7 @@ def main():
                                  returncode=None, error="timeout"))
     unchanged = all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == digest
                     for p, digest in hashes.items())
-    passed = unchanged and all(r["returncode"] == 0 for r in rows)
+    passed = unchanged and len(rows) == 6 and all(r["returncode"] == 0 and r.get("valid", False) for r in rows)
     print(json.dumps(dict(cores=cores, python=sys.version, source_sha256=hashes,
                           unchanged=unchanged, runs=rows, passed=passed), indent=2))
     return 0 if passed else 1
