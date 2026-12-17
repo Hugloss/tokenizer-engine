@@ -48,6 +48,11 @@ def run(morphology):
 
 
 if __name__ == "__main__":
+    assert features("kullagret", True) == {"kullagret", "kullager", "kul"}
+    assert features("lager", True) == set()
+    assert run(False) == run(True)
+    assert sum(a == b for a,b in run(True)) == 6
+    # Negative result: extra features do not help without training overlap.
     for mode in (False, True):
         result = run(mode)
         print(mode, result, sum(a==b for a,b in result))
