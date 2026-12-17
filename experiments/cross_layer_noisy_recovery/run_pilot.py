@@ -9,15 +9,17 @@ from .compound_matching import predict_compound
 from .evaluate import evaluate
 from .polarity_matching import predict_polar
 from .inflection import ReviewedHeadForms
+from .relationship_matching import predict_relationship
 
 ROOT = Path(__file__).parent
 
 def run():
-    names = ("pilot.json", "candidates.json", "pilot_lexicon.json")
+    names = ("pilot.json", "candidates.json", "pilot_lexicon.json", "relationship_cues.json")
     raw = {name: (ROOT / name).read_bytes() for name in names}
     rows = json.loads(raw[names[0]])["rows"]
     labels = json.loads(raw[names[1]])["labels"]
     lexicon = json.loads(raw[names[2]])
+    cues = json.loads(raw[names[3]])
     splitter = CompoundTokenizer(dict.fromkeys(lexicon["words"], lexicon["frequency"]))
     forms = ReviewedHeadForms(lexicon["head_forms"])
     if any(row["split"] not in ("dev", "holdout") for row in rows):
@@ -28,7 +30,7 @@ def run():
             {row["family"] for row in rows if row["split"] == "holdout"}):
         raise ValueError("lexical family leakage")
     results = {}
-    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar_control", "polar"):
+    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar_control", "polar", "relationship_unbound", "relationship_bound"):
         if method in ("abstain", "word", "trigram"):
             def model(source, candidates):
                 return predict(source.text, candidates, method)
@@ -36,6 +38,11 @@ def run():
             def model(source, candidates):
                 return predict_polar(source, candidates, splitter, head_forms=forms,
                                      ignore_polarity=method == "polar_control")
+        elif method in ("relationship_unbound", "relationship_bound"):
+            def model(source, candidates):
+                return predict_relationship(source, candidates, cues,
+                    lambda s, c: predict_polar(s, c, splitter, head_forms=forms),
+                    bound=method == "relationship_bound")
         else:
             def model(source, candidates):
                 return predict_compound(source, candidates, splitter,
