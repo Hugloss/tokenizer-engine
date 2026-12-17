@@ -14,16 +14,20 @@ class PolarFeatures:
 def polar_features(source, splitter, *, head_forms=None):
     positive = set()
     excluded = set()
+    cache = {}
     for token in scoped_tokens(source.text):
         target = excluded if token.excluded else positive
-        target.update(features(InferenceInput(token.surface), splitter,
-                               head_forms=head_forms, mode="inflected_heads"))
+        if token.surface not in cache:
+            cache[token.surface] = features(InferenceInput(token.surface), splitter,
+                                            head_forms=head_forms, mode="inflected_heads")
+        target.update(cache[token.surface])
     return PolarFeatures(frozenset(positive), frozenset(excluded))
 
-def predict_polar(source, labels, splitter, *, head_forms=None):
+def predict_polar(source, labels, splitter, *, head_forms=None, ignore_polarity=False):
     evidence = polar_features(source, splitter, head_forms=head_forms)
     # Conflicting terms are not positive support. Exclusion is not a class veto.
-    query = evidence.positive - evidence.excluded
+    query = (evidence.positive | evidence.excluded if ignore_polarity
+             else evidence.positive - evidence.excluded)
     scores = {}
     for label, description in labels.items():
         target = words(description)
