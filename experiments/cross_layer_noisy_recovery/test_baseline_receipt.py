@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from .baselines import predict
-from .metrics import score
+from .evaluate import evaluate
 
 ROOT = Path(__file__).parent
 
@@ -17,10 +17,10 @@ class BaselineReceiptTests(unittest.TestCase):
             self.assertEqual((row["id"], row["split"], row["label"]),
                              (archived["id"], archived["split"], archived["gold"]))
         for method in ("abstain", "word", "trigram"):
-            predictions = {row["id"]: predict(row["text"], labels, method) for row in rows}
+            result, predictions = evaluate(rows, labels,
+                lambda source, candidates: predict(source.text, candidates, method))
             expected = {row["id"]: row["predictions"][method] for row in receipt["rows"]}
             self.assertEqual(predictions, expected)
-            result = score(rows, predictions)
             self.assertEqual(result.correct_answerable + result.correct_abstention,
                              receipt["totals"][method])
 
