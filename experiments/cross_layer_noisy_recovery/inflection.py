@@ -4,13 +4,16 @@ import unicodedata
 from types import MappingProxyType
 
 def normalize(word):
-    if type(word) is not str or not word or not word.isalpha():
+    if type(word) is not str or not word:
         raise ValueError("expected alphabetic lexical form")
-    return unicodedata.normalize("NFC", word.lower())
+    normalized = unicodedata.normalize("NFC", word.lower())
+    if not normalized.isalpha():
+        raise ValueError("expected alphabetic lexical form")
+    return normalized
 
 @dataclass(frozen=True)
 class HeadHypothesis:
-    surface: str
+    normalized_source: str
     proposed_word: str
     inflected_head: str
     lemma: str
