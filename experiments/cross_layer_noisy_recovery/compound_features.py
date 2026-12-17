@@ -1,5 +1,5 @@
 """Pilot adapter to existing reversible compound analysis; no gold inputs."""
-import re
+import unicodedata
 from dataclasses import dataclass
 from tokenizer_engine.compounds import CompoundTokenizer
 
@@ -16,6 +16,19 @@ class CompoundEvidence:
     byte_start: int
     byte_end: int
 
+def word_spans(text):
+    """Keep combining marks attached to the preceding alphanumeric token."""
+    start = None
+    for i, char in enumerate(text):
+        if char.isalnum() or (start is not None and unicodedata.category(char).startswith("M")):
+            if start is None:
+                start = i
+        elif start is not None:
+            yield start, i
+            start = None
+    if start is not None:
+        yield start, len(text)
+
 def compound_evidence(source, splitter: CompoundTokenizer):
     """Retain competing heads as alternatives, never as independent votes."""
     result = []
@@ -23,11 +36,12 @@ def compound_evidence(source, splitter: CompoundTokenizer):
     for char in source.text:
         byte_offsets.append(byte_offsets[-1] + len(char.encode("utf-8")))
     cache = {}
-    for match in re.finditer(r"[^\W_]+", source.text):
-        surface = match.group()
-        # Avoid pretending casefolded offsets are original offsets.
-        word = surface.lower()
-        if len(word) != len(surface) or len(word) > splitter.max_word_length:
+    for start, end in word_spans(source.text):
+        surface = source.text[start:end]
+        # Only occurrence offsets refer to original text; internal normalized
+        # component boundaries are deliberately not exposed.
+        word = unicodedata.normalize("NFC", surface.lower())
+        if len(word) > splitter.max_word_length:
             continue
         if word not in cache:
             cache[word] = splitter.analyze(word, top_k=16)
@@ -41,9 +55,9 @@ def compound_evidence(source, splitter: CompoundTokenizer):
                                      for a in compounds}))
         whole = any(a.status == "recognized" and len(a.pieces) == 1
                     for a in analyses)
-        result.append(CompoundEvidence(surface, match.start(), match.end(),
+        result.append(CompoundEvidence(surface, start, end,
                                        heads, components, alternatives, whole,
                                        len(analyses) == 16,
-                                       byte_offsets[match.start()],
-                                       byte_offsets[match.end()]))
+                                       byte_offsets[start],
+                                       byte_offsets[end]))
     return tuple(result)
