@@ -2,6 +2,7 @@
 import unicodedata
 from dataclasses import dataclass
 from tokenizer_engine.compounds import CompoundTokenizer
+from .inflection import HeadHypothesis, supported_hypotheses
 
 @dataclass(frozen=True)
 class CompoundEvidence:
@@ -15,6 +16,7 @@ class CompoundEvidence:
     ranking_at_capacity: bool
     byte_start: int
     byte_end: int
+    inflections: tuple[HeadHypothesis, ...] = ()
 
 def word_spans(text):
     """Keep combining marks attached to the preceding alphanumeric token."""
@@ -29,13 +31,14 @@ def word_spans(text):
     if start is not None:
         yield start, len(text)
 
-def compound_evidence(source, splitter: CompoundTokenizer):
+def compound_evidence(source, splitter: CompoundTokenizer, *, head_forms=None):
     """Retain competing heads as alternatives, never as independent votes."""
     result = []
     byte_offsets = [0]
     for char in source.text:
         byte_offsets.append(byte_offsets[-1] + len(char.encode("utf-8")))
     cache = {}
+    inflection_cache = {}
     for start, end in word_spans(source.text):
         surface = source.text[start:end]
         # Only occurrence offsets refer to original text; internal normalized
@@ -47,7 +50,13 @@ def compound_evidence(source, splitter: CompoundTokenizer):
             cache[word] = splitter.analyze(word, top_k=16)
         analyses = cache[word]
         compounds = [a for a in analyses if a.is_compound]
-        if not compounds:
+        if head_forms is not None and word.isalpha():
+            if word not in inflection_cache:
+                inflection_cache[word] = supported_hypotheses(word, head_forms, splitter)
+            inflections = inflection_cache[word]
+        else:
+            inflections = ()
+        if not compounds and not inflections:
             continue
         heads = tuple(sorted({a.pieces[-1].lexeme for a in compounds}))
         components = tuple(sorted({p.lexeme for a in compounds for p in a.pieces}))
@@ -59,5 +68,5 @@ def compound_evidence(source, splitter: CompoundTokenizer):
                                        heads, components, alternatives, whole,
                                        len(analyses) == 16,
                                        byte_offsets[start],
-                                       byte_offsets[end]))
+                                       byte_offsets[end], inflections))
     return tuple(result)
