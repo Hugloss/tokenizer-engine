@@ -34,11 +34,17 @@ def main():
     train = rows(("train-a","train-b","train-c"))
     test = rows(("test-a","test-b"))
     assert not {r[0] for r in train} & {r[0] for r in test}
+    # Group IDs are disjoint, but feature/label patterns deliberately overlap.
+    assert {(f,y) for _,f,y in train} == {(f,y) for _,f,y in test}
     print("frequency", evaluate(test, (1,0)), len(test))
     for seed in (17,29,43):
         w = fit(train,seed)
         assert w == fit(train,seed)
-        print(seed, w, evaluate(test,w),len(test))
+        full = evaluate(test,w)
+        prior_only = evaluate(test,(w[0],0))
+        context_only = evaluate(test,(0,w[1]))
+        assert (full, prior_only, context_only) == (8,4,8)
+        print(seed, w, full, prior_only, context_only, len(test))
 
 
 if __name__ == "__main__":
