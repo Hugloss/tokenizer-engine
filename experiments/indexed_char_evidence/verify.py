@@ -10,8 +10,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments/indexed_char_evidence"
 TESTS = (ROOT / "tests/test_indexed_char_evidence.py",
-         EXP / "test_grouped_postings.py", EXP / "test_independent_oracle.py")
-EXPECTED = (5, 2, 1)
+         EXP / "test_grouped_postings.py", EXP / "test_independent_oracle.py",
+         EXP / "test_verify.py")
+EXPECTED = (5, 2, 1, 2)
 SOURCES = TESTS + (ROOT / "src/tokenizer_engine/__init__.py", ROOT / "src/tokenizer_engine/char_evidence.py",
                    ROOT / "src/tokenizer_engine/sense_fusion.py",
                    ROOT / "src/tokenizer_engine/indexed_char_evidence.py",
@@ -50,7 +51,7 @@ def main():
                                  returncode=None, error="timeout"))
     unchanged = all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == digest
                     for p, digest in hashes.items())
-    passed = unchanged and len(rows) == 6 and all(r["returncode"] == 0 and r.get("valid", False) for r in rows)
+    passed = unchanged and len(rows) == 2 * len(TESTS) and all(r["returncode"] == 0 and r.get("valid", False) for r in rows)
     print(json.dumps(dict(cores=cores, python=sys.version, source_sha256=hashes,
                           unchanged=unchanged, runs=rows, passed=passed), indent=2))
     return 0 if passed else 1
