@@ -24,6 +24,38 @@ def valid_summary(stderr, expected):
     return counts == [str(expected)] and stderr.rstrip().endswith("\nOK")
 
 
+# Execute each test in a fresh interpreter and check imported source paths
+# in that same interpreter after unittest completes.
+BOOTSTRAP = """
+import runpy
+import sys
+from pathlib import Path
+path = Path(sys.argv[1]).resolve()
+root = Path(sys.argv[2]).resolve()
+sys.argv = [str(path), "-v"]
+sys.path.insert(0, str(path.parent))
+try:
+    runpy.run_path(str(path), run_name="__main__")
+except SystemExit as exc:
+    if exc.code != 0:
+        raise
+    for name in ("tokenizer_engine", "tokenizer_engine.char_evidence",
+                 "tokenizer_engine.sense_fusion",
+                 "tokenizer_engine.indexed_char_evidence", "grouped_postings"):
+        if name in sys.modules:
+            expected = (root / "experiments/indexed_char_evidence/grouped_postings.py"
+                        if name == "grouped_postings" else
+                        root / "src" / (name.replace(".", "/") +
+                        ("/__init__.py" if name == "tokenizer_engine" else ".py")))
+            actual = Path(sys.modules[name].__file__).resolve()
+            if actual != expected.resolve():
+                raise RuntimeError(f"unexpected module origin: {name}: {actual}")
+    print("SOURCE_ORIGINS_OK")
+else:
+    raise RuntimeError("test did not exit through unittest")
+"""
+
+
 def main():
     cores = sorted(os.sched_getaffinity(0))[:2]
     if len(cores) != 2:
@@ -37,11 +69,12 @@ def main():
             env = dict(os.environ, PYTHONHASHSEED=seed,
                        PYTHONPATH=os.pathsep.join(map(str, (ROOT / "src", EXP))))
             try:
-                result = subprocess.run([sys.executable, str(path), "-v"],
+                result = subprocess.run([sys.executable, "-B", "-c", BOOTSTRAP, str(path), str(ROOT)],
                                         cwd=ROOT, env=env, capture_output=True,
                                         text=True, timeout=60)
                 counts = re.findall(r"^Ran (\d+) tests? in ", result.stderr, re.MULTILINE)
-                valid = valid_summary(result.stderr, expected)
+                valid = (valid_summary(result.stderr, expected) and
+                         result.stdout.splitlines().count("SOURCE_ORIGINS_OK") == 1)
                 rows.append(dict(seed=seed, test=str(path.relative_to(ROOT)),
                                  expected=expected, counts=counts, valid=valid,
                                  returncode=result.returncode, stdout=result.stdout,
