@@ -1,16 +1,9 @@
 """Ordered lexical features, not grammatical-role or entailment predictions."""
-import re
-import unicodedata
-
-
-def _tokens(text):
-    if type(text) is not str or not text.strip():
-        raise ValueError("nonempty text required")
-    return tuple(re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).casefold()))
+from lexical_primitives import surface_tokens
 
 
 def order_features(premise, hypothesis):
-    p, h = _tokens(premise), _tokens(hypothesis)
+    p, h = surface_tokens(premise), surface_tokens(hypothesis)
     pb, hb = set(zip(p, p[1:])), set(zip(h, h[1:]))
     shared = len(pb & hb)
     return {
