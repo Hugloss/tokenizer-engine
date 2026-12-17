@@ -51,8 +51,11 @@ def main():
     for word, expected in cases.items():
         trees = analyses(word, lexicon)
         assert trees and all(surface(t) == word for t in trees)
-        assert {terminal_head(t) for t in trees} == {expected}
-        print(word, sorted({immediate_head(t) for t in trees}), expected)
+        heads = {terminal_head(t) for t in trees}
+        assert expected in heads
+        # A known compound can also be an opaque lexical leaf.
+        assert heads == ({"lager", "axellager"} if word == "drivaxellager" else {expected})
+        print(word, sorted({immediate_head(t) for t in trees}), sorted(heads))
     assert not analyses("xyzlager", lexicon)
     assert not analyses("lager", lexicon)
     print("4 positive and 2 negative diagnostic controls passed")
