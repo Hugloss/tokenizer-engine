@@ -38,7 +38,10 @@ def run():
                 "correct": int(((p>=.5)==labels).sum()),
                 "total": len(labels),
                 "brier": float(np.mean((p-labels)**2)),
-                "rows": [{"family":r[0],"kind":r[3],"label":r[2],"probability":float(v),
+                "by_kind": {kind: {"correct": int(sum((v>=.5)==r[2] for r,v in zip(data,p) if r[3]==kind)),
+                                  "total": sum(r[3]==kind for r in data)}
+                            for kind in ("identity","variant")},
+                "rows": [{"family":r[0],"kind":r[3],"pair":r[1],"label":r[2],"probability":float(v),
                           "lexical_features":list(relations.signed(*r[1]))}
                          for r,v in zip(data,p)],
             }
