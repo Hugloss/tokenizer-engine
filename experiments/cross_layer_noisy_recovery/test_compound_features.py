@@ -30,3 +30,15 @@ class CompoundEvidenceTests(unittest.TestCase):
         for _ in range(2):
             compound_evidence(InferenceInput("skogsväg"), splitter)
         self.assertEqual(splitter.calls.count("skogsväg"), 2)
+
+    def test_decomposed_unicode(self):
+        splitter = CountingTokenizer()
+        text = "skogsväg skogsva\u0308g"
+        result = compound_evidence(InferenceInput(text), splitter)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(splitter.calls, ["skogsväg"])
+        for item in result:
+            self.assertEqual(item.surface, text[item.start:item.end])
+            self.assertEqual(item.surface.encode("utf-8"),
+                             text.encode("utf-8")[item.byte_start:item.byte_end])
+            self.assertIn(("skog", "väg"), item.alternatives)
