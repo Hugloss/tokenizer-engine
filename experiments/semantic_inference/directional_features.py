@@ -1,12 +1,9 @@
 """Literal lexical features, not semantic entailment decisions."""
-import re
-import unicodedata
+from lexical_primitives import surface_tokens
 
 
 def _words(text):
-    if type(text) is not str or not text.strip():
-        raise ValueError("nonempty text required")
-    return set(re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).casefold()))
+    return set(surface_tokens(text))
 
 
 def directional_features(premise, hypothesis):
