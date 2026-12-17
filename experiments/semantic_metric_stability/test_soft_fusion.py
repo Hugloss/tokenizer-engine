@@ -13,6 +13,10 @@ class SoftFusionTests(unittest.TestCase):
     def test_weights(self):
         self.assertEqual([self.model.weight(p) for p in self.pairs],[1,.5,0])
 
+    def test_cross_only(self):
+        pair = (("resa","okänd"),("annan","färd"))
+        self.assertEqual(self.model.weight(pair),.25)
+
     def test_interpolation(self):
         a,b = self.model.models
         p,q = a.probabilities(self.pairs),b.probabilities(self.pairs)
