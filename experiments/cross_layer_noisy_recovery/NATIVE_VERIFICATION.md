@@ -1,0 +1,9 @@
+# Partial native verification
+
+Source commit: `aeebdd101f3ea2a6ad5bfc4e6c14cbd21eaca3c8`.
+
+Direct GitHub checkout failed due to DNS resolution. The polarity module was retrieved through the GitHub connector, copied into a local Python environment, and verified with `git hash-object`: `8ac5138e2efd9f9495a17beef6fb3d87c91677d9`, matching the committed blob.
+
+Native Python direct assertions passed 8/8 controls: ordinary exclusion (2), additive constructions (2), scope resets (2), idiom (1), character mask offsets (1). These are direct assertions reproducing the committed test expectations, not execution of the complete unittest suite. No full benchmark, relationship parity, or production accuracy claim is made.
+
+Remaining: verify other source blobs, execute full tests and 13-method runner, compare receipts, preserve discrepancies and repeat post-review.
