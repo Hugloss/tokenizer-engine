@@ -30,7 +30,7 @@ def run():
             {row["family"] for row in rows if row["split"] == "holdout"}):
         raise ValueError("lexical family leakage")
     results = {}
-    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar_control", "polar", "relationship_unbound", "relationship_bound"):
+    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar_control", "polar", "relationship_unbound", "relationship_bound", "relationship_recovery", "relationship_agreement", "relationship_conflict_guard"):
         if method in ("abstain", "word", "trigram"):
             def model(source, candidates):
                 return predict(source.text, candidates, method)
@@ -42,7 +42,10 @@ def run():
             def model(source, candidates):
                 return predict_relationship(source, candidates, cues,
                     lambda s, c: predict_polar(s, c, splitter, head_forms=forms),
-                    bound=method == "relationship_bound")
+                    bound=method != "relationship_unbound",
+                    policy={"relationship_recovery": "recovery",
+                            "relationship_agreement": "agreement",
+                            "relationship_conflict_guard": "conflict_guard"}.get(method, "override"))
         else:
             def model(source, candidates):
                 return predict_compound(source, candidates, splitter,
