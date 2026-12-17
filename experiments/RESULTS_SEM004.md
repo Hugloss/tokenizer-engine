@@ -51,3 +51,7 @@ Frequency cannot resolve rare senses. Morphological expansion without semantic t
 From experiments/, run each sem004_*_diagnostic.py with Python (without -O); run WORD010 scorer tests and full repository suite. Record exact commit, commands, outputs and failures. Prior chat reports are not proof of execution. Historical A/B/D fixtures and exact training weights are not recovered in this ledger; reconstruct only with explicit provenance or mark unavailable. Preserve negative results and avoid claiming independent accuracy.
 
 Next: target-span and directional features, grammatical relationships, learned weighting with three seeds and genuinely source-separated examples, independent Swedish lexical evidence, multi-answer scoring, SNI/NACE and spare-parts downstream comparisons. No downstream gains measured. Do not merge solely on these diagnostics.
+
+## Unified verification entry point
+
+Run `python experiments/run_sem004_diagnostics.py > sem004_results.json` from the repository root. The runner records revision, dirty status, Python version, each script's output and exit status; it continues after individual failures and exits nonzero if any fail. Default timeout is 60 seconds per script. Store output outside the checkout if a clean-tree record is required. Inventory verified 9/9; native runner execution remains pending. WORD010 and full repository tests remain separate requirements.
