@@ -18,6 +18,11 @@ SOURCES = TESTS + (ROOT / "src/tokenizer_engine/__init__.py", ROOT / "src/tokeni
                    EXP / "grouped_postings.py", Path(__file__).resolve())
 
 
+def valid_summary(stderr, expected):
+    counts = re.findall(r"^Ran (\d+) tests? in ", stderr, re.MULTILINE)
+    return counts == [str(expected)] and stderr.rstrip().endswith("\nOK")
+
+
 def main():
     cores = sorted(os.sched_getaffinity(0))[:2]
     if len(cores) != 2:
@@ -35,8 +40,7 @@ def main():
                                         cwd=ROOT, env=env, capture_output=True,
                                         text=True, timeout=60)
                 counts = re.findall(r"^Ran (\d+) tests? in ", result.stderr, re.MULTILINE)
-                valid = (counts == [str(expected)] and
-                         result.stderr.rstrip().endswith("\nOK"))
+                valid = valid_summary(result.stderr, expected)
                 rows.append(dict(seed=seed, test=str(path.relative_to(ROOT)),
                                  expected=expected, counts=counts, valid=valid,
                                  returncode=result.returncode, stdout=result.stdout,
