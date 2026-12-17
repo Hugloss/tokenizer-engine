@@ -42,3 +42,19 @@ class CompoundEvidenceTests(unittest.TestCase):
             self.assertEqual(item.surface.encode("utf-8"),
                              text.encode("utf-8")[item.byte_start:item.byte_end])
             self.assertIn(("skog", "väg"), item.alternatives)
+
+    def test_optional_inflection_evidence(self):
+        from .inflection import ReviewedHeadForms
+        forms = ReviewedHeadForms([("vägar", "väg")])
+        text = "Ö skogsvägar SKOGSVÄGAR"
+        splitter = CountingTokenizer()
+        result = compound_evidence(InferenceInput(text), splitter, head_forms=forms)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(splitter.calls.count("skogsvägar"), 1)
+        self.assertEqual(splitter.calls.count("skogsväg"), 1)
+        for item in result:
+            self.assertEqual(item.alternatives, ())
+            self.assertEqual([x.proposed_word for x in item.inflections], ["skogsväg"])
+            self.assertEqual(item.surface.encode("utf-8"),
+                             text.encode("utf-8")[item.byte_start:item.byte_end])
+        self.assertEqual(compound_evidence(InferenceInput(text), CountingTokenizer()), ())
