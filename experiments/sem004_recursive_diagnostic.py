@@ -6,15 +6,33 @@ Run directly with Python to execute regression controls.
 from functools import lru_cache
 
 
-def analyses(word, lexicon):
+class AnalysisBudgetExceeded(RuntimeError):
+    """Complete enumeration exceeded the configured budget."""
+
+
+def analyses(word, lexicon, *, max_word_length=128, max_nodes=10000):
     """Return all binary analyses, retaining surface linking characters."""
     if not word or word != word.casefold():
         raise ValueError("expected nonempty casefolded word")
+    if any(type(n) is not int or n < 1 for n in (max_word_length, max_nodes)):
+        raise ValueError("budgets must be positive integers")
+    if len(word) > min(max_word_length, 128):
+        raise AnalysisBudgetExceeded("word length budget exceeded")
     vocabulary = frozenset(lexicon)
+    generated = 0
+
+    def add(out, tree):
+        nonlocal generated
+        if generated >= max_nodes:
+            raise AnalysisBudgetExceeded("tree budget exceeded")
+        generated += 1
+        out.append(tree)
 
     @lru_cache(None)
     def visit(surface):
-        out = [(surface,)] if surface in vocabulary else []
+        out = []
+        if surface in vocabulary:
+            add(out, (surface,))
         for i in range(1, len(surface)):
             for link in ("", "s"):
                 if link and surface[i:i+1] != link:
@@ -24,7 +42,7 @@ def analyses(word, lexicon):
                     continue
                 for left_tree in visit(surface[:i]):
                     for right_tree in visit(right):
-                        out.append((left_tree, link, right_tree))
+                        add(out, (left_tree, link, right_tree))
         return tuple(out)
 
     return tuple(tree for tree in visit(word) if len(tree) == 3)
@@ -58,7 +76,14 @@ def main():
         print(word, sorted({immediate_head(t) for t in trees}), sorted(heads))
     assert not analyses("xyzlager", lexicon)
     assert not analyses("lager", lexicon)
-    print("4 positive and 2 negative diagnostic controls passed")
+    for word, kwargs in (("aaaa", {"max_nodes": 2}), ("aaaa", {"max_word_length": 3})):
+        try:
+            analyses(word, {"a"}, **kwargs)
+        except AnalysisBudgetExceeded:
+            pass
+        else:
+            raise AssertionError("budget was not enforced")
+    print("4 positive, 2 negative and 2 budget controls passed")
 
 
 if __name__ == "__main__":
