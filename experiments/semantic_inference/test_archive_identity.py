@@ -26,3 +26,24 @@ class ArchiveTests(unittest.TestCase):
             def read(self, n):
                 return super().read(min(n, 1))
         self.assertEqual(verify_archive(Short(b"abc"), hashlib.sha256(b"abc").hexdigest(), 3), b"abc")
+
+    def test_read_budget(self):
+        class Short(io.BytesIO):
+            calls = 0
+            def read(self, n):
+                self.calls += 1
+                return super().read(min(n, 1))
+        data = b"abc"
+        digest = hashlib.sha256(data).hexdigest()
+        stream = Short(data)
+        with self.assertRaisesRegex(ValueError, "read budget"):
+            verify_archive(stream, digest, 3, max_reads=3)
+        self.assertEqual(stream.calls, 2)
+        stream = Short(data)
+        self.assertEqual(verify_archive(stream, digest, 3, max_reads=4), data)
+        self.assertEqual(stream.calls, 4)
+        for budget in (True, 0, 1, 2.5):
+            stream = Short(data)
+            with self.assertRaises(ValueError):
+                verify_archive(stream, digest, 3, max_reads=budget)
+            self.assertEqual(stream.calls, 0)
