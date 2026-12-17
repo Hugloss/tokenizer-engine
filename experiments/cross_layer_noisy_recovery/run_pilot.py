@@ -38,7 +38,9 @@ def run():
             def model(source, candidates):
                 return predict_polar(source, candidates, splitter, head_forms=forms,
                                      ignore_polarity=method == "polar_control")
-        elif method in ("relationship_unbound", "relationship_bound"):
+        elif method in ("relationship_unbound", "relationship_bound",
+                        "relationship_recovery", "relationship_agreement",
+                        "relationship_conflict_guard"):
             def model(source, candidates):
                 return predict_relationship(source, candidates, cues,
                     lambda s, c: predict_polar(s, c, splitter, head_forms=forms),
