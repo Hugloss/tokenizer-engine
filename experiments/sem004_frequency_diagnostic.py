@@ -9,7 +9,7 @@ def rank_heads(word, lexicon, frequencies):
     scored = []
     for head in heads:
         value = frequencies.get(head, 0)
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and not isfinite(value)) or value < 0:
             raise ValueError("invalid frequency")
         scored.append((head, value))
     return tuple(sorted(scored, key=lambda pair: (-pair[1], pair[0])))
@@ -37,7 +37,17 @@ def main():
         assert {head for head, _ in ranked} == {"lager", "axellager"}
         assert select_head(ranked) == expected
     assert not rank_heads("xyzlager", lexicon, {})
-    print("five authored ranking controls passed")
+    assert select_head(rank_heads(word, lexicon, {"lager": 10**400})) == "lager"
+    for invalid in (-1, float("nan"), float("inf"), True, "10"):
+        try:
+            rank_heads(word, lexicon, {"lager": invalid})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid frequency accepted")
+    # Negative result: frequency alone cannot recover a rare correct head.
+    assert select_head(rank_heads(word, lexicon, {"lager": 1, "axellager": 100})) != "lager"
+    print("authored ranking, validation and negative controls passed")
 
 
 if __name__ == "__main__":
