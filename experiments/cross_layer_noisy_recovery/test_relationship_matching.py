@@ -23,3 +23,18 @@ class RelationshipMatchingTests(unittest.TestCase):
     def test_conflicting_relationships(self):
         self.assertIsNone(predict_relationship(InferenceInput("Lagar skor. Säljer skor."),
                           self.labels, self.cues, lambda s, c: "sales"))
+
+    def test_policy_disagreement(self):
+        source = InferenceInput("Lagar skor.")
+        expected = {"override": "repair", "recovery": "sales",
+                    "agreement": None, "conflict_guard": None}
+        for policy, value in expected.items():
+            self.assertEqual(predict_relationship(source, self.labels, self.cues,
+                             lambda s, c: "sales", policy=policy), value)
+
+    def test_policy_missing_fallback(self):
+        source = InferenceInput("Lagar skor.")
+        for policy in ("override", "recovery", "agreement", "conflict_guard"):
+            expected = None if policy == "agreement" else "repair"
+            self.assertEqual(predict_relationship(source, self.labels, self.cues,
+                             lambda s, c: None, policy=policy), expected)
