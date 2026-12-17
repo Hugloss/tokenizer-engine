@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -53,15 +54,26 @@ def audit(train, test):
         'train_rows':len(train),'test_rows':len(test),
     }
 
+def canonical_audit(train, test):
+    """Compare NFC-equivalent records without modifying original surfaces."""
+    def normalized(rows):
+        return [(unicodedata.normalize("NFC", s),
+                 unicodedata.normalize("NFC", t)) for s,t in rows]
+    return audit(normalized(train), normalized(test))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('train'); parser.add_argument('test')
     args=parser.parse_args()
     train, a=load(args.train); test,b=load(args.test)
     overlap = audit(train, test)
+    canonical = canonical_audit(train, test)
     if overlap['identical_row_multiset']:
         raise ValueError('identical train and test row multisets')
-    print(json.dumps({'train_sha256':a,'test_sha256':b,'shared_source_types':len({s for s,t in train}&{s for s,t in test}),'overlap':overlap,'metrics':evaluate(train,test)},sort_keys=True,indent=2))
+    if canonical['identical_row_multiset']:
+        raise ValueError('canonically identical train and test row multisets')
+    print(json.dumps({'train_sha256':a,'test_sha256':b,'shared_source_types':len({s for s,t in train}&{s for s,t in test}),'overlap':overlap,'canonical_overlap':canonical,'metrics':evaluate(train,test)},sort_keys=True,indent=2))
 
 if __name__=='__main__':
     main()
