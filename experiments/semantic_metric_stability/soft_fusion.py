@@ -6,7 +6,7 @@ class SoftCoverageFusion(CoverageFusion):
     def weight(self, pair):
         a,b = pair
         evidence = self.relations.signed(a,b)
-        return (evidence[1]+evidence[3])/2
+        return (evidence[1]+evidence[3]+2*evidence[5])/4
 
     def probabilities(self, pairs):
         if self.models is None:
