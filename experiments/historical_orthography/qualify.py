@@ -40,14 +40,28 @@ def evaluate(train, test):
     return result
 
 
+def audit(train, test):
+    a,b=Counter(train),Counter(test)
+    shared=a.keys() & b.keys()
+    sources={s for s,t in train}
+    return {
+        'identical_row_multiset': a==b,
+        'shared_pair_types':len(shared),
+        'shared_pair_occurrences':sum((a&b).values()),
+        'test_rows_with_seen_pair':sum(b[p] for p in shared),
+        'test_rows_with_seen_source':sum(s in sources for s,t in test),
+        'train_rows':len(train),'test_rows':len(test),
+    }
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('train'); parser.add_argument('test')
     args=parser.parse_args()
     train, a=load(args.train); test,b=load(args.test)
-    if a==b:
-        raise ValueError('identical train and test bytes')
-    print(json.dumps({'train_sha256':a,'test_sha256':b,'shared_source_types':len({s for s,t in train}&{s for s,t in test}),'metrics':evaluate(train,test)},sort_keys=True,indent=2))
+    overlap = audit(train, test)
+    if overlap['identical_row_multiset']:
+        raise ValueError('identical train and test row multisets')
+    print(json.dumps({'train_sha256':a,'test_sha256':b,'shared_source_types':len({s for s,t in train}&{s for s,t in test}),'overlap':overlap,'metrics':evaluate(train,test)},sort_keys=True,indent=2))
 
 if __name__=='__main__':
     main()
