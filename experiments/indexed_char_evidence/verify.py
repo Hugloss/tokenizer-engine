@@ -39,6 +39,12 @@ try:
 except SystemExit as exc:
     if exc.code != 0:
         raise
+    required = {"tokenizer_engine", "tokenizer_engine.char_evidence",
+                "tokenizer_engine.sense_fusion", "tokenizer_engine.indexed_char_evidence"}
+    if path.name in ("test_grouped_postings.py", "test_independent_oracle.py"):
+        required.add("grouped_postings")
+    if path.name != "test_verify.py" and not required <= sys.modules.keys():
+        raise RuntimeError("required test modules were not imported")
     for name in ("tokenizer_engine", "tokenizer_engine.char_evidence",
                  "tokenizer_engine.sense_fusion",
                  "tokenizer_engine.indexed_char_evidence", "grouped_postings"):
