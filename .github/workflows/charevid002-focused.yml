@@ -16,4 +16,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python experiments/indexed_char_evidence/verify.py
-      - run: PYTHONPATH=src python experiments/indexed_char_evidence/benchmark_hoisted.py
+      - run: PYTHONPATH=src python experiments/indexed_char_evidence/benchmark_memory.py
