@@ -28,13 +28,14 @@ def run():
             {row["family"] for row in rows if row["split"] == "holdout"}):
         raise ValueError("lexical family leakage")
     results = {}
-    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar"):
+    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar_control", "polar"):
         if method in ("abstain", "word", "trigram"):
             def model(source, candidates):
                 return predict(source.text, candidates, method)
-        elif method == "polar":
+        elif method in ("polar", "polar_control"):
             def model(source, candidates):
-                return predict_polar(source, candidates, splitter, head_forms=forms)
+                return predict_polar(source, candidates, splitter, head_forms=forms,
+                                     ignore_polarity=method == "polar_control")
         else:
             def model(source, candidates):
                 return predict_compound(source, candidates, splitter,
