@@ -19,6 +19,13 @@ def run():
     lexicon = json.loads(raw[names[2]])
     splitter = CompoundTokenizer(dict.fromkeys(lexicon["words"], lexicon["frequency"]))
     forms = ReviewedHeadForms(lexicon["head_forms"])
+    if any(row["split"] not in ("dev", "holdout") for row in rows):
+        raise ValueError("unexpected cohort")
+    if len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("duplicate fixture IDs across cohorts")
+    if ({row["family"] for row in rows if row["split"] == "dev"} &
+            {row["family"] for row in rows if row["split"] == "holdout"}):
+        raise ValueError("lexical family leakage")
     results = {}
     for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads"):
         if method in ("abstain", "word", "trigram"):
