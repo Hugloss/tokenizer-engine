@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from coverage import CoverageFusion
+from coverage_fusion import CoverageFusion
 from lexical_views import LexicalRelations
 
 class CoverageTests(unittest.TestCase):
