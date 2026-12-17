@@ -1,0 +1,1891 @@
+{
+  "run_id": 50127043708,
+  "job_id": 154564019422,
+  "head": "546e375085adf22e66e462597c594e6b6ccbc147",
+  "cores": [
+    0,
+    1
+  ],
+  "rows": [
+    {
+      "seed": 291,
+      "alphabet": "ab",
+      "requested_unique": 25,
+      "actual_groups": 25,
+      "builds_ns": {
+        "indexed": 3218285,
+        "grouped": 858436
+      },
+      "build_samples_ns": {
+        "indexed": [
+          4479112,
+          3101041,
+          2875730,
+          2948022,
+          2817368,
+          2946853
+        ],
+        "grouped": [
+          852986,
+          757558,
+          756435,
+          752170,
+          900392,
+          767854
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 62784,
+        "indexed": 569008
+      },
+      "query_peak_bytes": {
+        "indexed": 1548848,
+        "hoisted": 1549024,
+        "grouped": 564000
+      },
+      "timings_ns": [
+        {
+          "ordinary": 65385584,
+          "indexed": 43924389,
+          "hoisted": 31872354,
+          "grouped": 2614318
+        },
+        {
+          "indexed": 41224798,
+          "hoisted": 39780932,
+          "grouped": 2673024,
+          "ordinary": 65203054
+        },
+        {
+          "hoisted": 31997302,
+          "grouped": 2684115,
+          "ordinary": 64682942,
+          "indexed": 38832138
+        },
+        {
+          "grouped": 2666972,
+          "ordinary": 63907793,
+          "indexed": 38929667,
+          "hoisted": 34281097
+        },
+        {
+          "ordinary": 64491361,
+          "indexed": 38821544,
+          "hoisted": 31578374,
+          "grouped": 2645712
+        },
+        {
+          "indexed": 38714350,
+          "hoisted": 34636369,
+          "grouped": 2639958,
+          "ordinary": 64516789
+        },
+        {
+          "hoisted": 31897553,
+          "grouped": 2642255,
+          "ordinary": 64413573,
+          "indexed": 39191683
+        },
+        {
+          "grouped": 2625400,
+          "ordinary": 64336713,
+          "indexed": 39044823,
+          "hoisted": 31603611
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 64504075,
+        "indexed": 38987245,
+        "hoisted": 31947427.5,
+        "grouped": 2643983.5
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "ab",
+      "requested_unique": 250,
+      "actual_groups": 249,
+      "builds_ns": {
+        "indexed": 4390601,
+        "grouped": 2015166
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3941871,
+          3898889,
+          3874191,
+          3883921,
+          3860598,
+          3894898
+        ],
+        "grouped": [
+          2142036,
+          1859517,
+          1847660,
+          1857245,
+          1852339,
+          1841671
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 200936,
+        "indexed": 570080
+      },
+      "query_peak_bytes": {
+        "indexed": 1496240,
+        "hoisted": 1496240,
+        "grouped": 776840
+      },
+      "timings_ns": [
+        {
+          "ordinary": 87095974,
+          "indexed": 45131044,
+          "hoisted": 33907124,
+          "grouped": 10603846
+        },
+        {
+          "indexed": 41619856,
+          "hoisted": 33738869,
+          "grouped": 10606514,
+          "ordinary": 86490155
+        },
+        {
+          "hoisted": 36883572,
+          "grouped": 10680985,
+          "ordinary": 86798255,
+          "indexed": 41630514
+        },
+        {
+          "grouped": 10786119,
+          "ordinary": 86199939,
+          "indexed": 41856468,
+          "hoisted": 34116594
+        },
+        {
+          "ordinary": 87305060,
+          "indexed": 45079314,
+          "hoisted": 34041800,
+          "grouped": 10634591
+        },
+        {
+          "indexed": 41657301,
+          "hoisted": 34062533,
+          "grouped": 10608816,
+          "ordinary": 86183882
+        },
+        {
+          "hoisted": 36901752,
+          "grouped": 10609662,
+          "ordinary": 86310485,
+          "indexed": 41374741
+        },
+        {
+          "grouped": 10644895,
+          "ordinary": 86507079,
+          "indexed": 41694374,
+          "hoisted": 33889945
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 86498617,
+        "indexed": 41675837.5,
+        "hoisted": 34052166.5,
+        "grouped": 10622126.5
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "ab",
+      "requested_unique": 500,
+      "actual_groups": 498,
+      "builds_ns": {
+        "indexed": 4392374,
+        "grouped": 2925009
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3951688,
+          3902618,
+          3909330,
+          3870267,
+          3906316,
+          3978534
+        ],
+        "grouped": [
+          2831295,
+          2602531,
+          2638088,
+          2628673,
+          2638949,
+          2630403
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 379548,
+        "indexed": 573112
+      },
+      "query_peak_bytes": {
+        "indexed": 1548192,
+        "hoisted": 1547952,
+        "grouped": 1044136
+      },
+      "timings_ns": [
+        {
+          "ordinary": 95547188,
+          "indexed": 48439849,
+          "hoisted": 36479997,
+          "grouped": 24134843
+        },
+        {
+          "indexed": 48520575,
+          "hoisted": 36887739,
+          "grouped": 20496410,
+          "ordinary": 94574720
+        },
+        {
+          "hoisted": 40126875,
+          "grouped": 20588531,
+          "ordinary": 94062953,
+          "indexed": 44698221
+        },
+        {
+          "grouped": 20639397,
+          "ordinary": 93749775,
+          "indexed": 44665834,
+          "hoisted": 36776398
+        },
+        {
+          "ordinary": 94074713,
+          "indexed": 47685425,
+          "hoisted": 36589371,
+          "grouped": 20490513
+        },
+        {
+          "indexed": 44724986,
+          "hoisted": 36756222,
+          "grouped": 20565064,
+          "ordinary": 93997000
+        },
+        {
+          "hoisted": 36594776,
+          "grouped": 20393978,
+          "ordinary": 94552421,
+          "indexed": 48071106
+        },
+        {
+          "grouped": 20557980,
+          "ordinary": 93815784,
+          "indexed": 44402453,
+          "hoisted": 36597749
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 94068833,
+        "indexed": 46205205.5,
+        "hoisted": 36676985.5,
+        "grouped": 20561522
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "ab",
+      "requested_unique": 750,
+      "actual_groups": 747,
+      "builds_ns": {
+        "indexed": 4400282,
+        "grouped": 3624213
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3914813,
+          3908878,
+          3936948,
+          3903884,
+          3917133,
+          3912781
+        ],
+        "grouped": [
+          4444708,
+          3395787,
+          3408888,
+          3387129,
+          3425871,
+          3386537
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 562656,
+        "indexed": 573520
+      },
+      "query_peak_bytes": {
+        "indexed": 1514432,
+        "hoisted": 1514192,
+        "grouped": 1282600
+      },
+      "timings_ns": [
+        {
+          "ordinary": 90566427,
+          "indexed": 43557112,
+          "hoisted": 38776004,
+          "grouped": 29231010
+        },
+        {
+          "indexed": 43471663,
+          "hoisted": 35799902,
+          "grouped": 29543394,
+          "ordinary": 89912406
+        },
+        {
+          "hoisted": 38549504,
+          "grouped": 29062347,
+          "ordinary": 88746658,
+          "indexed": 43167716
+        },
+        {
+          "grouped": 29036468,
+          "ordinary": 88917372,
+          "indexed": 43115631,
+          "hoisted": 35352313
+        },
+        {
+          "ordinary": 89262696,
+          "indexed": 46325724,
+          "hoisted": 35268702,
+          "grouped": 29270790
+        },
+        {
+          "indexed": 42869299,
+          "hoisted": 35272633,
+          "grouped": 28906399,
+          "ordinary": 89369557
+        },
+        {
+          "hoisted": 38250086,
+          "grouped": 28943148,
+          "ordinary": 88594070,
+          "indexed": 43248016
+        },
+        {
+          "grouped": 29062049,
+          "ordinary": 88970354,
+          "indexed": 43280754,
+          "hoisted": 35384871
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 89116525,
+        "indexed": 43264385,
+        "hoisted": 35592386.5,
+        "grouped": 29062198
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "ab",
+      "requested_unique": 1000,
+      "actual_groups": 991,
+      "builds_ns": {
+        "indexed": 4370354,
+        "grouped": 5144422
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3921899,
+          3920536,
+          3900098,
+          3904063,
+          3900079,
+          3888024
+        ],
+        "grouped": [
+          4424905,
+          4100511,
+          4119509,
+          4049451,
+          4054959,
+          4157838
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 722152,
+        "indexed": 573928
+      },
+      "query_peak_bytes": {
+        "indexed": 1534016,
+        "hoisted": 1533952,
+        "grouped": 1533992
+      },
+      "timings_ns": [
+        {
+          "ordinary": 85079855,
+          "indexed": 41584906,
+          "hoisted": 33899325,
+          "grouped": 40486244
+        },
+        {
+          "indexed": 41025369,
+          "hoisted": 33603353,
+          "grouped": 36476265,
+          "ordinary": 84645094
+        },
+        {
+          "hoisted": 36733588,
+          "grouped": 36662169,
+          "ordinary": 84228146,
+          "indexed": 41347323
+        },
+        {
+          "grouped": 36582310,
+          "ordinary": 84501280,
+          "indexed": 41607526,
+          "hoisted": 37465848
+        },
+        {
+          "ordinary": 84608481,
+          "indexed": 41482770,
+          "hoisted": 33953180,
+          "grouped": 36607707
+        },
+        {
+          "indexed": 44852620,
+          "hoisted": 33951111,
+          "grouped": 36858420,
+          "ordinary": 84132484
+        },
+        {
+          "hoisted": 33805251,
+          "grouped": 39631291,
+          "ordinary": 84139385,
+          "indexed": 41147751
+        },
+        {
+          "grouped": 36656540,
+          "ordinary": 84047011,
+          "indexed": 41179534,
+          "hoisted": 36930258
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 84364713,
+        "indexed": 41415046.5,
+        "hoisted": 33952145.5,
+        "grouped": 36659354.5
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 25,
+      "actual_groups": 25,
+      "builds_ns": {
+        "indexed": 6530331,
+        "grouped": 1536426
+      },
+      "build_samples_ns": {
+        "indexed": [
+          6184575,
+          6569531,
+          5866288,
+          5958852,
+          5893011,
+          5941852
+        ],
+        "grouped": [
+          1298044,
+          1250944,
+          1237717,
+          1172884,
+          1289713,
+          1202304
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 202952,
+        "indexed": 899616
+      },
+      "query_peak_bytes": {
+        "indexed": 279008,
+        "hoisted": 279008,
+        "grouped": 271704
+      },
+      "timings_ns": [
+        {
+          "ordinary": 25963132,
+          "indexed": 539034,
+          "hoisted": 429296,
+          "grouped": 370672
+        },
+        {
+          "indexed": 452536,
+          "hoisted": 442589,
+          "grouped": 347456,
+          "ordinary": 26008017
+        },
+        {
+          "hoisted": 479478,
+          "grouped": 383231,
+          "ordinary": 25946909,
+          "indexed": 513323
+        },
+        {
+          "grouped": 387131,
+          "ordinary": 25688649,
+          "indexed": 551129,
+          "hoisted": 426776
+        },
+        {
+          "ordinary": 25850028,
+          "indexed": 529302,
+          "hoisted": 423303,
+          "grouped": 380619
+        },
+        {
+          "indexed": 453328,
+          "hoisted": 414765,
+          "grouped": 350241,
+          "ordinary": 25089356
+        },
+        {
+          "hoisted": 462829,
+          "grouped": 386768,
+          "ordinary": 26206833,
+          "indexed": 510204
+        },
+        {
+          "grouped": 376852,
+          "ordinary": 25806911,
+          "indexed": 509793,
+          "hoisted": 445726
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 25898468.5,
+        "indexed": 511763.5,
+        "hoisted": 435942.5,
+        "grouped": 378735.5
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 250,
+      "actual_groups": 250,
+      "builds_ns": {
+        "indexed": 10445266,
+        "grouped": 4943824
+      },
+      "build_samples_ns": {
+        "indexed": [
+          14078551,
+          8516822,
+          8472857,
+          8483016,
+          8513401,
+          8474262
+        ],
+        "grouped": [
+          4518301,
+          4536713,
+          8286272,
+          4495252,
+          4517723,
+          7923433
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 2465424,
+        "indexed": 2649904
+      },
+      "query_peak_bytes": {
+        "indexed": 273800,
+        "hoisted": 273800,
+        "grouped": 268376
+      },
+      "timings_ns": [
+        {
+          "ordinary": 42464261,
+          "indexed": 750693,
+          "hoisted": 509205,
+          "grouped": 569701
+        },
+        {
+          "indexed": 524898,
+          "hoisted": 506983,
+          "grouped": 443900,
+          "ordinary": 41979132
+        },
+        {
+          "hoisted": 695354,
+          "grouped": 580016,
+          "ordinary": 42114932,
+          "indexed": 715590
+        },
+        {
+          "grouped": 553102,
+          "ordinary": 42010006,
+          "indexed": 766806,
+          "hoisted": 508509
+        },
+        {
+          "ordinary": 41951923,
+          "indexed": 745994,
+          "hoisted": 537288,
+          "grouped": 615566
+        },
+        {
+          "indexed": 542629,
+          "hoisted": 494690,
+          "grouped": 459440,
+          "ordinary": 42062075
+        },
+        {
+          "hoisted": 687822,
+          "grouped": 633892,
+          "ordinary": 41990978,
+          "indexed": 764891
+        },
+        {
+          "grouped": 609391,
+          "ordinary": 41990797,
+          "indexed": 744873,
+          "hoisted": 541963
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 42000492,
+        "indexed": 745433.5,
+        "hoisted": 523246.5,
+        "grouped": 574858.5
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 500,
+      "actual_groups": 500,
+      "builds_ns": {
+        "indexed": 19220891,
+        "grouped": 7972521
+      },
+      "build_samples_ns": {
+        "indexed": [
+          16868967,
+          10709314,
+          10896373,
+          17270458,
+          10849308,
+          15950507
+        ],
+        "grouped": [
+          7779490,
+          12644544,
+          13785901,
+          7685098,
+          13795336,
+          7528356
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 3775580,
+        "indexed": 3748784
+      },
+      "query_peak_bytes": {
+        "indexed": 274544,
+        "hoisted": 273384,
+        "grouped": 269768
+      },
+      "timings_ns": [
+        {
+          "ordinary": 42589032,
+          "indexed": 777411,
+          "hoisted": 526782,
+          "grouped": 673295
+        },
+        {
+          "indexed": 549410,
+          "hoisted": 523900,
+          "grouped": 508763,
+          "ordinary": 42285491
+        },
+        {
+          "hoisted": 717884,
+          "grouped": 675528,
+          "ordinary": 42422705,
+          "indexed": 757525
+        },
+        {
+          "grouped": 662317,
+          "ordinary": 42558374,
+          "indexed": 738967,
+          "hoisted": 549322
+        },
+        {
+          "ordinary": 42516768,
+          "indexed": 755772,
+          "hoisted": 543637,
+          "grouped": 649769
+        },
+        {
+          "indexed": 580093,
+          "hoisted": 506691,
+          "grouped": 526362,
+          "ordinary": 42288012
+        },
+        {
+          "hoisted": 743585,
+          "grouped": 661159,
+          "ordinary": 42339245,
+          "indexed": 777151
+        },
+        {
+          "grouped": 640875,
+          "ordinary": 42365160,
+          "indexed": 749776,
+          "hoisted": 557561
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 42393932.5,
+        "indexed": 752774,
+        "hoisted": 546479.5,
+        "grouped": 655464
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 750,
+      "actual_groups": 750,
+      "builds_ns": {
+        "indexed": 21129023,
+        "grouped": 17869044
+      },
+      "build_samples_ns": {
+        "indexed": [
+          12672008,
+          12548982,
+          16534177,
+          16890316,
+          17352855,
+          12129355
+        ],
+        "grouped": [
+          15886404,
+          16010209,
+          16350457,
+          10848623,
+          10923057,
+          16003692
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 6359644,
+        "indexed": 6062328
+      },
+      "query_peak_bytes": {
+        "indexed": 276992,
+        "hoisted": 276448,
+        "grouped": 273960
+      },
+      "timings_ns": [
+        {
+          "ordinary": 42379860,
+          "indexed": 879525,
+          "hoisted": 585578,
+          "grouped": 839940
+        },
+        {
+          "indexed": 607196,
+          "hoisted": 566810,
+          "grouped": 607773,
+          "ordinary": 42366958
+        },
+        {
+          "hoisted": 831102,
+          "grouped": 787191,
+          "ordinary": 42309274,
+          "indexed": 854865
+        },
+        {
+          "grouped": 770514,
+          "ordinary": 42163348,
+          "indexed": 843599,
+          "hoisted": 591243
+        },
+        {
+          "ordinary": 42141086,
+          "indexed": 904692,
+          "hoisted": 586129,
+          "grouped": 860523
+        },
+        {
+          "indexed": 605665,
+          "hoisted": 565164,
+          "grouped": 596093,
+          "ordinary": 42774139
+        },
+        {
+          "hoisted": 1062873,
+          "grouped": 945577,
+          "ordinary": 42950837,
+          "indexed": 1105418
+        },
+        {
+          "grouped": 938143,
+          "ordinary": 42720375,
+          "indexed": 1048916,
+          "hoisted": 571674
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 42373409,
+        "indexed": 867195,
+        "hoisted": 585853.5,
+        "grouped": 813565.5
+      }
+    },
+    {
+      "seed": 291,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 1000,
+      "actual_groups": 1000,
+      "builds_ns": {
+        "indexed": 25424259,
+        "grouped": 15473664
+      },
+      "build_samples_ns": {
+        "indexed": [
+          20182322,
+          19568828,
+          19697367,
+          18316792,
+          18769212,
+          19851583
+        ],
+        "grouped": [
+          19271684,
+          19279208,
+          14161304,
+          17898545,
+          19457412,
+          19677679
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 7451596,
+        "indexed": 7505456
+      },
+      "query_peak_bytes": {
+        "indexed": 274288,
+        "hoisted": 273640,
+        "grouped": 273768
+      },
+      "timings_ns": [
+        {
+          "ordinary": 43309550,
+          "indexed": 894676,
+          "hoisted": 573862,
+          "grouped": 834957
+        },
+        {
+          "indexed": 634388,
+          "hoisted": 566304,
+          "grouped": 647029,
+          "ordinary": 42981091
+        },
+        {
+          "hoisted": 863114,
+          "grouped": 817394,
+          "ordinary": 42929512,
+          "indexed": 864213
+        },
+        {
+          "grouped": 810932,
+          "ordinary": 43547105,
+          "indexed": 1108908,
+          "hoisted": 581538
+        },
+        {
+          "ordinary": 43368928,
+          "indexed": 1042015,
+          "hoisted": 601586,
+          "grouped": 930569
+        },
+        {
+          "indexed": 654920,
+          "hoisted": 563809,
+          "grouped": 683021,
+          "ordinary": 42987523
+        },
+        {
+          "hoisted": 840482,
+          "grouped": 851780,
+          "ordinary": 43131264,
+          "indexed": 878265
+        },
+        {
+          "grouped": 859060,
+          "ordinary": 43106779,
+          "indexed": 876145,
+          "hoisted": 574512
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 43119021.5,
+        "indexed": 877205,
+        "hoisted": 578025,
+        "grouped": 826175.5
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "ab",
+      "requested_unique": 25,
+      "actual_groups": 25,
+      "builds_ns": {
+        "indexed": 3156081,
+        "grouped": 1113410
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3226462,
+          3073221,
+          2936025,
+          3013734,
+          2968311,
+          2983970
+        ],
+        "grouped": [
+          835061,
+          806322,
+          834600,
+          797577,
+          833533,
+          791823
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 63384,
+        "indexed": 579904
+      },
+      "query_peak_bytes": {
+        "indexed": 1556768,
+        "hoisted": 1556528,
+        "grouped": 564192
+      },
+      "timings_ns": [
+        {
+          "ordinary": 65870968,
+          "indexed": 42355611,
+          "hoisted": 31557261,
+          "grouped": 2675772
+        },
+        {
+          "indexed": 39267714,
+          "hoisted": 31757988,
+          "grouped": 2681682,
+          "ordinary": 65826281
+        },
+        {
+          "hoisted": 34271451,
+          "grouped": 2689211,
+          "ordinary": 64784743,
+          "indexed": 39389383
+        },
+        {
+          "grouped": 2668088,
+          "ordinary": 64722548,
+          "indexed": 39108737,
+          "hoisted": 31643174
+        },
+        {
+          "ordinary": 65210173,
+          "indexed": 39450449,
+          "hoisted": 35832800,
+          "grouped": 2719277
+        },
+        {
+          "indexed": 39837418,
+          "hoisted": 32006802,
+          "grouped": 2698374,
+          "ordinary": 66066309
+        },
+        {
+          "hoisted": 32117800,
+          "grouped": 2694264,
+          "ordinary": 64691407,
+          "indexed": 42334789
+        },
+        {
+          "grouped": 2669571,
+          "ordinary": 64738017,
+          "indexed": 39433044,
+          "hoisted": 31795735
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 64997458,
+        "indexed": 39441746.5,
+        "hoisted": 31901268.5,
+        "grouped": 2685446.5
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "ab",
+      "requested_unique": 250,
+      "actual_groups": 248,
+      "builds_ns": {
+        "indexed": 4405794,
+        "grouped": 1985673
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3947513,
+          3942167,
+          3915990,
+          3876134,
+          3875055,
+          3859772
+        ],
+        "grouped": [
+          2090659,
+          1887514,
+          1853176,
+          1836272,
+          1845513,
+          1890051
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 199728,
+        "indexed": 569280
+      },
+      "query_peak_bytes": {
+        "indexed": 1508640,
+        "hoisted": 1508400,
+        "grouped": 778912
+      },
+      "timings_ns": [
+        {
+          "ordinary": 86906249,
+          "indexed": 41207524,
+          "hoisted": 36138623,
+          "grouped": 10457771
+        },
+        {
+          "indexed": 40998161,
+          "hoisted": 33521456,
+          "grouped": 10401166,
+          "ordinary": 86177388
+        },
+        {
+          "hoisted": 33843189,
+          "grouped": 10490550,
+          "ordinary": 86395407,
+          "indexed": 44512770
+        },
+        {
+          "grouped": 10570256,
+          "ordinary": 85660864,
+          "indexed": 41373652,
+          "hoisted": 33689779
+        },
+        {
+          "ordinary": 85806303,
+          "indexed": 41159605,
+          "hoisted": 37061066,
+          "grouped": 10487270
+        },
+        {
+          "indexed": 41210804,
+          "hoisted": 33385949,
+          "grouped": 10519683,
+          "ordinary": 85997002
+        },
+        {
+          "hoisted": 33601278,
+          "grouped": 10615844,
+          "ordinary": 85639897,
+          "indexed": 44547110
+        },
+        {
+          "grouped": 10513001,
+          "ordinary": 85705549,
+          "indexed": 41769421,
+          "hoisted": 33834224
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 85901652.5,
+        "indexed": 41292228,
+        "hoisted": 33762001.5,
+        "grouped": 10501775.5
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "ab",
+      "requested_unique": 500,
+      "actual_groups": 495,
+      "builds_ns": {
+        "indexed": 4502491,
+        "grouped": 2971958
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3965540,
+          3935935,
+          3935923,
+          3950505,
+          3973315,
+          3897937
+        ],
+        "grouped": [
+          3712383,
+          2680503,
+          2615173,
+          2648391,
+          2665639,
+          2653705
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 376560,
+        "indexed": 573552
+      },
+      "query_peak_bytes": {
+        "indexed": 1560608,
+        "hoisted": 1560368,
+        "grouped": 1047296
+      },
+      "timings_ns": [
+        {
+          "ordinary": 93868563,
+          "indexed": 44419274,
+          "hoisted": 35951997,
+          "grouped": 20356918
+        },
+        {
+          "indexed": 47133360,
+          "hoisted": 35770478,
+          "grouped": 20057063,
+          "ordinary": 92713251
+        },
+        {
+          "hoisted": 36517524,
+          "grouped": 19961049,
+          "ordinary": 93196134,
+          "indexed": 43749808
+        },
+        {
+          "grouped": 20129005,
+          "ordinary": 92874890,
+          "indexed": 47549326,
+          "hoisted": 35667720
+        },
+        {
+          "ordinary": 93393920,
+          "indexed": 44421416,
+          "hoisted": 36025821,
+          "grouped": 20577934
+        },
+        {
+          "indexed": 47943343,
+          "hoisted": 35747312,
+          "grouped": 20240189,
+          "ordinary": 92543654
+        },
+        {
+          "hoisted": 35938519,
+          "grouped": 20126778,
+          "ordinary": 92755876,
+          "indexed": 44400238
+        },
+        {
+          "grouped": 20394251,
+          "ordinary": 93369209,
+          "indexed": 47775770,
+          "hoisted": 36110556
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 93035512,
+        "indexed": 45777388,
+        "hoisted": 35945258,
+        "grouped": 20184597
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "ab",
+      "requested_unique": 750,
+      "actual_groups": 735,
+      "builds_ns": {
+        "indexed": 4435745,
+        "grouped": 3652117
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3985405,
+          3987222,
+          3996356,
+          3975783,
+          3969103,
+          3957933
+        ],
+        "grouped": [
+          3577107,
+          3458293,
+          3428085,
+          3405819,
+          3415367,
+          3391907
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 556808,
+        "indexed": 573528
+      },
+      "query_peak_bytes": {
+        "indexed": 1525312,
+        "hoisted": 1525136,
+        "grouped": 1278720
+      },
+      "timings_ns": [
+        {
+          "ordinary": 86053156,
+          "indexed": 41315076,
+          "hoisted": 33626380,
+          "grouped": 27461734
+        },
+        {
+          "indexed": 44935349,
+          "hoisted": 33686344,
+          "grouped": 27726070,
+          "ordinary": 84775840
+        },
+        {
+          "hoisted": 33298847,
+          "grouped": 27185543,
+          "ordinary": 84977329,
+          "indexed": 40847114
+        },
+        {
+          "grouped": 27366098,
+          "ordinary": 84754125,
+          "indexed": 44026080,
+          "hoisted": 33361654
+        },
+        {
+          "ordinary": 84536147,
+          "indexed": 40943673,
+          "hoisted": 33464303,
+          "grouped": 27153091
+        },
+        {
+          "indexed": 44734818,
+          "hoisted": 33550759,
+          "grouped": 27614875,
+          "ordinary": 84833793
+        },
+        {
+          "hoisted": 33354098,
+          "grouped": 27309032,
+          "ordinary": 84626881,
+          "indexed": 41011264
+        },
+        {
+          "grouped": 27498762,
+          "ordinary": 85118589,
+          "indexed": 44582951,
+          "hoisted": 33717178
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 84804816.5,
+        "indexed": 42670578,
+        "hoisted": 33507531,
+        "grouped": 27413916
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "ab",
+      "requested_unique": 1000,
+      "actual_groups": 977,
+      "builds_ns": {
+        "indexed": 4635769,
+        "grouped": 4384257
+      },
+      "build_samples_ns": {
+        "indexed": [
+          3986522,
+          3953501,
+          3939091,
+          3950271,
+          3975109,
+          3959333
+        ],
+        "grouped": [
+          4405162,
+          4136869,
+          4086343,
+          4921390,
+          4061932,
+          4076845
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 715008,
+        "indexed": 574960
+      },
+      "query_peak_bytes": {
+        "indexed": 1543552,
+        "hoisted": 1543312,
+        "grouped": 1529880
+      },
+      "timings_ns": [
+        {
+          "ordinary": 91211732,
+          "indexed": 46104911,
+          "hoisted": 35175188,
+          "grouped": 38029897
+        },
+        {
+          "indexed": 43190468,
+          "hoisted": 39100487,
+          "grouped": 37868561,
+          "ordinary": 90682420
+        },
+        {
+          "hoisted": 35228858,
+          "grouped": 37679052,
+          "ordinary": 90413279,
+          "indexed": 45772225
+        },
+        {
+          "grouped": 37509871,
+          "ordinary": 89946347,
+          "indexed": 42467563,
+          "hoisted": 35004889
+        },
+        {
+          "ordinary": 90198874,
+          "indexed": 45566959,
+          "hoisted": 34971801,
+          "grouped": 37701291
+        },
+        {
+          "indexed": 42756183,
+          "hoisted": 38198084,
+          "grouped": 37751083,
+          "ordinary": 90694880
+        },
+        {
+          "hoisted": 35628328,
+          "grouped": 37908650,
+          "ordinary": 90042486,
+          "indexed": 42730162
+        },
+        {
+          "grouped": 40476691,
+          "ordinary": 89852209,
+          "indexed": 42740711,
+          "hoisted": 34788774
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 90306076.5,
+        "indexed": 42973325.5,
+        "hoisted": 35202023,
+        "grouped": 37809822
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 25,
+      "actual_groups": 25,
+      "builds_ns": {
+        "indexed": 6747086,
+        "grouped": 1507937
+      },
+      "build_samples_ns": {
+        "indexed": [
+          6008746,
+          5913352,
+          5859602,
+          5904235,
+          5726460,
+          5872981
+        ],
+        "grouped": [
+          1261593,
+          1227594,
+          1303615,
+          1242003,
+          1256626,
+          1247466
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 202864,
+        "indexed": 899488
+      },
+      "query_peak_bytes": {
+        "indexed": 271072,
+        "hoisted": 271072,
+        "grouped": 269584
+      },
+      "timings_ns": [
+        {
+          "ordinary": 26548424,
+          "indexed": 433563,
+          "hoisted": 350540,
+          "grouped": 337741
+        },
+        {
+          "indexed": 370132,
+          "hoisted": 338856,
+          "grouped": 316618,
+          "ordinary": 26767303
+        },
+        {
+          "hoisted": 399143,
+          "grouped": 327250,
+          "ordinary": 26465331,
+          "indexed": 430490
+        },
+        {
+          "grouped": 339317,
+          "ordinary": 26367020,
+          "indexed": 426643,
+          "hoisted": 396293
+        },
+        {
+          "ordinary": 26367270,
+          "indexed": 450758,
+          "hoisted": 349785,
+          "grouped": 316895
+        },
+        {
+          "indexed": 401340,
+          "hoisted": 351431,
+          "grouped": 307537,
+          "ordinary": 26907103
+        },
+        {
+          "hoisted": 447301,
+          "grouped": 336824,
+          "ordinary": 26426645,
+          "indexed": 460016
+        },
+        {
+          "grouped": 330059,
+          "ordinary": 26392996,
+          "indexed": 432636,
+          "hoisted": 349334
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 26445988,
+        "indexed": 431563,
+        "hoisted": 350985.5,
+        "grouped": 328654.5
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 250,
+      "actual_groups": 250,
+      "builds_ns": {
+        "indexed": 15518595,
+        "grouped": 4878291
+      },
+      "build_samples_ns": {
+        "indexed": [
+          8818950,
+          8670325,
+          8685507,
+          12127786,
+          8624075,
+          12562870
+        ],
+        "grouped": [
+          4666692,
+          9006020,
+          4596125,
+          4647499,
+          4619004,
+          4605554
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 2578712,
+        "indexed": 2650128
+      },
+      "query_peak_bytes": {
+        "indexed": 275704,
+        "hoisted": 274456,
+        "grouped": 269008
+      },
+      "timings_ns": [
+        {
+          "ordinary": 42470993,
+          "indexed": 694783,
+          "hoisted": 506445,
+          "grouped": 530736
+        },
+        {
+          "indexed": 518990,
+          "hoisted": 472256,
+          "grouped": 442223,
+          "ordinary": 42260104
+        },
+        {
+          "hoisted": 684827,
+          "grouped": 526073,
+          "ordinary": 42289888,
+          "indexed": 694859
+        },
+        {
+          "grouped": 555792,
+          "ordinary": 42214972,
+          "indexed": 706791,
+          "hoisted": 485538
+        },
+        {
+          "ordinary": 42222441,
+          "indexed": 714035,
+          "hoisted": 494174,
+          "grouped": 534482
+        },
+        {
+          "indexed": 514860,
+          "hoisted": 466334,
+          "grouped": 437813,
+          "ordinary": 42109894
+        },
+        {
+          "hoisted": 644729,
+          "grouped": 556113,
+          "ordinary": 42271144,
+          "indexed": 694921
+        },
+        {
+          "grouped": 537461,
+          "ordinary": 42146261,
+          "indexed": 682483,
+          "hoisted": 499330
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 42241272.5,
+        "indexed": 694821,
+        "hoisted": 496752,
+        "grouped": 532609
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 500,
+      "actual_groups": 500,
+      "builds_ns": {
+        "indexed": 13067261,
+        "grouped": 13413225
+      },
+      "build_samples_ns": {
+        "indexed": [
+          10871437,
+          15408151,
+          10623043,
+          10643715,
+          14781116,
+          10535135
+        ],
+        "grouped": [
+          12482722,
+          7600118,
+          12282148,
+          7512822,
+          7577395,
+          12022685
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 3695220,
+        "indexed": 3862616
+      },
+      "query_peak_bytes": {
+        "indexed": 276048,
+        "hoisted": 274352,
+        "grouped": 270344
+      },
+      "timings_ns": [
+        {
+          "ordinary": 43886233,
+          "indexed": 785677,
+          "hoisted": 523459,
+          "grouped": 694818
+        },
+        {
+          "indexed": 556562,
+          "hoisted": 530295,
+          "grouped": 516915,
+          "ordinary": 43512723
+        },
+        {
+          "hoisted": 758950,
+          "grouped": 656252,
+          "ordinary": 42878925,
+          "indexed": 779118
+        },
+        {
+          "grouped": 668574,
+          "ordinary": 42636415,
+          "indexed": 789644,
+          "hoisted": 548361
+        },
+        {
+          "ordinary": 42663269,
+          "indexed": 787682,
+          "hoisted": 546830,
+          "grouped": 666468
+        },
+        {
+          "indexed": 588750,
+          "hoisted": 521813,
+          "grouped": 529864,
+          "ordinary": 42667133
+        },
+        {
+          "hoisted": 738403,
+          "grouped": 695814,
+          "ordinary": 42647249,
+          "indexed": 774562
+        },
+        {
+          "grouped": 667179,
+          "ordinary": 42640853,
+          "indexed": 785220,
+          "hoisted": 531164
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 42665201,
+        "indexed": 782169,
+        "hoisted": 538997,
+        "grouped": 666823.5
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 750,
+      "actual_groups": 750,
+      "builds_ns": {
+        "indexed": 22474371,
+        "grouped": 11417195
+      },
+      "build_samples_ns": {
+        "indexed": [
+          18362758,
+          16874211,
+          17563315,
+          17345150,
+          12103971,
+          16391056
+        ],
+        "grouped": [
+          16707087,
+          10902724,
+          10872523,
+          15765873,
+          16135802,
+          10870293
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 6182268,
+        "indexed": 6074528
+      },
+      "query_peak_bytes": {
+        "indexed": 274496,
+        "hoisted": 273616,
+        "grouped": 271848
+      },
+      "timings_ns": [
+        {
+          "ordinary": 43104749,
+          "indexed": 874956,
+          "hoisted": 528816,
+          "grouped": 784734
+        },
+        {
+          "indexed": 579270,
+          "hoisted": 521986,
+          "grouped": 596994,
+          "ordinary": 42864619
+        },
+        {
+          "hoisted": 833829,
+          "grouped": 826474,
+          "ordinary": 43391693,
+          "indexed": 1033520
+        },
+        {
+          "grouped": 897490,
+          "ordinary": 43241498,
+          "indexed": 1016561,
+          "hoisted": 531367
+        },
+        {
+          "ordinary": 43150299,
+          "indexed": 995788,
+          "hoisted": 532280,
+          "grouped": 905579
+        },
+        {
+          "indexed": 591826,
+          "hoisted": 523421,
+          "grouped": 581474,
+          "ordinary": 42898907
+        },
+        {
+          "hoisted": 882278,
+          "grouped": 844606,
+          "ordinary": 42947581,
+          "indexed": 971172
+        },
+        {
+          "grouped": 855016,
+          "ordinary": 42777981,
+          "indexed": 924314,
+          "hoisted": 528895
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 43026165,
+        "indexed": 947743,
+        "hoisted": 530131,
+        "grouped": 835540
+      }
+    },
+    {
+      "seed": 292,
+      "alphabet": "abcdefghijklmnopqrstuvwxyzåäö",
+      "requested_unique": 1000,
+      "actual_groups": 1000,
+      "builds_ns": {
+        "indexed": 23691390,
+        "grouped": 21307007
+      },
+      "build_samples_ns": {
+        "indexed": [
+          20562769,
+          14039625,
+          17737743,
+          19312804,
+          19625544,
+          14380728
+        ],
+        "grouped": [
+          20059978,
+          20119893,
+          18837319,
+          19235610,
+          20512519,
+          21883392
+        ]
+      },
+      "build_peak_bytes": {
+        "grouped": 7714868,
+        "indexed": 7513176
+      },
+      "query_peak_bytes": {
+        "indexed": 274768,
+        "hoisted": 274168,
+        "grouped": 274296
+      },
+      "timings_ns": [
+        {
+          "ordinary": 43113143,
+          "indexed": 838967,
+          "hoisted": 597114,
+          "grouped": 852537
+        },
+        {
+          "indexed": 636722,
+          "hoisted": 581080,
+          "grouped": 635719,
+          "ordinary": 42894205
+        },
+        {
+          "hoisted": 774285,
+          "grouped": 776627,
+          "ordinary": 42796925,
+          "indexed": 781184
+        },
+        {
+          "grouped": 779009,
+          "ordinary": 42883682,
+          "indexed": 814907,
+          "hoisted": 567283
+        },
+        {
+          "ordinary": 42852673,
+          "indexed": 804335,
+          "hoisted": 598366,
+          "grouped": 787786
+        },
+        {
+          "indexed": 620244,
+          "hoisted": 564466,
+          "grouped": 621122,
+          "ordinary": 42926803
+        },
+        {
+          "hoisted": 770859,
+          "grouped": 787873,
+          "ordinary": 42832932,
+          "indexed": 835777
+        },
+        {
+          "grouped": 857654,
+          "ordinary": 43406114,
+          "indexed": 1135385,
+          "hoisted": 574991
+        }
+      ],
+      "exact_scores": 32000,
+      "medians_ns": {
+        "ordinary": 42888943.5,
+        "indexed": 809621,
+        "hoisted": 589097,
+        "grouped": 783397.5
+      }
+    }
+  ]
+}
