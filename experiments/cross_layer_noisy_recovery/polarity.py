@@ -12,11 +12,15 @@ class ScopedToken:
 def scoped_tokens(text):
     excluded = False
     result = []
-    for match in re.finditer(r"[^\W_]+|[.,;:!?]", text):
+    matches = tuple(re.finditer(r"[^\W_]+|[.,;:!?]", text))
+    for i, match in enumerate(matches):
         surface = match.group()
         word = surface.casefold()
         if word in (".", ",", ";", ":", "!", "?", "men"):
             excluded = False
+        elif word == "inte" and i + 1 < len(matches) and matches[i + 1].group().casefold() == "bara":
+            # "inte bara" is not ordinary exclusion.
+            continue
         elif word in ("inte", "utan", "inga", "ingen", "inget"):
             excluded = True
         else:
