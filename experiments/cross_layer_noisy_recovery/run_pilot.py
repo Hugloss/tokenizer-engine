@@ -7,6 +7,7 @@ from tokenizer_engine.compounds import CompoundTokenizer
 from .baselines import predict
 from .compound_matching import predict_compound
 from .evaluate import evaluate
+from .polarity_matching import predict_polar
 from .inflection import ReviewedHeadForms
 
 ROOT = Path(__file__).parent
@@ -27,10 +28,13 @@ def run():
             {row["family"] for row in rows if row["split"] == "holdout"}):
         raise ValueError("lexical family leakage")
     results = {}
-    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads"):
+    for method in ("abstain", "word", "trigram", "components", "heads", "inflected_heads", "polar"):
         if method in ("abstain", "word", "trigram"):
             def model(source, candidates):
                 return predict(source.text, candidates, method)
+        elif method == "polar":
+            def model(source, candidates):
+                return predict_polar(source, candidates, splitter, head_forms=forms)
         else:
             def model(source, candidates):
                 return predict_compound(source, candidates, splitter,
