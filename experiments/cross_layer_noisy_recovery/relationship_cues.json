@@ -1,0 +1,62 @@
+{
+  "qualification": "Authored after pilot inspection; diagnostic only. Cue mappings are hypotheses, not general synonyms.",
+  "activities": {
+    "lagar": "repair",
+    "lagning": "repair",
+    "reparerar": "repair",
+    "reparation": "repair",
+    "säljer": "sell",
+    "handel": "sell",
+    "detaljhandel": "sell",
+    "underhåller": "maintain",
+    "skötsel": "maintain"
+  },
+  "objects": {
+    "cyklar": "bicycle",
+    "cykel": "bicycle",
+    "skor": "shoe",
+    "fotbeklädnad": "shoe",
+    "fönsterrutor": "window",
+    "fönsterglas": "window",
+    "skogsvägar": "road",
+    "vägar": "road"
+  },
+  "candidate_pairs": {
+    "cycle_repair": [
+      [
+        "repair",
+        "bicycle"
+      ]
+    ],
+    "cycle_sales": [
+      [
+        "sell",
+        "bicycle"
+      ]
+    ],
+    "shoe_repair": [
+      [
+        "repair",
+        "shoe"
+      ]
+    ],
+    "shoe_sales": [
+      [
+        "sell",
+        "shoe"
+      ]
+    ],
+    "glass_repair": [
+      [
+        "repair",
+        "window"
+      ]
+    ],
+    "road_maintenance": [
+      [
+        "maintain",
+        "road"
+      ]
+    ]
+  }
+}

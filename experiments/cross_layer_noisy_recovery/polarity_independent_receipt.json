@@ -1,0 +1,348 @@
+{
+  "qualification": "Independent JavaScript exhaustive-path reproduction, not native Python parity; authored nonblind pilot.",
+  "source": "bd1d047e1db9eaadc5b9a7193af6b52ba4e015fc",
+  "summary": {
+    "control": {
+      "correct": 8,
+      "answerable": 4,
+      "abstentions": 4,
+      "covered": 9,
+      "wrong": 5
+    },
+    "polar": {
+      "correct": 9,
+      "answerable": 5,
+      "abstentions": 4,
+      "covered": 8,
+      "wrong": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "XL001",
+      "split": "dev",
+      "gold": "cycle_repair",
+      "positive": [
+        "cykelverkstad",
+        "cyklar",
+        "i",
+        "lagar",
+        "verkstad",
+        "vi",
+        "vår"
+      ],
+      "excluded": [],
+      "control": "cycle_sales",
+      "polar": "cycle_sales"
+    },
+    {
+      "id": "XL002",
+      "split": "dev",
+      "gold": "cycle_sales",
+      "positive": [
+        "cyklar",
+        "säljer",
+        "utför",
+        "vi"
+      ],
+      "excluded": [
+        "reparationer"
+      ],
+      "control": "cycle_sales",
+      "polar": "cycle_sales"
+    },
+    {
+      "id": "XL003",
+      "split": "dev",
+      "gold": "glass_repair",
+      "positive": [
+        "fönsterrutor",
+        "reparerar",
+        "ruta",
+        "spruckna",
+        "vi"
+      ],
+      "excluded": [],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL004",
+      "split": "dev",
+      "gold": "ice_cream",
+      "positive": [
+        "av",
+        "glass",
+        "mjölk",
+        "tillverkar",
+        "vi"
+      ],
+      "excluded": [],
+      "control": "bird_survey",
+      "polar": "bird_survey"
+    },
+    {
+      "id": "XL005",
+      "split": "dev",
+      "gold": "filter",
+      "positive": [
+        "filter",
+        "pump",
+        "till",
+        "vattenpump"
+      ],
+      "excluded": [
+        "pumpen",
+        "själva"
+      ],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL006",
+      "split": "dev",
+      "gold": "pump",
+      "positive": [
+        "en",
+        "pump",
+        "reservdelen",
+        "är"
+      ],
+      "excluded": [
+        "ett",
+        "filter"
+      ],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL007",
+      "split": "dev",
+      "gold": null,
+      "positive": [
+        "erbjuder",
+        "vi",
+        "zorfel"
+      ],
+      "excluded": [
+        "beskrivning",
+        "närmare"
+      ],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL008",
+      "split": "dev",
+      "gold": "road_maintenance",
+      "positive": [
+        "skogsvägar",
+        "underhåller",
+        "vi",
+        "väg"
+      ],
+      "excluded": [],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL009",
+      "split": "holdout",
+      "gold": "shoe_repair",
+      "positive": [
+        "lagar",
+        "skor",
+        "säljer",
+        "vi"
+      ],
+      "excluded": [
+        "nya",
+        "skor"
+      ],
+      "control": "shoe_sales",
+      "polar": null
+    },
+    {
+      "id": "XL010",
+      "split": "holdout",
+      "gold": "shoe_sales",
+      "positive": [
+        "nya",
+        "skor",
+        "säljer",
+        "vi"
+      ],
+      "excluded": [
+        "att",
+        "dem",
+        "laga"
+      ],
+      "control": "shoe_sales",
+      "polar": "shoe_sales"
+    },
+    {
+      "id": "XL011",
+      "split": "holdout",
+      "gold": "roof_sheet",
+      "positive": [
+        "plåt",
+        "reservdelen",
+        "takplåt",
+        "är"
+      ],
+      "excluded": [
+        "en",
+        "lucka",
+        "taklucka"
+      ],
+      "control": "roof_sheet",
+      "polar": "roof_sheet"
+    },
+    {
+      "id": "XL012",
+      "split": "holdout",
+      "gold": "roof_hatch",
+      "positive": [
+        "levererar",
+        "lucka",
+        "takluckor",
+        "vi"
+      ],
+      "excluded": [
+        "plåt",
+        "takplåt"
+      ],
+      "control": "roof_sheet",
+      "polar": "roof_hatch"
+    },
+    {
+      "id": "XL013",
+      "split": "holdout",
+      "gold": "bird_survey",
+      "positive": [
+        "bon",
+        "deras",
+        "inventerar",
+        "och",
+        "vi",
+        "örnar"
+      ],
+      "excluded": [],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL014",
+      "split": "holdout",
+      "gold": null,
+      "positive": [
+        "namnet",
+        "på",
+        "saknas",
+        "verksamheten",
+        "verksamhetsområde",
+        "är",
+        "örnar"
+      ],
+      "excluded": [],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL015",
+      "split": "holdout",
+      "gold": "plant_cultivation",
+      "positive": [
+        "glas",
+        "odlar",
+        "tomater",
+        "under",
+        "w3xthuset"
+      ],
+      "excluded": [],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL016",
+      "split": "holdout",
+      "gold": null,
+      "positive": [
+        "ett",
+        "namn",
+        "vexthuset",
+        "är"
+      ],
+      "excluded": [
+        "verksamhetsbeskrivning"
+      ],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL017",
+      "split": "holdout",
+      "gold": "car_travel",
+      "positive": [
+        "bilade",
+        "europa",
+        "genom",
+        "semestern",
+        "under",
+        "vi"
+      ],
+      "excluded": [],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL018",
+      "split": "holdout",
+      "gold": "concrete_demolition",
+      "positive": [
+        "betonggolvet",
+        "bilade",
+        "i",
+        "källaren",
+        "upp",
+        "vi"
+      ],
+      "excluded": [],
+      "control": "roof_hatch",
+      "polar": "roof_hatch"
+    },
+    {
+      "id": "XL019",
+      "split": "holdout",
+      "gold": null,
+      "positive": [
+        "erbjuder",
+        "nervok",
+        "vi"
+      ],
+      "excluded": [
+        "information",
+        "ytterligare"
+      ],
+      "control": null,
+      "polar": null
+    },
+    {
+      "id": "XL020",
+      "split": "holdout",
+      "gold": "workplace",
+      "positive": [
+        "arbete",
+        "arbetsplatsen",
+        "där",
+        "en",
+        "plats",
+        "utförs",
+        "är"
+      ],
+      "excluded": [],
+      "control": "workplace",
+      "polar": "workplace"
+    }
+  ]
+}
