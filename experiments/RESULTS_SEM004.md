@@ -55,3 +55,7 @@ Next: target-span and directional features, grammatical relationships, learned w
 ## Unified verification entry point
 
 Run `python experiments/run_sem004_diagnostics.py > sem004_results.json` from the repository root. The runner records revision, dirty status, Python version, each script's output and exit status; it continues after individual failures and exits nonzero if any fail. Default timeout is 60 seconds per script. Store output outside the checkout if a clean-tree record is required. Inventory verified 9/9; native runner execution remains pending. WORD010 and full repository tests remain separate requirements.
+
+## F8/F11 directional occurrence diagnostic
+
+`sem004_directional_diagnostic.py` (c9c4029431a30e3d4c854a3941a5a77e56deadbb) adds left/right token features and original character spans for each exact target occurrence. JS reproduction: development 6/8 (two wrong: bearing->layer, warehouse->beer), competing 4/4; combined 10/12, versus F3 9/12 with zero wrong. No independent improvement established. Multi-occurrence span controls implemented, not semantic accuracy verified. Native execution pending. F9/F10/F12/F13/F14 remain outstanding.
