@@ -14,14 +14,24 @@ class MentionCompound:
     snapshot: CompoundSnapshot
 
 
-def prepare_document_compounds(document, tokenizer):
+def selected_spans(document, mentions=None):
+    if not isinstance(document, ContextDocument):
+        raise TypeError("expected ContextDocument")
+    spans = document.words if mentions is None else tuple(mentions)
+    indices = tuple(document.require_mention(span) for span in spans)
+    if len(set(indices)) != len(indices):
+        raise ValueError("duplicate mention")
+    return spans
+
+
+def prepare_document_compounds(document, tokenizer, *, mentions=None):
     if not isinstance(document, ContextDocument):
         raise TypeError("expected ContextDocument")
     if not isinstance(tokenizer, CompoundTokenizer):
         raise TypeError("expected CompoundTokenizer")
     cache = {}
     result = []
-    for span in document.words:
+    for span in selected_spans(document, mentions):
         document.require_mention(span)
         if document.text[span.start:span.end] != span.surface:
             raise ValueError("invalid original span")
