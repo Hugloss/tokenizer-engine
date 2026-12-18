@@ -1,0 +1,3 @@
+# Evidence state diagnostic
+
+Executed JavaScript reproduction on suffix counts f/ef={v:2,f:2}, ref={v:2}, hef={f:2}. At minimum 2: bref alternatives (.75 brev/.25 bref), chef identity_only (1.0), lif alternatives (.5/.5), hus and empty unknown (no candidates). At minimum 5 the first three become insufficient, the last two remain unknown. Ten configurations. No Python execution or independent corpus. Identity-only probability remains conditional on local observed alternatives, not calibrated confidence. Missing evidence now yields no selection, not identity certainty. Original surface is retained independently. Insufficient state currently discards subthreshold counts; future provenance should retain them. No production integration.
