@@ -1,4 +1,4 @@
-"""Run all nine SEM004 diagnostics; emit JSON and fail on any failure."""
+"""Run all ten SEM004 diagnostics; emit JSON and fail on any failure."""
 import json
 import os
 from pathlib import Path
@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = tuple("sem004_" + name + "_diagnostic.py" for name in (
     "recursive", "packed", "frequency", "learned", "context",
-    "fusion", "semantic", "competing", "window",
+    "fusion", "semantic", "competing", "window", "directional",
 ))
 
 
