@@ -14,8 +14,8 @@ def load(path):
         if not line:
             continue
         fields = line.split('\t')
-        if len(fields) != 2 or not all(fields):
-            raise ValueError(f'{path}:{number}: expected two nonempty fields')
+        if len(fields) != 2 or not all(field.strip() for field in fields):
+            raise ValueError(f'{path}:{number}: expected two nonblank fields')
         rows.append(tuple(fields))
     if not rows:
         raise ValueError(f'{path}: empty split')

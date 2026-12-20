@@ -14,6 +14,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(evaluate(train,test),evaluate(train[::-1],test))
     def test_false_change(self):
         self.assertEqual(evaluate([('x','y')],[('x','x')])['memorizer']['unchanged']['false_change'],1)
+    def test_blank_fields_and_exact_surfaces(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'data'
+            for line in ('   \tliv', 'lif\t\u00a0', '  \t  '):
+                with self.subTest(line=line):
+                    path.write_text(line, encoding='utf-8')
+                    with self.assertRaises(ValueError):
+                        load(path)
+            path.write_text(' a\u0308fven \t även \n', encoding='utf-8')
+            self.assertEqual(load(path)[0], [(' a\u0308fven ', ' även ')])
+
     def test_parser(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'data'; p.write_bytes('lif\tliv\n'.encode())
