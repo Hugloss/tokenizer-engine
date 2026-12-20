@@ -14,10 +14,10 @@ class AuditTests(unittest.TestCase):
 
     def test_exact_frozen_archive_and_comparisons_pass(self):
         observed=audit()
-        self.assertEqual(observed["fits"] if "fits" in observed else observed["runs"],8)
-        self.assertEqual(observed["test_token_deltas"]["bpe_384"],157)
-        self.assertEqual(observed["test_token_deltas"]["bpe_512"],171)
-        self.assertEqual(observed["test_token_deltas"]["unigram_384"],217)
+        self.assertEqual(observed["runs"], 8)
+        self.assertEqual(observed["test_deltas"], {
+            "bpe_384": 157, "bpe_512": 171, "unigram_384": 217, "unigram_512": 217,
+        })
 
     def test_corrupted_archive_rejected(self):
         with tempfile.TemporaryDirectory() as dirname:
