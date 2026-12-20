@@ -25,6 +25,8 @@ PACKAGE_TEST_FALLBACK = {
     'source_disjoint_cues': 'tests/test_source_disjoint_cues.py',
     'contextual_frames': 'tests/test_contextual_frames.py',
     'semantic_alignment': 'tests/test_semantic_alignment.py',
+    'compact_source_pair': 'tests/test_compact_source_pair.py',
+    'indexed_char_evidence': 'tests/test_indexed_char_evidence.py',
     'compact_context': 'tests/test_compact_context.py',
     'mention_source_index': 'tests/test_context_document_index.py',
     'source_only_lexical': 'tests/test_lexical_source.py',
@@ -50,12 +52,39 @@ RESULT_WSD_FIRST = re.compile(r'^(WSD\d{3})_RESULTS\.md$')
 COMPONENT_PROTOCOL = re.compile(r'^([A-Z][A-Z0-9_]*)_PROTOCOL_(\d{3}|WSD\d{3})\.md$')
 COMPONENT_RESULT = re.compile(r'^([A-Z][A-Z0-9_]*)_RESULTS_(\d{3}|WSD\d{3})\.md$')
 STUDY = re.compile(r'^experiments/[a-z][a-z0-9_]*$')
-# An already-merged study froze generic filenames instead of an EXP/WSD ID.
-# Scope the compatibility exception to its EXACT directory; do not generalize
-# arbitrary PROTOCOL.md files or invent a historical numeric experiment ID.
-UNNUMBERED_PRIMARY = {
-    'experiments/context_reuse': ('PROTOCOL.md', 'RESULTS.md', 'receipt.json'),
+
+# These layouts are exceptions only at the named directory and exact paths.
+# In particular, never accept an arbitrary PROTOCOL.md or invent an EXP ID.
+@dataclass(frozen=True)
+class ScopedPrimary:
+    identity: str
+    protocol: str
+    result: str
+    receipt: str | None = None
+
+
+SCOPED_PRIMARY = {
+    'experiments/context_reuse': ScopedPrimary(
+        'context_reuse', 'PROTOCOL.md', 'RESULTS.md', 'receipt.json'),
+    'experiments/cross_layer_noisy_recovery': ScopedPrimary(
+        'cross_layer_noisy_recovery', 'PROTOCOL.md', 'BASELINE_RESULTS.md', 'baseline_receipt.json'),
+    'experiments/historical_orthography': ScopedPrimary(
+        'HISTORTH001', 'PROTOCOL.md', 'RESULTS_RULES.md'),
+    'experiments/semantic_inference': ScopedPrimary(
+        'SEM001', 'PROTOCOL_SEM001.md', 'RESULTS_SEM001.md'),
+    'experiments/indexed_char_evidence': ScopedPrimary(
+        'CHAREVID002', 'docs/CHAREVID002_INDEXED_COMPARISON_PROTOCOL.md',
+        'docs/CHAREVID002_PRELIMINARY_RESULTS.md'),
 }
+# Some historical studies put unittest cases in the auditor itself.
+EMBEDDED_TESTS = {
+    name: ('audit.py',) for name in (
+        'compact_context', 'compact_source_pair', 'context_intersection',
+        'context_set_reuse', 'mention_source_index', 'projected_source_pair',
+        'source_pair_crossover', 'utf8_offset_reuse')
+}
+EMBEDDED_TESTS['historical_orthography'] = ('benchmark_rules.py', 'postreview_rules.py')
+
 # Frozen original WSD019 exposure study, with its WSD020 administrative alias.
 # Only this exact directory may carry two classic numbered protocols.
 ADMINISTRATIVE_SECONDARY = {
@@ -147,10 +176,10 @@ def derive_evidence_families(primary_protocol: str,
     if type(primary_protocol) is not str or type(files) is not tuple:
         raise TypeError('expected canonical primary protocol and immutable file paths')
     directory = Path(primary_protocol).parent.as_posix()
-    unnumbered = UNNUMBERED_PRIMARY.get(directory)
+    scoped = SCOPED_PRIMARY.get(directory)
     suffix = primary_identity(Path(primary_protocol).name, 'protocol')
-    if unnumbered and Path(primary_protocol).name == unnumbered[0]:
-        suffix = Path(directory).name  # original directory, NEVER a fabricated EXP number
+    if scoped and Path(primary_protocol).name == scoped.protocol:
+        suffix = scoped.identity
     if suffix is None or primary_protocol not in files:
         raise ValueError('primary protocol must be present in discovered paths')
     if not STUDY.fullmatch(directory):
@@ -169,10 +198,10 @@ def derive_evidence_families(primary_protocol: str,
         name = Path(path).name
         p_id = primary_identity(name, 'protocol')
         r_id = primary_identity(name, 'result')
-        if unnumbered:
-            if name == unnumbered[0]:
+        if scoped:
+            if name == scoped.protocol:
                 p_id = suffix
-            if name == unnumbered[1]:
+            if name == scoped.result:
                 r_id = suffix
         if p_id is not None:
             protocols[p_id].append(path)
@@ -216,9 +245,9 @@ def derive_evidence_families(primary_protocol: str,
     for key in order:
         ident = f'EXP{key}' if key.isdigit() else key
         role = 'primary' if key == suffix else 'secondary_study'
-        receipt_stem = (Path(unnumbered[2]).stem if unnumbered and role == 'primary'
+        receipt_stem = (Path(scoped.receipt).stem if scoped and scoped.receipt and role == 'primary'
                         else f'receipt_{key}')
-        verify_stem = ('verification' if unnumbered and role == 'primary'
+        verify_stem = ('verification' if scoped and scoped.receipt and role == 'primary'
                        else f'verification_{key}')
         groups.append(make(
             ident, role, protocols[key][0], results[key][0] if results[key] else None,
@@ -288,23 +317,33 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
             raise ValueError('noncanonical experiment directory name')
         files = _files_in(study_dir, base)
         top_level = tuple(p for p in files if Path(p).parent.as_posix() == key)
-        # Preserve a single directory-scoped historical unnumbered source.
-        # All other studies must still have exactly one numbered EXP/WSD protocol.
-        unnumbered = UNNUMBERED_PRIMARY.get(key)
+        scoped = SCOPED_PRIMARY.get(key)
         classic_protocols = tuple(p for p in top_level if PROTOCOL.fullmatch(Path(p).name))
         inverted_protocols = tuple(p for p in top_level if PROTOCOL_WSD_FIRST.fullmatch(Path(p).name))
         classic_results = tuple(p for p in top_level if RESULT.fullmatch(Path(p).name))
         inverted_results = tuple(p for p in top_level if RESULT_WSD_FIRST.fullmatch(Path(p).name))
-        if unnumbered:
+        if scoped:
             if classic_protocols or inverted_protocols or classic_results or inverted_results:
                 raise ValueError(f'{key}: mixed numbered and unnumbered study evidence')
-            frozen_protocol = f'{key}/{unnumbered[0]}'
-            frozen_result = f'{key}/{unnumbered[1]}'
-            if frozen_protocol not in top_level:
-                raise ValueError(f'{key}: missing original unnumbered protocol')
-            protocols = (frozen_protocol,)
-            results = (frozen_result,) if frozen_result in top_level else ()
-            suffix = study_dir.name
+            suffix = scoped.identity
+            if scoped.protocol.startswith('docs/'):
+                # CHAREVID002 froze its protocol and preliminary findings outside
+                # experiments/. Only these two ordinary files can cross that boundary.
+                for path in (scoped.protocol, scoped.result):
+                    target = base / path
+                    if (target.parent.is_symlink() or target.is_symlink()
+                            or not target.is_file() or not target.resolve().is_relative_to(base)):
+                        raise ValueError(f'{key}: missing or linked evidence document')
+                if any(Path(p).name.startswith('PROTOCOL') for p in top_level):
+                    raise ValueError(f'{key}: conflicting local protocol')
+                protocols, results = (scoped.protocol,), (scoped.result,)
+            else:
+                frozen_protocol = f'{key}/{scoped.protocol}'
+                frozen_result = f'{key}/{scoped.result}'
+                if frozen_protocol not in top_level:
+                    raise ValueError(f'{key}: missing original unnumbered protocol')
+                protocols = (frozen_protocol,)
+                results = (frozen_result,) if frozen_result in top_level else ()
         else:
             alias = ADMINISTRATIVE_SECONDARY.get(key)
             if alias is not None:
@@ -344,9 +383,12 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                              and p.endswith('.json'))
         receipts = tuple(p for p in files
                          if (Path(p).name.startswith(('receipt_', 'RECEIPTS_', 'RECEIPT_')) or
-                             (unnumbered and Path(p).name == unnumbered[2]))
+                             (scoped and Path(p).name == scoped.receipt))
                          and (p.endswith('.xz') or p.endswith('.json')))
         tests = tuple(p for p in files if Path(p).name.startswith('test_') and p.endswith('.py'))
+        for name in EMBEDDED_TESTS.get(study_dir.name, ()):
+            if f'{key}/{name}' in top_level:
+                tests += (f'{key}/{name}',)
         package_suite = PACKAGE_TEST_FALLBACK.get(study_dir.name)
         if package_suite:
             target = base / package_suite
@@ -354,7 +396,13 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                 raise ValueError(f'{key}: symlinked public package test')
             if target.is_file():
                 tests += (package_suite,)
-        families = derive_evidence_families(protocols[0], files)
+        if scoped and scoped.protocol.startswith('docs/'):
+            # Reconstructed preliminary timings do not qualify a native run.
+            families = (EvidenceFamily(suffix, 'primary', protocols[0], results[0],
+                                       (), (), (), ('original_receipt_not_committed',
+                                                    'verification_record_not_found')),)
+        else:
+            families = derive_evidence_families(protocols[0], files)
         # Keep the original aggregate paths for backward compatibility, but
         # qualify gaps against the PRIMARY family only. A WSD003 LOOKUP receipt
         # must not satisfy the primary study's receipt requirement.
