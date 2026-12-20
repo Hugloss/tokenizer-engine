@@ -1,0 +1,3 @@
+# Qualification infrastructure verification
+
+Local copies of qualify.py and test_qualify.py executed with default and PYTHONHASHSEED=2: 4/4 tests passed each. CLI smoke test on authored train lif→liv, var→var and test lif→liv, bref→brev, var→var: identity 1/3, memorizer 2/3, both unseen 0/1; identical-file invocation exit 1. Separate ambiguity probe train x→y, test x→x and z→z: memorizer 1/2, identity 2/2, one false change. No authentic corpus accuracy claim. Corpus path attempts returned 404; direct Git DNS failed. Identical byte hashes are rejected but reordered or overlapping splits are not proof of independence; source overlap is reported, not forbidden. Author/work leakage and license verification remain external prerequisites. Full package suite not executed.
