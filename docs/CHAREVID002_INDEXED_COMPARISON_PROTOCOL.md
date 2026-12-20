@@ -1,6 +1,12 @@
 # CHAREVID002 — Indexed character evidence
 
-Status: preregistered, unmeasured. Independent of WORD010–012 and EXP062. No production default changes.
+Original preregistration. Later measurements are recorded separately.
+
+Run `python experiments/indexed_char_evidence/verify.py` from the repository
+root for local verification. This includes the separation checks, validates
+module origins and reports per-seed test counts. It runs no timings.
+
+Independent of WORD010–012 and EXP062. No production default changes.
 
 Compare existing CompiledCharEvidence.cosines against an opt-in postings index over its existing immutable TRAIN grams. Preserve original document order, sorted gram summation via math.fsum, unseen query norm contributions, zero scores and exact profile identity. No labels or private source data.
 
