@@ -768,6 +768,61 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'frozen primary'):
             inventory(self.root)
 
+    def test_indexed_char_review_is_bound_to_both_original_documents(self):
+        # Exercise the shipped reference without embedding another pin list.
+        repo = Path(__file__).resolve().parents[1]
+        key = 'experiments/indexed_char_evidence'
+        row = read_review(repo / 'docs/RESEARCH_REVIEW.json')[key]
+        review(self.root, {key: row})
+        (self.root / key).mkdir()
+        protocol = 'docs/CHAREVID002_INDEXED_COMPARISON_PROTOCOL.md'
+        result = 'docs/CHAREVID002_PRELIMINARY_RESULTS.md'
+        for path in (protocol, result, row['evidence']):
+            (self.root / path).write_bytes((repo / path).read_bytes())
+        record, = inventory(self.root)['records']
+        self.assertEqual((record['protocol'], record['result']), (protocol, result))
+        self.assertIn('original_receipt_not_committed', record['evidence_gaps'])
+        self.assertFalse(record['review']['model_promoted'])
+
+        for path in (protocol, result, row['evidence']):
+            with self.subTest(path=path):
+                target = self.root / path
+                target.write_bytes(target.read_bytes() + b'changed')
+                with self.assertRaisesRegex(ValueError, 'digest mismatch'):
+                    inventory(self.root)
+                target.write_bytes((repo / path).read_bytes())
+
+        alias = f'{key}/other.md'
+        ref = self.root / row['evidence']
+        (self.root / alias).write_bytes(ref.read_bytes())
+        for wrong in (result, alias):
+            with self.subTest(wrong=wrong):
+                review(self.root, {key: dict(row, evidence=wrong)})
+                with self.assertRaises(ValueError):
+                    inventory(self.root)
+        review(self.root, {key: row})
+        ref.unlink()
+        ref.symlink_to(self.root / alias)
+        with self.assertRaisesRegex(ValueError, 'symlinked'):
+            inventory(self.root)
+
+    def test_reviewed_studies_retain_their_evidence_boundaries(self):
+        records = {r['key']: r for r in inventory(Path(__file__).resolve().parents[1])['records']}
+        for name, assessment in (
+            ('cross_layer_noisy_recovery', 'tradeoff_synthetic'),
+            ('historical_orthography', 'mixed_synthetic'),
+            ('indexed_char_evidence', 'provisional_synthetic'),
+            ('semantic_inference', 'mathematical_control'),
+            ('semantic_metric_stability', 'source_preflight_only'),
+        ):
+            with self.subTest(study=name):
+                record = records[f'experiments/{name}']
+                self.assertEqual(record['review']['assessment'], assessment)
+                self.assertIs(record['review']['model_promoted'], False)
+                if assessment == 'source_preflight_only':
+                    self.assertIsNone(record['result'])
+                    self.assertEqual(record['review']['evidence'], record['protocol'])
+
     def test_preflight_review_must_link_its_exact_protocol(self):
         p = study(self.root, 'alpha', '008', results=False)
         (p / 'README.md').write_text('not a protocol\n')
