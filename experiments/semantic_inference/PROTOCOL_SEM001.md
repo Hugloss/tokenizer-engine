@@ -6,6 +6,9 @@ Base: 29e67a8e5a05f0bbc8752497099277d8148f1832.
 
 ## Source boundaries
 
+Apply the [offline input requirements](ARCHITECTURE_BOUNDARIES.md) before
+using any real archive. These SEM identifiers refer to sentence inference.
+
 SweNLI publisher TRAIN fits models, DEV selects parameters, TEST remains sealed until qualification. SweDiagnostics is test-only. Verify archive digest, license, schema, split sizes and exact/reversed pair overlap before fitting. Do not publish private SNI or parts records.
 
 ## First implementation
