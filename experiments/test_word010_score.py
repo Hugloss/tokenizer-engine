@@ -27,6 +27,16 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(len(result["failures"]), 12)
         self.assertTrue(all(v["correct"] == 0 for v in result["metrics"].values()))
 
+    def test_family_flag_requires_boolean(self):
+        field = "insufficient_family_evidence"
+        for expected in (True, False):
+            case = {"id": "u", field: expected}
+            for value in (expected, not expected, int(expected), float(expected), None):
+                with self.subTest(expected=expected, value=value):
+                    result = score([case], {"u": {field: value}})
+                    self.assertEqual(result["metrics"][field]["correct"],
+                                     int(value is expected))
+
     def test_wrong_polarity(self):
         self.oracle["n1"] = {"predicates": [
             ["måla", None, "affirmed"], ["sälja", "färg", "affirmed"]]}

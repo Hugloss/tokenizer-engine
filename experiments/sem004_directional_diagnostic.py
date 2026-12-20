@@ -1,4 +1,4 @@
-"""SEM004-F8/F11: occurrence-specific directional lexical evidence."""
+"""WORD010/SEM004-F8/F11: occurrence-specific directional lexical evidence."""
 import re
 from collections import Counter
 from sem004_context_diagnostic import TRAIN, TEST

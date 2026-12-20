@@ -1,4 +1,4 @@
-"""Candidate SEM002: caller-supplied morphological evidence, no class codes."""
+"""Candidate WORD010/SEM002: caller-supplied morphological evidence, no class codes."""
 import re
 from collections.abc import Mapping
 

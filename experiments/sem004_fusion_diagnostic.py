@@ -1,4 +1,4 @@
-"""SEM004-F3: authored morphology/context fusion diagnostic."""
+"""WORD010/SEM004-F3: authored morphology/context fusion diagnostic."""
 from collections import Counter
 from sem004_context_diagnostic import TRAIN, TEST, tokens
 from sem004_packed_diagnostic import packed

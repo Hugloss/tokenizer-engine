@@ -1,4 +1,4 @@
-"""SEM004-F4: post-hoc semantic associations; development repair only."""
+"""WORD010/SEM004-F4: post-hoc semantic associations; development repair only."""
 from collections import Counter
 from sem004_context_diagnostic import TRAIN, TEST
 from sem004_fusion_diagnostic import features
