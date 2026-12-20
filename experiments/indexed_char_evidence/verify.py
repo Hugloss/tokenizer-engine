@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments/indexed_char_evidence"
 TESTS = (ROOT / "tests/test_indexed_char_evidence.py",
          EXP / "test_grouped_postings.py", EXP / "test_independent_oracle.py",
-         EXP / "test_verify.py")
-EXPECTED = (5, 2, 1, 2)
+         EXP / "test_verify.py", EXP / "test_separation.py")
+EXPECTED = (5, 2, 1, 2, 2)
 SOURCES = TESTS + (ROOT / "src/tokenizer_engine/__init__.py", ROOT / "src/tokenizer_engine/utf8.py", ROOT / "src/tokenizer_engine/char_evidence.py",
                    ROOT / "src/tokenizer_engine/sense_fusion.py",
                    ROOT / "src/tokenizer_engine/indexed_char_evidence.py",
-                   EXP / "grouped_postings.py", Path(__file__).resolve())
+                   EXP / "grouped_postings.py", EXP / "scoring_candidates.py",
+                   EXP / "strategy_evidence.py", Path(__file__).resolve())
 
 
 def valid_summary(stderr, expected):
@@ -44,14 +45,17 @@ except SystemExit as exc:
                 "tokenizer_engine.utf8"}
     if path.name in ("test_grouped_postings.py", "test_independent_oracle.py"):
         required.add("grouped_postings")
+    local = {"grouped_postings", "scoring_candidates", "strategy_evidence"}
+    if path.name == "test_separation.py":
+        required.update(local)
     if path.name != "test_verify.py" and not required <= sys.modules.keys():
         raise RuntimeError("required test modules were not imported")
     for name in ("tokenizer_engine", "tokenizer_engine.utf8", "tokenizer_engine.char_evidence",
                  "tokenizer_engine.sense_fusion",
-                 "tokenizer_engine.indexed_char_evidence", "grouped_postings"):
+                 "tokenizer_engine.indexed_char_evidence", *sorted(local)):
         if name in sys.modules:
-            expected = (root / "experiments/indexed_char_evidence/grouped_postings.py"
-                        if name == "grouped_postings" else
+            expected = (root / "experiments/indexed_char_evidence" / (name + ".py")
+                        if name in local else
                         root / "src" / (name.replace(".", "/") +
                         ("/__init__.py" if name == "tokenizer_engine" else ".py")))
             actual = Path(sys.modules[name].__file__).resolve()

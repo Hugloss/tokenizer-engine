@@ -20,4 +20,3 @@ def hoisted(indexed, query):
             if norm:
                 scores[index] = fsum(weights) / sqrt(query.squared_norm * norm)
     return PreparedCharComparison(tuple(scores), tuple(sorted(contributions)))
-
