@@ -1,13 +1,14 @@
 """Prove same-name tests run in independent processes with honest statuses."""
 
 from pathlib import Path
+import json
 import os
 import tempfile
 import unittest
 from dataclasses import replace
 from unittest.mock import patch
 from research_ledger import scan_experiments
-from verify_experiments import execute_plan, plan_from_record, plans_from_record, plan_test
+from verify_experiments import main, execute_plan, plan_from_record, plans_from_record, plan_test
 
 
 def create_suite(root,name,*,body):
@@ -39,6 +40,62 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual((x.status,y.status,x.discovered_tests,y.discovered_tests),('PASS','PASS',1,1))
         self.assertNotEqual(plan_test(self.root,'alpha').pythonpath[0],
                             plan_test(self.root,'beta').pythonpath[0])
+
+    def _exp005(self):
+        study = create_suite(self.root, 'component_semantics', body='import unittest\n')
+        (study / 'test_audit.py').unlink()
+        for name in ('fixture', 'benchmark', 'receipt_inputs', 'another'):
+            (study / f'test_{name}.py').write_text(
+                'import unittest\nclass C(unittest.TestCase):\n    def test_case(self): pass\n')
+        (study / 'test_summarize.py').write_text(
+            'import unittest\nclass History(unittest.TestCase):\n'
+            '    @classmethod\n    def setUpClass(cls): raise unittest.SkipTest("absent archive")\n'
+            '    def test_grid(self): pass\n')
+        return study
+
+    def test_exp005_development_is_a_distinct_scope_and_full_stays_strict(self):
+        study = self._exp005()
+        for flags, code, name, status, count in (
+            ([], 1, 'component_semantics', 'PARTIAL', 4),
+            (['--profile', 'development'], 0, 'component_semantics@development', 'PASS', 4),
+            (['--profile', 'exp005-history'], 1, 'component_semantics@exp005-history', 'FAIL', 0),
+        ):
+            with self.subTest(flags=flags):
+                path = self.root / (name + '.json')
+                self.assertEqual(main(['--repo', str(self.root), '--run',
+                                       '--output', str(path), *flags]), code)
+                row, = json.loads(path.read_text())
+                self.assertEqual((row['study'], row['status'], row['discovered_tests']),
+                                 (name, status, count))
+                self.assertEqual(row['skips'], int(code != 0))
+        (study / 'test_summarize.py').unlink()
+        with self.assertRaisesRegex(ValueError, 'incomplete EXP005'):
+            main(['--repo', str(self.root), '--profile', 'development'])
+
+    def test_exp005_profiles_partition_the_default_modules_once(self):
+        study = self._exp005()
+        (study / 'test_summarize.py').write_text(
+            'import unittest\nclass History(unittest.TestCase):\n    def test_grid(self): pass\n')
+        counts = {}
+        for profile in ('development', 'exp005-history', 'full'):
+            path = self.root / (profile + '.json')
+            self.assertEqual(main(['--repo', str(self.root), '--run', '--profile', profile,
+                                   '--output', str(path)]), 0)
+            row, = json.loads(path.read_text())
+            counts[profile] = row['discovered_tests']
+            self.assertEqual('test_grid' in row['stderr_tail'], profile != 'development')
+        self.assertEqual(counts, {'development': 4, 'exp005-history': 1, 'full': 5})
+
+    def test_development_never_tolerates_unrelated_failures_or_skips(self):
+        study = self._exp005()
+        args = ['--repo', str(self.root), '--run', '--profile', 'development']
+        (study / 'test_another.py').write_text('raise RuntimeError("broken control")\n')
+        self.assertEqual(main(args), 1)
+        (study / 'test_another.py').write_text('import unittest\n')
+        create_suite(self.root, 'other', body=(
+            'import unittest\nclass C(unittest.TestCase):\n'
+            '    def test_skipped(self): self.skipTest("missing")\n'))
+        self.assertEqual(main(args), 1)
 
     def test_no_tests_is_failure_not_pass(self):
         create_suite(self.root,'alpha',body='import unittest\n')

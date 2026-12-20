@@ -57,6 +57,13 @@ public repository. The package must work without the other repositories.
 
 ## Local verification
 
+Use `python -B tools/verify_experiments.py --profile development --study component_semantics --run`
+for offline EXP005 iteration. Run it without requesting sign-in or original
+receipts. Report that result separately from historical qualification.
+The [verification instructions](README.md#historical-exp005-qualification)
+describe how to check the original archive when available. Preserve the
+default full runner's nonzero exit on partial or failed verification.
+
 ```bash
 python -m pip install -e '.[neural]'
 python -m unittest discover -s tests -v

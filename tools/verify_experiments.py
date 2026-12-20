@@ -21,6 +21,8 @@ from research_ledger import EMBEDDED_TESTS, PACKAGE_TEST_FALLBACK, StudyRecord, 
 
 MODULE_COMMAND = (sys.executable, '-m', 'unittest', '-v')
 CHECKPOINT_STUDIES = frozenset(('automatic_context_roles', 'factorized_context_roles'))
+EXP005 = 'component_semantics'
+EXP005_AUDIT = f'experiments.{EXP005}.test_summarize'
 
 # Extra modules are consulted only when their experiment is explicitly selected.
 # Generic fixture/audit imports must NOT search all experiment directories.
@@ -181,8 +183,29 @@ def _local_plan(root: Path, study: str, tests: tuple[Path, ...]) -> TestPlan:
                 (not path.name.startswith('test_') and path.name not in EMBEDDED_TESTS.get(study, ()))):
             raise ValueError('invalid research test module')
         modules.append(f'experiments.{study}.{path.stem}')
+    if study == EXP005:
+        required = {EXP005_AUDIT, f'experiments.{study}.test_fixture',
+                    f'experiments.{study}.test_benchmark', f'experiments.{study}.test_receipt_inputs'}
+        if not required.issubset(modules):
+            raise ValueError('incomplete EXP005 test inventory')
     return TestPlan(study, (*MODULE_COMMAND, *modules),
                     tuple(str(x) for x in imports), str(root))
+
+
+def _profile_plan(plan: TestPlan, profile: str) -> TestPlan:
+    """Partition before execution. Never reinterpret a skip or a failure."""
+    if profile == 'full' or plan.study != EXP005:
+        return plan
+    modules = plan.command[len(MODULE_COMMAND):]
+    if profile == 'exp005-history':
+        selected = (EXP005_AUDIT,)
+    elif profile == 'development':
+        selected = tuple(m for m in modules if m != EXP005_AUDIT)
+    else:
+        raise ValueError('unknown experiment profile')
+    if not selected or EXP005_AUDIT not in modules:
+        raise ValueError('missing EXP005 controls')
+    return replace(plan, study=f'{EXP005}@{profile}', command=MODULE_COMMAND + selected)
 
 
 def execute_plan(plan: TestPlan, *, hash_seed: str = '0', timeout: int = 120,
@@ -252,6 +275,9 @@ def main(argv=None):
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--repo',type=Path,default=Path(__file__).parents[1])
     parser.add_argument('--study',action='append',default=[])
+    parser.add_argument('--profile', choices=('full', 'development', 'exp005-history'),
+                        default='full', help='development excludes only the EXP005 raw '
+                        'receipt audit; exp005-history runs only that audit')
     parser.add_argument('--run',action='store_true',help='explicitly execute selected tests locally')
     parser.add_argument('--timeout',type=int,default=120)
     parser.add_argument('--hash-seed',default='0')
@@ -263,10 +289,18 @@ def main(argv=None):
     source_records = scan_experiments(args.repo)
     by_name = {Path(s.key).name: s for s in source_records}
     requested = list(dict.fromkeys(args.study)) or list(by_name)
+    if args.profile == 'exp005-history':
+        if args.study and requested != [EXP005]:
+            parser.error('exp005-history applies only to component_semantics')
+        requested = [EXP005]
     if any(n not in by_name for n in requested):
         parser.error('unknown study requested')
-    plans = [plan for name in requested
+    plans = [_profile_plan(plan, args.profile) for name in requested
              for plan in plans_from_record(args.repo, by_name[name])]
+    if not plans:
+        parser.error('no experiment tests selected')
+    if args.profile == 'development' and EXP005 in requested:
+        print('Development only. EXP005 historical qualification NOT RUN.')
     if not args.run:
         for p in plans:
             source = REPLAY_COMMITS.get(p.study, 'working tree')
@@ -289,6 +323,9 @@ def main(argv=None):
         source = result.replay_commit or ('SKX emulation' if result.emulated_skx else 'working tree')
         print(f'{result.study}: {result.status}, {result.discovered_tests} tests, '
               f'{result.skips} skips [{source}]')
+        if result.study == f'{EXP005}@exp005-history' and result.status != 'PASS':
+            print('EXP005 history unqualified. Check the original receipts and EXP005_ARCHIVE.',
+                  file=sys.stderr)
     return 0 if all(r.status=='PASS' for r in results) else 1
 
 
