@@ -1,4 +1,4 @@
-"""SEM004-F7: target-local context window ablation, authored diagnostics."""
+"""WORD010/SEM004-F7: target-local context window ablation, authored diagnostics."""
 import re
 from collections import Counter
 from sem004_context_diagnostic import TRAIN, TEST

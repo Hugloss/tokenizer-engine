@@ -1,4 +1,4 @@
-"""SEM004-F: authored Swedish context contrasts, not independent evaluation."""
+"""WORD010/SEM004-F: authored Swedish context contrasts, not independent evaluation."""
 import re
 from collections import Counter
 

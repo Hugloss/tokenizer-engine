@@ -1,4 +1,4 @@
-# SEM001 challenge results
+# WORD010/SEM001 challenge results
 
 Executed locally against manually transcribed eight challenge records from commit 8261d35fc5656794cdac803e5240997b29e713e1. Reconstructed Python files verified by git hash-object: baseline 15ec75a3953a94e4922da1cece763119227bc124; scorer a6719ee7538a404efc6e8ed5da01319cea41695b. Dataset bytes were not independently hash-verified. No full checkout or hosted CI.
 

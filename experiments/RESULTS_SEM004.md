@@ -1,4 +1,4 @@
-# SEM004 — Research inventory and evidence ledger
+# WORD010/SEM004 — Research inventory and evidence ledger
 
 Status: experimental, authored development diagnostics; not production qualification.
 PR #115; inventory baseline 1cc34bcffa3d15423cafb25d05bc4f6014966e68.
@@ -9,9 +9,9 @@ This ledger reconstructs conversation-reported results. It is not a native execu
 | Candidate | Reported result | Evidence limitation |
 |---|---|---|
 | WORD010 lexical baseline | development 12/12; challenge 0/8 | JS reproduction |
-| SEM004-A longest suffix | 5/8 | historical synthetic diagnostic; exact fixture not preserved here |
-| SEM004-B shortest suffix | 5/8 | same limitation |
-| SEM004-D modifier validation | 7/8; positive recall 6/6; positive selection 5/6; negative rejection 2/2 | historical synthetic diagnostic; improvement was rejection, not selection |
+| WORD010/SEM004-A longest suffix | 5/8 | historical synthetic diagnostic; exact fixture not preserved here |
+| WORD010/SEM004-B shortest suffix | 5/8 | same limitation |
+| WORD010/SEM004-D modifier validation | 7/8; positive recall 6/6; positive selection 5/6; negative rejection 2/2 | historical synthetic diagnostic; improvement was rejection, not selection |
 | D2 recursive | 4/4 positive recall, 2/2 rejection; 3/4 unique expected head | authored controls; native execution pending |
 | D3 bounded enumeration | repeated-a length 10: 4862 trees; length 11 exceeds default budget | historical reproduction; exact script rerun pending |
 | D4 packed | length 11: 16796 trees / 56 edges; length 20: 1767263190 / 191; length 32: 14544636039226909 / 497 | JS exact-integer reproduction; not runtime speedup |

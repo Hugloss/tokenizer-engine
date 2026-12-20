@@ -1,4 +1,4 @@
-"""SEM004 diagnostic: recursive, reversible compound candidates.
+"""WORD010/SEM004 diagnostic: recursive, reversible compound candidates.
 
 Authored controls only; no trained model or generalization claim.
 Run directly with Python to execute regression controls.

@@ -1,4 +1,4 @@
-"""Run all ten SEM004 diagnostics; emit JSON and fail on any failure."""
+"""Run all ten WORD010/SEM004 diagnostics; emit JSON and fail on any failure."""
 import json
 import os
 from pathlib import Path

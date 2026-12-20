@@ -17,7 +17,11 @@ def score(cases, predictions):
             if field not in case:
                 continue
             totals[field]["total"] += 1
-            if field in prediction and prediction[field] == case[field]:
+            # JSON numbers 0 and 1 compare equal to False and True in Python.
+            if (field in prediction
+                    and (field != "insufficient_family_evidence"
+                         or type(prediction[field]) is bool)
+                    and prediction[field] == case[field]):
                 totals[field]["correct"] += 1
             else:
                 failures.append({"id": case["id"], "field": field})

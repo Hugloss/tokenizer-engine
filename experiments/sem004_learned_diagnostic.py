@@ -1,4 +1,4 @@
-"""SEM004-E: synthetic grouped ranking diagnostic, not corpus evidence."""
+"""WORD010/SEM004-E: synthetic grouped ranking diagnostic, not corpus evidence."""
 import math
 import random
 

@@ -1,4 +1,4 @@
-"""SEM004-D4: exact packed compound forest, experimental only."""
+"""WORD010/SEM004-D4: exact packed compound forest, experimental only."""
 from functools import lru_cache
 
 

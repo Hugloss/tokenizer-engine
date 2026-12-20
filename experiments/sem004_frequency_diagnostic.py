@@ -1,4 +1,4 @@
-"""SEM004-C: frequency ranking of distinct packed-forest head candidates."""
+"""WORD010/SEM004-C: frequency ranking of distinct packed-forest head candidates."""
 from math import isfinite
 from sem004_packed_diagnostic import packed, summarize
 

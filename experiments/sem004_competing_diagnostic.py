@@ -1,4 +1,4 @@
-"""SEM004-F6: freeze competing-domain negative controls."""
+"""WORD010/SEM004-F6: freeze competing-domain negative controls."""
 from sem004_context_diagnostic import TRAIN
 from sem004_semantic_diagnostic import fit, predict
 
