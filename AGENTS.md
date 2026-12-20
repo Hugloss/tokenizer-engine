@@ -6,6 +6,38 @@ This repository is the **public, standalone source owner** for reusable tokeniza
 
 The sibling private `Hugloss/classification-engine` consumes this package through a pinned optional dependency. Never import `classification_engine` into `src/tokenizer_engine`. SNI/NACE/CPV/HS code masking, label validation, classification objectives, rights-gated source inspection and business-data privacy policy remain downstream-domain concerns.
 
+## Source ownership for code, experiments and research notes
+
+Before adding a source or a data helper, check the owning repository and its
+open changes. Update the owner once. Keep references here and preserve frozen
+research notes and receipts as historical evidence.
+
+- `data-index` owns the editable catalog, source identities, editions, URLs,
+  rights evidence and artifact selection. Check existing domain collections
+  first. For tokenization, `collections/tokenization/README.md` is the register
+  and `INTAKE_PLAN.json` is a discovery queue. Do not maintain a parallel
+  source list or license register here.
+- `data-acquisition` owns read-only checks of pinned index metadata, authorized
+  retrieval, original-byte verification, external storage and acquisition
+  receipts. Route unsupported sources there. Never add a downloader or issue
+  acquisition receipts here. Preserve the hash-pinned SweWiC inspector for
+  historical replay only.
+- `tokenizer-engine` owns reversible algorithms, linguistic interpretation and
+  tokenizer experiments. An offline adapter may recheck supplied bytes against
+  a receipt, parse linguistic evidence and audit splits. Keep classification
+  taxonomies, XBRL mappings and label decisions with the domain consumer.
+- `ml-data-engine` designs shared dataset lineage, quality, review and comparison
+  contracts. Keep tokenizer metrics and results in `tokenizer-engine`. Propose
+  shared contracts only when two independent consumers need the same semantics.
+  There is no runtime API to import.
+
+For real data, require a reviewed index commit, canonical path and digest,
+a matching verified original and receipt, and independent approval for the
+intended use. Discovery, preflight and matching hashes confer no permission.
+If evidence is missing, keep the real-data step blocked and use authored
+fixtures. Keep private pins, identifiers, paths and source text outside this
+public repository. The package must work without the other repositories.
+
 ## Implementation contracts
 
 - The default root `import tokenizer_engine` must stay standard-library-only. Neural methods use an explicit PyTorch opt-in module/extra; no model downloads or training on import.
