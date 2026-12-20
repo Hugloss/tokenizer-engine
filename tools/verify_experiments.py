@@ -5,16 +5,22 @@ prints commands; even a complete test PASS cannot establish publisher rights.
 """
 
 from argparse import ArgumentParser
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 import json
 import os
 from pathlib import Path
+from tarfile import TarError
 import re
+import shlex
 import shutil
 import subprocess
 import sys
 
-from research_ledger import PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
+from frozen_replay import REPLAY_COMMITS, replay_tree
+from research_ledger import EMBEDDED_TESTS, PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
+
+MODULE_COMMAND = (sys.executable, '-m', 'unittest', '-v')
+CHECKPOINT_STUDIES = frozenset(('automatic_context_roles', 'factorized_context_roles'))
 
 # Extra modules are consulted only when their experiment is explicitly selected.
 # Generic fixture/audit imports must NOT search all experiment directories.
@@ -47,6 +53,8 @@ class TestReceipt:
     affinity: tuple[int, ...]
     stdout_tail: str
     stderr_tail: str
+    replay_commit: str | None = None
+    emulated_skx: bool = False
 
 
 
@@ -90,27 +98,38 @@ def plan_from_record(repo: Path, record: StudyRecord, *,
         return TestPlan(name, (sys.executable, '-m', 'unittest', 'discover',
                               '-s', str(target.parent), '-p', target.name, '-v'),
                         (str(root / 'src'),), str(root))
-    imports = [directory]
-    for dependency in DEPENDENCIES.get(study, ()):
-        extra = root / 'experiments' / dependency
-        if (not extra.is_dir() or extra.is_symlink() or
-                not extra.resolve(strict=True).is_relative_to(root)):
-            raise ValueError(f'missing or non-local dependency: {dependency}')
-        imports.append(extra)
-    imports.append(root / 'src')
-    return TestPlan(study, (sys.executable, '-m', 'unittest', 'discover',
-                            '-s', str(directory), '-p', 'test_*.py', '-v'),
-                    tuple(str(x) for x in imports), str(root))
+    return _local_plan(root, study, tuple(root / name for name in local))
 
 
 def plans_from_record(repo: Path, record: StudyRecord) -> tuple[TestPlan, ...]:
     """Expose *all* selected suites, including both WSD003 source and API tests."""
     first = plan_from_record(repo, record)
+    plans = list(_split_replay(first))
     has_local = any(Path(p).parent.as_posix() == record.key for p in record.tests)
     fallback = PACKAGE_TEST_FALLBACK.get(Path(record.key).name)
     if has_local and fallback in record.tests:
-        return first, plan_from_record(repo, record, public_suite=True)
-    return (first,)
+        plans.append(plan_from_record(repo, record, public_suite=True))
+    return tuple(plans)
+
+
+def _split_replay(plan: TestPlan) -> tuple[TestPlan, ...]:
+    """Only historical evidence tests require the old implementation."""
+    if plan.study not in REPLAY_COMMITS:
+        return (plan,)
+    modules = plan.command[len(MODULE_COMMAND):]
+    audit = f'experiments.{plan.study}.test_audit'
+    frozen = {audit}
+    if plan.study == 'source_only_lexical':
+        # The grid itself is pinned in the EXP022 source inventory.
+        frozen.add('experiments.source_only_lexical.test_lexical_source_grid')
+    if not frozen.issubset(modules):
+        # Planning can inspect incomplete trees. Replay will reject missing files.
+        return (plan,)
+    current = tuple(m for m in modules if m not in frozen)
+    if not current:
+        return (plan,)
+    return (replace(plan, command=MODULE_COMMAND + tuple(sorted(frozen))),
+            replace(plan, study=plan.study + '@current', command=MODULE_COMMAND + current))
 
 
 def plan_test(repo: Path, study: str) -> TestPlan:
@@ -125,7 +144,9 @@ def plan_test(repo: Path, study: str) -> TestPlan:
     if (not directory.is_dir() or directory.is_symlink() or
             not directory.resolve(strict=True).is_relative_to(root)):
         raise ValueError('unknown or non-local experiment directory')
-    tests = tuple(directory.glob('test_*.py'))
+    tests = tuple(sorted(directory.glob('test_*.py')))
+    tests += tuple(directory / name for name in EMBEDDED_TESTS.get(study, ())
+                   if (directory / name).exists())
     if any(t.is_symlink() or not t.is_file() or
            not t.resolve(strict=True).is_relative_to(root) for t in tests):
         raise ValueError('symlinked or non-local test file forbidden')
@@ -139,20 +160,34 @@ def plan_test(repo: Path, study: str) -> TestPlan:
         return TestPlan(study, (sys.executable,'-m','unittest','discover',
                                  '-s',str(target.parent),'-p',target.name,'-v'),
                         (str(root / 'src'),), str(root))
+    return _local_plan(root, study, tests)
+
+
+def _local_plan(root: Path, study: str, tests: tuple[Path, ...]) -> TestPlan:
+    directory = root / 'experiments' / study
     imports = [directory]
     for dependency in DEPENDENCIES.get(study, ()):
         extra = root / 'experiments' / dependency
-        if not extra.is_dir() or extra.is_symlink():
-            raise ValueError(f'missing explicit dependency: {dependency}')
+        if (not extra.is_dir() or extra.is_symlink() or
+                not extra.resolve(strict=True).is_relative_to(root)):
+            raise ValueError(f'missing or non-local dependency: {dependency}')
         imports.append(extra)
     imports.append(root / 'src')
-    return TestPlan(study, (sys.executable,'-m','unittest','discover',
-                             '-s',str(directory),'-p','test_*.py','-v'),
+    # Resolve each test by its full name. EXP061 loads the local audit
+    # before its fixtures prepend EXP060, which has identically named tests.
+    modules = []
+    for path in sorted(tests):
+        if (not path.stem.isidentifier() or
+                (not path.name.startswith('test_') and path.name not in EMBEDDED_TESTS.get(study, ()))):
+            raise ValueError('invalid research test module')
+        modules.append(f'experiments.{study}.{path.stem}')
+    return TestPlan(study, (*MODULE_COMMAND, *modules),
                     tuple(str(x) for x in imports), str(root))
 
 
 def execute_plan(plan: TestPlan, *, hash_seed: str = '0', timeout: int = 120,
-                 affinity: tuple[int, ...] | None = None) -> TestReceipt:
+                 affinity: tuple[int, ...] | None = None,
+                 skx_emulator: Path | None = None) -> TestReceipt:
     """Refuse to call zero tests or skipped tests a complete pass."""
     if type(timeout) is not int or not 1 <= timeout <= 3600:
         raise ValueError('invalid per-suite timeout')
@@ -165,11 +200,37 @@ def execute_plan(plan: TestPlan, *, hash_seed: str = '0', timeout: int = 120,
         raise ValueError('exactly two distinct CPU cores required')
     if not shutil.which('taskset'):
         raise RuntimeError('local two-core taskset required to execute tests')
+    revision = REPLAY_COMMITS.get(plan.study)
+    if revision:
+        try:
+            with replay_tree(Path(plan.root), plan.study) as root:
+                replay = plan_test(root, plan.study)
+                if replay.command != plan.command:
+                    replay = _split_replay(replay)[0]
+                    if replay.command != plan.command:
+                        raise ValueError('historical test selection changed')
+                result = _run(replay, affinity, hash_seed, timeout, ())
+                return replace(result, replay_commit=revision)
+        except (OSError, TarError, ValueError, subprocess.SubprocessError) as exc:
+            return TestReceipt(plan.study, 'FAIL', 0, 0, None, affinity, '',
+                               f'Cannot verify pinned source: {exc}', revision)
+    prefix = _emulator_prefix(plan.study, skx_emulator)
+    result = _run(plan, affinity, hash_seed, timeout, prefix)
+    return replace(result, emulated_skx=bool(prefix))
+
+
+def _emulator_prefix(study, executable):
+    if executable is None or study not in CHECKPOINT_STUDIES:
+        return ()
+    return (str(executable.resolve(strict=True)), '-skx', '--')
+
+
+def _run(plan, affinity, hash_seed, timeout, prefix):
     env = os.environ.copy()
     env.update({'PYTHONPATH':os.pathsep.join(plan.pythonpath), 'PYTHONHASHSEED':hash_seed,
                 'PYTHONDONTWRITEBYTECODE':'1', 'OMP_NUM_THREADS':'2',
                 'OPENBLAS_NUM_THREADS':'2', 'MKL_NUM_THREADS':'2', 'NUMEXPR_NUM_THREADS':'2'})
-    cmd = ('taskset','-c',','.join(str(v) for v in affinity),*plan.command)
+    cmd = ('taskset','-c',','.join(str(v) for v in affinity),*prefix,*plan.command)
     try:
         completed = subprocess.run(cmd,cwd=plan.root,env=env,capture_output=True,
                                    text=True,timeout=timeout,check=False)
@@ -194,21 +255,29 @@ def main(argv=None):
     parser.add_argument('--run',action='store_true',help='explicitly execute selected tests locally')
     parser.add_argument('--timeout',type=int,default=120)
     parser.add_argument('--hash-seed',default='0')
+    parser.add_argument('--skx-emulator', type=Path,
+                        help='local Intel SDE executable for exact EXP060/061 replay only')
     parser.add_argument('--output',type=Path,default=None)
     args=parser.parse_args(argv)
     # Scan source metadata only once, then reuse the explicit immutable records.
     source_records = scan_experiments(args.repo)
     by_name = {Path(s.key).name: s for s in source_records}
-    requested = args.study or list(by_name)
+    requested = list(dict.fromkeys(args.study)) or list(by_name)
     if any(n not in by_name for n in requested):
         parser.error('unknown study requested')
     plans = [plan for name in requested
              for plan in plans_from_record(args.repo, by_name[name])]
     if not args.run:
         for p in plans:
-            print(f"DRY RUN {p.study}: PYTHONPATH={os.pathsep.join(p.pythonpath)} {' '.join(p.command)}")
+            source = REPLAY_COMMITS.get(p.study, 'working tree')
+            paths = os.pathsep.join(p.pythonpath)
+            if p.study in REPLAY_COMMITS:
+                paths = paths.replace(p.root, '<temporary checkout>')
+            command = _emulator_prefix(p.study, args.skx_emulator) + p.command
+            print(f"DRY RUN {p.study} [{source}]: PYTHONPATH={shlex.quote(paths)} {shlex.join(command)}")
         return 0
-    results = [execute_plan(p,hash_seed=args.hash_seed,timeout=args.timeout) for p in plans]
+    results = [execute_plan(p, hash_seed=args.hash_seed, timeout=args.timeout,
+                            skx_emulator=args.skx_emulator) for p in plans]
     if args.output is not None:
         if args.output.exists():
             parser.error('refuse to overwrite existing test receipt')
@@ -217,7 +286,9 @@ def main(argv=None):
             json.dump([asdict(r) for r in results],fp,ensure_ascii=False,indent=2)
             fp.write('\n')
     for result in results:
-        print(f'{result.study}: {result.status}, {result.discovered_tests} tests, {result.skips} skips')
+        source = result.replay_commit or ('SKX emulation' if result.emulated_skx else 'working tree')
+        print(f'{result.study}: {result.status}, {result.discovered_tests} tests, '
+              f'{result.skips} skips [{source}]')
     return 0 if all(r.status=='PASS' for r in results) else 1
 
 

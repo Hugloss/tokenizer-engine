@@ -113,6 +113,43 @@ python -m unittest discover -s tests -v
 
 The optional neural tests require PyTorch. The tests include independent exhaustive enumeration, gradient checks, padding invariance, and strict Unicode round trips. Model research and evaluation datasets are not included in this library package.
 
+### Replay research tests
+
+Use a full Git checkout with the original history. Run from the repository root.
+The research suites have optional dependencies including NumPy, CPU PyTorch,
+scikit-learn, SentencePiece 0.2.1 and protobuf. The package import stays
+standard-library-only.
+
+```bash
+python -B tools/research_ledger.py
+python -B tools/verify_experiments.py
+python -B -m unittest discover -s tools -v
+python -B tools/verify_experiments.py --run --timeout 600 --output /tmp/tokenizer-replay.json
+```
+
+The planner lists the source revision for each replay. It runs historical
+audits in temporary directories using [fixed local Git commits](tools/frozen_replay.py).
+Keep tracked sources, docs, tests and experiments clean. Missing history,
+changed evidence and failed checks block qualification. Use `--study NAME` to
+select one directory. Its `@current` and `@public` plans exercise today's code
+separately. For example, EXP022 predates the atomic-work counter. Its historical
+grid checks complete equality, while the current package tests check the
+different work counts for fresh and reused scores.
+
+EXP060 and EXP061 require exact EXP059 checkpoint reconstruction. Use Python
+3.12.16 and NumPy 2.3.5. If native CPU dispatch produces different floats,
+an explicit [Intel SDE](https://www.intel.com/content/www/us/en/download/684897/intel-software-development-emulator.html)
+path selects Skylake-X emulation for those two studies only. The runner never
+downloads the emulator or retries a failure with different settings.
+
+```bash
+python -B tools/verify_experiments.py --run --timeout 600 --skx-emulator /path/to/sde64
+```
+
+Use a new output file for every receipt. The full command exits nonzero for
+any partial suite, including when the [external EXP005 receipts](experiments/component_semantics/receipts/README.md)
+are absent. A replay does not grant data rights or establish a speedup.
+
 ## Project ownership and provenance
 
 The original source modules and tests are migrated **without modifications** from the independent subpackage in the classification-engine research branch. See [the extraction manifest](docs/EXTRACTION.md) for the frozen source commit and per-file Git blob IDs. Historical classifications, sources, synthetic datasets, and benchmark receipts remain with their experiment owner; do not infer model improvements from passing package tests.
