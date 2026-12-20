@@ -1,0 +1,58 @@
+{
+  "qualification": "Authored after pilot inspection; diagnostic only, not independent gold. Uniform relative weights, no fitted frequencies.",
+  "frequency": 100,
+  "words": [
+    "arbete",
+    "betong",
+    "bil",
+    "butik",
+    "cykel",
+    "filter",
+    "fönster",
+    "glas",
+    "glass",
+    "golv",
+    "handel",
+    "lucka",
+    "mjölk",
+    "plats",
+    "plåt",
+    "pump",
+    "reparation",
+    "ruta",
+    "skog",
+    "sko",
+    "tak",
+    "vatten",
+    "verkstad",
+    "väg",
+    "växt",
+    "hus"
+  ],
+  "head_forms": [
+    [
+      "vägar",
+      "väg"
+    ],
+    [
+      "vägarna",
+      "väg"
+    ],
+    [
+      "luckor",
+      "lucka"
+    ],
+    [
+      "luckorna",
+      "lucka"
+    ],
+    [
+      "rutor",
+      "ruta"
+    ],
+    [
+      "platser",
+      "plats"
+    ]
+  ]
+}

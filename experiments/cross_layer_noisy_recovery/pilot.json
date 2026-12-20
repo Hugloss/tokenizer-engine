@@ -1,0 +1,216 @@
+{
+  "status": "authored pilot, not independent gold; not sufficient for promotion",
+  "notes": "Mention is a lexical probe, not necessarily a literal span in the sentence. Null components means no boundary annotation, not proof of noncompound. Labels are experiment-local semantic targets.",
+  "rows": [
+    {
+      "id": "XL001",
+      "split": "dev",
+      "family": "bicycle",
+      "mention": "cykelverkstad",
+      "text": "Vi lagar cyklar i vår cykelverkstad.",
+      "label": "cycle_repair",
+      "components": [
+        "cykel",
+        "verkstad"
+      ]
+    },
+    {
+      "id": "XL002",
+      "split": "dev",
+      "family": "bicycle",
+      "mention": "cykelbutik",
+      "text": "Vi säljer cyklar men utför inga reparationer.",
+      "label": "cycle_sales",
+      "components": [
+        "cykel",
+        "butik"
+      ]
+    },
+    {
+      "id": "XL003",
+      "split": "dev",
+      "family": "glass",
+      "mention": "glasreparation",
+      "text": "Vi reparerar spruckna fönsterrutor.",
+      "label": "glass_repair",
+      "components": [
+        "glas",
+        "reparation"
+      ]
+    },
+    {
+      "id": "XL004",
+      "split": "dev",
+      "family": "glass",
+      "mention": "glass",
+      "text": "Vi tillverkar glass av mjölk.",
+      "label": "ice_cream",
+      "components": null
+    },
+    {
+      "id": "XL005",
+      "split": "dev",
+      "family": "pump",
+      "mention": "pumpfilter",
+      "text": "Filter till vattenpump, inte själva pumpen.",
+      "label": "filter",
+      "components": [
+        "pump",
+        "filter"
+      ]
+    },
+    {
+      "id": "XL006",
+      "split": "dev",
+      "family": "pump",
+      "mention": "pump",
+      "text": "Reservdelen är en pump, inte ett filter.",
+      "label": "pump",
+      "components": null
+    },
+    {
+      "id": "XL007",
+      "split": "dev",
+      "family": "unknown",
+      "mention": "zorfel",
+      "text": "Vi erbjuder zorfel utan närmare beskrivning.",
+      "label": null,
+      "components": null
+    },
+    {
+      "id": "XL008",
+      "split": "dev",
+      "family": "forest",
+      "mention": "skogsväg",
+      "text": "Vi underhåller skogsvägar.",
+      "label": "road_maintenance",
+      "components": [
+        "skog",
+        "väg"
+      ]
+    },
+    {
+      "id": "XL009",
+      "split": "holdout",
+      "family": "shoe",
+      "mention": "skoreparation",
+      "text": "Vi lagar skor men säljer inga nya skor.",
+      "label": "shoe_repair",
+      "components": [
+        "sko",
+        "reparation"
+      ]
+    },
+    {
+      "id": "XL010",
+      "split": "holdout",
+      "family": "shoe",
+      "mention": "skobutik",
+      "text": "Vi säljer nya skor utan att laga dem.",
+      "label": "shoe_sales",
+      "components": [
+        "sko",
+        "butik"
+      ]
+    },
+    {
+      "id": "XL011",
+      "split": "holdout",
+      "family": "roof",
+      "mention": "takplåt",
+      "text": "Reservdelen är takplåt, inte en taklucka.",
+      "label": "roof_sheet",
+      "components": [
+        "tak",
+        "plåt"
+      ]
+    },
+    {
+      "id": "XL012",
+      "split": "holdout",
+      "family": "roof",
+      "mention": "taklucka",
+      "text": "Vi levererar takluckor utan takplåt.",
+      "label": "roof_hatch",
+      "components": [
+        "tak",
+        "lucka"
+      ]
+    },
+    {
+      "id": "XL013",
+      "split": "holdout",
+      "family": "bird",
+      "mention": "Öhrnar",
+      "text": "Vi inventerar örnar och deras bon.",
+      "label": "bird_survey",
+      "components": null
+    },
+    {
+      "id": "XL014",
+      "split": "holdout",
+      "family": "bird",
+      "mention": "Örnar",
+      "text": "Örnar är namnet på verksamheten; verksamhetsområde saknas.",
+      "label": null,
+      "components": null
+    },
+    {
+      "id": "XL015",
+      "split": "holdout",
+      "family": "garden",
+      "mention": "W3xthuset",
+      "text": "W3xthuset odlar tomater under glas.",
+      "label": "plant_cultivation",
+      "components": null
+    },
+    {
+      "id": "XL016",
+      "split": "holdout",
+      "family": "garden",
+      "mention": "Vexthuset",
+      "text": "Vexthuset är ett namn utan verksamhetsbeskrivning.",
+      "label": null,
+      "components": null
+    },
+    {
+      "id": "XL017",
+      "split": "holdout",
+      "family": "travel",
+      "mention": "bilade",
+      "text": "Vi bilade genom Europa under semestern.",
+      "label": "car_travel",
+      "components": null
+    },
+    {
+      "id": "XL018",
+      "split": "holdout",
+      "family": "travel",
+      "mention": "bilade",
+      "text": "Vi bilade upp betonggolvet i källaren.",
+      "label": "concrete_demolition",
+      "components": null
+    },
+    {
+      "id": "XL019",
+      "split": "holdout",
+      "family": "unknown2",
+      "mention": "nervok",
+      "text": "Vi erbjuder nervok; ingen ytterligare information.",
+      "label": null,
+      "components": null
+    },
+    {
+      "id": "XL020",
+      "split": "holdout",
+      "family": "work",
+      "mention": "arbetsplats",
+      "text": "Arbetsplatsen är en plats där arbete utförs.",
+      "label": "workplace",
+      "components": [
+        "arbete",
+        "plats"
+      ]
+    }
+  ]
+}
