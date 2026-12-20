@@ -24,6 +24,12 @@ class ClassifierTests(unittest.TestCase):
         p = probabilities(fit(self.pairs,self.labels),self.pairs)
         self.assertTrue(np.all(p[:2] > p[2:]))
 
+    def test_inverse_strength(self):
+        weak = fit(self.pairs, self.labels, regularization=5.0)
+        strong = fit(self.pairs, self.labels, regularization=0.2)
+        self.assertGreater(probabilities(weak, self.pairs)[0],
+                           probabilities(strong, self.pairs)[0])
+
     def test_invalid_labels(self):
         with self.assertRaises(ValueError):
             fit(self.pairs,[1,1,1,1])

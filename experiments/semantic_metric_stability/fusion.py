@@ -1,8 +1,6 @@
 """Regularized learned fusion of independent evidence views."""
 import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from classifier import logistic_pipeline
 from features import signed_similarity
 
 class Fusion:
@@ -31,7 +29,7 @@ class Fusion:
         y = np.asarray(labels)
         if y.shape != (len(x),) or set(y.tolist()) != {0,1}:
             raise ValueError("expected aligned binary labels")
-        model = make_pipeline(StandardScaler(), LogisticRegression(C=self.C,solver="lbfgs",max_iter=1000,random_state=0))
+        model = logistic_pipeline(self.C)
         self.model = model.fit(x,y)
         return self
 

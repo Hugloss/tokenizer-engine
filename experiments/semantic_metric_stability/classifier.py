@@ -12,6 +12,16 @@ def design_matrix(pairs):
     return np.asarray(rows, dtype=float).reshape(-1, 9)
 
 
+def logistic_pipeline(inverse_strength):
+    """Use the same L2 penalty across scikit-learn parameter versions."""
+    model = LogisticRegression(solver="lbfgs", max_iter=1000, random_state=0)
+    if "alpha" in model.get_params():
+        model.set_params(alpha=1.0 / inverse_strength)
+    else:
+        model.set_params(C=inverse_strength)
+    return make_pipeline(StandardScaler(), model)
+
+
 def fit(pairs, labels, *, regularization=1.0):
     """Fit on TRAIN only; regularization is inverse penalty strength."""
     x = design_matrix(pairs)
@@ -20,8 +30,7 @@ def fit(pairs, labels, *, regularization=1.0):
         raise ValueError("expected aligned binary labels with both classes")
     if not np.isfinite(regularization) or regularization <= 0:
         raise ValueError("regularization must be finite and positive")
-    model = make_pipeline(StandardScaler(), LogisticRegression(
-        C=regularization, solver="lbfgs", max_iter=1000, random_state=0))
+    model = logistic_pipeline(regularization)
     return model.fit(x, y)
 
 
