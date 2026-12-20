@@ -1,4 +1,7 @@
 # TAXONOMY002 — Source verification follow-up
+
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
 2026-12-17. Evidence: indexed publisher pages; direct homepage access returned CAPTCHA. No downloads, license approval, extraction or benchmarks completed.
 
 ## Verified listings (not verified file bytes)

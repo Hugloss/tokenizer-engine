@@ -1,4 +1,7 @@
 # TAXONOMY005 — ALLFO and Annif research
+
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
 2026-12-17. Documentation only. Reconciled concurrent XBRL contract at 3fd686579a80f0f59d03a042a4e1eeacdb4b2431; both TAXONOMY004 documents retained.
 
 ## Recovered findings from previous cycle

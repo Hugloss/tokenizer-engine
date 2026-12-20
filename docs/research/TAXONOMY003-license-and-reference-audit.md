@@ -1,4 +1,7 @@
 # TAXONOMY003 — License and reference audit
+
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
 2026-12-17. Publisher pages retrieved through indexed web access. No source artifact bytes retrieved.
 
 ## License discovery

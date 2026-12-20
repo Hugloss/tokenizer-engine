@@ -1,4 +1,7 @@
 # TAXONOMY004 — Offline XBRL importer contract
+
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
 2026-12-17. Design only; no implementation or benchmark claimed.
 
 ## Scope
@@ -31,4 +34,4 @@ Concept identity is expanded QName (namespace URI, local name), not schema eleme
 A naive label-to-concept dictionary loses multiplicity and namespace identity. A naive XML parser also cannot claim full XBRL conformance: taxonomy packages, imports, arc equivalence, priority, prohibition, effective relationships and reference resources require explicit handling. Compare prototype output against Arelle on synthetic fixtures before enabling real data. Bound input sizes, element counts and output associations. Do not equate XML-normalized text with original file bytes; preserve artifact digest separately.
 
 ## Gates
-Implement in an isolated module with no tokenizer default behavior changes. Run unit tests and adversarial fixtures locally on two cores; record exact commands and failures. Only then add permitted source artifacts, evaluate extraction coverage and proceed to compound/semantic benchmarks. License and source access blockers from TAXONOMY003 remain. This document preserves the previously unsaved test plan and extends it; no tests executed in this cycle.
+Route implementation to the classification consumer. Keep XBRL parsing outside the tokenizer. Run unit tests and adversarial fixtures locally on two cores; record exact commands and failures. Only then add permitted source artifacts, evaluate extraction coverage and proceed to compound/semantic benchmarks. License and source access blockers from TAXONOMY003 remain. This document preserves the previously unsaved test plan and extends it; no tests executed in this cycle.

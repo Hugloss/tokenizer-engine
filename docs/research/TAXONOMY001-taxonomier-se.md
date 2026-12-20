@@ -1,5 +1,8 @@
 # TAXONOMY001 — Swedish structured semantic knowledge
 
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
+
 Date: 2026-12-17. Status: source discovery / proposed experiment; no measured results.
 
 ## Source inventory

@@ -1,4 +1,7 @@
 # TAXONOMY005 — Separation of responsibilities
+
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
 2026-12-17. Architecture review, not implementation. Reviewed both TAXONOMY004 documents and pyproject.toml (Python >=3.11, no mandatory dependencies).
 
 ## Ownership and dependency direction

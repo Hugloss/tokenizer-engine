@@ -1,4 +1,7 @@
 # TAXONOMY004 — Nordic vocabularies and independent evidence
+
+> Historical research. Follow the [current ownership handoff](TAXONOMY006-ownership-handoff.md).
+
 Date: 2026-12-17. Documentation-only; publisher listings inspected, no artifact downloads or measured improvements.
 
 ## Verified discovery
