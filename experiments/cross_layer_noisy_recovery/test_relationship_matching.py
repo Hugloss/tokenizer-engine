@@ -38,3 +38,10 @@ class RelationshipMatchingTests(unittest.TestCase):
             expected = None if policy == "agreement" else "repair"
             self.assertEqual(predict_relationship(source, self.labels, self.cues,
                              lambda s, c: None, policy=policy), expected)
+
+    def test_decomposed_cue_matches_in_both_arms(self):
+        for bound in (False, True):
+            prediction = predict_relationship(InferenceInput("Sa\u0308ljer skor."),
+                                              self.labels, self.cues,
+                                              lambda *_: None, bound=bound)
+            self.assertEqual(prediction, "sales")

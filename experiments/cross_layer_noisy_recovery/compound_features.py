@@ -2,6 +2,7 @@
 import unicodedata
 from dataclasses import dataclass
 from tokenizer_engine.compounds import CompoundTokenizer
+from .spans import word_spans
 from .inflection import HeadHypothesis, supported_hypotheses
 
 @dataclass(frozen=True)
@@ -17,19 +18,6 @@ class CompoundEvidence:
     byte_start: int
     byte_end: int
     inflections: tuple[HeadHypothesis, ...] = ()
-
-def word_spans(text):
-    """Keep combining marks attached to the preceding alphanumeric token."""
-    start = None
-    for i, char in enumerate(text):
-        if char.isalnum() or (start is not None and unicodedata.category(char).startswith("M")):
-            if start is None:
-                start = i
-        elif start is not None:
-            yield start, i
-            start = None
-    if start is not None:
-        yield start, len(text)
 
 def compound_evidence(source, splitter: CompoundTokenizer, *, head_forms=None):
     """Retain competing heads as alternatives, never as independent votes."""

@@ -31,3 +31,15 @@ class PolarityTests(unittest.TestCase):
         self.assertEqual(len(masked), len(text))
         self.assertEqual(masked[:5], "Örnar")
         self.assertNotIn("takplåt", masked)
+
+    def test_decomposed_additive_and_exclusion_spans(self):
+        from unicodedata import normalize
+        for form in ("NFC", "NFD"):
+            for marker in ("även", "också"):
+                text = normalize(form, f"Säljer inte bara väg, utan {marker} plåt. Utan räls.")
+                tokens = scoped_tokens(text)
+                self.assertEqual(self.excluded(text), [normalize(form, "räls")])
+                self.assertEqual(tokens[0].surface, normalize(form, "Säljer"))
+                self.assertEqual(len(positive_text(text)), len(text))
+                for token in tokens:
+                    self.assertEqual(token.surface, text[token.start:token.end])

@@ -17,6 +17,11 @@ def predict(text, labels, method):
         raise ValueError("unknown baseline")
     features = words if method == "word" else trigrams
     query = features(text)
+    return best_match(query, labels, features)
+
+
+def best_match(query, labels, features=words):
+    """Select a unique positive Jaccard winner with exact rational scores."""
     scores = {}
     for label, description in labels.items():
         target = features(description)

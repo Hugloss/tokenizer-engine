@@ -54,3 +54,12 @@ evidence, missing context, Unicode spans and unknown-sense abstention.
 No heavy hosted CI. Record incomplete attempts explicitly.
 Keep changes experiment-local; do not modify WORD010–012, EXP062 or
 CHAREVID002 files. No production promotion in this protocol.
+
+## Pilot revision 2
+
+The compound, polarity and relationship paths share one span scanner.
+Lookup keys use NFC after case folding for relationship and polarity cues.
+The scanner preserves original codepoint offsets and combining marks.
+Compare both Unicode representations and replay the existing authored pilot
+against its frozen predictions. This revision leaves the separate EXP055
+comparison and its holdout requirements unchanged.
