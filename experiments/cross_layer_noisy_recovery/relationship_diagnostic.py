@@ -1,7 +1,7 @@
 """Authored diagnostic: exact reviewed cue pairs, not grammatical parsing."""
 import re
-import unicodedata
 from dataclasses import dataclass
+from .spans import cue_key, word_spans
 
 @dataclass(frozen=True)
 class Relationship:
@@ -19,8 +19,9 @@ def relationships(text, activities, objects):
     """
     result = []
     for index, clause in enumerate(re.finditer(r"[^.,;:!?]+", text)):
-        tokens = list(re.finditer(r"[^\W_]+", clause.group()))
-        normalized = [unicodedata.normalize("NFC", t.group().casefold()) for t in tokens]
+        offset = clause.start()
+        tokens = [(offset + a, offset + b) for a, b in word_spans(clause.group())]
+        normalized = [cue_key(text[a:b]) for a, b in tokens]
         start = 0
         for end in range(len(tokens) + 1):
             if end != len(tokens) and normalized[end] != "men":
@@ -35,9 +36,7 @@ def relationships(text, activities, objects):
                             break  # do not bind across another reviewed activity
                         if normalized[j] not in objects:
                             continue
-                        a, b = tokens[i], tokens[j]
                         result.append(Relationship(activities[normalized[i]], objects[normalized[j]],
-                            index, (clause.start()+a.start(), clause.start()+a.end()),
-                            (clause.start()+b.start(), clause.start()+b.end())))
+                                                   index, tokens[i], tokens[j]))
             start = end + 1
     return tuple(result)

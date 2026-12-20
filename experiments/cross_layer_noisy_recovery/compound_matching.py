@@ -1,6 +1,5 @@
 """Pilot-only lexical matching; no gold annotations or learned parameters."""
-from fractions import Fraction
-from .baselines import words
+from .baselines import best_match, words
 from .compound_features import compound_evidence
 
 def features(source, splitter, *, head_forms=None, mode="heads"):
@@ -27,11 +26,4 @@ def features(source, splitter, *, head_forms=None, mode="heads"):
 
 def predict_compound(source, labels, splitter, *, head_forms=None, mode="heads"):
     query = features(source, splitter, head_forms=head_forms, mode=mode)
-    scores = {}
-    for label, description in labels.items():
-        target = words(description)
-        union = query | target
-        scores[label] = Fraction(len(query & target), len(union)) if union else Fraction(0)
-    best = max(scores.values(), default=0)
-    winners = [label for label, value in scores.items() if value == best]
-    return winners[0] if best > 0 and len(winners) == 1 else None
+    return best_match(query, labels)

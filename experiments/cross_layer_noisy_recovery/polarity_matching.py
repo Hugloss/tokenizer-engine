@@ -1,7 +1,6 @@
 """Opt-in exclusion diagnostic; does not establish grammatical scope."""
 from dataclasses import dataclass
-from fractions import Fraction
-from .baselines import words
+from .baselines import best_match
 from .compound_matching import features
 from .inputs import InferenceInput
 from .polarity import scoped_tokens
@@ -28,11 +27,4 @@ def predict_polar(source, labels, splitter, *, head_forms=None, ignore_polarity=
     # Conflicting terms are not positive support. Exclusion is not a class veto.
     query = (evidence.positive | evidence.excluded if ignore_polarity
              else evidence.positive - evidence.excluded)
-    scores = {}
-    for label, description in labels.items():
-        target = words(description)
-        union = query | target
-        scores[label] = Fraction(len(query & target), len(union)) if union else Fraction(0)
-    best = max(scores.values(), default=0)
-    winners = [label for label, value in scores.items() if value == best]
-    return winners[0] if best > 0 and len(winners) == 1 else None
+    return best_match(query, labels)

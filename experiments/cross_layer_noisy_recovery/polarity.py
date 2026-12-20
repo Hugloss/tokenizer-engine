@@ -1,6 +1,6 @@
 """Conservative authored-pilot polarity heuristic, not a Swedish parser."""
-import re
 from dataclasses import dataclass
+from .spans import cue_key, word_spans
 
 @dataclass(frozen=True)
 class ScopedToken:
@@ -13,28 +13,29 @@ def scoped_tokens(text):
     excluded = False
     additive = False
     result = []
-    matches = tuple(re.finditer(r"[^\W_]+|[.,;:!?]", text))
-    for i, match in enumerate(matches):
-        surface = match.group()
-        word = surface.casefold()
+    spans = list(word_spans(text, punctuation=".,;:!?"))
+    keys = [cue_key(text[a:b]) for a, b in spans]
+    for i, (start, end) in enumerate(spans):
+        word = keys[i]
+        following = keys[i + 1] if i + 1 < len(keys) else None
         if word in (".", ",", ";", ":", "!", "?", "men"):
             excluded = False
             if word != ",":
                 additive = False
-        elif word == "inte" and i + 1 < len(matches) and matches[i + 1].group().casefold() == "bara":
+        elif word == "inte" and following == "bara":
             # "inte bara" is not ordinary exclusion.
             additive = not excluded
             continue
-        elif word == "utan" and additive and i + 1 < len(matches) and matches[i + 1].group().casefold() in ("även", "också"):
+        elif word == "utan" and additive and following in ("även", "också"):
             additive = False
             excluded = False
-        elif word == "utan" and i + 1 < len(matches) and matches[i + 1].group().casefold() == "tvekan":
+        elif word == "utan" and following == "tvekan":
             continue
         elif word in ("inte", "utan", "inga", "ingen", "inget"):
             excluded = True
             additive = False
         else:
-            result.append(ScopedToken(surface, match.start(), match.end(), excluded))
+            result.append(ScopedToken(text[start:end], start, end, excluded))
     return tuple(result)
 
 def positive_text(text):
