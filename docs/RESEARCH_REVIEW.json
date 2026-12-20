@@ -197,6 +197,13 @@
       "model_promoted": false,
       "takeaway": "EXP054 exposes train-only typed IDF and reusable OOV spelling candidate evidence for document retrieval. Activity exact 14/24 vs ungated 22/24 vs contextual 21/24; parts exact 14/22 vs ungated 19/22 vs contextual 18/22. No exact-relative regression on this fixture, 4/4 exact homophones and 4/4 exact IDs retained; contextual gate did not improve abstention. Full per-case/document scores and negative tradeoffs retained."
     },
+    "experiments/cross_layer_noisy_recovery": {
+      "assessment": "tradeoff_synthetic",
+      "evidence": "experiments/cross_layer_noisy_recovery/BASELINE_RESULTS.md",
+      "limitation": "The candidate descriptions were written after inspecting the pilot. These controls do not establish independent recovery or complete the preregistered EXP055 comparison. Spelling and derived cues can share the same evidence.",
+      "model_promoted": false,
+      "takeaway": "On the authored holdout, trigrams recovered four of nine answerable cases versus two for word overlap. Word overlap abstained on all three unknowns. Trigrams attempted all three and made seven wrong covered predictions overall."
+    },
     "experiments/exact_beam_insertion": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/exact_beam_insertion/RESULTS_039.md",
@@ -232,12 +239,26 @@
       "model_promoted": false,
       "takeaway": "Finite-state forward dynamic programming reuses byte lattice edges and exact state transitions."
     },
+    "experiments/historical_orthography": {
+      "assessment": "mixed_synthetic",
+      "evidence": "experiments/historical_orthography/RESULTS_RULES.md",
+      "limitation": "The lexicon was authored with the targets and controls visible. Removing a target loses a hit. Independent historical material and held-out rule families are still needed to estimate precision and abstention.",
+      "model_promoted": false,
+      "takeaway": "The hand-written rules produced all seven intended forms but also changed candidates for six of eight negative inputs. The lexicon gate removed those false changes on the fixture."
+    },
     "experiments/hybrid_compounds": {
       "assessment": "mixed_synthetic",
       "evidence": "experiments/hybrid_compounds/RESULTS_012.md",
       "limitation": "Only 93 related Swedish-inspired synthetic words, unmatched training line counts and unmeasured LM loss/latency; no natural corpus validation.",
       "model_promoted": false,
       "takeaway": "Hybrid BPE512 plus adaptive route reduces token fertility 198 to 191 on authored held-out forms; BPE384 regresses and Unigram differs in realized vocabulary."
+    },
+    "experiments/indexed_char_evidence": {
+      "assessment": "provisional_synthetic",
+      "evidence": "experiments/indexed_char_evidence/EVIDENCE.md",
+      "limitation": "The preliminary timings came from a reconstruction that omitted package validation and index construction. They cannot establish an end-to-end speedup or a default policy for Swedish text.",
+      "model_promoted": false,
+      "takeaway": "The postings index preserves the reference score order and counts unseen query grams toward the norm. The preliminary comparison suggests a larger query benefit on sparse fixtures. Later native grouping results measure a separate optimization."
     },
     "experiments/interior_identifiability": {
       "assessment": "mixed_synthetic",
@@ -392,6 +413,20 @@
       "limitation": "Only first-party authored lexicon edges, author-supplied selected senses and 50 exact-checkout focused API regression tests, no independent real Swedish held-out model or semantic inference. WSD011 does not train a synonym classifier, resolve unknown senses, infer transitive equivalence or provide a real morphology/compound F1, causal LM, compression or throughput result. The original source-bounded experiment includes no separately measured performance receipt; full corpus rights and separate semantic accuracy gates remain open.",
       "model_promoted": false,
       "takeaway": "WSD011 adds an opt-in source- and lexicon-bound exact-sense alignment record with equivalent, different, related_not_equivalent and abstain verdicts. It accepts only directly reviewed attested synonym links or independently attested distinct senses, rejects stale/forged mentions and conflicting or unapproved relationships, and preserves original text. The 50/50 authored correctness tests pass; no learned accuracy is inferred."
+    },
+    "experiments/semantic_inference": {
+      "assessment": "mathematical_control",
+      "evidence": "experiments/semantic_inference/RESULTS_SEM001.md",
+      "limitation": "These checks validate evaluation arithmetic. No publisher archive was admitted and no model was fitted. They provide no estimate of Swedish inference accuracy.",
+      "model_promoted": false,
+      "takeaway": "Exhaustive small-population checks cover nominal agreement, paired decisions and case alignment. Agreement remains undefined when expected disagreement is zero. Alignment by case ID cannot authenticate text or split membership."
+    },
+    "experiments/semantic_metric_stability": {
+      "assessment": "source_preflight_only",
+      "evidence": "experiments/semantic_metric_stability/PROTOCOL_062.md",
+      "limitation": "The small authored diagnostic is regression material. It lacks the full frozen EXP059 comparison and fresh evaluation families. No test-based selection, real semantic generalization or production promotion follows.",
+      "model_promoted": false,
+      "takeaway": "EXP062 preregisters family-disjoint comparisons of semantic metrics with supplied and automatic roles. The viewed diagnostic separates identity success from variant errors. Unknown cues alone cannot decide whether a pair is answerable."
     },
     "experiments/sense_lexicon": {
       "assessment": "positive_component_synthetic",

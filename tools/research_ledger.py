@@ -7,6 +7,7 @@ network access, private corpus loading, or implicit import of model modules.
 from argparse import ArgumentParser
 from dataclasses import asdict, dataclass
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -496,6 +497,27 @@ def read_review(path: Path) -> dict[str, dict[str, Any]]:
     return raw['studies']
 
 
+def _review_target(root: Path, study: StudyRecord, evidence: str) -> str:
+    """Resolve the single in-study reference to the original CHAREVID002 documents."""
+    if study.key != 'experiments/indexed_char_evidence':
+        return evidence
+    # read_review still requires a study-local Markdown path. The scanner
+    # separately checks both scoped docs and rejects linked paths. Neither
+    # later native runs nor another study's results can replace this pair.
+    if evidence != f'{study.key}/EVIDENCE.md':
+        raise ValueError(f'{study.key}: expected the exact study evidence reference')
+    reference = root / evidence
+    primary = SCOPED_PRIMARY[study.key]
+    protocol = hashlib.sha256((root / primary.protocol).read_bytes()).hexdigest()
+    result = hashlib.sha256((root / primary.result).read_bytes()).hexdigest()
+    expected = (f'# {primary.identity}\n\n'
+                f'[Protocol](../../{primary.protocol}) `{protocol}`\n\n'
+                f'[Preliminary results](../../{primary.result}) `{result}`\n')
+    if reference.read_bytes() != expected.encode('utf-8'):
+        raise ValueError(f'{study.key}: primary evidence reference or digest mismatch')
+    return primary.result
+
+
 def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
     """Stable JSON-ready source-derived inventory; missing review is visible."""
     studies = scan_experiments(repo)
@@ -530,12 +552,13 @@ def inventory(repo: Path, review_file: Path | None = None) -> dict[str, Any]:
                 for family in known[key].evidence_families
             )
         )
-        if judgment['evidence'] != expected_evidence and not sanctioned_secondary:
-            raise ValueError(f'{key}: curated evidence must reference its frozen primary result or preflight protocol')
         evidence = root / judgment['evidence']
         if (evidence.is_symlink() or not evidence.is_file() or
                 not evidence.resolve(strict=True).is_relative_to(root)):
             raise ValueError(f'{key}: missing or symlinked curated evidence')
+        target = _review_target(root, known[key], judgment['evidence'])
+        if target != expected_evidence and not sanctioned_secondary:
+            raise ValueError(f'{key}: curated evidence must reference its frozen primary result or preflight protocol')
     return {'schema_version': 1, 'source': 'local_git_checkout_files_only',
             'study_count': len(studies), 'evidence_family_count': sum(len(s.evidence_families) for s in studies),
             'numeric_collisions': numeric_collisions(studies),
