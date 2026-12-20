@@ -113,7 +113,39 @@ python -m unittest discover -s tests -v
 
 The optional neural tests require PyTorch. The tests include independent exhaustive enumeration, gradient checks, padding invariance, and strict Unicode round trips. Model research and evaluation datasets are not included in this library package.
 
-### Replay research tests
+### Offline development
+
+After local dependency setup, use this focused loop for EXP005. It runs the
+fixture, model, input-integrity and archive-handling tests on the working tree.
+It needs no account, download, fitted model or original receipt.
+
+```bash
+python -B tools/verify_experiments.py --profile development --study component_semantics --run
+```
+
+Omit `--study component_semantics` to run the development profile across all
+studies. The only omitted module is the EXP005 historical receipt audit.
+The runner labels this plan `component_semantics@development` and reports that
+historical qualification did not run. Failures, skips, timeouts and empty
+runs still return nonzero. Other studies retain the replay requirements below.
+
+### Historical EXP005 qualification
+
+If the [original handoff](experiments/component_semantics/receipts/README.md)
+is available, point the history-only command at a single local archive.
+
+```bash
+EXP005_ARCHIVE=/path/to/exp005.tar.xz python -B tools/verify_experiments.py --profile exp005-history --run
+```
+
+The audit checks the archive SHA-256, stages only the 32 indexed JSON files
+in a temporary directory, verifies each SHA-256 and runs the existing grid
+and corruption tests. If the original files are already unpacked under
+`experiments/component_semantics/receipts/`, leave `EXP005_ARCHIVE` unset.
+Supplying both sources is an error. Missing or invalid evidence blocks
+qualification. Never regenerate receipts to fill historical gaps.
+
+### Full research verification (default)
 
 Use a full Git checkout with the original history. Run from the repository root.
 The research suites have optional dependencies including NumPy, CPU PyTorch,
