@@ -1,9 +1,7 @@
 """Training-only lexical coverage augmentation; no evaluation vocabulary used."""
 import itertools
 import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from classifier import logistic_pipeline
 from features import normalize, signed_similarity
 from fusion import Fusion
 
@@ -43,8 +41,7 @@ class DropoutFusion(Fusion):
             rows.extend(variants)
             targets.extend([label]*len(variants))
             weights.extend([1/len(variants)]*len(variants))
-        model = make_pipeline(StandardScaler(),LogisticRegression(
-            C=self.C,solver="lbfgs",max_iter=1000,random_state=0))
+        model = logistic_pipeline(self.C)
         model.fit(np.asarray(rows),targets,
                   standardscaler__sample_weight=weights,
                   logisticregression__sample_weight=weights)
