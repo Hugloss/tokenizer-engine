@@ -5,6 +5,8 @@ prints commands; even a complete test PASS cannot establish publisher rights.
 """
 
 from argparse import ArgumentParser
+from concurrent.futures import ThreadPoolExecutor
+from queue import SimpleQueue
 from dataclasses import dataclass, asdict, replace
 import json
 import os
@@ -271,6 +273,33 @@ def _run(plan, affinity, hash_seed, timeout, prefix):
                        completed.stdout[-4000:],completed.stderr[-4000:])
 
 
+def _execute_plans(plans, args):
+    options = dict(hash_seed=args.hash_seed, timeout=args.timeout,
+                   skx_emulator=args.skx_emulator)
+    if args.jobs == 1:
+        return [execute_plan(plan, **options) for plan in plans]
+
+    # Only the parent schedules. Every study still runs in a fresh subprocess
+    # with its own deadline, pinned replay tree and two numerical threads.
+    cpus = sorted(os.sched_getaffinity(0))
+    if 2 * args.jobs > len(cpus):
+        raise ValueError('each job requires two available CPUs')
+    available = SimpleQueue()
+    for i in range(0, 2 * args.jobs, 2):
+        available.put((cpus[i], cpus[i + 1]))
+
+    def run(plan):
+        pair = available.get()
+        try:
+            return execute_plan(plan, affinity=pair, **options)
+        finally:
+            available.put(pair)
+
+    # map preserves the reviewed inventory order, including failed receipts.
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        return list(pool.map(run, plans))
+
+
 def main(argv=None):
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--repo',type=Path,default=Path(__file__).parents[1])
@@ -280,11 +309,15 @@ def main(argv=None):
                         'receipt audit; exp005-history runs only that audit')
     parser.add_argument('--run',action='store_true',help='explicitly execute selected tests locally')
     parser.add_argument('--timeout',type=int,default=120)
+    parser.add_argument('--jobs', type=int, default=1,
+                        help='parallel development plans, each with a separate CPU pair')
     parser.add_argument('--hash-seed',default='0')
     parser.add_argument('--skx-emulator', type=Path,
                         help='local Intel SDE executable for exact EXP060/061 replay only')
     parser.add_argument('--output',type=Path,default=None)
     args=parser.parse_args(argv)
+    if args.jobs < 1 or (args.jobs > 1 and args.profile != 'development'):
+        parser.error('jobs must be positive and parallelism is for development only')
     # Scan source metadata only once, then reuse the explicit immutable records.
     source_records = scan_experiments(args.repo)
     by_name = {Path(s.key).name: s for s in source_records}
@@ -310,8 +343,7 @@ def main(argv=None):
             command = _emulator_prefix(p.study, args.skx_emulator) + p.command
             print(f"DRY RUN {p.study} [{source}]: PYTHONPATH={shlex.quote(paths)} {shlex.join(command)}")
         return 0
-    results = [execute_plan(p, hash_seed=args.hash_seed, timeout=args.timeout,
-                            skx_emulator=args.skx_emulator) for p in plans]
+    results = _execute_plans(plans, args)
     if args.output is not None:
         if args.output.exists():
             parser.error('refuse to overwrite existing test receipt')
