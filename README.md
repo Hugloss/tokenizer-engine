@@ -76,6 +76,17 @@ A known whole word can compete with a split. Use `splitter.decide(word)`
 when the application needs to abstain. See the [ambiguity controls](experiments/compound_ambiguity/RESULTS_009.md)
 before interpreting a score as evidence of meaning.
 
+Swedish stem-allomorph families are separate opt-in flags, all default off:
+`allow_a` (linking *-a-*, *barnaskara*), `allow_drop_final_vowel`
+(*skola* → *skol-* in *skolbok*), `allow_replace_final_a` (*kyrka* →
+*kyrko-* in *kyrkogård*, *gata* → *gatu-* in *gatukök*),
+`allow_degemination` (*ägg* + *gula* → *äggula*) and
+`allow_head_inflection` (inflected final head, *arbetsplatserna*). Stem
+allomorphs are nonfinal-only and inflected heads final-only. These are
+mechanism controls for a future gold ablation, not tuned or promoted
+defaults; the head-inflection suffix inventory overgenerates by design and
+knows no declension class or stem-vowel change.
+
 | Task | Guide |
 | --- | --- |
 | Route an analysis through a reversible codec | [Workflow](docs/COMPOUND_WORKFLOW.md) and [routing](docs/COMPOUND_ROUTING.md) |

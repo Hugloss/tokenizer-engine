@@ -80,6 +80,32 @@ class _Entry:
     frequency: float
     linker: str = ""
     edit: str = ""
+    # Position constraint enforced in _edges, where the full word is known:
+    # "" (anywhere), "nonfinal" (stem allomorph, must be followed by another
+    # piece), "final" (inflected head, must end the word), or "degeminated"
+    # (surface lost its initial consonant to a preceding identical double).
+    # Every DP variant and edge compiler in this package obtains candidate
+    # edges through _edges(word, pos), so filtering there keeps all of them
+    # consistent without widening their edge representations.
+    constraint: str = ""
+
+
+# Swedish noun-head inflection suffixes admitted by allow_head_inflection.
+# This is a bounded, explicit inventory, not a morphological analyzer: it
+# does not know gender, declension class, or stem-vowel changes (bok/böcker,
+# man/män), so it will overgenerate for a given lexeme. The shared
+# edit_penalty is the only score control; gold evaluation must decide
+# whether the recall gain outweighs the false analyses.
+_HEAD_INFLECTION_SUFFIXES = (
+    "en", "et", "n", "t",          # definite singular
+    "ar", "er", "or",              # indefinite plural
+    "arna", "erna", "orna", "na",  # definite plural
+)
+# Final -a/-e stems drop that vowel before some plural suffixes:
+# flicka/flickor/flickorna, pojke/pojkar/pojkarna.
+_HEAD_INFLECTION_DROP_A = ("or", "orna")
+_HEAD_INFLECTION_DROP_E = ("ar", "arna")
+_VOWELS = frozenset("aeiouyåäö")
 
 
 class _Node:
@@ -99,11 +125,31 @@ class CompoundTokenizer:
 
     A linker is included inside the left surface span: 'skogs' + 'väg',
     lexemes ('skog', 'väg'), linker 's'. This intentionally never drops bytes.
+
+    Swedish stem-allomorph families are opt-in and default off, so existing
+    analyses and receipts are unchanged. Each flag admits one transition
+    family, making ablation arms configurations rather than code forks:
+    allow_a (linking -a-, barnaskara), allow_drop_final_vowel (skola ->
+    skol- in skolbok, pojke -> pojk- in pojkvän), allow_replace_final_a
+    (kyrka -> kyrko- in kyrkogård, gata -> gatu- in gatukök),
+    allow_degemination (ägg + gula -> äggula, buss + station -> busstation)
+    and allow_head_inflection (final piece carries noun inflection, as in
+    arbetsplatserna). Stem allomorphs are nonfinal-only, inflected heads
+    final-only, and degemination requires the identical double consonant
+    immediately before the piece in the surface. All edit families share
+    edit_penalty (the policy-reranking lattice represents one edit penalty);
+    no family is tuned or promoted without real gold evaluation.
     """
 
     def __init__(self, frequencies: Mapping[str, float], *,
                  allow_s: bool = True, allow_e: bool = False,
-                 allow_drop_e_s: bool = True, min_lexeme_length: int = 2,
+                 allow_drop_e_s: bool = True,
+                 allow_a: bool = False,
+                 allow_drop_final_vowel: bool = False,
+                 allow_replace_final_a: bool = False,
+                 allow_degemination: bool = False,
+                 allow_head_inflection: bool = False,
+                 min_lexeme_length: int = 2,
                  max_parts: int = 4, max_word_length: int = 128,
                  split_penalty: float = 2.0, linker_penalty: float = 0.8,
                  edit_penalty: float = 0.5, whole_bonus: float = 1.5,
@@ -114,7 +160,10 @@ class CompoundTokenizer:
                 type(max_parts) is not int or not 2 <= max_parts <= 8 or
                 type(max_word_length) is not int or not 2 <= max_word_length <= 4096):
             raise ValueError("invalid size limits")
-        if any(type(x) is not bool for x in (allow_s, allow_e, allow_drop_e_s)):
+        if any(type(x) is not bool for x in (
+                allow_s, allow_e, allow_drop_e_s, allow_a,
+                allow_drop_final_vowel, allow_replace_final_a,
+                allow_degemination, allow_head_inflection)):
             raise TypeError("linking flags must be booleans")
         for name, value in (("split_penalty", split_penalty),
                             ("linker_penalty", linker_penalty),
@@ -154,6 +203,35 @@ class CompoundTokenizer:
                 self._insert(_Entry(word, word + "e", freq, "e"))
             if allow_drop_e_s and len(word) >= 4 and word.endswith("e"):
                 self._insert(_Entry(word, word[:-1] + "s", freq, "s", "drop_final_e_add_s"))
+            if allow_a and len(word) >= 3:
+                self._insert(_Entry(word, word + "a", freq, "a"))
+            if allow_drop_final_vowel and len(word) >= 4 and word[-1] in "ae":
+                self._insert(_Entry(word, word[:-1], freq, "",
+                                    f"drop_final_{word[-1]}", "nonfinal"))
+            if allow_replace_final_a and len(word) >= 4 and word.endswith("a"):
+                for replacement in "ou":
+                    self._insert(_Entry(
+                        word, word[:-1] + replacement, freq, "",
+                        f"replace_final_a_with_{replacement}", "nonfinal"))
+            if (allow_degemination and len(word) >= 3
+                    and word[0] not in _VOWELS and word[1] != word[0]):
+                self._insert(_Entry(word, word[1:], freq, "",
+                                    "drop_initial_duplicate_consonant",
+                                    "degeminated"))
+            if allow_head_inflection and len(word) >= 3:
+                for suffix in _HEAD_INFLECTION_SUFFIXES:
+                    self._insert(_Entry(word, word + suffix, freq, "",
+                                        f"head_inflection_{suffix}", "final"))
+                drop_suffixes = ()
+                if word.endswith("a"):
+                    drop_suffixes = _HEAD_INFLECTION_DROP_A
+                elif word.endswith("e"):
+                    drop_suffixes = _HEAD_INFLECTION_DROP_E
+                for suffix in drop_suffixes:
+                    self._insert(_Entry(
+                        word, word[:-1] + suffix, freq, "",
+                        f"drop_final_{word[-1]}_head_inflection_{suffix}",
+                        "final"))
 
     @property
     def lexeme_log_weights(self) -> Mapping[str, float]:
@@ -191,6 +269,18 @@ class CompoundTokenizer:
             for entry in node.entries:
                 if i + 1 == len(word) and entry.linker:
                     continue  # no dangling linking element at the end
+                if entry.constraint == "nonfinal" and i + 1 == len(word):
+                    continue  # stem allomorph must be followed by a piece
+                if entry.constraint == "final" and i + 1 < len(word):
+                    continue  # inflected head must end the word
+                if entry.constraint == "degeminated":
+                    # The surface must show exactly the identical double
+                    # consonant immediately before this piece: ägg|ula.
+                    # A single or triple consonant is a different form.
+                    letter = entry.lexeme[0]
+                    if (offset < 2 or word[offset - 2:offset] != letter * 2
+                            or (offset >= 3 and word[offset - 3] == letter)):
+                        continue
                 edges.append((i + 1, entry))
         return edges
 
