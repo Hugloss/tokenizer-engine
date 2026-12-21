@@ -33,18 +33,17 @@ class SmallSourceOffsetCrossoverTests(unittest.TestCase):
         self.assertGreaterEqual(words, 1)
 
     def test_reject_invalid_scalar_and_nonstring_exactly(self):
-        for value in ("\ud800", "good\udfff", "a\ud800b"):
-            with self.subTest(value=repr(value)):
-                with self.assertRaises(ValueError):
-                    ContextDocument.from_text(value)
-                with self.assertRaises(ValueError):
-                    from_ordinal_widths(value)
-        for value in (None, b"abc", 100, ["hello"]):
-            with self.subTest(value=repr(value)):
-                with self.assertRaises(TypeError):
-                    ContextDocument.from_text(value)
-                with self.assertRaises(TypeError):
-                    from_ordinal_widths(value)
+        # Check both constructors independently: full_parity can stop at
+        # the first rejection and never exercise the second constructor.
+        for error, cases in (
+            (ValueError, ("\ud800", "good\udfff", "a\ud800b")),
+            (TypeError, (None, b"abc", 100, ["hello"])),
+        ):
+            for value in cases:
+                for build in (ContextDocument.from_text, from_ordinal_widths, full_parity):
+                    with self.subTest(value=repr(value), build=build.__name__):
+                        with self.assertRaises(error):
+                            build(value)
 
     def test_context_document_public_source_coordinates_are_immutable(self):
         document = ContextDocument.from_text("Åsa 🐎 東京 Straße")
