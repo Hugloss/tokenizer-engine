@@ -170,6 +170,11 @@ The runner labels this plan `component_semantics@development` and reports that
 historical qualification did not run. Failures, skips, timeouts and empty
 runs still return nonzero. Other studies retain the replay requirements below.
 
+To check several independent studies concurrently, add `--jobs 2` to a
+development run on a machine with at least four available CPUs. Each study
+still runs in a fresh process on two CPUs. The default is serial. Use serial
+runs with controlled affinity for performance comparisons.
+
 ### Historical EXP005 qualification
 
 If the [original handoff](experiments/component_semantics/receipts/README.md)

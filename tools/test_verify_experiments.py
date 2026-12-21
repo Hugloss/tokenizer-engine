@@ -1,6 +1,7 @@
 """Prove same-name tests run in independent processes with honest statuses."""
 
 from pathlib import Path
+from threading import Barrier
 import json
 import os
 import tempfile
@@ -29,6 +30,42 @@ class RunnerTests(unittest.TestCase):
 
     def _two_cpus(self):
         return tuple(sorted(os.sched_getaffinity(0))[:2])
+
+    def test_parallel_development_keeps_disjoint_cores_and_every_receipt(self):
+        for name in ('alpha', 'beta'):
+            create_suite(self.root, name, body='import unittest\n')
+        output = self.root / 'parallel.json'
+        started = Barrier(2, timeout=10)
+
+        def worker(plan, *, affinity, **options):
+            from verify_experiments import TestReceipt
+            started.wait()
+            status = 'FAIL' if plan.study == 'alpha' else 'PASS'
+            return TestReceipt(plan.study, status, 1, 0, int(status == 'FAIL'),
+                               affinity, '', '')
+
+        args = ['--repo', str(self.root), '--run', '--profile', 'development',
+                '--jobs', '2', '--output', str(output)]
+        with patch('os.sched_getaffinity', return_value={1, 3, 5, 7}), \
+                patch('verify_experiments.execute_plan', side_effect=worker):
+            self.assertEqual(main(args), 1)
+        rows = json.loads(output.read_text())
+        self.assertEqual([(r['study'], r['status']) for r in rows],
+                         [('alpha', 'FAIL'), ('beta', 'PASS')])
+        self.assertEqual({tuple(r['affinity']) for r in rows}, {(1, 3), (5, 7)})
+
+    def test_parallel_jobs_never_share_a_pair_or_change_historical_profiles(self):
+        create_suite(self.root, 'alpha', body='import unittest\n')
+        args = ['--repo', str(self.root), '--run', '--jobs', '2']
+        with patch('os.sched_getaffinity', return_value={0, 1}), \
+                patch('verify_experiments.execute_plan') as run:
+            with self.assertRaisesRegex(ValueError, 'two available CPUs'):
+                main(args + ['--profile', 'development'])
+            with self.assertRaises(SystemExit):
+                main(args)
+            with self.assertRaises(SystemExit):
+                main(args + ['--profile', 'exp005-history'])
+            run.assert_not_called()
 
     def test_isolated_duplicate_test_audit_modules_both_pass(self):
         a="import unittest\nclass Check(unittest.TestCase):\n def test_a(self): self.assertEqual('a','a')\n"
