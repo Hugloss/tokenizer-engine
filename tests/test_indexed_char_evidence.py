@@ -50,8 +50,15 @@ class IndexedCharEvidenceTests(unittest.TestCase):
     def test_privacy_and_reuse(self):
         profile = compile_char_evidence(["privatord"])
         index = compile_indexed_char_evidence(profile)
-        result = index.prepare_comparison(profile.prepare("privatord"))
-        self.assertEqual(result.scores, result.scores)
+        query = profile.prepare("privatord")
+        result = index.prepare_comparison(query)
+        # A second lookup must neither inherit matches nor overwrite the first.
+        miss = index.prepare_comparison(profile.prepare("!!!"))
+        self.assertEqual(miss.matching_documents, ())
+        self.assertEqual(miss.scores, (0.0,))
+        self.assertEqual(result.matching_documents, (0,))
+        self.assertEqual(result.scores, profile.cosines(query))
+        self.assertEqual(index.prepare_comparison(query), result)
         for obj in (index, result):
             self.assertNotIn("privatord", repr(obj))
             with self.assertRaises(TypeError):
