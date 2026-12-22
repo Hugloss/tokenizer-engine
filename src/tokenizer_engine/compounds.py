@@ -105,7 +105,7 @@ _HEAD_INFLECTION_SUFFIXES = (
 # flicka/flickor/flickorna, pojke/pojkar/pojkarna.
 _HEAD_INFLECTION_DROP_A = ("or", "orna")
 _HEAD_INFLECTION_DROP_E = ("ar", "arna")
-_VOWELS = frozenset("aeiouyåäö")
+_CONSONANTS = frozenset("bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ")
 
 
 class _Node:
@@ -232,7 +232,7 @@ class CompoundTokenizer:
                         word, word[:-1] + replacement, freq, "",
                         f"replace_final_a_with_{replacement}", "nonfinal"))
             if (allow_degemination and len(word) >= 3
-                    and word[0] not in _VOWELS and word[1] != word[0]):
+                    and word[0] in _CONSONANTS and word[1] != word[0]):
                 self._insert(_Entry(word, word[1:], freq, "",
                                     "drop_initial_duplicate_consonant",
                                     "degeminated"))
