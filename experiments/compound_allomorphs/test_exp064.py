@@ -25,7 +25,17 @@ class GeneratorTest(unittest.TestCase):
     def test_test_compounds_disjoint_from_lexicon_wholes(self):
         lexicon, rows = generate(11, 300, **SMALL)
         surfaces = [r["surface"] for r in rows if r["cohort"] == "compound"]
-        self.assertEqual(len(surfaces), len(set(surfaces)))
+        self.assertTrue(set(surfaces).isdisjoint(lexicon))
+        self.assertEqual(len(rows), len({r["surface"] for r in rows}))
+        for cohort in ("compound", "simplex", "derivation"):
+            expected = SMALL["n_test_compounds" if cohort == "compound" else
+                             "n_simplex" if cohort == "simplex" else "n_derivations"]
+            self.assertEqual(sum(r["cohort"] == cohort for r in rows), expected)
+
+    def test_historical_sampling_is_explicit(self):
+        _, rows = generate(1, 500, version=1)
+        self.assertEqual(len(rows), 4489)
+        self.assertEqual(len({r["surface"] for r in rows}), 4245)
 
     def test_boundaries_inside_surface(self):
         _, rows = generate(13, 300, **SMALL)

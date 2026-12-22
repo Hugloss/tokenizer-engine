@@ -6,6 +6,9 @@ the penalty parameters is deferred to EXP065/gold measurement.
 import unittest
 
 from tokenizer_engine.compounds import CompoundTokenizer
+from tokenizer_engine.adaptive_compounds import AdaptiveCompoundTokenizer
+from tokenizer_engine.bounded_compounds import BoundedCompoundTokenizer
+from tokenizer_engine.streaming_compounds import StreamingCompoundTokenizer
 
 LEXICON = {"skola": 50, "bok": 80, "hus": 60, "väg": 70}
 
@@ -52,6 +55,34 @@ class UnknownSpanTest(unittest.TestCase):
         top = make(allow_unknown_span=True).analyze("skolbok", top_k=4)
         self.assertEqual(top[0].status, "recognized")
         self.assertTrue(any(a.status == "partial" for a in top[1:]))
+
+    def test_known_word_beats_high_weight_partial_at_every_width(self):
+        tokenizer = CompoundTokenizer({"bok": 100000, "bokxyz": 1},
+                                      allow_unknown_span=True)
+        full = tokenizer.analyze("bokxyz", top_k=16)
+        self.assertEqual([a.status for a in full], ["recognized", "partial", "unknown"])
+        self.assertGreater(full[1].score, full[0].score)
+        for width in range(1, 4):
+            self.assertEqual(tokenizer.analyze("bokxyz", top_k=width), full[:width])
+        self.assertEqual(tokenizer.decide("bokxyz").safe, full[0])
+
+    def test_optimized_analyzers_share_partial_paths_and_offsets(self):
+        word = "väg🙂xyzbok"
+        expected = make(allow_unknown_span=True).analyze(word, top_k=8)
+        self.assertEqual(expected[0].byte_boundaries, (4, 11))
+        for cls in (AdaptiveCompoundTokenizer, BoundedCompoundTokenizer,
+                    StreamingCompoundTokenizer):
+            model = cls(LEXICON, allow_unknown_span=True, allow_drop_final_vowel=True)
+            self.assertEqual(model.analyze(word, top_k=8), expected)
+            if hasattr(model, "analyze_with_evidence"):
+                self.assertEqual(model.analyze_with_evidence(word, top_k=8).analyses,
+                                 expected)
+
+    def test_default_preserves_exact_float_order_on_three_parts(self):
+        lexicon = {"hus": 2, "arbete": 7, "plats": 1}
+        reference = BoundedCompoundTokenizer(lexicon, unknown_score=-5)
+        self.assertEqual(CompoundTokenizer(lexicon, unknown_score=-5).analyze("husarbetsplats"),
+                         reference.analyze("husarbetsplats"))
 
     def test_min_length(self):
         tokenizer = make(allow_unknown_span=True, unknown_min_length=4)

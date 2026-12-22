@@ -7,6 +7,9 @@ checks lattice existence independent of score.
 import unittest
 
 from tokenizer_engine.compounds import CompoundTokenizer
+from tokenizer_engine.adaptive_compounds import AdaptiveCompoundTokenizer
+from tokenizer_engine.bounded_compounds import BoundedCompoundTokenizer
+from tokenizer_engine.streaming_compounds import StreamingCompoundTokenizer
 
 # Compound path skol|bok scores below unknown_score=0 (unit weights),
 # whole word is known: the filtering hole.
@@ -33,6 +36,24 @@ class StructuralAbstentionTest(unittest.TestCase):
              for p in decision.competing_compound.pieces],
             [("skol", "skola"), ("bok", "bok")])
         self.assertEqual(decision.safe.pieces[0].surface, "skolbok")
+
+    def test_structural_search_has_no_score_floor_in_any_analyzer(self):
+        for cls in (CompoundTokenizer, AdaptiveCompoundTokenizer,
+                    BoundedCompoundTokenizer, StreamingCompoundTokenizer):
+            with self.subTest(cls=cls):
+                model = cls({"väg": 1, "hus": 1, "väghus": 1},
+                            split_penalty=1e24, structural_abstention=True,
+                            allow_unknown_span=True)
+                decision = model.decide("väghus")
+                self.assertTrue(decision.abstained)
+                self.assertTrue(decision.competing_compound.verify_round_trip())
+                self.assertEqual(decision.competing_compound.byte_boundaries, (4,))
+                self.assertNotIn(decision.competing_compound, decision.alternatives)
+
+    def test_partial_alone_does_not_trigger_abstention(self):
+        model = CompoundTokenizer({"väg": 100, "vägxyz": 1},
+                                  allow_unknown_span=True, structural_abstention=True)
+        self.assertFalse(model.decide("vägxyz").abstained)
 
     def test_no_whole_word_no_abstention(self):
         decision = make(structural_abstention=True).decide("skolhus")
