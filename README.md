@@ -76,6 +76,11 @@ A known whole word can compete with a split. Use `splitter.decide(word)`
 when the application needs to abstain. See the [ambiguity controls](experiments/compound_ambiguity/RESULTS_009.md)
 before interpreting a score as evidence of meaning.
 
+With `structural_abstention=True`, `decide()` also checks for fully known
+splits below the score threshold when a whole word is known. Such a split
+can appear in `competing_compound` without appearing in `alternatives`.
+Partial analyses alone do not trigger abstention.
+
 Swedish stem-allomorph families are separate opt-in flags, all default off:
 `allow_a` (linking *-a-*, *barnaskara*), `allow_drop_final_vowel`
 (*skola* → *skol-* in *skolbok*), `allow_replace_final_a` (*kyrka* →
