@@ -6,7 +6,7 @@ processes, matching the repository's two-core convention.
 
 Usage:
   python -B experiments/compound_allomorphs/run_exp064.py \
-      --receipt experiments/compound_allomorphs/receipt_064.jsonl
+      --receipt experiments/compound_allomorphs/receipt_064_v2.jsonl
   python -B experiments/compound_allomorphs/run_exp064.py --smoke
 """
 from __future__ import annotations
@@ -33,12 +33,13 @@ PENALTY_GRID = [(edit, split) for edit in (0.0, 0.25, 0.5, 1.0, 1.5)
 def run_replicate(task):
     n_stems, seed, sizes = task
     sizes = dict(sizes)
+    version = sizes.get("version", 2)
     sizes.setdefault("n_train_compounds", max(4000, 2 * n_stems))
     lexicon, rows = generate(seed * 100003 + n_stems, n_stems, **sizes)
     arms, per_row = {}, {}
     for arm in ARMS:
         per_row[arm], arms[arm] = score_arm(make_tokenizer(lexicon, arm), rows)
-    record = {"kind": "replicate", "n_stems": n_stems, "seed": seed,
+    record = {"kind": "replicate", "version": version, "n_stems": n_stems, "seed": seed,
               "lexicon_entries": len(lexicon), "arms": arms,
               "paired_vs_a0": {arm: paired_diff(per_row["A0"], per_row[arm])
                                for arm in ARMS if arm != "A0"}}
@@ -71,7 +72,9 @@ def run_replicate(task):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--receipt", default=os.path.join(
-        os.path.dirname(__file__), "receipt_064.jsonl"))
+        os.path.dirname(__file__), "receipt_064_v2.jsonl"))
+    parser.add_argument("--version", type=int, choices=(1, 2), default=2,
+                        help="1 for historical replay, 2 for distinct cohorts")
     parser.add_argument("--smoke", action="store_true",
                         help="tiny single-process run, no receipt")
     parser.add_argument("--sizes", default=",".join(map(str, LEXICON_SIZES)),
@@ -81,7 +84,7 @@ def main():
     args = parser.parse_args()
 
     if args.smoke:
-        record = run_replicate((500, 1, {"n_train_compounds": 400,
+        record = run_replicate((500, 1, {"version": args.version, "n_train_compounds": 400,
                                          "n_test_compounds": 300,
                                          "n_simplex": 100,
                                          "n_derivations": 50}))
@@ -98,10 +101,13 @@ def main():
             for line in handle:
                 if line.strip():
                     rec = json.loads(line)
-                    done.add((rec["n_stems"], rec["seed"]))
-    sizes = [int(x) for x in args.sizes.split(",")]
+                    key = (rec["n_stems"], rec["seed"])
+                    if rec.get("version", 1) != args.version or key in done:
+                        raise ValueError("mixed versions or duplicate replicate")
+                    done.add(key)
+    sizes = sorted({int(x) for x in args.sizes.split(",")})
     seeds = range(args.seed_start, args.seed_end + 1)
-    tasks = [(n, seed, {}) for n in sizes for seed in seeds
+    tasks = [(n, seed, {"version": args.version}) for n in sizes for seed in seeds
              if (n, seed) not in done]
     print(f"{len(done)} replicates already in receipt; "
           f"{len(tasks)} to run", flush=True)

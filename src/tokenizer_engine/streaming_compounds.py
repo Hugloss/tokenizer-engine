@@ -75,6 +75,13 @@ class StreamingCompoundTokenizer(CompoundTokenizer):
             (0, 0): [(0.0, ())]
         }
         outgoing = [self._edges(word, i) for i in range(n)]
+        if self.allow_unknown_span:
+            analyses = self._rank_paths(word, top_k, prefix_bytes, outgoing)
+            return (StreamingAnalysisEvidence(
+                word=word, analyses=analyses,
+                source_edge_count=sum(map(len, outgoing)), scanned_positions=n,
+                promoted_state_count=0, top_k=top_k,
+            ) if include_evidence else analyses)
         if not any(outgoing):
             # No lexical edge anywhere: the historical DP can only return
             # this original unknown fallback. No extra source traversal.

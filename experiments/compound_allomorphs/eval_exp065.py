@@ -27,7 +27,7 @@ def evaluate(n_stems, seeds):
     rows_out = []
     for seed in seeds:
         lexicon, rows = generate(seed * 100003 + n_stems, n_stems,
-                                 n_train_compounds=max(4000, 2 * n_stems))
+                                 n_train_compounds=max(4000, 2 * n_stems), version=1)
         for penalty, per_char in PENALTIES:
             tokenizer = CompoundTokenizer(
                 lexicon, max_parts=8, **ARMS["A7"],
@@ -66,5 +66,6 @@ def evaluate(n_stems, seeds):
 
 
 if __name__ == "__main__":
+    print("# EXP065 v2 • recognized paths first, generator v1")
     evaluate(500, list(range(1, 11)))
     evaluate(2000, list(range(1, 11)))
