@@ -88,7 +88,7 @@ EMBEDDED_TESTS = {
 EMBEDDED_TESTS['historical_orthography'] = ('benchmark_rules.py', 'postreview_rules.py')
 
 # Frozen original WSD019 exposure study, with its WSD020 administrative alias.
-# Only this exact directory may carry two classic numbered protocols.
+# This administrative alias applies only to the exact WSD pair.
 ADMINISTRATIVE_SECONDARY = {
     'experiments/swewic_lexical_exposure': ('WSD019', 'WSD020'),
 }
@@ -348,7 +348,20 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                 results = (frozen_result,) if frozen_result in top_level else ()
         else:
             alias = ADMINISTRATIVE_SECONDARY.get(key)
-            if alias is not None:
+            if key == 'experiments/compound_allomorphs':
+                # EXP064 is a separate synthetic study. Its results cannot
+                # establish completion of the frozen EXP063 gold protocol.
+                primary = f'{key}/PROTOCOL_063.md'
+                secondary = f'{key}/PROTOCOL_064.md'
+                if (primary not in classic_protocols or
+                        set(classic_protocols) - {primary, secondary} or
+                        inverted_protocols or inverted_results):
+                    raise ValueError(f'{key}: expected EXP063 and optional EXP064')
+                suffix = '063'
+                protocols = (primary,)
+                results = tuple(p for p in classic_results if p == f'{key}/RESULTS_063.md')
+                # derive_evidence_families rejects results without a protocol.
+            elif alias is not None:
                 expected_protocols = tuple(f'{key}/PROTOCOL_{x}.md' for x in alias)
                 expected_results = tuple(f'{key}/RESULTS_{x}.md' for x in alias)
                 if (set(classic_protocols) != set(expected_protocols)
