@@ -1,14 +1,10 @@
-"""EXP063 runner: admitted gold rows in, frozen-protocol receipt out.
+"""EXP063 mechanics dry run on authored mock JSONL only.
 
-Input is normalized JSONL, one lemgram per line:
-  {"surface": str,
-   "segments": [{"form": str, "lexeme": str,
-                 "kind": "root"|"binding"|"prefix"|"suffix"}, ...]}
-The schema-mapping amendment owns converting admitted CoDeRooMor bytes to
-this shape; this runner owns everything after that and is tested on mock
-rows only. It refuses to score when feasibility floors fail unless
---allow-underpowered is passed (protocol: report underpowered, do not
-silently proceed as if powered).
+Input: {"surface": str, "segments": [{"form": str, "lexeme": str,
+        "kind": "root"|"binding"|"prefix"|"suffix"}, ...]}
+This is not a gold execution or admission path. The admission record,
+schema amendment, validation plan, secondary cohorts and independent
+receipt auditor are still required before any gold run.
 """
 from __future__ import annotations
 
@@ -17,12 +13,14 @@ import hashlib
 import json
 import os
 import sys
+import unicodedata
 from collections import Counter
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
-from harness import ARMS, bootstrap_ci, mcnemar_power_n, paired_diff, score_arm, make_tokenizer  # noqa: E402
+from harness import (ARMS, FROZEN_PENALTIES, bootstrap_ci, make_tokenizer,
+                     mcnemar_power_n, paired_diff, score_arm)
 
 SPLIT_SALT = "EXP063-surface-v1|"
 PRIMARY_ARMS = ["A0", "A1", "A2", "A3", "A4", "A5", "A6"]
@@ -30,28 +28,51 @@ PRIMARY_ARMS = ["A0", "A1", "A2", "A3", "A4", "A5", "A6"]
 
 def split_of(surface: str) -> str:
     digest = hashlib.sha256((SPLIT_SALT + surface).encode()).digest()
-    bucket = int.from_bytes(digest[:8], "big") % 100
+    # Compare the full digest as a fraction of 2**256, without rounding.
+    bucket = 100 * int.from_bytes(digest, "big") // (1 << 256)
     return "train" if bucket < 65 else "validation" if bucket < 80 else "test"
 
 
+class Unalignable(ValueError):
+    """The supplied forms cannot reconstruct the surface."""
+
+
 def normalize(row: dict) -> dict:
-    surface = row["surface"]
-    segments = row["segments"]
+    surface = row.get("surface")
+    segments = row.get("segments")
+    if (not isinstance(surface, str) or not surface or
+            not unicodedata.is_normalized("NFC", surface) or
+            not isinstance(segments, list) or not segments):
+        raise ValueError("expected an NFC surface and a nonempty segment list")
+    for segment in segments:
+        if (not isinstance(segment, dict) or
+                segment.get("kind") not in ("root", "binding", "prefix", "suffix") or
+                any(not isinstance(segment.get(k), str) or not segment[k]
+                    for k in ("lexeme", "form"))):
+            raise ValueError("invalid segment")
     if "".join(s["form"] for s in segments) != surface:
-        raise ValueError(f"segments do not reconstruct surface: {surface!r}")
+        raise Unalignable("segments do not reconstruct surface")
     roots = [s for s in segments if s["kind"] == "root"]
     affixes = [s for s in segments if s["kind"] in ("prefix", "suffix")]
     bindings = [s["form"] for s in segments if s["kind"] == "binding"]
+    if not roots:
+        raise ValueError("expected at least one annotated root")
     if len(roots) >= 2:
         cohort = "compound"
     elif affixes:
         cohort = "derivation"
     else:
         cohort = "simplex"
-    boundaries, pos = [], 0
-    for segment in segments:
-        if segment["kind"] == "root" and pos:
-            boundaries.append(pos)
+    boundaries, pos, seen_root = [], 0, False
+    for i, segment in enumerate(segments):
+        if segment["kind"] == "root":
+            if seen_root:
+                boundaries.append(pos)
+            seen_root = True
+        elif segment["kind"] == "binding":
+            if (not seen_root or i + 1 == len(segments) or
+                    segments[i + 1]["kind"] != "root"):
+                raise ValueError("expected a binding between roots")
         pos += len(segment["form"])
     stratum = ("binding_" + "+".join(bindings)) if bindings else "direct"
     return {"surface": surface, "boundaries": tuple(boundaries),
@@ -64,6 +85,8 @@ def build_lexicon(train_rows):
     """D2: training surfaces + annotated roots, weight 1 + train count."""
     counts = Counter()
     for row in train_rows:
+        if row["split"] != "train":
+            raise ValueError("only training rows may contribute to the lexicon")
         counts[row["surface"]] += 1
         for lexeme in row["lexemes"]:
             counts[lexeme] += 1
@@ -71,16 +94,44 @@ def build_lexicon(train_rows):
 
 
 def assert_no_leakage(rows, lexicon):
-    train_surfaces = {r["surface"] for r in rows if r["split"] == "train"}
+    # Recount independently. A held-out surface may legitimately be an
+    # annotated training constituent, but no held-out counts may leak in.
+    expected = Counter()
     for row in rows:
-        if row["split"] == "test" and row["surface"] in lexicon \
-                and row["surface"] not in train_surfaces:
-            raise AssertionError(f"test surface in lexicon: {row['surface']}")
-    splits = {}
-    for row in rows:
-        previous = splits.setdefault(row["surface"], row["split"])
-        if previous != row["split"]:
-            raise AssertionError(f"surface in two splits: {row['surface']}")
+        if row["split"] != split_of(row["surface"]):
+            raise AssertionError("incorrect surface partition")
+        if row["split"] == "train":
+            expected.update((row["surface"], *row["lexemes"]))
+    if lexicon != {form: count + 1 for form, count in expected.items()}:
+        raise AssertionError("lexicon differs from training evidence")
+
+
+def prepare(rows):
+    train, held_out = [], {}
+    inventory = Counter()
+    ambiguous = set()
+    for raw in rows:
+        inventory["input_rows"] += 1
+        try:
+            row = normalize(raw)
+        except Unalignable:
+            inventory["unalignable"] += 1
+            continue
+        if row["split"] == "train":
+            train.append(row)
+            continue
+        # Compare full annotations, including affixes and binding placements.
+        surface = row["surface"]
+        if surface in held_out:
+            inventory["duplicate_rows"] += 1
+            if held_out[surface][0] != raw["segments"]:
+                ambiguous.add(surface)
+        else:
+            held_out[surface] = (raw["segments"], row)
+    inventory["ambiguous_surfaces"] = len(ambiguous)
+    eligible = [row for surface, (_, row) in sorted(held_out.items())
+                if surface not in ambiguous]
+    return train, eligible, dict(inventory)
 
 
 def feasibility(test_rows):
@@ -101,20 +152,29 @@ def feasibility(test_rows):
 
 
 def run(rows, allow_underpowered=False):
-    normalized = [normalize(r) for r in rows]
-    train = [r for r in normalized if r["split"] == "train"]
-    test = [r for r in normalized if r["split"] == "test"]
+    train, eligible, inventory = prepare(rows)
+    test = [r for r in eligible if r["split"] == "test"]
     lexicon = build_lexicon(train)
-    assert_no_leakage(normalized, lexicon)
+    assert_no_leakage(train + eligible, lexicon)
     report = feasibility(test)
+    receipt = {
+        "format": "EXP063-mock-v2", "promotion_eligible": False,
+        "inventory": inventory, "feasibility": report,
+        "underpowered_override": not report["floors_met"] and allow_underpowered,
+        "lexicon_size": len(lexicon),
+        "split_counts": dict(Counter(r["split"] for r in train + eligible)),
+    }
     if not report["floors_met"] and not allow_underpowered:
-        return {"status": "underpowered_not_scored", "feasibility": report}
+        return {**receipt, "status": "underpowered_not_scored"}
+    for row in test:
+        row["surface_hash"] = hashlib.sha256(
+            (SPLIT_SALT + row["surface"]).encode()).hexdigest()
     arms, per_arm_rows = {}, {}
     for arm in PRIMARY_ARMS:
         per_arm_rows[arm], arms[arm] = score_arm(
             make_tokenizer(lexicon, arm), test)
     # A2 diagnostic from the amendment proposal; labelled, cannot promote.
-    _, diagnostic = score_arm(
+    diagnostic_rows, diagnostic = score_arm(
         make_tokenizer(lexicon, "A5", {"unknown_score": -100.0}), test)
     comparisons = {}
     for arm in PRIMARY_ARMS[1:]:
@@ -124,23 +184,29 @@ def run(rows, allow_underpowered=False):
             "bootstrap_ci": bootstrap_ci(per_arm_rows["A0"],
                                          per_arm_rows[arm]),
         }
-    return {"status": "scored", "feasibility": report, "arms": arms,
-            "diagnostic_A5_nothreshold": diagnostic,
-            "paired_vs_A0": comparisons,
-            "lexicon_size": len(lexicon)}
+    return {
+        **receipt, "status": "scored", "arms": arms,
+        "configurations": {arm: {**FROZEN_PENALTIES, **ARMS[arm], "max_parts": 8}
+                           for arm in PRIMARY_ARMS},
+        "diagnostic_A5_nothreshold": diagnostic,
+        "diagnostic_config": {"base": "A5", "unknown_score": -100.0,
+                              "proposal_only": True},
+        "paired_vs_A0": comparisons,
+        "predictions": {**per_arm_rows, "diagnostic_A5_nothreshold": diagnostic_rows},
+    }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True,
-                        help="normalized JSONL (post schema-mapping)")
+                        help="authored mock JSONL only")
     parser.add_argument("--out", required=True, help="receipt JSON path")
     parser.add_argument("--allow-underpowered", action="store_true")
     args = parser.parse_args(argv)
     with open(args.input, encoding="utf-8") as handle:
         rows = [json.loads(line) for line in handle if line.strip()]
     receipt = run(rows, allow_underpowered=args.allow_underpowered)
-    with open(args.out, "w", encoding="utf-8") as handle:
+    with open(args.out, "x", encoding="utf-8") as handle:
         json.dump(receipt, handle, indent=1, ensure_ascii=False)
     print(receipt["status"], receipt["feasibility"]["test_cohorts"])
     return 0
