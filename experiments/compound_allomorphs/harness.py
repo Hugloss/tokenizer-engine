@@ -50,6 +50,8 @@ def score_arm(tokenizer, rows):
     for row in rows:
         ranked = tokenizer.analyze(row["surface"], top_k=8)
         top = ranked[0]
+        if not all(a.verify_round_trip() for a in ranked):
+            raise AssertionError("analysis failed UTF-8 round trip")
         gold = tuple(row["boundaries"])
         exact = top.boundaries == gold and top.status == "recognized"
         oracle = any(a.boundaries == gold and a.status == "recognized"
@@ -70,6 +72,13 @@ def score_arm(tokenizer, rows):
                             and decision.safe.status == "recognized",
             "round_trip": top.verify_round_trip(),
         })
+        if "surface_hash" in row:
+            per_row[-1].update(
+                surface_hash=row["surface_hash"], gold_boundaries=gold,
+                ranked=[{"status": a.status, "boundaries": a.boundaries}
+                        for a in ranked],
+                safe_boundaries=decision.safe.boundaries,
+            )
     elapsed = time.perf_counter() - started
     return per_row, aggregate(per_row, elapsed)
 
@@ -113,10 +122,18 @@ def aggregate(per_row, elapsed=0.0):
     }
 
 
+def _pairs(per_row_a, per_row_b):
+    for a, b in zip(per_row_a, per_row_b, strict=True):
+        if (a["cohort"] != b["cohort"] or
+                a.get("surface_hash") != b.get("surface_hash")):
+            raise ValueError("misaligned paired outcomes")
+        yield a, b
+
+
 def paired_diff(per_row_a, per_row_b, cohort="compound"):
     """Gain/loss/tie counts of arm B over arm A on exact boundaries."""
     gain = loss = tie = 0
-    for a, b in zip(per_row_a, per_row_b):
+    for a, b in _pairs(per_row_a, per_row_b):
         if a["cohort"] != cohort:
             continue
         if b["exact"] and not a["exact"]:
@@ -131,7 +148,7 @@ def paired_diff(per_row_a, per_row_b, cohort="compound"):
 def bootstrap_ci(per_row_a, per_row_b, cohort="compound", resamples=10000,
                  seed=63):
     diffs = [int(b["exact"]) - int(a["exact"])
-             for a, b in zip(per_row_a, per_row_b) if a["cohort"] == cohort]
+             for a, b in _pairs(per_row_a, per_row_b) if a["cohort"] == cohort]
     if not diffs:
         return None
     rng = random.Random(seed)
