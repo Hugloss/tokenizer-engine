@@ -153,6 +153,7 @@ class CompoundTokenizer:
                  unknown_span_penalty: float = 0.0,
                  unknown_span_per_char: float = 0.05,
                  unknown_min_length: int = 3,
+                 structural_abstention: bool = False,
                  min_lexeme_length: int = 2,
                  max_parts: int = 4, max_word_length: int = 128,
                  split_penalty: float = 2.0, linker_penalty: float = 0.8,
@@ -168,7 +169,7 @@ class CompoundTokenizer:
                 allow_s, allow_e, allow_drop_e_s, allow_a,
                 allow_drop_final_vowel, allow_replace_final_a,
                 allow_degemination, allow_head_inflection,
-                allow_unknown_span)):
+                allow_unknown_span, structural_abstention)):
             raise TypeError("linking flags must be booleans")
         if type(unknown_min_length) is not int or unknown_min_length < 2:
             raise ValueError("invalid unknown_min_length")
@@ -196,6 +197,7 @@ class CompoundTokenizer:
         self.unknown_span_penalty = float(unknown_span_penalty)
         self.unknown_span_per_char = float(unknown_span_per_char)
         self.unknown_min_length = unknown_min_length
+        self.structural_abstention = structural_abstention
         self._root = _Node()
         for word, frequency in frequencies.items():
             if (not isinstance(word, str) or not word or
@@ -333,9 +335,12 @@ class CompoundTokenizer:
         outgoing = [self._edges(word, i) for i in range(n)]
         return self._rank_paths(word, top_k, prefix_bytes, outgoing)
 
-    def _rank_paths(self, word, top_k, prefix_bytes, outgoing):
+    def _rank_paths(self, word, top_k, prefix_bytes, outgoing, *, structural=False):
         """Rank a pre-scanned graph, keeping partials behind known paths."""
+        # Structural queries need only fully known, multi-piece paths,
+        # regardless of their score or rank among single-piece analyses.
         n = len(word)
+        allow_partial = self.allow_unknown_span and not structural
         # (position, piece count, used_unknown) -> best k paths. The
         # used_unknown dimension is always present; with the flag off no
         # unknown edge is ever generated, so paths are unchanged.
@@ -345,12 +350,12 @@ class CompoundTokenizer:
         }
         for pos in range(n):
             for count in range(self.max_parts):
-                for used_unknown in (False, True):
+                for used_unknown in ((False, True) if allow_partial else (False,)):
                     partials = states.get((pos, count, used_unknown), ())
                     if not partials:
                         continue
                     edges = outgoing[pos]
-                    if self.allow_unknown_span and not used_unknown:
+                    if allow_partial and not used_unknown:
                         edges = list(edges)
                         # One unknown span, never the whole word: a partial
                         # analysis must contain a known piece as well, which
@@ -387,7 +392,7 @@ class CompoundTokenizer:
                             bucket.sort(key=self._key)
                             del bucket[top_k:]
         complete, partial = [], []
-        for count in range(1, self.max_parts + 1):
+        for count in range(2 if structural else 1, self.max_parts + 1):
             complete.extend(states.get((n, count, False), ()))
             if count >= 2:
                 partial.extend(states.get((n, count, True), ()))
@@ -397,7 +402,7 @@ class CompoundTokenizer:
         seen: set[tuple] = set()
         for score, path in complete:
             # Keep the fallback as an alternative even when a lexical analysis exists.
-            if score < self.unknown_score:
+            if not structural and score < self.unknown_score:
                 continue
             pieces = tuple(CompoundPiece(entry.surface, entry.lexeme or None,
                                          a, b, prefix_bytes[a], prefix_bytes[b],
@@ -412,6 +417,8 @@ class CompoundTokenizer:
             final.append(CompoundAnalysis(word, pieces, score, status))
             if len(final) >= top_k:
                 break
+        if structural:
+            return tuple(final)
         if len(final) < top_k:
             unknown = CompoundAnalysis(word, (CompoundPiece(word, None, 0, n, 0,
                                                             prefix_bytes[-1]),),
@@ -448,6 +455,13 @@ class CompoundTokenizer:
                 math.log1p(frequency) + self.whole_bonus, "recognized")
         compound = next((candidate for candidate in ranked
                          if candidate.is_compound), None)
+        if self.structural_abstention and whole is not None and compound is None:
+            offsets = [0]
+            for char in word:
+                offsets.append(offsets[-1] + len(char.encode("utf-8")))
+            outgoing = [self._edges(word, i) for i in range(len(word))]
+            candidates = self._rank_paths(word, 1, offsets, outgoing, structural=True)
+            compound = next(iter(candidates), None)
         clash = whole is not None and compound is not None
         return CompoundDecision(
             word=word,
