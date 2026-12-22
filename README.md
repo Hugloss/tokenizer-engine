@@ -87,6 +87,17 @@ mechanism controls for a future gold ablation, not tuned or promoted
 defaults; the head-inflection suffix inventory overgenerates by design and
 knows no declension class or stem-vowel change.
 
+`allow_unknown_span` (also opt-in, default off) admits one unknown span in
+`analyze()`/`decide()` so a compound with one out-of-lexicon constituent
+returns a `partial` analysis with the known pieces identified and the
+unknown piece's lexeme `None`, instead of collapsing to whole-word unknown.
+A partial analysis always contains at least one known piece and at most one
+unknown span. Eligible fully recognized paths rank ahead of partials,
+even when a partial has a higher numeric score. Optimized analyzers use
+the reference ranking algorithm when this flag is enabled. The lexical-source and policy-rerank edge compilers represent
+known lexemes only and do not inherit unknown spans. Penalty calibration is
+deferred to measurement (EXP065 synthetic shapes, then gold).
+
 | Task | Guide |
 | --- | --- |
 | Route an analysis through a reversible codec | [Workflow](docs/COMPOUND_WORKFLOW.md) and [routing](docs/COMPOUND_ROUTING.md) |

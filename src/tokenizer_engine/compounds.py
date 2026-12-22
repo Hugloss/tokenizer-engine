@@ -29,7 +29,7 @@ class CompoundAnalysis:
     word: str
     pieces: tuple[CompoundPiece, ...]
     score: float
-    status: str                # 'recognized', 'unknown', or 'empty'
+    status: str                # 'recognized', 'partial', 'unknown', 'empty'
 
     @property
     def is_compound(self) -> bool:
@@ -149,6 +149,10 @@ class CompoundTokenizer:
                  allow_replace_final_a: bool = False,
                  allow_degemination: bool = False,
                  allow_head_inflection: bool = False,
+                 allow_unknown_span: bool = False,
+                 unknown_span_penalty: float = 0.0,
+                 unknown_span_per_char: float = 0.05,
+                 unknown_min_length: int = 3,
                  min_lexeme_length: int = 2,
                  max_parts: int = 4, max_word_length: int = 128,
                  split_penalty: float = 2.0, linker_penalty: float = 0.8,
@@ -163,12 +167,17 @@ class CompoundTokenizer:
         if any(type(x) is not bool for x in (
                 allow_s, allow_e, allow_drop_e_s, allow_a,
                 allow_drop_final_vowel, allow_replace_final_a,
-                allow_degemination, allow_head_inflection)):
+                allow_degemination, allow_head_inflection,
+                allow_unknown_span)):
             raise TypeError("linking flags must be booleans")
+        if type(unknown_min_length) is not int or unknown_min_length < 2:
+            raise ValueError("invalid unknown_min_length")
         for name, value in (("split_penalty", split_penalty),
                             ("linker_penalty", linker_penalty),
                             ("edit_penalty", edit_penalty),
                             ("whole_bonus", whole_bonus),
+                            ("unknown_span_penalty", unknown_span_penalty),
+                            ("unknown_span_per_char", unknown_span_per_char),
                             ("unknown_score", unknown_score)):
             if (type(value) not in (int, float) or not math.isfinite(value)
                     or (name != "unknown_score" and value < 0)):
@@ -180,6 +189,13 @@ class CompoundTokenizer:
         self.edit_penalty = float(edit_penalty)
         self.whole_bonus = float(whole_bonus)
         self.unknown_score = float(unknown_score)
+        # Unknown-span partial analysis is analyze()/decide()-only: the
+        # lexical-source and policy-rerank edge compilers represent known
+        # lexemes only and do not inherit it. Default off.
+        self.allow_unknown_span = allow_unknown_span
+        self.unknown_span_penalty = float(unknown_span_penalty)
+        self.unknown_span_per_char = float(unknown_span_per_char)
+        self.unknown_min_length = unknown_min_length
         self._root = _Node()
         for word, frequency in frequencies.items():
             if (not isinstance(word, str) or not word or
@@ -294,7 +310,7 @@ class CompoundTokenizer:
         """Return 1..top_k distinct best analyses including safe unknown fallback.
 
         The top-k DP is exact for this additive score and per-state capacity:
-        all prefixes ending at the same (position, component count) admit the
+        all prefixes ending at the same (position, piece count, used unknown) admit the
         same suffixes, so pruning below k cannot affect the global top k.
         """
         if not isinstance(word, str):
@@ -314,60 +330,97 @@ class CompoundTokenizer:
         for char in word:
             prefix_bytes.append(prefix_bytes[-1] + len(char.encode("utf-8")))
         assert prefix_bytes[-1] == len(original_bytes)
-        # (position, number of recognized lexemes) -> best k paths
-        states: dict[tuple[int, int], list[tuple[float, tuple[tuple[int, int, _Entry], ...]]]] = {
-            (0, 0): [(0.0, ())]
-        }
         outgoing = [self._edges(word, i) for i in range(n)]
+        return self._rank_paths(word, top_k, prefix_bytes, outgoing)
+
+    def _rank_paths(self, word, top_k, prefix_bytes, outgoing):
+        """Rank a pre-scanned graph, keeping partials behind known paths."""
+        n = len(word)
+        # (position, piece count, used_unknown) -> best k paths. The
+        # used_unknown dimension is always present; with the flag off no
+        # unknown edge is ever generated, so paths are unchanged.
+        states: dict[tuple[int, int, bool],
+                     list[tuple[float, tuple[tuple[int, int, _Entry], ...]]]] = {
+            (0, 0, False): [(0.0, ())]
+        }
         for pos in range(n):
             for count in range(self.max_parts):
-                partials = states.get((pos, count), ())
-                if not partials:
-                    continue
-                for end, entry in outgoing[pos]:
-                    for score, path in partials:
-                        new_score = score + math.log1p(entry.frequency)
-                        if count:
-                            new_score -= self.split_penalty
-                        elif end == n:
-                            new_score += self.whole_bonus
-                        if entry.linker:
-                            new_score -= self.linker_penalty
-                        if entry.edit:
-                            new_score -= self.edit_penalty
-                        candidate = (new_score, path + ((pos, end, entry),))
-                        key = (end, count + 1)
-                        bucket = states.setdefault(key, [])
-                        bucket.append(candidate)
-                        bucket.sort(key=self._key)
-                        del bucket[top_k:]
-        complete = []
+                for used_unknown in (False, True):
+                    partials = states.get((pos, count, used_unknown), ())
+                    if not partials:
+                        continue
+                    edges = outgoing[pos]
+                    if self.allow_unknown_span and not used_unknown:
+                        edges = list(edges)
+                        # One unknown span, never the whole word: a partial
+                        # analysis must contain a known piece as well, which
+                        # the completion filter below enforces via count.
+                        for end in range(pos + self.unknown_min_length, n + 1):
+                            if end < n and (not outgoing[end] or count + 1 == self.max_parts):
+                                continue
+                            if pos == 0 and end == n:
+                                continue
+                            edges.append((end, _Entry(
+                                "", word[pos:end], 1.0, "", "unknown_span")))
+                    for end, entry in edges:
+                        is_unknown = entry.edit == "unknown_span"
+                        for score, path in partials:
+                            if is_unknown:
+                                new_score = score - (
+                                    self.unknown_span_penalty
+                                    + self.unknown_span_per_char * (end - pos))
+                            else:
+                                new_score = score + math.log1p(entry.frequency)
+                            # Preserve the historical float operation order.
+                            if count:
+                                new_score -= self.split_penalty
+                            elif end == n:
+                                new_score += self.whole_bonus
+                            if entry.linker:
+                                new_score -= self.linker_penalty
+                            if entry.edit and not is_unknown:
+                                new_score -= self.edit_penalty
+                            candidate = (new_score, path + ((pos, end, entry),))
+                            key = (end, count + 1, used_unknown or is_unknown)
+                            bucket = states.setdefault(key, [])
+                            bucket.append(candidate)
+                            bucket.sort(key=self._key)
+                            del bucket[top_k:]
+        complete, partial = [], []
         for count in range(1, self.max_parts + 1):
-            complete.extend(states.get((n, count), ()))
+            complete.extend(states.get((n, count, False), ()))
+            if count >= 2:
+                partial.extend(states.get((n, count, True), ()))
         complete.sort(key=self._key)
+        complete.extend(sorted(partial, key=self._key))
         final: list[CompoundAnalysis] = []
         seen: set[tuple] = set()
         for score, path in complete:
             # Keep the fallback as an alternative even when a lexical analysis exists.
             if score < self.unknown_score:
                 continue
-            pieces = tuple(CompoundPiece(entry.surface, entry.lexeme, a, b,
-                                         prefix_bytes[a], prefix_bytes[b], entry.linker,
-                                         entry.edit) for a, b, entry in path)
+            pieces = tuple(CompoundPiece(entry.surface, entry.lexeme or None,
+                                         a, b, prefix_bytes[a], prefix_bytes[b],
+                                         entry.linker, entry.edit)
+                           for a, b, entry in path)
             fingerprint = tuple((p.start, p.end, p.lexeme, p.linker, p.edit) for p in pieces)
             if fingerprint in seen:
                 continue
             seen.add(fingerprint)
-            final.append(CompoundAnalysis(word, pieces, score, "recognized"))
+            status = ("partial" if any(p.lexeme is None for p in pieces)
+                      else "recognized")
+            final.append(CompoundAnalysis(word, pieces, score, status))
             if len(final) >= top_k:
                 break
         if len(final) < top_k:
             unknown = CompoundAnalysis(word, (CompoundPiece(word, None, 0, n, 0,
-                                                            len(original_bytes)),),
+                                                            prefix_bytes[-1]),),
                                        self.unknown_score, "unknown")
             final.append(unknown)
-        final.sort(key=lambda analysis: (-analysis.score, len(analysis.pieces),
-                                         tuple((p.start, p.lexeme or "") for p in analysis.pieces)))
+        # In opt-in mode retain the same tier and tie order used to prune.
+        if not self.allow_unknown_span:
+            final.sort(key=lambda analysis: (-analysis.score, len(analysis.pieces),
+                                             tuple((p.start, p.lexeme or "") for p in analysis.pieces)))
         return tuple(final[:top_k])
 
     def decide(self, word: str, *, top_k: int = 3) -> CompoundDecision:
