@@ -16,6 +16,7 @@ from typing import Any
 # Existing experiments may have their focused tests in the package-level suite.
 # Explicit mapping, not a heuristic claim that similarly named tests cover an experiment.
 PACKAGE_TEST_FALLBACK = {
+    'compound_allomorphs': 'tests/test_compound_allomorphs.py',
     'compound_snapshots': 'tests/test_compound_snapshot.py',
     'compound_workflow': 'tests/test_compound_workflow.py',
     'sense_lexicon': 'tests/test_sense_lexicon.py',
