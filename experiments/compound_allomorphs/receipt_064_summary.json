@@ -1,0 +1,398 @@
+{
+ "500": {
+  "seeds": 60,
+  "arms": {
+   "A0": {
+    "exact_boundary": 0.548,
+    "oracle_top8": 0.5484,
+    "unknown_rate": 0.4511,
+    "simplex_false_split": 0.0002,
+    "derivation_split": 0.0095,
+    "abstention_rate": 0.0001
+   },
+   "A1": {
+    "exact_boundary": 0.5674,
+    "oracle_top8": 0.5679,
+    "unknown_rate": 0.4316,
+    "simplex_false_split": 0.0002,
+    "derivation_split": 0.0095,
+    "abstention_rate": 0.0001
+   },
+   "A2": {
+    "exact_boundary": 0.5819,
+    "oracle_top8": 0.5827,
+    "unknown_rate": 0.4168,
+    "simplex_false_split": 0.0003,
+    "derivation_split": 0.011,
+    "abstention_rate": 0.0001
+   },
+   "A3": {
+    "exact_boundary": 0.5573,
+    "oracle_top8": 0.5577,
+    "unknown_rate": 0.4418,
+    "simplex_false_split": 0.0002,
+    "derivation_split": 0.0095,
+    "abstention_rate": 0.0001
+   },
+   "A4": {
+    "exact_boundary": 0.5483,
+    "oracle_top8": 0.5489,
+    "unknown_rate": 0.4501,
+    "simplex_false_split": 0.0004,
+    "derivation_split": 0.0097,
+    "abstention_rate": 0.0001
+   },
+   "A5": {
+    "exact_boundary": 0.6117,
+    "oracle_top8": 0.6128,
+    "unknown_rate": 0.3864,
+    "simplex_false_split": 0.0006,
+    "derivation_split": 0.0112,
+    "abstention_rate": 0.0001
+   },
+   "A6": {
+    "exact_boundary": 0.6314,
+    "oracle_top8": 0.6326,
+    "unknown_rate": 0.3665,
+    "simplex_false_split": 0.0008,
+    "derivation_split": 0.0113,
+    "abstention_rate": 0.0001
+   },
+   "A7": {
+    "exact_boundary": 0.875,
+    "oracle_top8": 0.877,
+    "unknown_rate": 0.1226,
+    "simplex_false_split": 0.0003,
+    "derivation_split": 0.0112,
+    "abstention_rate": 0.0001
+   }
+  },
+  "paired_vs_a0": {
+   "A1": {
+    "gain": 58.2,
+    "loss": 0
+   },
+   "A2": {
+    "gain": 102.7,
+    "loss": 1.0
+   },
+   "A3": {
+    "gain": 27.8,
+    "loss": 0
+   },
+   "A4": {
+    "gain": 1.4,
+    "loss": 0.5
+   },
+   "A5": {
+    "gain": 192.7,
+    "loss": 1.5
+   },
+   "A6": {
+    "gain": 251.9,
+    "loss": 1.7
+   },
+   "A7": {
+    "gain": 982.7,
+    "loss": 1.6
+   }
+  }
+ },
+ "2000": {
+  "seeds": 160,
+  "arms": {
+   "A0": {
+    "exact_boundary": 0.5324,
+    "oracle_top8": 0.5335,
+    "unknown_rate": 0.4653,
+    "simplex_false_split": 0.001,
+    "derivation_split": 0.0301,
+    "abstention_rate": 0.0002
+   },
+   "A1": {
+    "exact_boundary": 0.5493,
+    "oracle_top8": 0.5505,
+    "unknown_rate": 0.4483,
+    "simplex_false_split": 0.001,
+    "derivation_split": 0.0301,
+    "abstention_rate": 0.0002
+   },
+   "A2": {
+    "exact_boundary": 0.5633,
+    "oracle_top8": 0.5649,
+    "unknown_rate": 0.4336,
+    "simplex_false_split": 0.0013,
+    "derivation_split": 0.0344,
+    "abstention_rate": 0.0003
+   },
+   "A3": {
+    "exact_boundary": 0.541,
+    "oracle_top8": 0.5421,
+    "unknown_rate": 0.4566,
+    "simplex_false_split": 0.001,
+    "derivation_split": 0.0301,
+    "abstention_rate": 0.0002
+   },
+   "A4": {
+    "exact_boundary": 0.5326,
+    "oracle_top8": 0.5339,
+    "unknown_rate": 0.4642,
+    "simplex_false_split": 0.0014,
+    "derivation_split": 0.0305,
+    "abstention_rate": 0.0002
+   },
+   "A5": {
+    "exact_boundary": 0.5898,
+    "oracle_top8": 0.5917,
+    "unknown_rate": 0.4062,
+    "simplex_false_split": 0.0018,
+    "derivation_split": 0.0348,
+    "abstention_rate": 0.0003
+   },
+   "A6": {
+    "exact_boundary": 0.6077,
+    "oracle_top8": 0.6096,
+    "unknown_rate": 0.3881,
+    "simplex_false_split": 0.0019,
+    "derivation_split": 0.0349,
+    "abstention_rate": 0.0003
+   },
+   "A7": {
+    "exact_boundary": 0.8252,
+    "oracle_top8": 0.8286,
+    "unknown_rate": 0.1702,
+    "simplex_false_split": 0.0006,
+    "derivation_split": 0.0349,
+    "abstention_rate": 0.0004
+   }
+  },
+  "paired_vs_a0": {
+   "A1": {
+    "gain": 50.9,
+    "loss": 0.1
+   },
+   "A2": {
+    "gain": 94.0,
+    "loss": 1.2
+   },
+   "A3": {
+    "gain": 25.9,
+    "loss": 0
+   },
+   "A4": {
+    "gain": 1.1,
+    "loss": 0.5
+   },
+   "A5": {
+    "gain": 174.1,
+    "loss": 1.8
+   },
+   "A6": {
+    "gain": 227.8,
+    "loss": 2.0
+   },
+   "A7": {
+    "gain": 880.6,
+    "loss": 2.2
+   }
+  }
+ },
+ "8000": {
+  "seeds": 160,
+  "arms": {
+   "A0": {
+    "exact_boundary": 0.5312,
+    "oracle_top8": 0.5381,
+    "unknown_rate": 0.4539,
+    "simplex_false_split": 0.0079,
+    "derivation_split": 0.148,
+    "abstention_rate": 0.002
+   },
+   "A1": {
+    "exact_boundary": 0.5479,
+    "oracle_top8": 0.5554,
+    "unknown_rate": 0.4364,
+    "simplex_false_split": 0.0082,
+    "derivation_split": 0.1482,
+    "abstention_rate": 0.002
+   },
+   "A2": {
+    "exact_boundary": 0.5565,
+    "oracle_top8": 0.5672,
+    "unknown_rate": 0.4219,
+    "simplex_false_split": 0.0116,
+    "derivation_split": 0.1665,
+    "abstention_rate": 0.0028
+   },
+   "A3": {
+    "exact_boundary": 0.5399,
+    "oracle_top8": 0.547,
+    "unknown_rate": 0.4448,
+    "simplex_false_split": 0.0079,
+    "derivation_split": 0.1481,
+    "abstention_rate": 0.002
+   },
+   "A4": {
+    "exact_boundary": 0.5311,
+    "oracle_top8": 0.5386,
+    "unknown_rate": 0.4515,
+    "simplex_false_split": 0.0094,
+    "derivation_split": 0.1497,
+    "abstention_rate": 0.0021
+   },
+   "A5": {
+    "exact_boundary": 0.5825,
+    "oracle_top8": 0.5944,
+    "unknown_rate": 0.3923,
+    "simplex_false_split": 0.0133,
+    "derivation_split": 0.1683,
+    "abstention_rate": 0.003
+   },
+   "A6": {
+    "exact_boundary": 0.5996,
+    "oracle_top8": 0.6121,
+    "unknown_rate": 0.374,
+    "simplex_false_split": 0.0138,
+    "derivation_split": 0.1687,
+    "abstention_rate": 0.003
+   },
+   "A7": {
+    "exact_boundary": 0.8153,
+    "oracle_top8": 0.8361,
+    "unknown_rate": 0.1568,
+    "simplex_false_split": 0.0073,
+    "derivation_split": 0.1686,
+    "abstention_rate": 0.0035
+   }
+  },
+  "paired_vs_a0": {
+   "A1": {
+    "gain": 50.9,
+    "loss": 0.6
+   },
+   "A2": {
+    "gain": 85.1,
+    "loss": 9.0
+   },
+   "A3": {
+    "gain": 26.4,
+    "loss": 0.1
+   },
+   "A4": {
+    "gain": 1.2,
+    "loss": 1.3
+   },
+   "A5": {
+    "gain": 164.9,
+    "loss": 11.1
+   },
+   "A6": {
+    "gain": 217.1,
+    "loss": 11.8
+   },
+   "A7": {
+    "gain": 865.2,
+    "loss": 13.0
+   }
+  }
+ },
+ "20000": {
+  "seeds": 40,
+  "arms": {
+   "A0": {
+    "exact_boundary": 0.523,
+    "oracle_top8": 0.5468,
+    "unknown_rate": 0.4231,
+    "simplex_false_split": 0.0336,
+    "derivation_split": 0.3005,
+    "abstention_rate": 0.008
+   },
+   "A1": {
+    "exact_boundary": 0.5388,
+    "oracle_top8": 0.564,
+    "unknown_rate": 0.4061,
+    "simplex_false_split": 0.034,
+    "derivation_split": 0.3009,
+    "abstention_rate": 0.008
+   },
+   "A2": {
+    "exact_boundary": 0.5362,
+    "oracle_top8": 0.5737,
+    "unknown_rate": 0.3869,
+    "simplex_false_split": 0.0463,
+    "derivation_split": 0.3321,
+    "abstention_rate": 0.0106
+   },
+   "A3": {
+    "exact_boundary": 0.531,
+    "oracle_top8": 0.5552,
+    "unknown_rate": 0.4141,
+    "simplex_false_split": 0.0339,
+    "derivation_split": 0.3007,
+    "abstention_rate": 0.008
+   },
+   "A4": {
+    "exact_boundary": 0.5224,
+    "oracle_top8": 0.5472,
+    "unknown_rate": 0.4187,
+    "simplex_false_split": 0.0364,
+    "derivation_split": 0.3034,
+    "abstention_rate": 0.0082
+   },
+   "A5": {
+    "exact_boundary": 0.5591,
+    "oracle_top8": 0.6,
+    "unknown_rate": 0.3569,
+    "simplex_false_split": 0.0493,
+    "derivation_split": 0.3352,
+    "abstention_rate": 0.0109
+   },
+   "A6": {
+    "exact_boundary": 0.575,
+    "oracle_top8": 0.6179,
+    "unknown_rate": 0.3383,
+    "simplex_false_split": 0.0505,
+    "derivation_split": 0.3364,
+    "abstention_rate": 0.011
+   },
+   "A7": {
+    "exact_boundary": 0.774,
+    "oracle_top8": 0.8417,
+    "unknown_rate": 0.1327,
+    "simplex_false_split": 0.0307,
+    "derivation_split": 0.3365,
+    "abstention_rate": 0.0123
+   }
+  },
+  "paired_vs_a0": {
+   "A1": {
+    "gain": 48.6,
+    "loss": 1.2
+   },
+   "A2": {
+    "gain": 74.9,
+    "loss": 35.2
+   },
+   "A3": {
+    "gain": 24.0,
+    "loss": 0.1
+   },
+   "A4": {
+    "gain": 1.0,
+    "loss": 2.6
+   },
+   "A5": {
+    "gain": 147.6,
+    "loss": 39.2
+   },
+   "A6": {
+    "gain": 197.3,
+    "loss": 41.1
+   },
+   "A7": {
+    "gain": 797.6,
+    "loss": 44.5
+   }
+  }
+ }
+}
