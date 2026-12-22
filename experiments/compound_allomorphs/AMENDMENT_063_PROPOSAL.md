@@ -4,7 +4,8 @@
 repository owner accepts each item.** EXP063 permits amendments as separate
 dated files before data scoring; nothing here is based on gold data (none
 has been acquired or inspected). Evidence: RESULTS_064.md (420 synthetic
-replicates), RESULTS_065.md.
+replicates), [original EXP065](notes/RESULTS_065.md) and its
+[post-review rerun](notes/RESULTS_065_v2.md).
 
 ## A1 — Power-based feasibility reporting (recommend accept)
 
