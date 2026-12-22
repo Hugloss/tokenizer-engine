@@ -75,6 +75,10 @@ assert analysis.verify_round_trip()
 A known whole word can compete with a split. Use `splitter.decide(word)`
 when the application needs to abstain. See the [ambiguity controls](experiments/compound_ambiguity/RESULTS_009.md)
 before interpreting a score as evidence of meaning.
+`splitter.decide_contract(word)` returns the same decision in the shared
+[representation contract](docs/REPRESENTATION_CONTRACT.md) types
+(`SourceText`, `Decision` with safe/suggested/alternatives, labelled
+scores, reason codes and provenance) that downstream consumers read.
 
 With `structural_abstention=True`, `decide()` also checks for fully known
 splits below the score threshold when a whole word is known. Such a split
