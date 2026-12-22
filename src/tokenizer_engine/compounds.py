@@ -308,8 +308,7 @@ class CompoundTokenizer:
         return (-score, len(path), tuple((a, b, e.lexeme, e.linker, e.edit)
                                          for a, b, e in path))
 
-    def analyze(self, word: str, *, top_k: int = 1,
-                _threshold: float | None = None) -> tuple[CompoundAnalysis, ...]:
+    def analyze(self, word: str, *, top_k: int = 1) -> tuple[CompoundAnalysis, ...]:
         """Return 1..top_k distinct best analyses including safe unknown fallback.
 
         The top-k DP is exact for this additive score and per-state capacity:
@@ -336,9 +335,12 @@ class CompoundTokenizer:
         outgoing = [self._edges(word, i) for i in range(n)]
         return self._rank_paths(word, top_k, prefix_bytes, outgoing)
 
-    def _rank_paths(self, word, top_k, prefix_bytes, outgoing):
+    def _rank_paths(self, word, top_k, prefix_bytes, outgoing, *, structural=False):
         """Rank a pre-scanned graph, keeping partials behind known paths."""
+        # Structural queries need only fully known, multi-piece paths,
+        # regardless of their score or rank among single-piece analyses.
         n = len(word)
+        allow_partial = self.allow_unknown_span and not structural
         # (position, piece count, used_unknown) -> best k paths. The
         # used_unknown dimension is always present; with the flag off no
         # unknown edge is ever generated, so paths are unchanged.
@@ -348,12 +350,12 @@ class CompoundTokenizer:
         }
         for pos in range(n):
             for count in range(self.max_parts):
-                for used_unknown in (False, True):
+                for used_unknown in ((False, True) if allow_partial else (False,)):
                     partials = states.get((pos, count, used_unknown), ())
                     if not partials:
                         continue
                     edges = outgoing[pos]
-                    if self.allow_unknown_span and not used_unknown:
+                    if allow_partial and not used_unknown:
                         edges = list(edges)
                         # One unknown span, never the whole word: a partial
                         # analysis must contain a known piece as well, which
@@ -390,7 +392,7 @@ class CompoundTokenizer:
                             bucket.sort(key=self._key)
                             del bucket[top_k:]
         complete, partial = [], []
-        for count in range(1, self.max_parts + 1):
+        for count in range(2 if structural else 1, self.max_parts + 1):
             complete.extend(states.get((n, count, False), ()))
             if count >= 2:
                 partial.extend(states.get((n, count, True), ()))
@@ -400,8 +402,7 @@ class CompoundTokenizer:
         seen: set[tuple] = set()
         for score, path in complete:
             # Keep the fallback as an alternative even when a lexical analysis exists.
-            if score < (self.unknown_score if _threshold is None
-                        else _threshold):
+            if not structural and score < self.unknown_score:
                 continue
             pieces = tuple(CompoundPiece(entry.surface, entry.lexeme or None,
                                          a, b, prefix_bytes[a], prefix_bytes[b],
@@ -416,6 +417,8 @@ class CompoundTokenizer:
             final.append(CompoundAnalysis(word, pieces, score, status))
             if len(final) >= top_k:
                 break
+        if structural:
+            return tuple(final)
         if len(final) < top_k:
             unknown = CompoundAnalysis(word, (CompoundPiece(word, None, 0, n, 0,
                                                             prefix_bytes[-1]),),
@@ -452,15 +455,13 @@ class CompoundTokenizer:
                 math.log1p(frequency) + self.whole_bonus, "recognized")
         compound = next((candidate for candidate in ranked
                          if candidate.is_compound), None)
-        if compound is None and whole is not None \
-                and self.structural_abstention:
-            # Structural clash check: a competing segmentation that exists
-            # in the lattice counts even when its score falls below
-            # unknown_score and analyze() filtered it out. Without this,
-            # abstention depends on constituent weights, not structure.
-            unfiltered = self.analyze(word, top_k=16, _threshold=-1e18)
-            compound = next((candidate for candidate in unfiltered
-                             if candidate.is_compound), None)
+        if self.structural_abstention and whole is not None and compound is None:
+            offsets = [0]
+            for char in word:
+                offsets.append(offsets[-1] + len(char.encode("utf-8")))
+            outgoing = [self._edges(word, i) for i in range(len(word))]
+            candidates = self._rank_paths(word, 1, offsets, outgoing, structural=True)
+            compound = next(iter(candidates), None)
         clash = whole is not None and compound is not None
         return CompoundDecision(
             word=word,
