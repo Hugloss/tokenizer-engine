@@ -120,6 +120,13 @@
       "model_promoted": false,
       "takeaway": "All-component slots and positive pairs did not reliably resolve unseen opaque synthetic components."
     },
+    "experiments/compound_allomorphs": {
+      "assessment": "source_preflight_only",
+      "evidence": "experiments/compound_allomorphs/PROTOCOL_063.md",
+      "limitation": "Gold evaluation remains blocked pending admission, a frozen schema mapping and independent approval. Synthetic controls cannot establish Swedish accuracy.",
+      "model_promoted": false,
+      "takeaway": "EXP063 freezes the paired comparison of optional transitions against the default lattice and the simplex false-split guard. No gold result or default change is claimed."
+    },
     "experiments/compound_ambiguity": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/compound_ambiguity/RESULTS_009.md",
