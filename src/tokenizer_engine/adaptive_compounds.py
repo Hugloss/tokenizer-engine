@@ -80,6 +80,12 @@ class AdaptiveCompoundTokenizer(CompoundTokenizer):
         # only the already retained graph groups; never rescan source data.
         outgoing = [self._edges(word, position) for position in range(n)]
         edge_count = sum(map(len, outgoing))
+        if self.allow_unknown_span:
+            return AdaptiveAnalysisEvidence(
+                word=word, analyses=self._rank_paths(word, top_k, prefix_bytes, outgoing),
+                strategy="original", source_edge_count=edge_count,
+                scanned_positions=n, threshold=threshold, top_k=top_k,
+            )
         if edge_count == 0:
             # There cannot be a recognized path when the lexical source
             # graph contains no edges. This is the exact original fallback.

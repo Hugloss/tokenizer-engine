@@ -171,15 +171,27 @@ def build_compound(rng, constituents):
 
 
 def generate(seed, n_stems, n_train_compounds=4000, n_test_compounds=3000,
-             n_simplex=1000, n_derivations=500):
+             n_simplex=1000, n_derivations=500, *, version=2):
     """One replicate: (lexicon, rows). Test surfaces are disjoint from the
-    lexicon's whole-word entries; constituents recur from the inventory."""
+    training compounds. Known simplex negatives reuse inventory stems.
+    Version 1 preserves the original EXP064-066 sampling for replay.
+    """
+    if version not in (1, 2) or n_stems <= 20:
+        raise ValueError("expected version 1 or 2 and more than 20 stems")
+
+    def draws(count):
+        # Bound rejection sampling for impossible cohort sizes.
+        for _ in range(max(1000, 100 * count)):
+            yield
+        raise ValueError("cannot draw enough distinct surfaces")
+
     rng = random.Random(seed)
     inventory = make_inventory(rng, n_stems)
     # A withheld pool never enters the lexicon or training compounds; test
     # compounds forced to use it form the unknown-constituent stratum.
     n_withheld = max(20, n_stems // 20)
     withheld, inventory = inventory[:n_withheld], inventory[n_withheld:]
+    withheld_forms = {s for s, _ in withheld}
     n_lexicon_stems = len(inventory)
     stems = [s for s, _ in inventory]
     # Zipf-like constituent popularity.
@@ -192,10 +204,16 @@ def generate(seed, n_stems, n_train_compounds=4000, n_test_compounds=3000,
 
     counts = Counter()
     train_surfaces = set()
-    for _ in range(n_train_compounds):
+    trained = 0
+    for _ in draws(n_train_compounds):
+        if trained == n_train_compounds:
+            break
         k = rng.choices(list(PART_COUNT_WEIGHTS),
                         list(PART_COUNT_WEIGHTS.values()))[0]
         row = build_compound(rng, draw(k))
+        if version == 2 and row["surface"] in withheld_forms:
+            continue
+        trained += 1
         train_surfaces.add(row["surface"])
         counts[row["surface"]] += 1
         for lexeme in row["lexemes"]:
@@ -205,7 +223,10 @@ def generate(seed, n_stems, n_train_compounds=4000, n_test_compounds=3000,
         lexicon[surface] = 1.0 + counts[surface]
 
     rows, seen_surfaces = [], set()
-    while len(rows) < n_test_compounds:
+    excluded = lexicon if version == 2 else train_surfaces
+    for _ in draws(n_test_compounds):
+        if len(rows) == n_test_compounds:
+            break
         k = rng.choices(list(PART_COUNT_WEIGHTS),
                         list(PART_COUNT_WEIGHTS.values()))[0]
         constituents = draw(k)
@@ -213,27 +234,32 @@ def generate(seed, n_stems, n_train_compounds=4000, n_test_compounds=3000,
         if unknown:
             constituents[rng.randrange(k)] = rng.choice(withheld)
         row = build_compound(rng, constituents)
-        if row["surface"] in train_surfaces or row["surface"] in seen_surfaces:
+        if row["surface"] in excluded or row["surface"] in seen_surfaces:
             continue
         seen_surfaces.add(row["surface"])
         if unknown:
             row = dict(row, stratum=row["stratum"] + "+unknown_constituent")
         rows.append(row)
 
-    for _ in range(n_simplex):
+    target = len(rows) + n_simplex
+    for attempt, _ in enumerate(draws(n_simplex)):
+        if len(rows) == target or (version == 1 and attempt == n_simplex):
+            break
         roll = rng.random()
         if roll < 0.25:
             # Inflected known simplex: the false-split risk case for
             # head-inflection and allomorph arms.
             stem, cls = inventory[rng.randrange(n_lexicon_stems)]
             surface = _inflect_head(stem, cls, rng)
-            if surface in lexicon:
+            if surface in lexicon or (version == 2 and surface in seen_surfaces):
                 continue
             rows.append({"surface": surface, "boundaries": (),
                          "lexemes": (stem,), "cohort": "simplex",
                          "stratum": "inflected_simplex"})
         elif roll < 0.75:
             stem = rng.choice(stems)  # known whole word
+            if version == 2 and (stem in seen_surfaces or stem in train_surfaces):
+                continue
             rows.append({"surface": stem, "boundaries": (),
                          "lexemes": (stem,), "cohort": "simplex",
                          "stratum": "known_simplex"})
@@ -241,17 +267,22 @@ def generate(seed, n_stems, n_train_compounds=4000, n_test_compounds=3000,
             cls = rng.choices(list(CLASS_WEIGHTS),
                               list(CLASS_WEIGHTS.values()))[0]
             stem = make_stem(rng, cls)
-            if stem in lexicon:
+            if stem in lexicon or (version == 2 and stem in seen_surfaces):
                 continue
             rows.append({"surface": stem, "boundaries": (),
                          "lexemes": (stem,), "cohort": "simplex",
                          "stratum": "novel_simplex"})
-    for _ in range(n_derivations):
+        seen_surfaces.add(rows[-1]["surface"])
+    target = len(rows) + n_derivations
+    for attempt, _ in enumerate(draws(n_derivations)):
+        if len(rows) == target or (version == 1 and attempt == n_derivations):
+            break
         stem, cls = inventory[rng.randrange(n_lexicon_stems)]
         base = stem[:-1] if cls in ("a", "e") and rng.random() < 0.5 else stem
         surface = base + rng.choice(DERIVATION_SUFFIXES)
-        if surface in lexicon:
+        if surface in lexicon or (version == 2 and surface in seen_surfaces):
             continue
+        seen_surfaces.add(surface)
         rows.append({"surface": surface, "boundaries": (),
                      "lexemes": (stem,), "cohort": "derivation",
                      "stratum": "derivation"})

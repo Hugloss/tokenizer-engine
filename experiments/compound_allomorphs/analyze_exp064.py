@@ -1,6 +1,7 @@
 """Summarize the EXP064 receipt into RESULTS_064.md tables."""
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import statistics
@@ -11,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 from harness import mcnemar_power_n  # noqa: E402
 
-RECEIPT = os.path.join(os.path.dirname(__file__), "receipt_064.jsonl")
+RECEIPT = os.path.join(os.path.dirname(__file__), "receipt_064_v2.jsonl")
 
 
 def mean_sd(values):
@@ -21,7 +22,16 @@ def mean_sd(values):
 
 
 def main():
-    records = [json.loads(line) for line in open(RECEIPT) if line.strip()]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--receipt", default=RECEIPT)
+    args = parser.parse_args()
+    with open(args.receipt) as handle:
+        records = [json.loads(line) for line in handle if line.strip()]
+    versions = {r.get("version", 1) for r in records}
+    if len(versions) != 1 or len({(r["n_stems"], r["seed"]) for r in records}) != len(records):
+        raise ValueError("expected one version and unique replicates")
+    print(f"EXP064 generator version {versions.pop()}")
+
     by_size = defaultdict(list)
     for rec in records:
         by_size[rec["n_stems"]].append(rec)
@@ -70,14 +80,16 @@ def main():
             for arm in ("A0", "A5", "A7"):
                 for name, vals in rec["arms"][arm]["strata"].items():
                     strata[name][arm].append(vals["exact"])
-                    strata[name]["n"].append(vals["n"])
+                    if arm == "A0":
+                        strata[name]["n"].append(vals["n"])
         out.append("| stratum | n/replicate | A0 | A5 | A7 |")
         out.append("|---|---|---|---|---|")
-        for name in sorted(strata, key=lambda s: -statistics.mean(strata[s]["n"])):
+        for name in sorted(strata, key=lambda s: -sum(strata[s]["n"])):
             vals = strata[name]
-            if statistics.mean(vals["n"]) < 20:
+            support = sum(vals["n"]) / len(recs)
+            if support < 20:
                 continue
-            out.append(f"| {name} | {statistics.mean(vals['n']):.0f} | "
+            out.append(f"| {name} | {support:.0f} | "
                        f"{statistics.mean(vals['A0']):.3f} | "
                        f"{statistics.mean(vals['A5']):.3f} | "
                        f"{statistics.mean(vals['A7']):.3f} |")

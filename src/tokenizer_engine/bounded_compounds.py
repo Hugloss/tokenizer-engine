@@ -27,6 +27,8 @@ class BoundedCompoundTokenizer(CompoundTokenizer):
         all prefixes ending at the same (position, component count) admit the
         same suffixes, so pruning below k cannot affect the global top k.
         """
+        if self.allow_unknown_span:
+            return super().analyze(word, top_k=top_k)
         if not isinstance(word, str):
             raise TypeError("word must be a string")
         if type(top_k) is not int or not 1 <= top_k <= 16:
