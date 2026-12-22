@@ -89,6 +89,15 @@ class AllomorphFixtureTests(unittest.TestCase):
                 self.assertEqual(analysis.status, "unknown")
                 self.assertTrue(analysis.verify_round_trip())
 
+    def test_only_swedish_consonants_can_degeminate(self):
+        for char in ("1", "-", "Å", "ö", "😀"):
+            with self.subTest(char=char):
+                left = "ab" + char * 2
+                tokenizer = CompoundTokenizer(
+                    {left: 50, char + "hus": 50}, allow_degemination=True)
+                self.assertEqual(tokenizer.analyze(left + "hus")[0].status,
+                                 "unknown")
+
     def test_triple_consonant_surface_is_direct_not_degeminated(self):
         analysis = CompoundTokenizer(
             {"ägg": 50, "gula": 50}, allow_degemination=True,
