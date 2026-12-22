@@ -91,6 +91,24 @@ class FamilyCompatibilityTests(unittest.TestCase):
             "experiments/swewic_lexical_exposure/receipt_WSD020.json",))
         self.assertEqual(study_id_collisions(scan_experiments(self.root)),{})
 
+    def test_synthetic_results_cannot_qualify_the_gold_protocol(self):
+        folder = make_study(self.root, "compound_allomorphs", "064")
+        (folder / "PROTOCOL_063.md").touch()
+        (folder / "receipt_064_summary.json").touch()
+        record, = scan_experiments(self.root)
+        self.assertEqual(record.derived_status, "protocol_preflight_only")
+        self.assertIsNone(record.result)
+        gold, synthetic = record.evidence_families
+        self.assertEqual((gold.identity, gold.receipts), ("EXP063", ()))
+        self.assertEqual(synthetic.identity, "EXP064")
+        self.assertIn("original_receipt_not_committed", synthetic.evidence_gaps)
+        (folder / "RESULTS_065.md").touch()
+        with self.assertRaisesRegex(ValueError, "without matching frozen protocol"):
+            scan_experiments(self.root)
+        (folder / "PROTOCOL_065.md").touch()
+        with self.assertRaisesRegex(ValueError, "expected EXP063"):
+            scan_experiments(self.root)
+
     def test_other_directories_cannot_add_a_second_classic_protocol(self):
         p=make_study(self.root,"alpha","WSD019")
         (p/"receipt_WSD019.json").write_text("{}\n")
