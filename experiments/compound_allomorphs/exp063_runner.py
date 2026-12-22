@@ -138,17 +138,49 @@ def feasibility(test_rows):
     cohorts = Counter(r["cohort"] for r in test_rows)
     strata = Counter(r["stratum"] for r in test_rows
                      if r["cohort"] == "compound")
+    compound_rows = cohorts["compound"]
+    # Amendment A1 (AMENDMENT_063_2026-12-22): report the minimum
+    # detectable delta at 80% power for the admitted cohort size, and
+    # pre-register estimation framing below ~550 compound test rows.
+    # McNemar normal approximation inverted: delta = (z_a + z_b) *
+    # sqrt(p_discordant / n), EXP064 discordant-rate shape ~0.06.
+    min_detectable_pp = None
+    if compound_rows:
+        min_detectable_pp = round(
+            100 * (1.959964 + 0.841621) * (0.06 / compound_rows) ** 0.5, 2)
     return {
         "test_cohorts": dict(cohorts),
         "compound_strata": dict(strata),
-        "floors_met": cohorts["compound"] >= 200
-        and cohorts["simplex"] >= 200,
+        "floors_met": compound_rows >= 200 and cohorts["simplex"] >= 200,
         "strata_below_30": sorted(s for s, n in strata.items() if n < 30),
-        # EXP064 discordant-rate shape; minimum detectable delta at 80%.
+        "compound_test_rows": compound_rows,
+        "minimum_detectable_delta_pp": min_detectable_pp,
+        "framing": ("promotion_gating" if compound_rows >= 550
+                    else "estimation"),
         "mcnemar_n_at_discordant_0.06": {
             f"{int(d*100)}pp": mcnemar_power_n(0.06, d)
             for d in (0.01, 0.02, 0.03)},
     }
+
+
+def derivation_guard(arms):
+    """Amendment A3: derivation split increase over A0, alert above 5pp.
+
+    Secondary guard only: an alert flags the family for explicit owner
+    decision; it does not block promotion by itself.
+    """
+    base = arms["A0"]["derivation_split"]
+    per_arm, alerts = {}, []
+    for arm in PRIMARY_ARMS:
+        rate = arms[arm]["derivation_split"]
+        increase_pp = (None if rate is None or base is None
+                       else round(100 * (rate - base), 2))
+        per_arm[arm] = {"derivation_split": rate,
+                        "increase_over_A0_pp": increase_pp}
+        if increase_pp is not None and increase_pp > 5.0:
+            alerts.append(arm)
+    return {"threshold_pp": 5.0, "n_derivation": arms["A0"]["n_derivation"],
+            "per_arm": per_arm, "alerts": alerts}
 
 
 def run(rows, allow_underpowered=False):
@@ -173,7 +205,8 @@ def run(rows, allow_underpowered=False):
     for arm in PRIMARY_ARMS:
         per_arm_rows[arm], arms[arm] = score_arm(
             make_tokenizer(lexicon, arm), test)
-    # A2 diagnostic from the amendment proposal; labelled, cannot promote.
+    # A2 diagnostic arm (amendment A2, accepted 2026-12-22); labelled,
+    # cannot promote a family.
     diagnostic_rows, diagnostic = score_arm(
         make_tokenizer(lexicon, "A5", {"unknown_score": -100.0}), test)
     comparisons = {}
@@ -190,7 +223,9 @@ def run(rows, allow_underpowered=False):
                            for arm in PRIMARY_ARMS},
         "diagnostic_A5_nothreshold": diagnostic,
         "diagnostic_config": {"base": "A5", "unknown_score": -100.0,
-                              "proposal_only": True},
+                              "amendment": "AMENDMENT_063_2026-12-22 A2",
+                              "cannot_promote": True},
+        "derivation_guard": derivation_guard(arms),
         "paired_vs_A0": comparisons,
         "predictions": {**per_arm_rows, "diagnostic_A5_nothreshold": diagnostic_rows},
     }
