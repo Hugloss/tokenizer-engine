@@ -1,7 +1,7 @@
 """EXP066: structural abstention cost/benefit on EXP064 synthetic replicates.
 
 decide() with and without structural_abstention (A7 flags): abstention rate
-by cohort, and selective exactness of the safe output. Synthetic shapes
+by cohort, and exactness of the safe output. Synthetic shapes
 only. The question is how much extra abstention the structural check buys
 and where it lands.
 """
@@ -23,7 +23,7 @@ def evaluate(n_stems, seeds):
     per_flag = {False: [], True: []}
     for seed in seeds:
         lexicon, rows = generate(seed * 100003 + n_stems, n_stems,
-                                 n_train_compounds=max(4000, 2 * n_stems))
+                                 n_train_compounds=max(4000, 2 * n_stems), version=1)
         for flag in (False, True):
             tokenizer = CompoundTokenizer(
                 lexicon, max_parts=8, **ARMS["A7"],
