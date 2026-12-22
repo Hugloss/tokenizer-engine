@@ -153,6 +153,7 @@ class CompoundTokenizer:
                  unknown_span_penalty: float = 0.0,
                  unknown_span_per_char: float = 0.05,
                  unknown_min_length: int = 3,
+                 structural_abstention: bool = False,
                  min_lexeme_length: int = 2,
                  max_parts: int = 4, max_word_length: int = 128,
                  split_penalty: float = 2.0, linker_penalty: float = 0.8,
@@ -168,7 +169,7 @@ class CompoundTokenizer:
                 allow_s, allow_e, allow_drop_e_s, allow_a,
                 allow_drop_final_vowel, allow_replace_final_a,
                 allow_degemination, allow_head_inflection,
-                allow_unknown_span)):
+                allow_unknown_span, structural_abstention)):
             raise TypeError("linking flags must be booleans")
         if type(unknown_min_length) is not int or unknown_min_length < 2:
             raise ValueError("invalid unknown_min_length")
@@ -196,6 +197,7 @@ class CompoundTokenizer:
         self.unknown_span_penalty = float(unknown_span_penalty)
         self.unknown_span_per_char = float(unknown_span_per_char)
         self.unknown_min_length = unknown_min_length
+        self.structural_abstention = structural_abstention
         self._root = _Node()
         for word, frequency in frequencies.items():
             if (not isinstance(word, str) or not word or
@@ -306,7 +308,8 @@ class CompoundTokenizer:
         return (-score, len(path), tuple((a, b, e.lexeme, e.linker, e.edit)
                                          for a, b, e in path))
 
-    def analyze(self, word: str, *, top_k: int = 1) -> tuple[CompoundAnalysis, ...]:
+    def analyze(self, word: str, *, top_k: int = 1,
+                _threshold: float | None = None) -> tuple[CompoundAnalysis, ...]:
         """Return 1..top_k distinct best analyses including safe unknown fallback.
 
         The top-k DP is exact for this additive score and per-state capacity:
@@ -387,7 +390,8 @@ class CompoundTokenizer:
         seen: set[tuple] = set()
         for score, path in complete:
             # Keep the fallback as an alternative even when a lexical analysis exists.
-            if score < self.unknown_score:
+            if score < (self.unknown_score if _threshold is None
+                        else _threshold):
                 continue
             pieces = tuple(CompoundPiece(entry.surface, entry.lexeme or None,
                                          a, b, prefix_bytes[a], prefix_bytes[b],
@@ -436,6 +440,15 @@ class CompoundTokenizer:
                 math.log1p(frequency) + self.whole_bonus, "recognized")
         compound = next((candidate for candidate in ranked
                          if candidate.is_compound), None)
+        if compound is None and whole is not None \
+                and self.structural_abstention:
+            # Structural clash check: a competing segmentation that exists
+            # in the lattice counts even when its score falls below
+            # unknown_score and analyze() filtered it out. Without this,
+            # abstention depends on constituent weights, not structure.
+            unfiltered = self.analyze(word, top_k=16, _threshold=-1e18)
+            compound = next((candidate for candidate in unfiltered
+                             if candidate.is_compound), None)
         clash = whole is not None and compound is not None
         return CompoundDecision(
             word=word,
