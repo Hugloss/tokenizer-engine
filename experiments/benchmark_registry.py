@@ -16,7 +16,7 @@ import re
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK)-?(\d{3})\b")
+ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK|WSD)-?(\d{3})\b")
 
 # Family by ID range; owner slice from the expanded plan.
 FAMILIES = (
@@ -27,6 +27,7 @@ FAMILIES = (
     ("WORD", 1, 10, "WORD", "D/E"),
     ("CHUNK", 1, 999, "CHUNK (Linear pending import)", "F5/F6"),
     ("TOK", 1, 999, "DATA catalogue (data-index)", "B (admission)"),
+    ("WSD", 1, 999, "WORD SENSE (SweWiC)", "D5-D9"),
 )
 RESERVED = {"EXP067": "unknown-span arm, deferred by EXP063 amendment A4"}
 FIXTURE_ONLY = {"EXP999": "fictional receipt-format test fixture"}
