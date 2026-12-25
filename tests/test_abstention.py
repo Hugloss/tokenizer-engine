@@ -1,0 +1,42 @@
+"""Authored D8 fixtures. Synthetic scores; no calibration claim."""
+import unittest
+
+from tokenizer_engine.abstention import (
+    coverage_curve, decide, select_threshold)
+
+# High scores mostly correct, low scores mostly wrong.
+SCORED = [(0.9, True), (0.8, True), (0.7, True), (0.6, False),
+          (0.5, True), (0.4, False), (0.3, False), (0.2, False)]
+
+
+class AbstentionTests(unittest.TestCase):
+    def test_curve_endpoints(self):
+        curve = coverage_curve(SCORED)
+        self.assertEqual(curve[0].coverage, 0.125)
+        self.assertEqual(curve[0].covered_accuracy, 1.0)
+        self.assertEqual(curve[-1].coverage, 1.0)
+        self.assertEqual(curve[-1].covered_accuracy, 0.5)
+
+    def test_select_threshold_meets_target_at_max_coverage(self):
+        point = select_threshold(SCORED, target_accuracy=0.75)
+        self.assertIsNotNone(point)
+        self.assertGreaterEqual(point.covered_accuracy, 0.75)
+        # threshold 0.5: covered 5, correct 4 -> 0.8 accuracy
+        self.assertEqual(point.threshold, 0.5)
+        self.assertEqual(point.coverage, 0.625)
+
+    def test_unreachable_target_returns_none(self):
+        self.assertIsNone(select_threshold(
+            [(0.9, False), (0.8, True)], target_accuracy=1.0))
+
+    def test_decide_and_validation(self):
+        self.assertTrue(decide(0.5, 0.5))
+        self.assertFalse(decide(0.4, 0.5))
+        with self.assertRaises(ValueError):
+            coverage_curve([])
+        with self.assertRaises(ValueError):
+            select_threshold(SCORED, target_accuracy=1.5)
+
+
+if __name__ == "__main__":
+    unittest.main()
