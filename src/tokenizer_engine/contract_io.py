@@ -39,6 +39,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
+import sys
 from dataclasses import dataclass
 
 from .contract import (
@@ -169,6 +171,8 @@ def _relation_dict(relation: RelationAssertion, source: SourceText) -> dict:
     return {
         "source_label": relation.source_label,
         "target_label": relation.target_label,
+        "context": relation.context,
+        "sense_id": relation.sense_id,
         "kind": relation.kind,
         "context_span": (_span_dict(relation.context_span, source)
                          if relation.context_span else None),
@@ -189,12 +193,14 @@ def _transformation_dict(step: Transformation, source: SourceText) -> dict:
 def _apply_extensions(node, path: str, extensions: dict) -> None:
     """Re-emit preserved unknown fields into the serialized tree."""
     if isinstance(node, dict):
-        for key, canonical in extensions.get(path, ()):
-            if key not in node:
-                node[key] = json.loads(canonical)
         for key, value in list(node.items()):
             child = f"{path}.{key}" if path else key
             _apply_extensions(value, child, extensions)
+        # Opaque keys can look like paths into the known tree. Never
+        # recurse into an extension and merge unrelated fields into it.
+        for key, canonical in extensions.get(path, ()):
+            if key not in node:
+                node[key] = json.loads(canonical)
     elif isinstance(node, list):
         for index, value in enumerate(node):
             _apply_extensions(value, f"{path}[{index}]", extensions)
@@ -310,7 +316,7 @@ class _Parser:
         obj = self._obj(value, path,
                         frozenset(("value", "kind", "calibration_ref")))
         raw = self._req(obj, "value", path)
-        if type(raw) not in (int, float) or not math.isfinite(raw):
+        if type(raw) not in (int, float) or abs(raw) > sys.float_info.max:
             self._fail(f"{path}.value", "expected finite number")
         return self._build(
             path, Score, float(raw),
@@ -419,7 +425,7 @@ class _Parser:
     def relation(self, value, path: str) -> RelationAssertion:
         obj = self._obj(value, path, frozenset((
             "source_label", "target_label", "kind", "context_span",
-            "provenance")))
+            "context", "sense_id", "provenance")))
         context = obj.get("context_span")
         relation = self._build(
             path, RelationAssertion,
@@ -428,6 +434,8 @@ class _Parser:
             target_label=self._str(self._req(obj, "target_label", path),
                                    f"{path}.target_label"),
             kind=self._str(self._req(obj, "kind", path), f"{path}.kind"),
+            context=self._opt_str(obj.get("context"), f"{path}.context"),
+            sense_id=self._opt_str(obj.get("sense_id"), f"{path}.sense_id"),
             context_span=(self.span(context, f"{path}.context_span")
                           if context is not None else None),
             provenance=self.provenance(obj.get("provenance"),
@@ -457,10 +465,40 @@ class _Parser:
 
 def _major(version: str, path: str = "contract_version") -> int:
     parts = version.split(".")
-    if len(parts) != 3 or not all(p.isdigit() for p in parts):
+    if len(parts) != 3 or not all(re.fullmatch(r"0|[1-9][0-9]*", p) for p in parts):
         raise ContractFormatError(
             f"{path}: expected semver 'MAJOR.MINOR.PATCH', got {version!r}")
-    return int(parts[0])
+    try:
+        return int(parts[0])
+    except ValueError as exc:
+        raise ContractFormatError(f"{path}: invalid major version") from exc
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate object key {key!r}")
+        result[key] = value
+    return result
+
+
+def _validate_json(value, path: str) -> None:
+    """Check even opaque extensions can be emitted as canonical UTF-8."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            _validate_json(key, path)
+            _validate_json(item, f"{path}.{key}")
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            _validate_json(item, f"{path}[{i}]")
+    elif isinstance(value, str):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise ContractFormatError(f"{path}: invalid Unicode") from exc
+    elif isinstance(value, float) and not math.isfinite(value):
+        raise ContractFormatError(f"{path}: nonfinite number")
 
 
 def loads(text: str | bytes, *, accept_major: int | None = None,
@@ -479,9 +517,10 @@ def loads(text: str | bytes, *, accept_major: int | None = None,
     if type(text) is not str:
         raise TypeError("payload must be str or bytes")
     try:
-        envelope = json.loads(text)
-    except json.JSONDecodeError as exc:
+        envelope = json.loads(text, object_pairs_hook=_unique_object)
+    except ValueError as exc:
         raise ContractFormatError(f"$: invalid JSON: {exc}") from exc
+    _validate_json(envelope, "$")
     if not isinstance(envelope, dict):
         raise ContractFormatError("$: expected object envelope")
 
@@ -503,6 +542,8 @@ def loads(text: str | bytes, *, accept_major: int | None = None,
         fail("source", "missing or not an object")
     if type(raw_source.get("text")) is not str:
         fail("source.text", "missing or not a string")
+    if type(raw_source.get("sha256")) is not str or not raw_source["sha256"]:
+        fail("source.sha256", "nonempty source digest required")
     try:
         source = SourceText(
             raw_source["text"],
@@ -521,7 +562,7 @@ def loads(text: str | bytes, *, accept_major: int | None = None,
     parser._obj(raw_source, "source",
                 frozenset(("text", "sha256", "language")))
 
-    producer = envelope.get("producer", {})
+    producer = envelope.get("producer")
     if not isinstance(producer, dict):
         fail("producer", "expected object")
     parser._obj(producer, "producer",
@@ -531,7 +572,7 @@ def loads(text: str | bytes, *, accept_major: int | None = None,
             fail(f"producer.{key}", "expected string")
 
     def items(key):
-        value = envelope.get(key, [])
+        value = envelope.get(key)
         if not isinstance(value, list):
             fail(key, "expected array")
         return value

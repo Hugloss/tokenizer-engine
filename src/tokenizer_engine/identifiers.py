@@ -28,7 +28,7 @@ from .contract import Annotation, SourceText, Span
 IDENTIFIER_TYPES = frozenset(("part_number", "dimension", "alphanumeric_code"))
 
 _CANDIDATE = re.compile(
-    r"[A-Za-zÅÄÖåäö0-9]+(?:[-./x×][A-Za-zÅÄÖåäö0-9]+)*")
+    r"[A-Za-zÅÄÖåäö0-9]+(?:(?:[-./×]|(?<=\d),(?=\d))[A-Za-zÅÄÖåäö0-9]+)*")
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _DECIMAL = re.compile(r"\d+[.,]\d+")
 _UNIT = re.compile(
@@ -98,9 +98,16 @@ def find_identifiers(text: str) -> tuple[IdentifierSpan, ...]:
     for match in _CANDIDATE.finditer(text):
         surface = match.group()
         kind = _classify(surface)
-        if kind is not None:
-            found.append(IdentifierSpan(match.start(), match.end(),
-                                        surface, kind))
+        if "," in surface and kind != "dimension":
+            # A comma may instead separate adjacent identifiers.
+            for part in re.finditer(r"[^,]+", surface):
+                part_kind = _classify(part.group())
+                if part_kind:
+                    found.append(IdentifierSpan(match.start() + part.start(),
+                                                match.start() + part.end(),
+                                                part.group(), part_kind))
+        elif kind is not None:
+            found.append(IdentifierSpan(match.start(), match.end(), surface, kind))
     return tuple(found)
 
 
