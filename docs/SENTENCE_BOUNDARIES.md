@@ -29,7 +29,7 @@ Swedish text.
 - A known abbreviation is never sentence-final here, so
   `... verktyg m.m. Nästa mening.` remains one span. That ambiguity
   is real Swedish usage and is not resolvable by a longer list.
-- Evidence is authored fixtures only (10 tests, incl. offset and
+- Evidence is authored fixtures only (including offset and
   UTF-8 byte-slicing properties). The plan's F3 gate — boundary
   accuracy on admitted gold — remains open; until then this is a
   conservative producer, not a measured segmenter.
