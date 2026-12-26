@@ -5,7 +5,7 @@ experiments record the same provenance: protocol identity, code
 commit, seeds, splits, compute budget, arm configurations, guard
 metrics, evidence class and outcome status -- including negative,
 blocked and underpowered outcomes, which are results, not failures to
-hide. Legacy receipts (EXP063-mock-v2, EXP064 summary) remain readable
+hide. Legacy mock receipts (EXP063-mock-v2/v3) remain recognizable
 through ``recognize_legacy``; they are not rewritten.
 
 Receipts are metadata. Publisher rows never belong in a receipt;
@@ -14,12 +14,14 @@ restricted.
 """
 from __future__ import annotations
 
+from datetime import datetime
 import hashlib
+import math
 import json
 import re
 
 FORMAT = "tokenizer-experiment-receipt/1"
-LEGACY_FORMATS = frozenset(("EXP063-mock-v2",))
+LEGACY_FORMATS = frozenset(("EXP063-mock-v2", "EXP063-mock-v3"))
 STATUSES = frozenset((
     "scored", "negative_result", "inconclusive", "blocked",
     "underpowered_not_scored", "failed",
@@ -48,18 +50,39 @@ def _check(condition: bool, path: str, message: str) -> None:
         _fail(path, message)
 
 
+def _validate_json(value, path: str) -> None:
+    if type(value) is dict:
+        for key, child in value.items():
+            _check(type(key) is str, path, "JSON object keys must be strings")
+            _validate_json(key, path)
+            _validate_json(child, f"{path}.{key}")
+    elif type(value) is list:
+        for index, item in enumerate(value):
+            _validate_json(item, f"{path}[{index}]")
+    elif type(value) is float:
+        _check(math.isfinite(value), path, "finite number required")
+    elif type(value) is str:
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            _fail(path, "invalid Unicode")
+    elif value is not None and type(value) not in (int, bool):
+        _fail(path, "expected JSON value")
+
+
 def validate_receipt(receipt: object) -> dict:
     """Validate one receipt envelope; returns it unchanged."""
     _check(type(receipt) is dict, "$", "receipt must be an object")
+    _validate_json(receipt, "$")
     missing = _REQUIRED - set(receipt)
     _check(not missing, "$", f"missing fields {sorted(missing)}")
     _check(receipt["format"] == FORMAT, "$.format",
            f"expected {FORMAT!r}")
-    _check(type(receipt["experiment"]) is str and receipt["experiment"],
+    _check(type(receipt["experiment"]) is str and receipt["experiment"].strip(),
            "$.experiment", "nonempty experiment id required")
-    _check(receipt["status"] in STATUSES, "$.status",
+    _check(type(receipt["status"]) is str and receipt["status"] in STATUSES, "$.status",
            f"status must be one of {sorted(STATUSES)}")
-    _check(receipt["evidence_class"] in EVIDENCE_CLASSES,
+    _check(type(receipt["evidence_class"]) is str and receipt["evidence_class"] in EVIDENCE_CLASSES,
            "$.evidence_class",
            f"evidence_class must be one of {sorted(EVIDENCE_CLASSES)}")
     _check(type(receipt["promotion_eligible"]) is bool,
@@ -75,7 +98,7 @@ def validate_receipt(receipt: object) -> dict:
 
     protocol = receipt["protocol"]
     _check(type(protocol) is dict and type(protocol.get("ref")) is str
-           and protocol["ref"], "$.protocol.ref",
+           and protocol["ref"].strip(), "$.protocol.ref",
            "protocol reference required")
     if "sha256" in protocol:
         _check(type(protocol["sha256"]) is str
@@ -87,7 +110,7 @@ def validate_receipt(receipt: object) -> dict:
     _check(type(code.get("commit")) is str
            and _COMMIT.fullmatch(code["commit"]) is not None,
            "$.code.commit", "git commit id required")
-    _check(type(code.get("python")) is str and code["python"],
+    _check(type(code.get("python")) is str and code["python"].strip(),
            "$.code.python", "python version required")
 
     budget = receipt["budget"]
@@ -98,18 +121,28 @@ def validate_receipt(receipt: object) -> dict:
 
     _check(type(receipt["arms"]) is dict and bool(receipt["arms"]),
            "$.arms", "at least one arm required; losing arms are kept")
+    for name, arm in receipt["arms"].items():
+        _check(name.strip() and type(arm) is dict, f"$.arms.{name}",
+               "named arm object required")
     _check(type(receipt["guard_metrics"]) is dict,
-           "$.guard_metrics", "object required (may be empty only "
-           "with a recorded reason in notes)")
-    _check(type(receipt["created_utc"]) is str
-           and receipt["created_utc"].endswith("Z"),
-           "$.created_utc", "UTC timestamp ending in Z required")
+           "$.guard_metrics", "object required")
+    if not receipt["guard_metrics"]:
+        _check(type(receipt.get("notes")) is str and receipt["notes"].strip(),
+               "$.notes", "explain missing guard metrics")
+    timestamp = receipt["created_utc"]
+    _check(type(timestamp) is str and re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z",
+        timestamp), "$.created_utc", "UTC timestamp ending in Z required")
+    try:
+        datetime.fromisoformat(timestamp)
+    except ValueError:
+        _fail("$.created_utc", "invalid UTC timestamp")
 
     data = receipt.get("data")
     if data is not None:
         _check(type(data) is dict, "$.data", "object required")
         if receipt["evidence_class"] == "gold":
-            _check(type(data.get("source_id")) is str and data["source_id"],
+            _check(type(data.get("source_id")) is str and data["source_id"].strip(),
                    "$.data.source_id", "gold receipts name their source")
             _check(type(data.get("sha256")) is str
                    and _SHA256.fullmatch(data["sha256"]) is not None,
@@ -121,7 +154,8 @@ def validate_receipt(receipt: object) -> dict:
 
 def recognize_legacy(receipt: object) -> str | None:
     """Name a legacy receipt format, or None if not recognized."""
-    if type(receipt) is dict and receipt.get("format") in LEGACY_FORMATS:
+    if (type(receipt) is dict and type(receipt.get("format")) is str
+            and receipt["format"] in LEGACY_FORMATS):
         return receipt["format"]
     return None
 

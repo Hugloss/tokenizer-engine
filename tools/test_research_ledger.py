@@ -46,6 +46,12 @@ class LedgerTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         (self.root/'experiments').mkdir()
 
+    def test_receipt_module_cache_is_not_a_study(self):
+        cache = self.root / "experiments" / "__pycache__"
+        cache.mkdir()
+        (cache / "receipt.pyc").touch()
+        self.assertEqual(scan_experiments(self.root), ())
+
     def test_exp029_source_gold_reuse_is_distinct_reviewed_component(self):
         path=study(self.root,'binary_gold_reuse','029')
         (path/'test_audit.py').write_text('import unittest\\n')
