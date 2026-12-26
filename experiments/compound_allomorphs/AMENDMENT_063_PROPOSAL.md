@@ -1,7 +1,8 @@
 # EXP063 amendment proposal (from EXP064/065 evidence, pre-data)
 
-**Status: proposal, 2026-12-22. Not part of the frozen protocol until the
-repository owner accepts each item.** EXP063 permits amendments as separate
+**Status: decided 2026-12-22 — A1–A3 accepted, A4 deferred; see
+`AMENDMENT_063_2026-12-22.md`, which is the operative amendment. This file
+remains as the proposal record.** EXP063 permits amendments as separate
 dated files before data scoring; nothing here is based on gold data (none
 has been acquired or inspected). Evidence: RESULTS_064.md (420 synthetic
 replicates), [original EXP065](notes/RESULTS_065.md) and its
