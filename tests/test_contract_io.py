@@ -4,6 +4,7 @@ pinned-version consumer adapter simulation. Authored fixtures only.
 """
 import json
 import unittest
+from dataclasses import replace
 
 from tokenizer_engine.compounds import CompoundTokenizer
 from tokenizer_engine.contract import (
@@ -28,6 +29,32 @@ def compound_payload(word="klavatrana"):
 
 
 class RoundTripTests(unittest.TestCase):
+    def test_one_shot_inputs_and_mutable_attributes_keep_their_evidence(self):
+        original = compound_payload("xyz")
+        decision, = original.decisions
+        hypothesis = decision.safe
+        attributes = [["unknown", True]]
+        annotation = replace(hypothesis.annotations[0], attributes=attributes)
+        hypothesis = replace(hypothesis, annotations=iter([annotation]))
+        decision = replace(decision, safe=hypothesis, suggested=hypothesis,
+                           alternatives=iter([hypothesis]), evidence=iter(decision.evidence))
+        payload = replace(original, decisions=iter([decision]))
+        attributes[0][0] = "invalid"
+        self.assertEqual(loads(dumps(payload)), original)
+        self.assertEqual(dumps(payload), dumps(original))
+
+    def test_inflected_single_piece_preserves_edit_and_literal_whole(self):
+        tokenizer = CompoundTokenizer({"bok": 100, "boken": 1},
+                                      allow_head_inflection=True)
+        source, decision = tokenizer.decide_contract("boken")
+        payload = loads(dumps(ContractPayload(source, (decision,))))
+        ranked = payload.decisions[0].alternatives
+        self.assertEqual([(h.annotations[0].kind, h.annotations[0].label,
+                           h.annotations[0].attribute("edit")) for h in ranked[:2]],
+                         [("compound.piece", "bok", "head_inflection_en"),
+                          ("compound.whole", "boken", None)])
+        self.assertEqual(ranked[0].annotations[0].span.surface(source), "boken")
+
     def test_round_trip_identity_all_statuses(self):
         for word in ("klavatrana", "snösväg", "telefon", "xyz", ""):
             payload = compound_payload(word)
@@ -121,6 +148,29 @@ class RejectionTests(unittest.TestCase):
             loads(dumps(compound_payload()), accept_major=1)
         with self.assertRaises(ContractFormatError):
             loads(self._mutated(lambda e: e.update(contract_version="0.1")))
+        for pin in (True, 1.0):
+            with self.assertRaisesRegex(ContractFormatError, "accept_major"):
+                loads(text, accept_major=pin)
+
+    def test_writer_refuses_unreadable_metadata(self):
+        source = SourceText("ok")
+        for version in ("future", 123):
+            with self.assertRaisesRegex(ContractFormatError, "contract_version"):
+                dumps(ContractPayload(source, contract_version=version))
+        for name in (True, "\ud800"):
+            with self.assertRaisesRegex(ContractFormatError, "producer.name"):
+                dumps(ContractPayload(source, producer_name=name))
+
+    def test_ranked_references_preserve_attribute_types(self):
+        obj = json.loads(dumps(compound_payload("xyz")))
+        decision = obj["decisions"][0]
+        for field in ("safe", "suggested"):
+            attributes = decision[field]["annotations"][0]["attributes"]
+            self.assertIs(attributes["unknown"], True)
+            attributes["unknown"] = 1
+            with self.assertRaisesRegex(ContractFormatError, field):
+                loads(json.dumps(obj))
+            attributes["unknown"] = True
 
     def test_surface_mismatch_names_path(self):
         def mutate(e):

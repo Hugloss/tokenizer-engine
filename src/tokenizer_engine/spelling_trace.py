@@ -18,11 +18,12 @@ spelling data (B7) exists.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from urllib.parse import quote
 
 from .contract import (
     Annotation, Decision, Evidence, Hypothesis, Provenance, Score,
     SourceText, Span, Transformation)
-from .spelling_variants import SpellingLookup, SpellingVariantIndex
+from .spelling_variants import SpellingCandidate, SpellingLookup, SpellingVariantIndex
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,20 @@ def _hypothesis(source: SourceText, form: str, rank: int,
         partition=True, score=score, rank=rank)
     hypothesis.validate(source)
     return hypothesis
+
+
+def _rule_id(candidate: SpellingCandidate) -> str:
+    # Caller-defined channel and edit names may contain separators or spaces.
+    # Keep each edit attached to the channel that supplied it.
+    def encode(name: str) -> str:
+        return quote(name, safe="", errors="surrogatepass")
+
+    parts = []
+    for evidence in candidate.evidence:
+        parts.append(f"{evidence.kind}:{encode(evidence.channel)}")
+        parts.extend(f"query:{encode(edit)}" for edit in evidence.query_edits)
+        parts.extend(f"vocabulary:{encode(edit)}" for edit in evidence.vocabulary_edits)
+    return "+".join(parts)
 
 
 def trace_lookup(lookup: SpellingLookup, *,
@@ -86,27 +101,28 @@ def trace_lookup(lookup: SpellingLookup, *,
         Transformation(
             original_span=span,
             replacement=candidate.form,
-            rule_id="+".join(dict.fromkeys(
-                [candidate.evidence[0].kind]
-                + [f"query:{edit}" for evidence in candidate.evidence
-                   for edit in evidence.query_edits]
-                + [f"vocabulary:{edit}" for evidence in candidate.evidence
-                   for edit in evidence.vocabulary_edits])),
+            rule_id=_rule_id(candidate),
             reversible=True,
             provenance=provenance)
         for candidate in lookup.candidates
         if candidate.form != lookup.original)
 
+    evidence = (Evidence(
+        source="spelling_variant_index", family="caller_vocabulary",
+        kind="spelling_evidence",
+        detail="heuristic keys retrieve candidates, not identities",
+        provenance=provenance),)
+    if lookup.truncated:
+        evidence += (Evidence(
+            source="spelling_variant_index", family="caller_vocabulary",
+            kind="truncated_candidates",
+            detail=f"returned {len(alternatives)} of {lookup.total_candidates} candidates",
+            provenance=provenance),)
     decision = Decision(
         span=span, status=status, safe=safe, suggested=suggested,
         alternatives=alternatives, reason=reason,
         reason_detail=f"spelling lookup reason: {lookup.reason}",
-        evidence=(Evidence(
-            source="spelling_variant_index", family="caller_vocabulary",
-            kind="spelling_evidence",
-            detail="heuristic keys retrieve candidates, not identities",
-            provenance=provenance),),
-        provenance=provenance)
+        evidence=evidence, provenance=provenance)
     decision.validate(source)
     return SpellingTrace(source, decision, transformations)
 
