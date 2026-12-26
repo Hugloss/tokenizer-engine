@@ -130,7 +130,7 @@ class SourceText:
         if self.language is not None:
             _check_name(self.language, "language")
         digest = hashlib.sha256(self.text.encode("utf-8")).hexdigest()
-        if self.sha256 and self.sha256 != digest:
+        if self.sha256 != "" and self.sha256 != digest:
             raise ValueError("sha256 does not match text")
         object.__setattr__(self, "sha256", digest)
 
@@ -205,6 +205,8 @@ class Score:
             raise ValueError("score value must be a finite number")
         object.__setattr__(self, "value", float(self.value))
         _check_name(self.kind, "score kind")
+        if self.kind in ("probability", "boundary_marginal") and not 0 <= self.value <= 1:
+            raise ValueError(f"{self.kind} must lie in [0, 1]")
         if self.kind == "probability" and not self.calibration_ref:
             raise ValueError(
                 "probability scores require a calibration receipt reference")
@@ -367,6 +369,8 @@ class Decision:
     provenance: Provenance = field(default_factory=Provenance)
 
     def __post_init__(self) -> None:
+        if (self.status == "empty") != self.span.is_empty:
+            raise ValueError("empty status requires and identifies an empty span")
         if self.status not in STATUSES:
             raise ValueError(f"unknown status {self.status!r}")
         _check_name(self.reason, "reason")
@@ -376,6 +380,10 @@ class Decision:
         ranks = [hypothesis.rank for hypothesis in self.alternatives]
         if ranks != list(range(len(ranks))):
             raise ValueError("alternative ranks must be 0..n-1 in order")
+        if self.alternatives and self.safe.rank != -1 and (
+                self.safe.rank >= len(self.alternatives)
+                or self.safe != self.alternatives[self.safe.rank]):
+            raise ValueError("safe rank does not identify its alternative")
         if self.alternatives and self.suggested != self.alternatives[0]:
             raise ValueError("suggested must be the rank-0 alternative")
         for hypothesis in (self.safe, self.suggested, *self.alternatives):
@@ -429,11 +437,17 @@ class RelationAssertion:
     kind: str
     context_span: Span | None = None
     provenance: Provenance = field(default_factory=Provenance)
+    context: str | None = None
+    sense_id: str | None = None
 
     def __post_init__(self) -> None:
         _check_name(self.source_label, "source_label")
         _check_name(self.target_label, "target_label")
         _check_name(self.kind, "relation kind")
+        if self.context is not None:
+            _check_name(self.context, "context")
+        if self.sense_id is not None:
+            _check_name(self.sense_id, "sense_id")
 
     @property
     def is_registered(self) -> bool:
