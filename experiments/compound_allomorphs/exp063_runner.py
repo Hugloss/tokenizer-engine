@@ -170,16 +170,19 @@ def derivation_guard(arms):
     decision; it does not block promotion by itself.
     """
     base = arms["A0"]["derivation_split"]
+    n = arms["A0"]["n_derivation"]
     per_arm, alerts = {}, []
     for arm in PRIMARY_ARMS:
         rate = arms[arm]["derivation_split"]
-        increase_pp = (None if rate is None or base is None
-                       else round(100 * (rate - base), 2))
+        # Recover the integer split counts from the shared cohort.
+        # Compare exactly, including the strict boundary at 5pp.
+        delta = (None if rate is None or base is None
+                 else round(rate * n) - round(base * n))
         per_arm[arm] = {"derivation_split": rate,
-                        "increase_over_A0_pp": increase_pp}
-        if increase_pp is not None and increase_pp > 5.0:
+                        "increase_over_A0_pp": 100 * delta / n if delta is not None else None}
+        if delta is not None and 100 * delta > 5 * n:
             alerts.append(arm)
-    return {"threshold_pp": 5.0, "n_derivation": arms["A0"]["n_derivation"],
+    return {"threshold_pp": 5.0, "n_derivation": n,
             "per_arm": per_arm, "alerts": alerts}
 
 
@@ -190,7 +193,7 @@ def run(rows, allow_underpowered=False):
     assert_no_leakage(train + eligible, lexicon)
     report = feasibility(test)
     receipt = {
-        "format": "EXP063-mock-v2", "promotion_eligible": False,
+        "format": "EXP063-mock-v3", "promotion_eligible": False,
         "inventory": inventory, "feasibility": report,
         "underpowered_override": not report["floors_met"] and allow_underpowered,
         "lexicon_size": len(lexicon),
