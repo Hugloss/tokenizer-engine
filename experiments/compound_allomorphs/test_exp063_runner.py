@@ -35,6 +35,16 @@ def mock_rows(n=400):
 
 
 class RunnerTest(unittest.TestCase):
+    def test_derivation_guard_uses_exact_counts_before_rounding(self):
+        arms = {f"A{i}": {"derivation_split": 0.1, "n_derivation": 25000}
+                for i in range(7)}
+        arms["A1"]["derivation_split"] = 3750 / 25000
+        arms["A2"]["derivation_split"] = 3751 / 25000
+        guard = derivation_guard(arms)
+        self.assertEqual(guard["alerts"], ["A2"])
+        self.assertGreater(guard["per_arm"]["A2"]["increase_over_A0_pp"], 5)
+
+
     def test_normalize_cohorts_and_boundaries(self):
         compound = normalize({"surface": "skolsbok", "segments": [
             {"form": "skol", "lexeme": "skola", "kind": "root"},
@@ -146,6 +156,7 @@ class RunnerTest(unittest.TestCase):
 
     def test_full_mock_run(self):
         receipt = run(mock_rows(2000), allow_underpowered=True)
+        self.assertEqual(receipt["format"], "EXP063-mock-v3")
         self.assertEqual(receipt["status"], "scored")
         self.assertIn("A5", receipt["arms"])
         self.assertIn("diagnostic_A5_nothreshold", receipt)
