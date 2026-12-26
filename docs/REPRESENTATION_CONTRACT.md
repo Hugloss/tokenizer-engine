@@ -50,8 +50,25 @@ a minor contract version; removing or redefining them is major.
 v0 carries ranked hypotheses only. A full lattice is a reserved
 minor-version extension; its edge vocabulary is fixed now (an edge is a
 `compound.piece` annotation with `linker`/`edit` attributes).
-Serialization (canonical JSON, envelope, consumer version rules) is
-specified in the A5 spec and lands as a separate slice.
+
+## Serialization (A7)
+
+`tokenizer_engine.contract_io` provides `ContractPayload`, `dumps`,
+`loads` and `payload_sha256`:
+
+- Canonical JSON envelope (`contract_version`, `producer`, `source`,
+  `decisions`, `relations`, `transformations`): UTF-8, sorted keys, no
+  insignificant whitespace, non-ASCII literal. The canonical text is the
+  hashed form receipts cite.
+- Round-trip identity: `dumps(loads(dumps(payload))) == dumps(payload)`.
+- Parsing validates every invariant (offsets against the source,
+  partition tiling, status/reason consistency, score rules, span
+  `surface` convenience field) and rejects violations with
+  `ContractFormatError` naming the JSON path.
+- Unknown fields are preserved verbatim at every object level within
+  the same contract major version and re-emitted on serialization.
+- Consumers pin the major they accept (`loads(text, accept_major=0)`);
+  a different major is rejected loudly, never partially interpreted.
 
 ## Compound conformance (A6)
 
