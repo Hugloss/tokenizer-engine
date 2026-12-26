@@ -9,8 +9,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
 from harness import aggregate, bootstrap_ci, paired_diff
-from exp063_runner import (assert_no_leakage, build_lexicon, feasibility,
-                           normalize, run, split_of)
+from exp063_runner import (assert_no_leakage, build_lexicon, derivation_guard,
+                           feasibility, normalize, run, split_of)
 
 
 def mock_rows(n=400):
@@ -35,6 +35,16 @@ def mock_rows(n=400):
 
 
 class RunnerTest(unittest.TestCase):
+    def test_derivation_guard_uses_exact_counts_before_rounding(self):
+        arms = {f"A{i}": {"derivation_split": 0.1, "n_derivation": 25000}
+                for i in range(7)}
+        arms["A1"]["derivation_split"] = 3750 / 25000
+        arms["A2"]["derivation_split"] = 3751 / 25000
+        guard = derivation_guard(arms)
+        self.assertEqual(guard["alerts"], ["A2"])
+        self.assertGreater(guard["per_arm"]["A2"]["increase_over_A0_pp"], 5)
+
+
     def test_normalize_cohorts_and_boundaries(self):
         compound = normalize({"surface": "skolsbok", "segments": [
             {"form": "skol", "lexeme": "skola", "kind": "root"},
@@ -119,11 +129,41 @@ class RunnerTest(unittest.TestCase):
         receipt = run(mock_rows(10))
         self.assertEqual(receipt["status"], "underpowered_not_scored")
 
+    def test_amendment_a1_feasibility_framing(self):
+        def rows(n):
+            return [{"cohort": "compound", "stratum": "direct"}] * n
+        small = feasibility(rows(200))
+        self.assertEqual(small["framing"], "estimation")
+        self.assertEqual(small["compound_test_rows"], 200)
+        # 200 rows detect only ~4.85pp at 80% power (discordant 0.06).
+        self.assertAlmostEqual(small["minimum_detectable_delta_pp"], 4.85,
+                               places=1)
+        large = feasibility(rows(1200))
+        self.assertEqual(large["framing"], "promotion_gating")
+        self.assertLess(large["minimum_detectable_delta_pp"], 2.0)
+        self.assertIsNone(feasibility([])["minimum_detectable_delta_pp"])
+
+    def test_amendment_a3_derivation_guard_alert(self):
+        arms = {arm: {"derivation_split": 0.10, "n_derivation": 100}
+                for arm in ("A0", "A1", "A2", "A3", "A4", "A5", "A6")}
+        arms["A5"]["derivation_split"] = 0.17   # +7pp: alerts
+        arms["A2"]["derivation_split"] = 0.14   # +4pp: no alert
+        guard = derivation_guard(arms)
+        self.assertEqual(guard["alerts"], ["A5"])
+        self.assertEqual(guard["threshold_pp"], 5.0)
+        self.assertAlmostEqual(
+            guard["per_arm"]["A5"]["increase_over_A0_pp"], 7.0)
+
     def test_full_mock_run(self):
         receipt = run(mock_rows(2000), allow_underpowered=True)
+        self.assertEqual(receipt["format"], "EXP063-mock-v3")
         self.assertEqual(receipt["status"], "scored")
         self.assertIn("A5", receipt["arms"])
         self.assertIn("diagnostic_A5_nothreshold", receipt)
+        self.assertTrue(receipt["diagnostic_config"]["cannot_promote"])
+        self.assertIn("derivation_guard", receipt)
+        self.assertIn(receipt["feasibility"]["framing"],
+                      ("estimation", "promotion_gating"))
         self.assertIn("bootstrap_ci", receipt["paired_vs_A0"]["A5"])
         self.assertGreater(receipt["lexicon_size"], 0)
         self.assertTrue(receipt["underpowered_override"])
