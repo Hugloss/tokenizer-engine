@@ -49,7 +49,9 @@ class SemanticRelation:
     def __post_init__(self) -> None:
         if self.kind not in RELATION_KINDS:
             raise ValueError(f"unknown semantic relation {self.kind!r}")
-        for name in ("source", "target"):
+        for name in ("source", "target", "context", "sense_id"):
+            if name in ("context", "sense_id") and getattr(self, name) is None:
+                continue
             value = getattr(self, name)
             if type(value) is not str or not value or value != value.strip():
                 raise ValueError(f"{name} must be a nonempty trimmed string")
@@ -61,20 +63,23 @@ class SemanticRelation:
         """May D3-style expansion traverse this edge as asserted?"""
         return self.kind in EXPANSION_ELIGIBLE
 
-    def inverse(self) -> "SemanticRelation":
+    def inverse(self, *, sense_id: str | None = None) -> "SemanticRelation":
         """The inverse assertion; using it is a separate decision."""
+        if self.sense_id is not None and sense_id is None:
+            raise ValueError("specify the inverse source sense_id explicitly")
         return SemanticRelation(
             source=self.target, target=self.source,
-            kind=INVERSE[self.kind], context=self.context)
+            kind=INVERSE[self.kind], context=self.context, sense_id=sense_id)
 
-    def applies_in(self, context: str | None) -> bool:
-        return self.context is None or self.context == context
+    def applies_in(self, context: str | None, *, sense_id: str | None = None) -> bool:
+        return ((self.context is None or self.context == context)
+                and (self.sense_id is None or self.sense_id == sense_id))
 
     def to_relation_assertion(self) -> RelationAssertion:
         return RelationAssertion(
             kind=self.kind,
             source_label=self.source,
-            target_label=self.target,
+            target_label=self.target, context=self.context, sense_id=self.sense_id,
         )
 
 
@@ -85,17 +90,19 @@ class RelationSet:
     relations: tuple[SemanticRelation, ...] = ()
 
     def outgoing(self, source: str, *, kind: str | None = None,
-                 context: str | None = None) -> tuple[SemanticRelation, ...]:
+                 context: str | None = None,
+                 sense_id: str | None = None) -> tuple[SemanticRelation, ...]:
         return tuple(
             r for r in self.relations
             if r.source == source
             and (kind is None or r.kind == kind)
-            and r.applies_in(context))
+            and r.applies_in(context, sense_id=sense_id))
 
     def expansion_targets(self, source: str, *,
-                          context: str | None = None) -> tuple[str, ...]:
+                          context: str | None = None,
+                          sense_id: str | None = None) -> tuple[str, ...]:
         """Direct expansion-eligible targets only: no related, no
         antonym, no hierarchy, no transitive closure."""
         return tuple(
-            r.target for r in self.outgoing(source, context=context)
+            r.target for r in self.outgoing(source, context=context, sense_id=sense_id)
             if r.expansion_eligible)
