@@ -11,9 +11,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Iterable
-import math
 
-from .contract import Score
+from .contract import Score, _score_value
 
 ScoredRows = Iterable[tuple[Score | float, bool]]
 
@@ -21,9 +20,7 @@ ScoredRows = Iterable[tuple[Score | float, bool]]
 def _value(score: Score | float) -> float:
     if isinstance(score, Score):
         return score.value
-    if type(score) not in (int, float) or not math.isfinite(score):
-        raise ValueError("score must be a finite number")
-    return float(score)
+    return _score_value(score)
 
 
 @dataclass(frozen=True)
@@ -85,13 +82,15 @@ def select_threshold(scored: ScoredRows, *, target_accuracy: float,
     return max(candidates, key=lambda p: p.coverage)
 
 
-def decide(score: Score | float, threshold: CurvePoint | float | None) -> bool:
+def decide(score: Score | float, threshold: CurvePoint | Score | float | None) -> bool:
     """Apply a selected point or a numeric cutoff. None abstains on all rows."""
     if threshold is None:
         return False
-    if isinstance(threshold, CurvePoint):
+    if isinstance(threshold, (CurvePoint, Score)):
         kind = score.kind if isinstance(score, Score) else None
-        if kind != threshold.score_kind:
-            raise ValueError("score kind differs from calibration cohort")
+        expected = threshold.score_kind if isinstance(threshold, CurvePoint) else threshold.kind
+        if kind != expected:
+            raise ValueError("score kind differs from threshold")
+    if isinstance(threshold, CurvePoint):
         threshold = threshold.threshold
     return _value(score) >= _value(threshold)
