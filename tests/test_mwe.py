@@ -11,6 +11,11 @@ def index():
 
 
 class MweTests(unittest.TestCase):
+    def test_same_phrase_can_overlap_itself(self):
+        hits = MweIndex(["ja ja"]).find("Ja ja ja")
+        self.assertEqual([(h.start, h.end, h.surface) for h in hits],
+                         [(0, 5, "Ja ja"), (3, 8, "ja ja")])
+
     def test_matches_exact_offsets_case_insensitive(self):
         text = "I dag, till exempel, regnar det."
         matches = index().find(text)
