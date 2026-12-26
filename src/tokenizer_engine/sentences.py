@@ -47,10 +47,10 @@ ABBREVIATIONS = frozenset((
 
 _TERMINATORS = ".!?…"
 _CLOSERS = "\"'”’»›)]}"
-_OPENERS = "\"'“‘«‹([{"
+_OPENERS = "\"'“”‘«‹([{"
 # Word (letters/digits/internal periods) immediately before a period.
-_PRECEDING = re.compile(r"[A-Za-zÅÄÖåäö0-9]+(?:\.[A-Za-zÅÄÖåäö0-9]+)*$")
-_BLANK_LINE = re.compile(r"\n[ \t]*\n")
+_PRECEDING = re.compile(r"[^\W_]+(?:\.[^\W_]+)*")
+BLANK_LINE = re.compile(r"\r?\n[ \t]*\r?\n")
 
 
 @dataclass(frozen=True)
@@ -87,7 +87,11 @@ def _is_boundary(text: str, start: int, end: int) -> bool:
 
 
 def _period_is_abbreviation(text: str, dot: int) -> bool:
-    match = _PRECEDING.search(text[:dot])
+    # Only the immediately preceding token can be an abbreviation.
+    start = dot
+    while start and (text[start - 1].isalnum() or text[start - 1] == "."):
+        start -= 1
+    match = _PRECEDING.fullmatch(text, start, dot)
     if match is None:
         return False
     word = match.group()
@@ -116,7 +120,7 @@ def find_sentences(text: str) -> tuple[SentenceSpan, ...]:
     while i < len(text):
         ch = text[i]
         if ch == "\n":
-            blank = _BLANK_LINE.match(text, i)
+            blank = BLANK_LINE.match(text, i)
             if blank is not None and i > start:
                 end = i
                 while end > start and text[end - 1].isspace():
@@ -141,7 +145,7 @@ def find_sentences(text: str) -> tuple[SentenceSpan, ...]:
         end = j
         while end < len(text) and text[end] in _CLOSERS:
             end += 1
-        if run == "." :
+        if run == "." and (end >= len(text) or text[end].isspace()):
             prev = text[i - 1] if i > 0 else ""
             nxt = text[j] if j < len(text) else ""
             if prev.isdigit() and nxt.isdigit():

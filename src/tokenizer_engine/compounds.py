@@ -221,20 +221,9 @@ class CompoundTokenizer:
             "allow_replace_final_a": allow_replace_final_a,
             "allow_degemination": allow_degemination,
             "allow_head_inflection": allow_head_inflection,
-            "allow_unknown_span": allow_unknown_span,
-            "unknown_span_penalty": float(unknown_span_penalty),
-            "unknown_span_per_char": float(unknown_span_per_char),
-            "unknown_min_length": unknown_min_length,
-            "structural_abstention": structural_abstention,
             "min_lexeme_length": min_lexeme_length,
-            "max_parts": max_parts, "max_word_length": max_word_length,
-            "split_penalty": float(split_penalty),
-            "linker_penalty": float(linker_penalty),
-            "edit_penalty": float(edit_penalty),
-            "whole_bonus": float(whole_bonus),
-            "unknown_score": float(unknown_score),
         }
-        self._contract_fingerprint: str | None = None
+        self._lexicon_fingerprint: str | None = None
         for word, frequency in sorted(frequencies.items()):
             freq = float(frequency)
             self._insert(_Entry(word, word, freq))
@@ -510,16 +499,22 @@ class CompoundTokenizer:
         from .contract import (
             Provenance, decision_from_compound, fingerprint_config)
 
-        if self._contract_fingerprint is None:
-            lexicon = fingerprint_config(
-                {f"lexicon:{name}": weight
-                 for name, weight in self._whole_weights.items()})
-            self._contract_fingerprint = fingerprint_config(
-                {**self._config, "lexicon_sha256": lexicon})
+        decision = self.decide(word, top_k=top_k)
+        if self._lexicon_fingerprint is None:
+            self._lexicon_fingerprint = fingerprint_config(self._whole_weights)
+        # Scoring policy is mutable and the requested beam affects output.
+        config = {**self._config, "lexicon_sha256": self._lexicon_fingerprint,
+                  "top_k": top_k}
+        for name in ("allow_unknown_span", "unknown_span_penalty",
+                     "unknown_span_per_char", "unknown_min_length",
+                     "structural_abstention", "max_parts", "max_word_length",
+                     "split_penalty", "linker_penalty", "edit_penalty",
+                     "whole_bonus", "unknown_score"):
+            config[name] = getattr(self, name)
         provenance = Provenance(
             origin="derived", source_id="caller_lexicon",
-            producer="tokenizer_engine.compounds.CompoundTokenizer",
-            config_fingerprint=self._contract_fingerprint)
+            producer=f"{type(self).__module__}.{type(self).__qualname__}",
+            config_fingerprint=fingerprint_config(config))
         return decision_from_compound(
-            self.decide(word, top_k=top_k), language=language,
+            decision, language=language,
             provenance=provenance)

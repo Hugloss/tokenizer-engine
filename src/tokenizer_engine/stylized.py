@@ -39,10 +39,14 @@ def _candidate(token: str) -> tuple[str, tuple[tuple[str, str], ...]] | None:
                  if c in _SUBSTITUTIONS)
     if not subs:
         return None
-    # Substitution must touch letters on at least one side inside the
-    # token core; trailing punctuation digits do not count.
-    core = token.strip(".,;:!?()[]{}\"'")
-    if not any(c in _SUBSTITUTIONS for c in core):
+    # Keep punctuation-separated numbers and email addresses out of
+    # the substitution evidence.
+    if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", token):
+        return None
+    if not any(c in _SUBSTITUTIONS and (
+            (i and _LETTER.fullmatch(token[i - 1]))
+            or (i + 1 < len(token) and _LETTER.fullmatch(token[i + 1])))
+            for i, c in enumerate(token)):
         return None
     reading = "".join(_SUBSTITUTIONS.get(c, c) for c in token)
     return reading, subs
@@ -56,7 +60,7 @@ def find_stylized(text: str) -> tuple[StylizedSpan, ...]:
     # and decide. This overlap is recorded in docs/STYLIZED_TEXT.md.
     identifier_spans = {
         (s.start, s.end) for s in find_identifiers(text)
-        if any(c in "-/." for c in s.surface)
+        if s.identifier_type == "dimension" or any(c in "-/." for c in s.surface)
         or sum(c.isdigit() for c in s.surface)
         >= sum(c.isalpha() for c in s.surface)}
     found = []

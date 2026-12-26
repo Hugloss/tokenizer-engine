@@ -22,8 +22,9 @@ CUES = frozenset((
     "inte", "ej", "aldrig", "ingen", "inget", "inga", "knappast",
     "icke",
 ))
-_WORD = re.compile(r"[A-Za-zÅÄÖåäö]+")
-_CLAUSE_BREAK = re.compile(r"[,;]\s+(?:och|men|utan|eller|samt)\b|\s+men\s+")
+_WORD = re.compile(r"\w+")
+_CLAUSE_BREAK = re.compile(
+    r"[,;]\s*(?:och|men|utan|eller|samt)\b|\s+(?:men|utan)\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
