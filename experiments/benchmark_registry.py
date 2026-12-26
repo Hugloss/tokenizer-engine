@@ -1,6 +1,6 @@
 """Benchmark registry generator (G3).
 
-Scans experiment/docs text for study IDs (EXP/SEM/WORD/CHUNK/TOK +
+Scans experiment/docs text for study IDs (EXP/SEM/WORD/CHUNK/TOK/WSD +
 three digits), maps each ID to a benchmark family and owner slice,
 and reports gaps and possible collisions. IDs are never renumbered or
 overwritten: a gap stays a gap, a collision is flagged for the owner,
@@ -20,7 +20,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if __name__ == "__main__":
     sys.path.insert(0, ROOT)
-ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK)-?(\d{3})\b")
+ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK|WSD)-?(\d{3})\b")
 
 # Family by ID range; owner slice from the expanded plan.
 FAMILIES = (
@@ -31,6 +31,7 @@ FAMILIES = (
     ("WORD", 1, 10, "WORD", "D/E"),
     ("CHUNK", 1, 999, "CHUNK (Linear pending import)", "F5/F6"),
     ("TOK", 1, 999, "DATA catalogue (data-index)", "B (admission)"),
+    ("WSD", 1, 999, "WORD SENSE", "D5-D9"),
 )
 RESERVED = {"EXP067": "unknown-span arm, deferred by EXP063 amendment A4"}
 FIXTURE_ONLY = {"EXP999": "fictional receipt-format test fixture"}
