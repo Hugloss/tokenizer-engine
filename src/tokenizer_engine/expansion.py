@@ -25,23 +25,20 @@ class Expansion:
 
 
 def expand(relations: RelationSet, term: str, *,
-           context: str | None = None) -> Expansion:
-    # Raw outgoing edges: RelationSet.outgoing(context=None) would hide
-    # context-scoped edges, which this policy must see to abstain on.
+           context: str | None = None, sense_id: str | None = None) -> Expansion:
     outgoing = tuple(r for r in relations.relations if r.source == term)
     if not outgoing:
         return Expansion(term, (term,), "no_evidence", "no_relations")
-    eligible = [r for r in outgoing
-                if r.expansion_eligible and r.applies_in(context)]
-    scoped_out = [r for r in outgoing
-                  if r.expansion_eligible and not r.applies_in(context)]
-    if eligible:
-        targets = tuple(dict.fromkeys(r.target for r in eligible))
-        return Expansion(term, (term, *targets), "expanded",
+    targets = relations.expansion_targets(term, context=context, sense_id=sense_id)
+    additions = tuple(dict.fromkeys(t for t in targets if t != term))
+    if additions:
+        return Expansion(term, (term, *additions), "expanded",
                          "eligible_synonym_or_abbreviation")
-    if scoped_out:
+    if any(r.expansion_eligible and r.target != term for r in outgoing):
         return Expansion(term, (term,), "abstained",
                          "eligible_only_in_other_context")
+    if targets:
+        return Expansion(term, (term,), "abstained", "only_self_relations")
     return Expansion(term, (term,), "abstained",
                      "only_ineligible_relations")
 
@@ -52,8 +49,8 @@ def expand_unconditional_baseline(
     seen, frontier = [term], [term]
     while frontier:
         current = frontier.pop()
-        for relation in relations.outgoing(current):
-            if relation.target not in seen:
+        for relation in relations.relations:
+            if relation.source == current and relation.target not in seen:
                 seen.append(relation.target)
                 frontier.append(relation.target)
     return tuple(seen)

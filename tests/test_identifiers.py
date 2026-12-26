@@ -12,6 +12,14 @@ def surfaces(text):
 
 
 class IdentifierRecognitionTests(unittest.TestCase):
+    def test_decimal_comma_dimensions_and_separate_codes(self):
+        text = "M12x1,5 1,5mm 1,2×3,4 AB123,3M 42,75"
+        self.assertEqual(surfaces(text), [
+            ("M12x1,5", "dimension"), ("1,5mm", "dimension"),
+            ("1,2×3,4", "dimension"), ("AB123", "alphanumeric_code"),
+            ("3M", "alphanumeric_code")])
+        self.assertEqual("".join(s.surface for s in segment_preserving_identifiers(text)), text)
+
     def test_part_numbers_stay_whole(self):
         self.assertEqual(
             surfaces("Kullager 6205-2RS och SKF-6205-2RS i lager."),

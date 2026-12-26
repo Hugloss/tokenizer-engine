@@ -14,6 +14,18 @@ def index():
 
 
 class SpellingTraceTests(unittest.TestCase):
+    def test_trust_does_not_replace_safe_label(self):
+        for word, target in (("hjelp", "hjälp"), ("VAD", "vad")):
+            decision = trace_word(index(), word).decision
+            self.assertEqual(decision.safe.annotations[0].label, word)
+            self.assertEqual(decision.safe.rank, -1)
+            self.assertEqual(decision.suggested.annotations[0].label, target)
+
+    def test_vocabulary_side_edit_is_preserved(self):
+        idx = SpellingVariantIndex(["hvad"], key_builder=swedish_variant_keys)
+        trace = trace_word(idx, "vad")
+        self.assertIn("vocabulary:initial_hv_to_v", trace.transformations[0].rule_id)
+
     def test_exact_form_accepted_and_round_trips(self):
         trace = trace_word(index(), "vad")
         self.assertEqual(trace.decision.status, "accepted")

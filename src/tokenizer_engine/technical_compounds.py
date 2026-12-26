@@ -36,10 +36,10 @@ class TechnicalCompound:
     parts: tuple[TechnicalPart, ...]
 
 
-def _classify(part: str, identifiers: set[tuple[int, int]],
-              start: int, end: int) -> str:
-    if (start, end) in identifiers or (
-            any(c.isdigit() for c in part) and "-" in part):
+def _classify(part: str) -> str:
+    # The outer E6 match may include the Swedish suffix. Recheck the
+    # isolated prefix so even short codes and dimensions keep their role.
+    if any(s.start == 0 and s.end == len(part) for s in find_identifiers(part)):
         return "identifier"
     if _ABBREV.fullmatch(part):
         return "abbreviation"
@@ -84,8 +84,7 @@ def find_technical_compounds(
                 break
             parts.append(TechnicalPart(
                 start + lo, start + hi - 1, surface,
-                _classify(surface, identifier_spans,
-                          start + lo, start + hi - 1)))
+                _classify(surface)))
         if len(parts) < 2:
             continue
         if not any(p.role in ("abbreviation", "identifier") for p in parts):
