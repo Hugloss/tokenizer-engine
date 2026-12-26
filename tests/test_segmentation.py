@@ -14,6 +14,18 @@ LONG = ("Företaget tillverkar komponenter för fordonsindustrin. "
 
 
 class SegmentationTests(unittest.TestCase):
+    def test_whitespace_breaks_keep_strongest_evidence(self):
+        for gap in ("\n \t\n", "\r\n\r\n"):
+            text = "ett" + gap + "två"
+            (boundary,) = candidate_boundaries(text)
+            self.assertEqual((boundary.kind, boundary.offset), ("paragraph", 3))
+            self.assertEqual(segment(text, min_chars=0).round_trip(), text)
+        self.assertEqual(candidate_boundaries("Först.\nSedan.")[0].kind, "sentence")
+        source = SourceText("ett\ntvå")
+        self.assertEqual(candidate_boundaries(source.text)[0].kind, "line")
+        self.assertEqual(len(segment_annotations(source, min_chars=0)), 1)
+        self.assertEqual(len(segment_annotations(source, min_chars=0, min_strength=0.6)), 2)
+
     def test_short_record_defaults_to_no_split(self):
         text = "Vi tillverkar skruvar. Kontakta oss för offert."
         result = segment(text)

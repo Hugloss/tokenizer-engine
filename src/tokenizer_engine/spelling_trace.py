@@ -71,7 +71,8 @@ def trace_lookup(lookup: SpellingLookup, *,
             (h for h in alternatives
              if h.annotations[0].label == lookup.trusted_form),
             _hypothesis(source, lookup.trusted_form, 0, provenance))
-        safe = suggested
+        if lookup.original == lookup.trusted_form:
+            safe = suggested
     elif lookup.candidates:
         status = "abstained"
         reason = ("ambiguous_spelling" if lookup.reason.startswith("ambiguous")
@@ -85,11 +86,12 @@ def trace_lookup(lookup: SpellingLookup, *,
         Transformation(
             original_span=span,
             replacement=candidate.form,
-            rule_id="+".join(
-                dict.fromkeys(
-                    edit for evidence in candidate.evidence
-                    for edit in evidence.query_edits)) or
-                candidate.evidence[0].kind,
+            rule_id="+".join(dict.fromkeys(
+                [candidate.evidence[0].kind]
+                + [f"query:{edit}" for evidence in candidate.evidence
+                   for edit in evidence.query_edits]
+                + [f"vocabulary:{edit}" for evidence in candidate.evidence
+                   for edit in evidence.vocabulary_edits])),
             reversible=True,
             provenance=provenance)
         for candidate in lookup.candidates
