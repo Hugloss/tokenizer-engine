@@ -10,6 +10,10 @@ def surfaces(text):
 
 
 class SentenceBoundaryTests(unittest.TestCase):
+    def test_windows_blank_line_and_swedish_opening_quote(self):
+        self.assertEqual(surfaces("Först\r\n \r\nsedan"), ["Först", "sedan"])
+        self.assertEqual(surfaces("Först. ”Sedan.”"), ["Först.", "”Sedan.”"])
+
     def test_plain_sentences_split(self):
         self.assertEqual(
             surfaces("Företaget reparerar fordon. Verkstaden ligger i "

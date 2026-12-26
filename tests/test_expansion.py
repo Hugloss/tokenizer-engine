@@ -18,6 +18,17 @@ def fixture():
 
 
 class ExpansionTests(unittest.TestCase):
+    def test_sense_scope_and_unconditional_baseline(self):
+        relations = RelationSet((
+            SemanticRelation("bank", "bank", "synonym"),
+            SemanticRelation("bank", "strand", "synonym", sense_id="river"),
+        ))
+        self.assertEqual(expand(relations, "bank").status, "abstained")
+        self.assertEqual(expand(relations, "bank", sense_id="money").expanded, ("bank",))
+        self.assertEqual(expand(relations, "bank", sense_id="river").expanded,
+                         ("bank", "strand"))
+        self.assertEqual(expand_unconditional_baseline(relations, "bank"), ("bank", "strand"))
+
     def test_selective_expansion_only_eligible(self):
         result = expand(fixture(), "bil")
         self.assertEqual(result.status, "expanded")

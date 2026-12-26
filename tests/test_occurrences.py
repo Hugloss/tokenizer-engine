@@ -10,6 +10,11 @@ TEXT = ("Han satte sig på banken vid ån. "
 
 
 class OccurrenceTests(unittest.TestCase):
+    def test_phrase_occurrences_are_overlapping_and_sentence_local(self):
+        mentions = find_occurrences("Ja ja ja", "ja ja")
+        self.assertEqual([(m.start, m.end) for m in mentions], [(0, 5), (3, 8)])
+        self.assertEqual(find_occurrences("Ja. Nej.", "Ja. Nej"), ())
+
     def test_each_occurrence_independent_span_and_context(self):
         occurrences = find_occurrences(TEXT, "banken")
         self.assertEqual(len(occurrences), 2)

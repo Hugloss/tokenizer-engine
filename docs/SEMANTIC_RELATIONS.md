@@ -24,7 +24,9 @@ use it.
 - **No transitive closure** in lookup: direct asserted edges only.
   Closure is a D3 policy decision with its own precision gate.
 - **Context scope is enforced in lookup**: a finance-scoped synonym
-  does not apply unscoped or in another domain.
+  does not apply unscoped or in another domain. A source sense ID also
+  requires an exact match. Contract export preserves both restrictions.
+  Inverting a sense-specific edge requires the new source sense ID.
 - All kinds map onto the contract's registered relation kinds
   (`to_relation_assertion`), including `abbreviation`/`antonym`,
   which the older `sense_lexicon` relation set lacks — D2 ingestion
