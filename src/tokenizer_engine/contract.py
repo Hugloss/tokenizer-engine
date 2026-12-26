@@ -34,6 +34,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from dataclasses import dataclass, field
 from typing import Mapping
 
@@ -143,7 +144,7 @@ class SourceText:
         return len(self.text.encode("utf-8"))
 
     def byte_offset(self, codepoint_offset: int) -> int:
-        if not 0 <= codepoint_offset <= len(self.text):
+        if type(codepoint_offset) is not int or not 0 <= codepoint_offset <= len(self.text):
             raise ValueError("codepoint offset out of range")
         return len(self.text[:codepoint_offset].encode("utf-8"))
 
@@ -192,6 +193,14 @@ class Span:
             raise ValueError("byte offsets inconsistent with codepoint offsets")
 
 
+def _score_value(value: float) -> float:
+    # Check the range before converting. An oversized int would otherwise
+    # raise OverflowError in both float() and math.isfinite().
+    if type(value) not in (int, float) or not abs(value) <= sys.float_info.max:
+        raise ValueError("score value must be a finite number")
+    return float(value)
+
+
 @dataclass(frozen=True)
 class Score:
     """A labelled score. Different kinds are never comparable."""
@@ -201,9 +210,7 @@ class Score:
     calibration_ref: str | None = None
 
     def __post_init__(self) -> None:
-        if type(self.value) not in (int, float) or not math.isfinite(self.value):
-            raise ValueError("score value must be a finite number")
-        object.__setattr__(self, "value", float(self.value))
+        object.__setattr__(self, "value", _score_value(self.value))
         _check_name(self.kind, "score kind")
         if self.kind in ("probability", "boundary_marginal") and not 0 <= self.value <= 1:
             raise ValueError(f"{self.kind} must lie in [0, 1]")
@@ -276,6 +283,7 @@ class Annotation:
         _check_name(self.kind, "annotation kind")
         if self.label is not None:
             _check_text(self.label, "annotation label")
+        object.__setattr__(self, "attributes", tuple((k, v) for k, v in self.attributes))
         keys = [key for key, _ in self.attributes]
         if keys != sorted(set(keys)):
             raise ValueError("attribute keys must be unique and sorted")
@@ -329,10 +337,19 @@ class Hypothesis:
     rank: int = 0
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "annotations", tuple(self.annotations))
         if type(self.partition) is not bool:
             raise TypeError("partition must be a bool")
         if type(self.rank) is not int or self.rank < -1:
             raise ValueError("rank must be an int >= -1")
+
+    def _matches_ranked(self, other: "Hypothesis") -> bool:
+        # Python considers True, 1 and 1.0 equal. A reference to a ranked
+        # annotation must also agree on each scalar's wire type.
+        return self is other or (self == other and all(
+            type(value) is type(other_value)
+            for left, right in zip(self.annotations, other.annotations)
+            for (_, value), (_, other_value) in zip(left.attributes, right.attributes)))
 
     def validate(self, source: SourceText) -> None:
         self.span.validate(source)
@@ -369,6 +386,8 @@ class Decision:
     provenance: Provenance = field(default_factory=Provenance)
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "alternatives", tuple(self.alternatives))
+        object.__setattr__(self, "evidence", tuple(self.evidence))
         if (self.status == "empty") != self.span.is_empty:
             raise ValueError("empty status requires and identifies an empty span")
         if self.status not in STATUSES:
@@ -382,9 +401,9 @@ class Decision:
             raise ValueError("alternative ranks must be 0..n-1 in order")
         if self.alternatives and self.safe.rank != -1 and (
                 self.safe.rank >= len(self.alternatives)
-                or self.safe != self.alternatives[self.safe.rank]):
+                or not self.safe._matches_ranked(self.alternatives[self.safe.rank])):
             raise ValueError("safe rank does not identify its alternative")
-        if self.alternatives and self.suggested != self.alternatives[0]:
+        if self.alternatives and not self.suggested._matches_ranked(self.alternatives[0]):
             raise ValueError("suggested must be the rank-0 alternative")
         for hypothesis in (self.safe, self.suggested, *self.alternatives):
             if hypothesis.span != self.span:
@@ -468,8 +487,9 @@ def _hypothesis_from_analysis(analysis, source: SourceText, rank: int,
     pieces = analysis.pieces
     for piece in pieces:
         span = Span(piece.start, piece.end, piece.byte_start, piece.byte_end)
-        if len(pieces) == 1 and piece.lexeme is not None \
-                and analysis.status == "recognized":
+        if (len(pieces) == 1 and piece.lexeme is not None
+                and analysis.status == "recognized"
+                and not piece.edit and not piece.linker):
             kind = "compound.whole"
             attributes: tuple[tuple[str, Scalar], ...] = ()
         else:
