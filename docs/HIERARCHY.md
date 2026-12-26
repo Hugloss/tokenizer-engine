@@ -2,7 +2,7 @@
 
 `src/tokenizer_engine/hierarchy.py`: document → paragraph → sentence
 tree over F3/F5 spans. Every node is an exact source span; children
-partition parent content; `context_of` recovers a node's parent so a
+cover all parent content except whitespace separators. `context_of` recovers a node's parent so a
 consumer using a sentence never loses its paragraph/document context.
 Annotations form an overlapping layer, not a partition.
 
