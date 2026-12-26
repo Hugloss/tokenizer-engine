@@ -40,7 +40,9 @@ class FormRef:
     pos: str | None = None
 
     def __post_init__(self) -> None:
-        for name in ("surface", "lemma"):
+        for name in ("surface", "lemma", "pos"):
+            if name == "pos" and self.pos is None:
+                continue
             value = getattr(self, name)
             if type(value) is not str or not value or value != value.strip():
                 raise ValueError(f"{name} must be a nonempty trimmed string")
@@ -62,6 +64,8 @@ class MorphRelation:
     meaning_equivalence: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.meaning_equivalence) is not bool:
+            raise ValueError("meaning_equivalence must be a boolean")
         if self.kind not in RELATION_KINDS:
             raise ValueError(
                 f"unknown morphology relation {self.kind!r}; stem sharing "
@@ -73,12 +77,16 @@ class MorphRelation:
         if unknown:
             raise ValueError(f"unknown feature keys {sorted(unknown)}")
         for key, value in self.features:
-            if type(value) is not str or not value:
+            if type(value) is not str or not value.strip():
                 raise ValueError(f"feature {key} must be a nonempty string")
+        if self.kind in ("inflection", "lemma_of"):
+            positions = {self.source.pos, self.target.pos, dict(self.features).get("pos")}
+            if len(positions - {None}) > 1:
+                raise ValueError("one lexeme cannot have conflicting parts of speech")
         if self.kind == "inflection":
             if self.source.lemma != self.target.lemma:
                 raise ValueError("inflection stays within one lexeme")
-            if not self.features:
+            if not set(keys) - {"derivational_suffix", "linker"}:
                 raise ValueError("inflection requires grammatical features")
         if self.kind == "derivation":
             if self.source.lemma == self.target.lemma:
@@ -124,8 +132,7 @@ class MorphAnalysis:
 
     @property
     def ambiguous(self) -> bool:
-        targets = {(r.kind, r.target.lemma) for r in self.relations}
-        return len(targets) > 1
+        return len(set(self.relations)) > 1
 
     @property
     def unknown(self) -> bool:
