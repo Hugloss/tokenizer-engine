@@ -52,7 +52,7 @@ class RoundTripTests(unittest.TestCase):
             source=source,
             relations=(RelationAssertion(
                 "cnc", "computer numerical control", "abbreviation",
-                context_span=Span.of(source, 0, 3)),),
+                context_span=Span.of(source, 0, 3), context="parts", sense_id="cnc.1"),),
             transformations=(Transformation(
                 Span.of(source, 4, 14), "fräsmaskin", "identity_check",
                 reversible=True),))
@@ -83,9 +83,17 @@ class PreservationTests(unittest.TestCase):
             reemitted["decisions"][0]["safe"]["annotations"][0]["future"])
         self.assertEqual(dumps(loads(dumps(back))), dumps(back))
 
+    def test_extension_keys_that_resemble_paths_remain_opaque(self):
+        obj = json.loads(dumps(compound_payload()))
+        obj["decisions[0]"] = {}
+        obj["decisions"][0]["future"] = 1
+        self.assertEqual(json.loads(dumps(loads(json.dumps(obj)))), obj)
+
     def test_unknown_kind_and_reason_preserved_flagged(self):
         envelope = json.loads(dumps(compound_payload()))
         envelope["decisions"][0]["reason"] = "future_reason"
+        # This novel safe hypothesis no longer matches a ranked alternative.
+        envelope["decisions"][0]["safe"]["rank"] = -1
         envelope["decisions"][0]["status"] = "abstained"
         envelope["decisions"][0]["safe"]["annotations"][0]["kind"] = "future.kind"
         back = loads(json.dumps(envelope))
@@ -136,6 +144,23 @@ class RejectionTests(unittest.TestCase):
             anns[0]["span"]["surface"] = anns[0]["span"]["surface"][:-1]
         with self.assertRaises(ContractFormatError):
             loads(self._mutated(mutate))
+
+    def test_envelope_and_source_digest_required(self):
+        for field in ("producer", "decisions", "relations", "transformations"):
+            with self.assertRaisesRegex(ContractFormatError, field):
+                loads(self._mutated(lambda e: e.pop(field)))
+        for digest in (False, None, "", 0, []):
+            with self.assertRaisesRegex(ContractFormatError, "source.sha256"):
+                loads(self._mutated(lambda e: e["source"].update(sha256=digest)))
+
+    def test_noncanonical_values_rejected_with_paths(self):
+        for value in (float("nan"), float("inf"), "\ud800"):
+            with self.assertRaisesRegex(ContractFormatError, "future"):
+                loads(self._mutated(lambda e: e.update(future=value)))
+        with self.assertRaisesRegex(ContractFormatError, "duplicate"):
+            loads('{"source":1,"source":2}')
+        with self.assertRaisesRegex(ContractFormatError, "score.value"):
+            loads(self._mutated(lambda e: e["decisions"][0]["safe"]["score"].update(value=10**400)))
 
     def test_source_hash_mismatch_rejected(self):
         with self.assertRaises(ContractFormatError):
