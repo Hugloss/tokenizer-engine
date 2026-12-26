@@ -7,6 +7,12 @@ from tokenizer_engine.technical_compounds import (
 
 
 class TechnicalCompoundTests(unittest.TestCase):
+    def test_short_identifier_and_dimension_prefixes(self):
+        for prefix in ("M8", "AB123", "M12x1.5", "M12x1,5", "6205-2RS"):
+            (compound,) = find_technical_compounds(f"Å {prefix}-skruv.")
+            self.assertEqual([(p.surface, p.role) for p in compound.parts],
+                             [(prefix, "identifier"), ("skruv", "word")])
+
     def test_abbreviation_prefix_preserved(self):
         (compound,) = find_technical_compounds("En CNC-fräsmaskin säljes.")
         self.assertEqual(compound.surface, "CNC-fräsmaskin")

@@ -12,10 +12,11 @@ decision (F6), not claimed here.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .contract import Annotation, Provenance, SourceText, Span
-from .sentences import find_sentences
+from .sentences import BLANK_LINE, find_sentences
 
 BOUNDARY_KINDS = frozenset(("paragraph", "sentence", "line"))
 
@@ -47,22 +48,19 @@ class Segmentation:
 
 def candidate_boundaries(text: str) -> tuple[Boundary, ...]:
     """All candidate boundaries, strongest evidence per offset."""
-    best: dict[int, Boundary] = {}
     sentences = find_sentences(text)
-    for span in sentences[:-1]:
-        offset = span.end
-        # Paragraph break after this sentence?
-        rest = text[offset:]
-        stripped = rest.lstrip(" \t")
-        if stripped.startswith("\n\n") or "\n\n" in rest[:len(rest) - len(stripped.lstrip("\n")) + 2]:
-            kind, strength = "paragraph", 0.95
-        elif "\n" in rest[:max(0, len(rest) - len(rest.lstrip()))]:
-            kind, strength = "line", 0.6
+    best = {span.end: Boundary(span.end, "sentence", 0.8)
+            for span in sentences[:-1]}
+    # A line break can occur inside an F3 sentence. Treat the whole
+    # whitespace gap as one separator, leaving its bytes in the next span.
+    for gap in re.finditer(r"\s+", text):
+        offset = gap.start()
+        if not offset or gap.end() == len(text) or "\n" not in gap.group():
+            continue
+        if BLANK_LINE.search(gap.group()):
+            best[offset] = Boundary(offset, "paragraph", 0.95)
         else:
-            kind, strength = "sentence", 0.8
-        current = best.get(offset)
-        if current is None or strength > current.strength:
-            best[offset] = Boundary(offset, kind, strength)
+            best.setdefault(offset, Boundary(offset, "line", 0.6))
     return tuple(best[offset] for offset in sorted(best))
 
 
@@ -86,10 +84,11 @@ def segment(text: str, *, min_chars: int = 280,
 
 
 def segment_annotations(source: SourceText, *,
-                        min_chars: int = 280) -> tuple[Annotation, ...]:
+                        min_chars: int = 280,
+                        min_strength: float = 0.75) -> tuple[Annotation, ...]:
     provenance = Provenance(
         origin="heuristic", producer="tokenizer_engine.segmentation")
-    result = segment(source.text, min_chars=min_chars)
+    result = segment(source.text, min_chars=min_chars, min_strength=min_strength)
     # Kind "segment" is unregistered in contract 0.1.0 (preserved and
     # flagged per D4); "sentence" allows no attributes and a segment
     # may contain several sentences, so reusing it would mislabel.

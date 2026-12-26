@@ -33,22 +33,19 @@ class MweIndex:
             cleaned.append(phrase)
         if not cleaned:
             raise ValueError("empty MWE lexicon")
-        self._phrases = tuple(cleaned)
-        alternatives = sorted(
-            (re.escape(p) for p in cleaned), key=len, reverse=True)
-        self._pattern = re.compile(
-            r"(?<!\w)(?:" + "|".join(alternatives) + r")(?!\w)",
-            re.IGNORECASE)
+        # Lookahead allows successive hits of the same phrase to overlap.
+        self._patterns = tuple(
+            (phrase, re.compile(r"(?<!\w)(?=(" + re.escape(phrase) + r")(?!\w))",
+                                re.IGNORECASE))
+            for phrase in dict.fromkeys(cleaned))
 
     def find(self, text: str) -> tuple[MweMatch, ...]:
         """All matches including overlaps (layer semantics)."""
         found = []
-        for phrase in self._phrases:
-            pattern = re.compile(
-                r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", re.IGNORECASE)
+        for phrase, pattern in self._patterns:
             for match in pattern.finditer(text):
-                found.append(MweMatch(match.start(), match.end(),
-                                      match.group(0), phrase))
+                found.append(MweMatch(match.start(1), match.end(1),
+                                      match.group(1), phrase))
         found.sort(key=lambda m: (m.start, -(m.end - m.start)))
         return tuple(found)
 

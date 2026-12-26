@@ -11,6 +11,21 @@ def rel(source, slemma, target, tlemma, kind, **kw):
 
 
 class MorphologySchemaTests(unittest.TestCase):
+    def test_ambiguity_includes_feature_alternatives(self):
+        def form(number):
+            return rel("hus", "hus", "hus", "hus", "inflection",
+                       features=(("number", number),))
+        a, b = form("singular"), form("plural")
+        self.assertTrue(MorphAnalysis("hus", (a, b)).ambiguous)
+        self.assertFalse(MorphAnalysis("hus", (a, a)).ambiguous)
+
+    def test_inflection_requires_grammatical_evidence_for_one_lexeme(self):
+        with self.assertRaises(ValueError):
+            rel("hus", "hus", "hus", "hus", "inflection", features=(("linker", "s"),))
+        with self.assertRaises(ValueError):
+            MorphRelation(FormRef("hus", "hus", "noun"), FormRef("hus", "hus", "verb"),
+                          "inflection", (("number", "plural"),), True)
+
     def test_inflection_same_lexeme_may_be_equivalent(self):
         relation = rel("husen", "hus", "hus", "hus", "inflection",
                        features=(("definiteness", "definite"),

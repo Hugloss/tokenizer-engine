@@ -2,9 +2,10 @@
 
 `src/tokenizer_engine/abstention.py`: coverage/accuracy curve over
 scored validation decisions and threshold selection at a target
-covered accuracy. Selection is validation-only by construction —
-there is no helper for choosing a threshold on test data. An
-unreachable target returns None (abstain-all), never a silently
-lowered target. Scores keep their producer's labelled kind and are
-never treated as probabilities. Real calibration needs untouched
+covered accuracy. Callers must supply validation data. The helper
+rejects other declared splits and cannot verify where rows came from.
+An unreachable target returns None, which decide treats as abstain-all.
+Pass contract Score values and the selected CurvePoint to preserve the
+score kind through selection and application. Raw numbers are supported
+as a single unlabelled scale. Real calibration needs untouched
 data per the D5 audit. Authored fixtures: `tests/test_abstention.py`.

@@ -1,6 +1,8 @@
 """Authored D8 fixtures. Synthetic scores; no calibration claim."""
 import unittest
 
+from tokenizer_engine.contract import Score
+
 from tokenizer_engine.abstention import (
     coverage_curve, decide, select_threshold)
 
@@ -10,6 +12,26 @@ SCORED = [(0.9, True), (0.8, True), (0.7, True), (0.6, False),
 
 
 class AbstentionTests(unittest.TestCase):
+    def test_labelled_score_ties_and_application(self):
+        score = Score(0.9, "log_weight")
+        other = Score(0.9, "heuristic_strength")
+        rows = [(score, True), (score, False)]
+        point = select_threshold(rows, target_accuracy=0.5)
+        self.assertEqual((point.covered, point.score_kind), (2, "log_weight"))
+        self.assertTrue(decide(score, point))
+        self.assertFalse(decide(score, select_threshold(rows, target_accuracy=1)))
+        with self.assertRaises(ValueError):
+            decide(other, point)
+        with self.assertRaises(ValueError):
+            coverage_curve(rows + [(other, True)])
+
+    def test_rejects_non_validation_and_invalid_scores(self):
+        with self.assertRaises(ValueError):
+            select_threshold(SCORED, target_accuracy=0.9, split="test")
+        for row in ((float("nan"), True), (float("inf"), False), (1, 2)):
+            with self.assertRaises(ValueError):
+                coverage_curve([row])
+
     def test_curve_endpoints(self):
         curve = coverage_curve(SCORED)
         self.assertEqual(curve[0].coverage, 0.125)

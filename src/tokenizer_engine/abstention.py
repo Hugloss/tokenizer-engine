@@ -2,16 +2,28 @@
 
 Given scored decisions (score, correct) from a validation cohort,
 sweep abstention thresholds and report coverage vs covered accuracy.
-Threshold selection happens on validation only; applying a threshold
-chosen on the test cohort is test-set fitting and this module offers
-no helper for it. Scores are whatever labelled kind the producer
-emitted (heuristic_strength, log_weight); they are never treated as
+Callers must supply validation rows and declare the split when known.
+The helper rejects non-validation splits but cannot verify their origin.
+Scores of one labelled kind are compared as ranks, never interpreted as
 probabilities. Real calibration needs untouched data per D5 audit.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Iterable
+import math
+
+from .contract import Score
+
+ScoredRows = Iterable[tuple[Score | float, bool]]
+
+
+def _value(score: Score | float) -> float:
+    if isinstance(score, Score):
+        return score.value
+    if type(score) not in (int, float) or not math.isfinite(score):
+        raise ValueError("score must be a finite number")
+    return float(score)
 
 
 @dataclass(frozen=True)
@@ -21,13 +33,23 @@ class CurvePoint:
     covered_accuracy: float | None  # None when coverage is 0
     covered: int
     total: int
+    score_kind: str | None = None
 
 
-def coverage_curve(
-        scored: Iterable[tuple[float, bool]]) -> tuple[CurvePoint, ...]:
-    rows = sorted(scored, key=lambda row: -row[0])
+def coverage_curve(scored: ScoredRows) -> tuple[CurvePoint, ...]:
+    rows = []
+    kinds = set()
+    for score, correct in scored:
+        if type(correct) is not bool:
+            raise ValueError("correct must be boolean")
+        kinds.add(score.kind if isinstance(score, Score) else None)
+        if len(kinds) > 1:
+            raise ValueError("scores must share one score kind")
+        rows.append((_value(score), correct))
+    rows.sort(reverse=True)
     if not rows:
         raise ValueError("empty scored cohort")
+    kind = kinds.pop()
     points = []
     covered = correct = 0
     index = 0
@@ -40,18 +62,20 @@ def coverage_curve(
         points.append(CurvePoint(
             threshold=threshold, coverage=covered / len(rows),
             covered_accuracy=correct / covered if covered else None,
-            covered=covered, total=len(rows)))
+            covered=covered, total=len(rows), score_kind=kind))
     return tuple(points)
 
 
-def select_threshold(scored: Iterable[tuple[float, bool]], *,
-                     target_accuracy: float) -> CurvePoint | None:
+def select_threshold(scored: ScoredRows, *, target_accuracy: float,
+                     split: str = "validation") -> CurvePoint | None:
     """Highest-coverage validation point meeting target accuracy.
 
     Returns None when no threshold meets the target: abstain-all is
     the honest outcome, not a lowered target.
     """
-    if not 0.0 < target_accuracy <= 1.0:
+    if split != "validation":
+        raise ValueError("threshold selection requires the validation split")
+    if type(target_accuracy) not in (int, float) or not 0.0 < target_accuracy <= 1.0:
         raise ValueError("target_accuracy must lie in (0, 1]")
     candidates = [p for p in coverage_curve(scored)
                   if p.covered_accuracy is not None
@@ -61,6 +85,13 @@ def select_threshold(scored: Iterable[tuple[float, bool]], *,
     return max(candidates, key=lambda p: p.coverage)
 
 
-def decide(score: float, threshold: float) -> bool:
-    """True = answer, False = abstain."""
-    return score >= threshold
+def decide(score: Score | float, threshold: CurvePoint | float | None) -> bool:
+    """Apply a selected point or a numeric cutoff. None abstains on all rows."""
+    if threshold is None:
+        return False
+    if isinstance(threshold, CurvePoint):
+        kind = score.kind if isinstance(score, Score) else None
+        if kind != threshold.score_kind:
+            raise ValueError("score kind differs from calibration cohort")
+        threshold = threshold.threshold
+    return _value(score) >= _value(threshold)

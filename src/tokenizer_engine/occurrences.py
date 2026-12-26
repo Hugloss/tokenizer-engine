@@ -33,19 +33,15 @@ class Occurrence:
 def find_occurrences(text: str, surface: str) -> tuple[Occurrence, ...]:
     if type(surface) is not str or not surface.strip():
         raise ValueError("surface must be a nonempty string")
-    pattern = re.compile(r"(?<!\w)" + re.escape(surface) + r"(?!\w)",
+    pattern = re.compile(r"(?<!\w)(?=(" + re.escape(surface) + r")(?!\w))",
                          re.IGNORECASE)
-    sentences = find_sentences(text)
     found = []
-    for match in pattern.finditer(text):
-        sentence = next(
-            (s for s in sentences if s.start <= match.start() < s.end),
-            None)
-        found.append(Occurrence(
-            index=len(found), start=match.start(), end=match.end(),
-            surface=match.group(0),
-            sentence_start=sentence.start if sentence else 0,
-            sentence_end=sentence.end if sentence else len(text)))
+    for sentence in find_sentences(text):
+        for match in pattern.finditer(text, sentence.start, sentence.end):
+            found.append(Occurrence(
+                index=len(found), start=match.start(1), end=match.end(1),
+                surface=match.group(1),
+                sentence_start=sentence.start, sentence_end=sentence.end))
     return tuple(found)
 
 
