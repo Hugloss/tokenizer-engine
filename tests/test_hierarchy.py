@@ -10,6 +10,13 @@ TEXT = ("Första stycket har två meningar. Här är den andra.\n\n"
 
 
 class HierarchyTests(unittest.TestCase):
+    def test_blank_lines_and_tree_local_context(self):
+        text = "Ett\r\n \r\nTvå"
+        tree = document_tree(text)
+        self.assertEqual([p.surface(text) for p in tree.children], ["Ett", "Två"])
+        other = document_tree(text)
+        self.assertIsNone(context_of(tree, other.children[0]))
+
     def test_tree_shape_and_exact_spans(self):
         tree = document_tree(TEXT)
         self.assertEqual(len(tree.children), 2)

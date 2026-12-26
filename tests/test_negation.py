@@ -6,6 +6,12 @@ from tokenizer_engine.negation import find_negations, negation_annotations
 
 
 class NegationTests(unittest.TestCase):
+    def test_contrasts_and_whole_cues(self):
+        for contrast in (" utan ", " MEN ", ", UTAN "):
+            text = "Inte grönt" + contrast + "blått."
+            self.assertEqual(find_negations(text)[0].scope_surface(text), "Inte grönt")
+        self.assertEqual(find_negations("ej2 inte_alls éinte"), ())
+
     def test_scope_to_sentence_end(self):
         text = "Bolaget bedriver inte byggverksamhet."
         (negation,) = find_negations(text)

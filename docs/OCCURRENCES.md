@@ -1,7 +1,7 @@
 # Multiple target occurrences (D7)
 
 `src/tokenizer_engine/occurrences.py`: every occurrence of a target
-surface is an independent mention (exact span, own sentence context,
+surface within a sentence is an independent mention (exact span, own sentence context,
 registered `sense.mention` kind). No state is shared across
 occurrences — the same surface may carry different senses in one
 text, and D6/D8 ranking must decide per occurrence. Per-occurrence
