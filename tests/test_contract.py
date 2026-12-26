@@ -46,6 +46,12 @@ class ScoreTests(unittest.TestCase):
         self.assertTrue(Score(1.5, "log_weight").is_registered)
         self.assertFalse(Score(1.5, "future_kind").is_registered)
 
+    def test_probability_range(self):
+        for kind in ("probability", "boundary_marginal"):
+            for value in (-0.1, 1.1):
+                with self.assertRaises(ValueError):
+                    Score(value, kind, "receipt")
+
     def test_nonfinite_rejected(self):
         for value in (float("nan"), float("inf")):
             with self.assertRaises(ValueError):
@@ -108,6 +114,14 @@ class HypothesisDecisionTests(unittest.TestCase):
             (self._piece(0, 5, "skog"), self._piece(4, 8, "väg")),
             partition=False)
         layer.validate(self.source)  # layers may overlap
+
+    def test_empty_status_and_safe_rank_are_checked(self):
+        hyp = Hypothesis(self.whole, (), False)
+        with self.assertRaises(ValueError):
+            Decision(self.whole, "empty", hyp, hyp, reason="no_evidence")
+        with self.assertRaises(ValueError):
+            Decision(self.whole, "accepted", Hypothesis(self.whole, (), False, rank=2),
+                     hyp, (hyp,))
 
     def test_decision_status_reason_consistency(self):
         hyp = Hypothesis(self.whole, (self._piece(0, 8, "skogsväg"),),
@@ -223,6 +237,17 @@ class CompoundAdapterTests(unittest.TestCase):
         _, d3 = self.t.decide_contract("klavatrana")
         self.assertEqual(d1.provenance.config_fingerprint,
                          d3.provenance.config_fingerprint)
+
+    def test_fingerprint_tracks_beam_and_live_penalties(self):
+        tokenizer = CompoundTokenizer({"skog": 20, "väg": 20})
+
+        def fingerprint(k):
+            return tokenizer.decide_contract("skogsväg", top_k=k)[1].provenance.config_fingerprint
+
+        initial = fingerprint(3)
+        self.assertNotEqual(initial, fingerprint(1))
+        tokenizer.split_penalty += 1
+        self.assertNotEqual(initial, fingerprint(3))
 
     def test_adapter_matches_decide_ranking(self):
         for word in ("klavatrana", "snösväg", "telefon", "xyz"):
