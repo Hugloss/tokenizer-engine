@@ -44,21 +44,31 @@ def family_for(prefix: str, number: int) -> tuple[str, str]:
     return "UNMAPPED", "assign an owner slice or defer explicitly"
 
 
+def _check_path(path: Path) -> None:
+    if path.is_symlink():
+        raise ValueError(f"symlinked registry path forbidden: {path.name}")
+
+
 def scan(root: str = ROOT) -> dict[str, set[str]]:
     """Map study ID -> set of repo-relative files mentioning it."""
     found: dict[str, set[str]] = defaultdict(set)
     for base in ("experiments", "docs"):
-        for dirpath, dirnames, filenames in os.walk(os.path.join(root, base)):
+        directory = Path(root) / base
+        _check_path(directory)
+        for dirpath, dirnames, filenames in os.walk(directory):
+            for name in dirnames:
+                _check_path(Path(dirpath) / name)
             dirnames[:] = [d for d in dirnames if d != "__pycache__"]
             for name in filenames:
                 if not name.endswith((".md", ".py", ".json")):
                     continue
+                path = Path(dirpath) / name
+                _check_path(path)
                 if name in ("BENCHMARK_REGISTRY.md",
                             "benchmark_registry.py",
                             "test_benchmark_registry.py"):
                     continue  # the registry must not register itself
-                path = os.path.join(dirpath, name)
-                text = Path(path).read_text(encoding="utf-8")
+                text = path.read_text(encoding="utf-8")
                 for prefix, digits in ID_RE.findall(text):
                     found[f"{prefix}{digits}"].add(
                         os.path.relpath(path, root))
@@ -122,9 +132,9 @@ def main() -> None:
 
     found = scan()
     collisions = study_id_collisions(scan_experiments(Path(ROOT)))
-    out = os.path.join(ROOT, "docs", "BENCHMARK_REGISTRY.md")
-    with open(out, "w", encoding="utf-8") as handle:
-        handle.write(render(found, collisions=collisions))
+    out = Path(ROOT) / "docs" / "BENCHMARK_REGISTRY.md"
+    _check_path(out)
+    out.write_text(render(found, collisions=collisions), encoding="utf-8")
     print(f"{len(found)} study IDs, gaps: {', '.join(gaps(found)) or 'none'}")
 
 

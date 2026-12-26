@@ -5,7 +5,7 @@ experiments record the same provenance: protocol identity, code
 commit, seeds, splits, compute budget, arm configurations, guard
 metrics, evidence class and outcome status -- including negative,
 blocked and underpowered outcomes, which are results, not failures to
-hide. Legacy mock receipts (EXP063-mock-v2/v3) remain recognizable
+hide. Legacy mock receipts (EXP063-mock-v2/v3/v4) remain recognizable
 through ``recognize_legacy``; they are not rewritten.
 
 Receipts are metadata. Publisher rows never belong in a receipt;
@@ -21,7 +21,7 @@ import json
 import re
 
 FORMAT = "tokenizer-experiment-receipt/1"
-LEGACY_FORMATS = frozenset(("EXP063-mock-v2", "EXP063-mock-v3"))
+LEGACY_FORMATS = frozenset(("EXP063-mock-v2", "EXP063-mock-v3", "EXP063-mock-v4"))
 STATUSES = frozenset((
     "scored", "negative_result", "inconclusive", "blocked",
     "underpowered_not_scored", "failed",
@@ -50,15 +50,23 @@ def _check(condition: bool, path: str, message: str) -> None:
         _fail(path, message)
 
 
-def _validate_json(value, path: str) -> None:
+def _validate_json(value, path: str, ancestors: set[int]) -> None:
+    if type(value) in (dict, list):
+        _check(id(value) not in ancestors, path, "circular reference")
+        ancestors.add(id(value))
     if type(value) is dict:
         for key, child in value.items():
             _check(type(key) is str, path, "JSON object keys must be strings")
-            _validate_json(key, path)
-            _validate_json(child, f"{path}.{key}")
+            _validate_json(key, path, ancestors)
+            _validate_json(child, f"{path}.{key}", ancestors)
     elif type(value) is list:
         for index, item in enumerate(value):
-            _validate_json(item, f"{path}[{index}]")
+            _validate_json(item, f"{path}[{index}]", ancestors)
+    elif type(value) is int:
+        try:
+            str(value)  # Same decimal conversion limit as json.dumps.
+        except ValueError:
+            _fail(path, "integer exceeds the JSON encoder's digit limit")
     elif type(value) is float:
         _check(math.isfinite(value), path, "finite number required")
     elif type(value) is str:
@@ -66,14 +74,19 @@ def _validate_json(value, path: str) -> None:
             value.encode("utf-8")
         except UnicodeEncodeError:
             _fail(path, "invalid Unicode")
-    elif value is not None and type(value) not in (int, bool):
+    elif value is not None and type(value) is not bool:
         _fail(path, "expected JSON value")
+    if type(value) in (dict, list):
+        ancestors.remove(id(value))
 
 
 def validate_receipt(receipt: object) -> dict:
     """Validate one receipt envelope; returns it unchanged."""
     _check(type(receipt) is dict, "$", "receipt must be an object")
-    _validate_json(receipt, "$")
+    try:
+        _validate_json(receipt, "$", set())
+    except RecursionError:
+        _fail("$", "JSON nesting exceeds the interpreter's recursion limit")
     missing = _REQUIRED - set(receipt)
     _check(not missing, "$", f"missing fields {sorted(missing)}")
     _check(receipt["format"] == FORMAT, "$.format",

@@ -2,8 +2,16 @@
 
 One envelope for new experiments, generalized from EXP063/EXP064.
 Validator and canonical hashing in `experiments/receipt.py`; tests in
-`experiments/test_receipt.py`. Legacy receipts (`EXP063-mock-v2/v3`,
+`experiments/test_receipt.py`. Legacy receipts (`EXP063-mock-v2/v3/v4`,
 EXP064 JSONL + summary) remain readable as-is and are not rewritten.
+
+The separate `EXP063-mock-v4` dry run reports no minimum detectable
+delta when the assumed discordance cannot support one. An override
+needs at least one compound test row. The `A5_threshold_census` block
+partitions A5 compound errors by whether removing the threshold recovers
+the top prediction, the original top eight already included the answer,
+only the diagnostic top eight included it, or neither top eight included
+it. These observations cannot establish absence from the full lattice.
 
 ## Required envelope
 

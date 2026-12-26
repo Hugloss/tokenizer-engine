@@ -24,6 +24,7 @@ from harness import (ARMS, FROZEN_PENALTIES, bootstrap_ci, make_tokenizer,
 
 SPLIT_SALT = "EXP063-surface-v1|"
 PRIMARY_ARMS = ["A0", "A1", "A2", "A3", "A4", "A5", "A6"]
+DISCORDANCE = 0.06
 
 
 def split_of(surface: str) -> str:
@@ -145,9 +146,11 @@ def feasibility(test_rows):
     # McNemar normal approximation inverted: delta = (z_a + z_b) *
     # sqrt(p_discordant / n), EXP064 discordant-rate shape ~0.06.
     min_detectable_pp = None
-    if compound_rows:
+    # Even unanimous wins on all discordant pairs cannot exceed the
+    # discordant fraction. Below this support there is no feasible delta.
+    if compound_rows >= mcnemar_power_n(DISCORDANCE, DISCORDANCE):
         min_detectable_pp = round(
-            100 * (1.959964 + 0.841621) * (0.06 / compound_rows) ** 0.5, 2)
+            100 * (1.959964 + 0.841621) * (DISCORDANCE / compound_rows) ** 0.5, 2)
     return {
         "test_cohorts": dict(cohorts),
         "compound_strata": dict(strata),
@@ -158,9 +161,34 @@ def feasibility(test_rows):
         "framing": ("promotion_gating" if compound_rows >= 550
                     else "estimation"),
         "mcnemar_n_at_discordant_0.06": {
-            f"{int(d*100)}pp": mcnemar_power_n(0.06, d)
+            f"{int(d*100)}pp": mcnemar_power_n(DISCORDANCE, d)
             for d in (0.01, 0.02, 0.03)},
     }
+
+
+def threshold_census(primary, diagnostic):
+    """Partition A5 compound errors using the paired A2 diagnostic.
+
+    Only the ranked top eight are observed. Absence there does not rule
+    out a lower-ranked path in the lattice.
+    """
+    counts = {"recovered_top1": 0, "already_in_top8": 0,
+              "recovered_top8_only": 0, "outside_both_top8": 0}
+    for row, unfiltered in zip(primary, diagnostic, strict=True):
+        if (row["surface_hash"] != unfiltered["surface_hash"]
+                or row["cohort"] != unfiltered["cohort"]):
+            raise ValueError("misaligned threshold diagnostic")
+        if row["cohort"] != "compound" or row["exact"]:
+            continue
+        if unfiltered["exact"]:
+            counts["recovered_top1"] += 1
+        elif row["oracle"]:
+            counts["already_in_top8"] += 1
+        elif unfiltered["oracle"]:
+            counts["recovered_top8_only"] += 1
+        else:
+            counts["outside_both_top8"] += 1
+    return counts
 
 
 def derivation_guard(arms):
@@ -193,13 +221,14 @@ def run(rows, allow_underpowered=False):
     assert_no_leakage(train + eligible, lexicon)
     report = feasibility(test)
     receipt = {
-        "format": "EXP063-mock-v3", "promotion_eligible": False,
+        "format": "EXP063-mock-v4", "promotion_eligible": False,
         "inventory": inventory, "feasibility": report,
-        "underpowered_override": not report["floors_met"] and allow_underpowered,
+        "underpowered_override": (not report["floors_met"] and allow_underpowered
+                                  and report["compound_test_rows"] > 0),
         "lexicon_size": len(lexicon),
         "split_counts": dict(Counter(r["split"] for r in train + eligible)),
     }
-    if not report["floors_met"] and not allow_underpowered:
+    if not report["floors_met"] and not receipt["underpowered_override"]:
         return {**receipt, "status": "underpowered_not_scored"}
     for row in test:
         row["surface_hash"] = hashlib.sha256(
@@ -225,6 +254,7 @@ def run(rows, allow_underpowered=False):
         "configurations": {arm: {**FROZEN_PENALTIES, **ARMS[arm], "max_parts": 8}
                            for arm in PRIMARY_ARMS},
         "diagnostic_A5_nothreshold": diagnostic,
+        "A5_threshold_census": threshold_census(per_arm_rows["A5"], diagnostic_rows),
         "diagnostic_config": {"base": "A5", "unknown_score": -100.0,
                               "amendment": "AMENDMENT_063_2026-12-22 A2",
                               "cannot_promote": True},
