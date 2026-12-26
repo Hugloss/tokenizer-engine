@@ -7,6 +7,12 @@ from benchmark_registry import family_for, gaps, render, scan
 
 
 class RegistryTests(unittest.TestCase):
+    def test_non_exp_gaps_and_directory_collisions(self):
+        self.assertEqual(gaps({"WORD002": set()}, "WORD"), ["WORD001"])
+        text = render({"EXP008": {"reference.md"}},
+                      collisions={"EXP008": ("experiments/a", "experiments/b")})
+        self.assertIn("EXP008 — experiments/a, experiments/b", text)
+
     def test_family_mapping(self):
         self.assertEqual(family_for("EXP", 63)[0],
                          "COMPOUND gold/stress series")
