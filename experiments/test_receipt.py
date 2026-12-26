@@ -26,6 +26,19 @@ def valid(**overrides):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_metadata_and_json_values_are_checked_before_hashing(self):
+        for key, value in (("created_utc", "Z"), ("created_utc", "2026-02-31T12:00:00Z"),
+                           ("status", []), ("evidence_class", {}),
+                           ("arms", {"A0": None}), ("seeds", [float("nan")]),
+                           ("notes", {1: "not a JSON key"})):
+            with self.subTest(key=key), self.assertRaisesRegex(ReceiptError, key):
+                validate_receipt(valid(**{key: value}))
+        with self.assertRaisesRegex(ReceiptError, "notes"):
+            validate_receipt(valid(guard_metrics={}))
+        validate_receipt(valid(guard_metrics={}, notes="blocked before scoring"))
+        self.assertIsNone(recognize_legacy({"format": []}))
+        self.assertEqual(recognize_legacy({"format": "EXP063-mock-v3"}), "EXP063-mock-v3")
+
     def test_valid_receipt_and_canonical_hash(self):
         receipt = valid()
         self.assertIs(validate_receipt(receipt), receipt)
