@@ -1,9 +1,10 @@
 """Authored E1 trace fixtures. No spelling accuracy claim."""
 import unittest
 
-from tokenizer_engine.spelling_trace import trace_word
+from tokenizer_engine.contract_io import ContractPayload, dumps, loads
+from tokenizer_engine.spelling_trace import trace_lookup, trace_word
 from tokenizer_engine.spelling_variants import (
-    SpellingVariantIndex, swedish_variant_keys)
+    SpellingVariantIndex, VariantKey, swedish_variant_keys)
 
 
 def index():
@@ -14,6 +15,26 @@ def index():
 
 
 class SpellingTraceTests(unittest.TestCase):
+    def test_custom_key_channels_and_edits_survive_serialization(self):
+        def custom_keys(word):
+            return (VariantKey("first", "shared", 10),
+                    VariantKey("second+channel", "shared", 20, ("step:1 ",)))
+
+        trace = trace_word(SpellingVariantIndex(["vad"], key_builder=custom_keys), "hvad")
+        payload = ContractPayload(trace.source, (trace.decision,),
+                                  transformations=trace.transformations)
+        rule = loads(dumps(payload)).transformations[0].rule_id
+        self.assertEqual(rule, "heuristic:first+heuristic:second%2Bchannel"
+                               "+query:step%3A1%20+vocabulary:step%3A1%20")
+
+    def test_ambiguous_lookup_keeps_truncation_evidence(self):
+        idx = SpellingVariantIndex(["Vad", "vad"])
+        trace = trace_lookup(idx.lookup("VAD", max_candidates=1))
+        self.assertTrue(trace.decision.abstained)
+        self.assertEqual(trace.decision.reason, "ambiguous_spelling")
+        self.assertEqual(trace.decision.evidence[-1].kind, "truncated_candidates")
+        self.assertIn("1 of 2", trace.decision.evidence[-1].detail)
+
     def test_trust_does_not_replace_safe_label(self):
         for word, target in (("hjelp", "hjälp"), ("VAD", "vad")):
             decision = trace_word(index(), word).decision

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .contract import RelationAssertion
+from .contract import RelationAssertion, _check_name
 
 RELATION_KINDS = frozenset((
     "synonym", "broader", "narrower", "related", "abbreviation",
@@ -47,14 +47,12 @@ class SemanticRelation:
     sense_id: str | None = None
 
     def __post_init__(self) -> None:
-        if self.kind not in RELATION_KINDS:
+        if type(self.kind) is not str or self.kind not in RELATION_KINDS:
             raise ValueError(f"unknown semantic relation {self.kind!r}")
         for name in ("source", "target", "context", "sense_id"):
             if name in ("context", "sense_id") and getattr(self, name) is None:
                 continue
-            value = getattr(self, name)
-            if type(value) is not str or not value or value != value.strip():
-                raise ValueError(f"{name} must be a nonempty trimmed string")
+            _check_name(getattr(self, name), name)
         if self.source == self.target and self.kind != "synonym":
             raise ValueError("reflexive relation only meaningful as synonym")
 
@@ -88,6 +86,12 @@ class RelationSet:
     """Asserted relations; lookup never traverses transitively."""
 
     relations: tuple[SemanticRelation, ...] = ()
+
+    def __post_init__(self) -> None:
+        # Scope lookup and policy evaluation must see the same direct edges.
+        object.__setattr__(self, "relations", tuple(self.relations))
+        if not all(isinstance(edge, SemanticRelation) for edge in self.relations):
+            raise TypeError("expected semantic relations")
 
     def outgoing(self, source: str, *, kind: str | None = None,
                  context: str | None = None,

@@ -12,6 +12,16 @@ SCORED = [(0.9, True), (0.8, True), (0.7, True), (0.6, False),
 
 
 class AbstentionTests(unittest.TestCase):
+    def test_direct_cutoffs_preserve_score_kind(self):
+        score = Score(0.7, "log_weight")
+        self.assertTrue(decide(score, Score(0.6, "log_weight")))
+        with self.assertRaisesRegex(ValueError, "kind"):
+            decide(score, Score(0.6, "heuristic_strength"))
+        with self.assertRaisesRegex(ValueError, "kind"):
+            decide(0.7, Score(0.6, "log_weight"))
+        with self.assertRaises(ValueError):
+            coverage_curve([(10**400, True)])
+
     def test_labelled_score_ties_and_application(self):
         score = Score(0.9, "log_weight")
         other = Score(0.9, "heuristic_strength")

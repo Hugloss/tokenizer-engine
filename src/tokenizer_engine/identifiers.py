@@ -23,19 +23,22 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from .contract import Annotation, SourceText, Span
+from .contract import Annotation, Provenance, SourceText, Span
 
 IDENTIFIER_TYPES = frozenset(("part_number", "dimension", "alphanumeric_code"))
 
-_CANDIDATE = re.compile(
-    r"[A-Za-zÅÄÖåäö0-9]+(?:(?:[-./×]|(?<=\d),(?=\d))[A-Za-zÅÄÖåäö0-9]+)*")
+_NUMBER = r"\d+(?:[.,]\d+)?"
+_LENGTH = r"(?:mm|cm|km|m)"
+_UNIT = rf"(?:{_LENGTH}|kg|mg|ml|cl|dl|Hz|kHz|MHz|kW|MW|Nm|bar|rpm|V|A|W|g|l|t)"
+_DIMENSION = re.compile(
+    rf"{_NUMBER}{_UNIT}|{_NUMBER}[x×]{_NUMBER}(?:[x×]{_NUMBER})?{_LENGTH}?"
+    rf"|[A-Za-zÅÄÖåäö]\d+[x×]{_NUMBER}{_LENGTH}?")
+# Admit a comma only inside a recognized dimension. A second comma can
+# start a list, and a hyphen can attach a word to the complete dimension.
+_PART = rf"(?:(?:{_DIMENSION.pattern})\b|[^\W_]+)"
+_CANDIDATE = re.compile(rf"{_PART}(?:[-./×]{_PART})*")
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _DECIMAL = re.compile(r"\d+[.,]\d+")
-_UNIT = re.compile(
-    r"\d+(?:[.,]\d+)?(?:mm|cm|km|kg|mg|ml|cl|dl|Hz|kHz|MHz|kW|MW|Nm|"
-    r"bar|rpm|V|A|W|m|g|l|t)$")
-_DIMENSION_X = re.compile(r"\d+(?:[.,]\d+)?[x×]\d+(?:[.,]\d+)?"
-                          r"(?:[x×]\d+(?:[.,]\d+)?)?$")
 _SEPARATOR = re.compile(r"[-./]")
 
 
@@ -76,16 +79,13 @@ def _classify(surface: str) -> str | None:
     if surface.isdigit():
         return None
     has_letter = any(ch.isalpha() for ch in surface)
-    if _UNIT.fullmatch(surface) or _DIMENSION_X.fullmatch(surface):
+    if _DIMENSION.fullmatch(surface):
         return "dimension"
     if not has_letter:
         # Digit groups joined by separators without letters are dates,
         # times, ranges or decimals in ordinary text, not identifiers.
         return None
     if _SEPARATOR.search(surface) or "x" in surface[1:-1] or "×" in surface:
-        # M12x1.5 style thread/dimension designations.
-        if re.fullmatch(r"[A-Za-zÅÄÖåäö]\d+[x×]\d+(?:[.,]\d+)?", surface):
-            return "dimension"
         return "part_number"
     return "alphanumeric_code"
 
@@ -98,15 +98,7 @@ def find_identifiers(text: str) -> tuple[IdentifierSpan, ...]:
     for match in _CANDIDATE.finditer(text):
         surface = match.group()
         kind = _classify(surface)
-        if "," in surface and kind != "dimension":
-            # A comma may instead separate adjacent identifiers.
-            for part in re.finditer(r"[^,]+", surface):
-                part_kind = _classify(part.group())
-                if part_kind:
-                    found.append(IdentifierSpan(match.start() + part.start(),
-                                                match.start() + part.end(),
-                                                part.group(), part_kind))
-        elif kind is not None:
+        if kind is not None:
             found.append(IdentifierSpan(match.start(), match.end(), surface, kind))
     return tuple(found)
 
@@ -134,11 +126,13 @@ def segment_preserving_identifiers(text: str) -> tuple[TextSegment, ...]:
 
 def identifier_annotations(source: SourceText) -> tuple[Annotation, ...]:
     """Contract annotations (kind ``identifier``) for a source text."""
+    provenance = Provenance(origin="heuristic", producer="tokenizer_engine.identifiers")
     return tuple(
         Annotation(
             kind="identifier",
             span=Span.of(source, span.start, span.end),
             label=span.surface,
             attributes=(("identifier.type", span.identifier_type),),
+            provenance=provenance,
         )
         for span in find_identifiers(source.text))

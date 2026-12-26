@@ -21,8 +21,11 @@ Swedish text.
   section numbers), or inside a token (URLs, `M12x1.5`).
 - Terminator runs (`...`, `?!`) and closing quotes/brackets stay
   with their sentence; ellipsis before lowercase is intra-sentence.
-- A blank line is a boundary even without terminal punctuation; a
-  single newline is not.
+- A blank line is a boundary even without terminal punctuation.
+  LF and CRLF both work, including whitespace-only lines. A single
+  newline alone does not end a sentence. `SentenceSpan.content_end`
+  gives the codepoint offset before the terminator and any closing
+  punctuation that follows it. Negation scopes use this offset.
 
 ## Limits and gate
 

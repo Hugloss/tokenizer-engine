@@ -27,6 +27,9 @@ class SourceAndSpanTests(unittest.TestCase):
 
     def test_span_surface_derived_and_byte_checked(self):
         source = SourceText("snösväg")
+        for invalid in (True, 1.0):
+            with self.assertRaises(ValueError):
+                source.byte_offset(invalid)
         span = Span.of(source, 0, 4)
         self.assertEqual((span.byte_start, span.byte_end), (0, 5))
         self.assertEqual(span.surface(source), "snös")
@@ -53,7 +56,7 @@ class ScoreTests(unittest.TestCase):
                     Score(value, kind, "receipt")
 
     def test_nonfinite_rejected(self):
-        for value in (float("nan"), float("inf")):
+        for value in (float("nan"), float("inf"), 10 ** 400):
             with self.assertRaises(ValueError):
                 Score(value, "log_weight")
 

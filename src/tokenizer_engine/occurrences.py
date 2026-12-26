@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .contract import Annotation, Provenance, SourceText, Span
+from .contract import Annotation, Provenance, SourceText, Span, fingerprint_config
 from .sentences import find_sentences
 
 
@@ -47,10 +47,12 @@ def find_occurrences(text: str, surface: str) -> tuple[Occurrence, ...]:
 
 def occurrence_annotations(source: SourceText,
                            surface: str) -> tuple[Annotation, ...]:
+    occurrences = find_occurrences(source.text, surface)
     provenance = Provenance(
-        origin="derived", producer="tokenizer_engine.occurrences")
+        origin="derived", producer="tokenizer_engine.occurrences",
+        config_fingerprint=fingerprint_config({"surface": surface}))
     return tuple(
         Annotation(kind="sense.mention",
                    span=Span.of(source, occurrence.start, occurrence.end),
                    label=occurrence.surface, provenance=provenance)
-        for occurrence in find_occurrences(source.text, surface))
+        for occurrence in occurrences)

@@ -20,7 +20,8 @@ and producers adapt into the contract.
   No IDs in v0; identity is (span, kind, label) within a decision.
 - `Hypothesis` — ranked candidate analysis. `partition=True` tiles its
   span exactly; `partition=False` is a layer whose annotations may
-  overlap. The two never masquerade as each other.
+  overlap. A ranked safe or suggested hypothesis must match its
+  alternative, including the scalar types of annotation attributes.
 - `Decision` — the consumer unit: `status`
   (`accepted`/`abstained`/`partial`/`unknown`/`empty`), `safe` output,
   `suggested` analysis, ranked `alternatives`, registry `reason` code,
@@ -34,7 +35,10 @@ and producers adapt into the contract.
   derivation family is one vote, however many channels report it.
 - `Provenance` — origin, source identity/hash, producer, and a
   `config_fingerprint` so payloads from different configurations are
-  distinguishable from the payload alone.
+  distinguishable from the payload alone. Segment annotations include
+  both split thresholds in the fingerprint. Multi-word expressions
+  fingerprint the ordered caller lexicon and mentions fingerprint the
+  requested target surface.
 - `Transformation` — normalization/rewrite step; derived text is a
   separate `SourceText`, never a replacement.
 - `RelationAssertion` — directional semantic relation (synonym, related,
@@ -61,6 +65,8 @@ minor-version extension; its edge vocabulary is fixed now (an edge is a
   insignificant whitespace, non-ASCII literal. The canonical text is the
   hashed form receipts cite.
 - Round-trip identity: `dumps(loads(dumps(payload))) == dumps(payload)`.
+  Collections are captured at construction so repeated serialization
+  preserves the same decisions and evidence even for iterator inputs.
 - Parsing validates every invariant (offsets against the source,
   partition tiling, status/reason consistency, score rules, span
   `surface` convenience field) and rejects violations with
@@ -69,6 +75,8 @@ minor-version extension; its edge vocabulary is fixed now (an edge is a
   the same contract major version and re-emitted on serialization.
 - Consumers pin the major they accept (`loads(text, accept_major=0)`);
   a different major is rejected loudly, never partially interpreted.
+  The pin must be a nonnegative integer. The writer also checks the
+  version format and producer metadata before emitting JSON.
 
 ## Compound conformance (A6)
 
@@ -91,7 +99,10 @@ Mapping: whole-word/compound clash → `abstained` /
 `accepted`; unknown-span partial → `partial` / `unknown_constituent`;
 no analysis → `unknown` / `no_candidate`; empty input → `empty`.
 Compound scores are labelled `log_weight`, never probabilities.
-Provenance fingerprints cover flags, live penalties, the caller lexicon and top_k.
+A literal one-piece lexicon match emits `compound.whole`. An inflected
+head can also cover the entire word. It emits `compound.piece` to keep
+the edit alongside the lexeme and exact surface.
+Provenance fingerprints cover flags, live penalties, the caller lexicon and `top_k`.
 
 These are mechanism and conformance guarantees on authored fixtures.
 They establish no Swedish accuracy claim; that waits on gold evaluation

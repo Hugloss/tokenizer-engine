@@ -11,6 +11,21 @@ def rel(source, slemma, target, tlemma, kind, **kw):
 
 
 class MorphologySchemaTests(unittest.TestCase):
+    def test_feature_evidence_is_frozen_before_validation(self):
+        features = [["number", "plural"]]
+        relation = rel("hus", "hus", "hus", "hus", "inflection", features=features)
+        candidates = [relation]
+        analysis = MorphAnalysis("hus", candidates)
+        features[0][1] = "singular"
+        candidates.clear()
+        self.assertFalse(analysis.unknown)
+        self.assertFalse(analysis.ambiguous)
+        self.assertEqual(relation.features, (("number", "plural"),))
+
+    def test_invalid_unicode_cannot_reach_contract_export(self):
+        with self.assertRaises(ValueError):
+            FormRef("hus\ud800", "hus")
+
     def test_ambiguity_includes_feature_alternatives(self):
         def form(number):
             return rel("hus", "hus", "hus", "hus", "inflection",

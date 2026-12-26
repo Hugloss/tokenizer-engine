@@ -19,7 +19,11 @@
 `src/tokenizer_engine/spelling_trace.py` adapts a lookup into the
 representation contract: original surface is the safe output and is
 never replaced, trusted/candidate forms are suggested/alternative
-hypotheses scored `heuristic_strength` (never probability), and each
-candidate carries a reversible `Transformation` whose `rule_id` names
-the evidence edits (e.g. `initial_hv_to_v`). `SpellingTrace.round_trip()`
-recovers the exact original. Fixtures: `tests/test_spelling_trace.py`.
+hypotheses scored `heuristic_strength` (never probability). Each candidate
+that changes the spelling carries a reversible `Transformation`. Its
+`rule_id` names each evidence channel followed by its query and vocabulary
+edits. Channel and edit names use percent encoding to preserve spaces
+and separators. A truncated lookup records the returned and total counts
+as additional evidence without changing the trust decision.
+`SpellingTrace.round_trip()` recovers the exact original.
+Fixtures are in `tests/test_spelling_trace.py`.

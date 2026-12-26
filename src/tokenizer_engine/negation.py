@@ -40,26 +40,20 @@ class Negation:
 
 
 def find_negations(text: str) -> tuple[Negation, ...]:
-    sentences = find_sentences(text)
     found = []
-    for match in _WORD.finditer(text):
-        if match.group(0).casefold() not in CUES:
-            continue
-        sentence = next(
-            (s for s in sentences if s.start <= match.start() < s.end),
-            None)
-        scope_end = sentence.end if sentence else len(text)
-        tail = text[match.end():scope_end]
-        break_match = _CLAUSE_BREAK.search(tail)
-        if break_match:
-            scope_end = match.end() + break_match.start()
-        # Trim trailing terminal punctuation/space from scope.
-        while scope_end > match.end() and text[scope_end - 1] in " .!?;:":
-            scope_end -= 1
-        found.append(Negation(
-            cue_start=match.start(), cue_end=match.end(),
-            cue=match.group(0), scope_start=match.start(),
-            scope_end=scope_end))
+    for sentence in find_sentences(text):
+        end = sentence.content_end
+        for match in _WORD.finditer(text, sentence.start, end):
+            if match.group().casefold() not in CUES:
+                continue
+            clause = _CLAUSE_BREAK.search(text, match.end(), end)
+            scope_end = clause.start() if clause else end
+            while scope_end > match.end() and (
+                    text[scope_end - 1].isspace() or text[scope_end - 1] in ";:"):
+                scope_end -= 1
+            found.append(Negation(
+                cue_start=match.start(), cue_end=match.end(),
+                cue=match.group(), scope_start=match.start(), scope_end=scope_end))
     return tuple(found)
 
 

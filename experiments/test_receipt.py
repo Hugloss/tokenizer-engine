@@ -1,9 +1,14 @@
 """G1 receipt format tests. Fictional receipts only."""
 import copy
+import sys
 import unittest
 
-from receipt import (ReceiptError, canonical_dumps, receipt_sha256,
-                     recognize_legacy, validate_receipt)
+if __package__:
+    from .receipt import (ReceiptError, canonical_dumps, receipt_sha256,
+                          recognize_legacy, validate_receipt)
+else:
+    from receipt import (ReceiptError, canonical_dumps, receipt_sha256,
+                         recognize_legacy, validate_receipt)
 
 
 def valid(**overrides):
@@ -38,6 +43,20 @@ class ReceiptTests(unittest.TestCase):
         validate_receipt(valid(guard_metrics={}, notes="blocked before scoring"))
         self.assertIsNone(recognize_legacy({"format": []}))
         self.assertEqual(recognize_legacy({"format": "EXP063-mock-v3"}), "EXP063-mock-v3")
+        self.assertEqual(recognize_legacy({"format": "EXP063-mock-v4"}), "EXP063-mock-v4")
+
+    def test_validate_rejects_nonserializable_values_with_paths(self):
+        receipt = valid()
+        receipt["notes"] = [receipt]
+        with self.assertRaisesRegex(ReceiptError, r"\$\.notes\[0\]"):
+            validate_receipt(receipt)
+        limit = sys.get_int_max_str_digits()
+        if limit:
+            with self.assertRaisesRegex(ReceiptError, r"\$\.seeds\[0\]"):
+                validate_receipt(valid(seeds=[10 ** limit]))
+        # A shared object without a cycle is valid JSON.
+        shared = {"score": 1}
+        canonical_dumps(valid(arms={"A0": shared, "A1": shared}))
 
     def test_valid_receipt_and_canonical_hash(self):
         receipt = valid()
