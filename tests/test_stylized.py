@@ -6,6 +6,14 @@ from tokenizer_engine.stylized import find_stylized, stylized_annotations
 
 
 class StylizedTests(unittest.TestCase):
+    def test_punctuation_separates_evidence_from_identifiers_and_addresses(self):
+        source = SourceText("Å “h4llå”,24V;info@example.com,sk0gen:3\0h@llå")
+        annotations = stylized_annotations(source)
+        self.assertEqual(
+            [(a.span.surface(source), a.label) for a in annotations],
+            [("h4llå", "hallå"), ("sk0gen", "skogen"), ("h@llå", "hallå")])
+        self.assertEqual(annotations[1].attribute("substitutions"), "0>o")
+
     def test_substitutions_need_letter_contact_and_exclude_email_and_units(self):
         self.assertEqual(find_stylized("ord:3 info@example.com 5mm 1kg"), ())
         self.assertEqual(find_stylized("h@llå")[0].candidate_reading, "hallå")

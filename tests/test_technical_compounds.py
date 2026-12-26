@@ -2,13 +2,30 @@
 import unittest
 
 from tokenizer_engine.contract import SourceText
+from tokenizer_engine.identifiers import find_identifiers
+from tokenizer_engine.stylized import find_stylized
 from tokenizer_engine.technical_compounds import (
     find_technical_compounds, technical_annotations)
 
 
 class TechnicalCompoundTests(unittest.TestCase):
+    def test_adjacent_compounds_share_identifier_boundaries(self):
+        text = "Å “M12x1,5-skruv”,CNC-fräs;6205-2RS-lager"
+        compounds = find_technical_compounds(text)
+        self.assertEqual([c.surface for c in compounds],
+                         ["M12x1,5-skruv", "CNC-fräs", "6205-2RS-lager"])
+        self.assertEqual([c.parts[0].surface for c in compounds],
+                         ["M12x1,5", "CNC", "6205-2RS"])
+        self.assertEqual([(i.start, i.end) for i in find_identifiers(text)],
+                         [(c.start, c.end) for c in compounds
+                          if c.parts[0].role == "identifier"])
+        self.assertEqual(find_stylized(text), ())
+        for compound in compounds:
+            for part in compound.parts:
+                self.assertEqual(text[part.start:part.end], part.surface)
+
     def test_short_identifier_and_dimension_prefixes(self):
-        for prefix in ("M8", "AB123", "M12x1.5", "M12x1,5", "6205-2RS"):
+        for prefix in ("M8", "AB123", "M12x1.5", "M12x1,5", "M12x1,5mm", "6205-2RS"):
             (compound,) = find_technical_compounds(f"Å {prefix}-skruv.")
             self.assertEqual([(p.surface, p.role) for p in compound.parts],
                              [(prefix, "identifier"), ("skruv", "word")])

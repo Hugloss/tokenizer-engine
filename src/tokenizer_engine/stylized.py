@@ -18,7 +18,11 @@ from .identifiers import find_identifiers
 
 _SUBSTITUTIONS = {"3": "e", "0": "o", "1": "i", "4": "a", "5": "s",
                   "7": "t", "@": "a", "$": "s"}
-_TOKEN = re.compile(r"[^\s]+")
+# Consume addresses first so their @ is never proposed as a substitution.
+# Otherwise punctuation delimits independent words, even without spaces.
+_TOKEN = re.compile(
+    r"(?P<email>(?<![\w.%+-])[\w.%+-]+@[\w-]+(?:\.[\w-]+)+)"
+    r"|(?:[^\W_]|[@$])+")
 _LETTER = re.compile(r"[A-Za-zÅÄÖåäö]")
 
 
@@ -39,10 +43,6 @@ def _candidate(token: str) -> tuple[str, tuple[tuple[str, str], ...]] | None:
                  if c in _SUBSTITUTIONS)
     if not subs:
         return None
-    # Keep punctuation-separated numbers and email addresses out of
-    # the substitution evidence.
-    if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", token):
-        return None
     if not any(c in _SUBSTITUTIONS and (
             (i and _LETTER.fullmatch(token[i - 1]))
             or (i + 1 < len(token) and _LETTER.fullmatch(token[i + 1])))
@@ -58,24 +58,22 @@ def find_stylized(text: str) -> tuple[StylizedSpan, ...]:
     # (W3xthuset) is stylized text, not a part number, even though the
     # identifier recognizer also claims it; consumers get both flags
     # and decide. This overlap is recorded in docs/STYLIZED_TEXT.md.
-    identifier_spans = {
-        (s.start, s.end) for s in find_identifiers(text)
-        if s.identifier_type == "dimension" or any(c in "-/." for c in s.surface)
+    identifier_spans = (
+        s for s in find_identifiers(text)
+        if s.identifier_type == "dimension" or any(c in "-/.×" for c in s.surface)
         or sum(c.isdigit() for c in s.surface)
-        >= sum(c.isalpha() for c in s.surface)}
+        >= sum(c.isalpha() for c in s.surface))
+    protected = next(identifier_spans, None)
     found = []
     for match in _TOKEN.finditer(text):
-        token = match.group(0)
-        start, end = match.start(), match.end()
-        # Trim surrounding punctuation from the flagged span.
-        while token and token[0] in "([{\"'":
-            token, start = token[1:], start + 1
-        while token and token[-1] in ".,;:!?)]}\"'":
-            token, end = token[:-1], end - 1
-        if not token or (start, end) in identifier_spans:
+        if match.lastgroup == "email":
             continue
-        if any(start < ie and is_ < end for is_, ie in identifier_spans):
+        start, end = match.span()
+        while protected is not None and protected.end <= start:
+            protected = next(identifier_spans, None)
+        if protected is not None and protected.start < end:
             continue
+        token = match.group()
         result = _candidate(token)
         if result is None:
             continue

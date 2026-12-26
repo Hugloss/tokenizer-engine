@@ -14,9 +14,8 @@ import re
 from dataclasses import dataclass
 
 from .contract import Annotation, Provenance, SourceText, Span
-from .identifiers import find_identifiers
+from .identifiers import _CANDIDATE, _classify as _identifier_type
 
-_TOKEN = re.compile(r"[^\s]+")
 _ABBREV = re.compile(r"[A-ZÅÄÖ]{2,}[0-9]*")
 
 
@@ -39,7 +38,7 @@ class TechnicalCompound:
 def _classify(part: str) -> str:
     # The outer E6 match may include the Swedish suffix. Recheck the
     # isolated prefix so even short codes and dimensions keep their role.
-    if any(s.start == 0 and s.end == len(part) for s in find_identifiers(part)):
+    if _identifier_type(part) is not None:
         return "identifier"
     if _ABBREV.fullmatch(part):
         return "abbreviation"
@@ -48,45 +47,32 @@ def _classify(part: str) -> str:
 
 def find_technical_compounds(
         text: str) -> tuple[TechnicalCompound, ...]:
-    identifier_spans = {(s.start, s.end) for s in find_identifiers(text)}
+    if type(text) is not str:
+        raise TypeError("text must be a plain string")
     found = []
-    for match in _TOKEN.finditer(text):
-        token, start = match.group(0), match.start()
-        while token and token[0] in "([{\"'":
-            token, start = token[1:], start + 1
-        end = start + len(token)
-        while token and token[-1] in ".,;:!?)]}\"'":
-            token, end = token[:-1], end - 1
-        if "-" not in token or token.startswith("-") or token.endswith("-"):
+    # Use E6's exact token boundaries, including decimal commas. Punctuation
+    # separating adjacent compounds must never appear inside either word.
+    for match in _CANDIDATE.finditer(text):
+        token = match.group()
+        start, end = match.span()
+        if "-" not in token:
             continue
-        # Split on hyphens not inside an identifier span. Exception:
-        # E6 over-claims 6205-2RS-lager as one part number; a trailing
-        # lowercase Swedish word after a digit-bearing prefix is a
-        # compound part, so that cut is allowed (documented overlap).
-        def cut_allowed(i: int) -> bool:
-            if not any(s <= start + i < e for s, e in identifier_spans):
-                return True
-            suffix = token[i + 1:]
-            return (suffix.isalpha() and suffix.islower()
-                    and len(suffix) >= 3
-                    and any(c.isdigit() for c in token[:i]))
-
-        cuts = [i for i, c in enumerate(token)
-                if c == "-" and cut_allowed(i)]
-        if not cuts:
-            continue
-        bounds = [0] + [c + 1 for c in cuts] + [len(token) + 1]
+        if _identifier_type(token) is not None:
+            # Only expose a trailing lowercase word if the prefix is
+            # itself an intact identifier, as in 6205-2RS-lager.
+            prefix, _, suffix = token.rpartition("-")
+            if not (suffix.isalpha() and suffix.islower() and len(suffix) >= 3
+                    and _identifier_type(prefix) is not None):
+                continue
+            surfaces = [prefix, suffix]
+        else:
+            surfaces = token.split("-")
         parts = []
-        for lo, hi in zip(bounds, bounds[1:]):
-            surface = token[lo:hi - 1]
-            if not surface:
-                parts = []
-                break
-            parts.append(TechnicalPart(
-                start + lo, start + hi - 1, surface,
-                _classify(surface)))
-        if len(parts) < 2:
-            continue
+        cursor = start
+        for surface in surfaces:
+            parts.append(TechnicalPart(cursor, cursor + len(surface), surface,
+                                       _classify(surface)))
+            cursor += len(surface) + 1
         if not any(p.role in ("abbreviation", "identifier") for p in parts):
             continue  # ordinary hyphenated word, not technical
         found.append(TechnicalCompound(start, end, token, tuple(parts)))
