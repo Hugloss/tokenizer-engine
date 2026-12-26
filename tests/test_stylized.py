@@ -6,6 +6,10 @@ from tokenizer_engine.stylized import find_stylized, stylized_annotations
 
 
 class StylizedTests(unittest.TestCase):
+    def test_substitutions_need_letter_contact_and_exclude_email_and_units(self):
+        self.assertEqual(find_stylized("ord:3 info@example.com 5mm 1kg"), ())
+        self.assertEqual(find_stylized("h@llå")[0].candidate_reading, "hallå")
+
     def test_flags_stylized_tokens_with_candidate_reading(self):
         spans = find_stylized("W3xthuset och h4llå i sk0gen")
         self.assertEqual([s.surface for s in spans],

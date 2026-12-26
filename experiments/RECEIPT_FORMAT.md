@@ -2,7 +2,7 @@
 
 One envelope for new experiments, generalized from EXP063/EXP064.
 Validator and canonical hashing in `experiments/receipt.py`; tests in
-`experiments/test_receipt.py`. Legacy receipts (`EXP063-mock-v2`,
+`experiments/test_receipt.py`. Legacy receipts (`EXP063-mock-v2/v3`,
 EXP064 JSONL + summary) remain readable as-is and are not rewritten.
 
 ## Required envelope
@@ -26,7 +26,8 @@ EXP064 JSONL + summary) remain readable as-is and are not rewritten.
 - `arms`: per-arm configurations and metrics. Losing arms are kept.
 - `guard_metrics`: the pre-registered guards (e.g. simplex false-split
   increase, derivation alert), reported whether or not they fired.
-- `created_utc`: UTC timestamp ending in `Z`.
+  Explain an empty object in a nonempty notes string.
+- `created_utc`: ISO 8601 UTC timestamp with seconds ending in `Z`.
 - `data` (required for gold): `{source_id, sha256}` pinning the
   admitted original; receipts and hashes only, never publisher rows.
   Per-row predictions reference surface hashes where redistribution is
