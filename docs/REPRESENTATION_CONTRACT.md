@@ -39,7 +39,8 @@ and producers adapt into the contract.
   separate `SourceText`, never a replacement.
 - `RelationAssertion` — directional semantic relation (synonym, related,
   broader, narrower, derivational, abbreviation, antonym), direct edges
-  only; closure and expansion policy belong to consumers.
+  only. Optional context and source sense ID constrain the assertion.
+  Closure and expansion policy belong to consumers.
 
 Unknown kinds, reason codes and score kinds are preserved and flagged
 via `is_registered` / `reason_is_registered`, never silently dropped, so
@@ -73,7 +74,7 @@ Mapping: whole-word/compound clash → `abstained` /
 `accepted`; unknown-span partial → `partial` / `unknown_constituent`;
 no analysis → `unknown` / `no_candidate`; empty input → `empty`.
 Compound scores are labelled `log_weight`, never probabilities.
-Provenance fingerprints cover flags, penalties and the caller lexicon.
+Provenance fingerprints cover flags, live penalties, the caller lexicon and top_k.
 
 These are mechanism and conformance guarantees on authored fixtures.
 They establish no Swedish accuracy claim; that waits on gold evaluation
