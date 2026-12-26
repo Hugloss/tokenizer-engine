@@ -35,7 +35,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from .contract import Annotation, SourceText, Span
+from .contract import Annotation, Provenance, SourceText, Span
 
 # Swedish abbreviations whose final period is not a sentence boundary.
 # Stored without the trailing period, lowercased, internal periods kept.
@@ -50,7 +50,7 @@ _CLOSERS = "\"'”’»›)]}"
 _OPENERS = "\"'“”‘«‹([{"
 # Word (letters/digits/internal periods) immediately before a period.
 _PRECEDING = re.compile(r"[^\W_]+(?:\.[^\W_]+)*")
-BLANK_LINE = re.compile(r"\r?\n[ \t]*\r?\n")
+BLANK_LINE = re.compile(r"\r?\n[^\S\r\n]*\r?\n")
 
 
 @dataclass(frozen=True)
@@ -61,6 +61,16 @@ class SentenceSpan:
     end: int
     surface: str
     terminator: str = ""  # terminal punctuation run, "" if none
+
+    @property
+    def content_end(self) -> int:
+        """Absolute end before the terminator and any following closers."""
+        if not self.terminator:
+            return self.end
+        end = self.end
+        while end > self.start and self.surface[end - self.start - 1] in _CLOSERS:
+            end -= 1
+        return end - len(self.terminator)
 
 
 def _is_boundary(text: str, start: int, end: int) -> bool:
@@ -78,7 +88,9 @@ def _is_boundary(text: str, start: int, end: int) -> bool:
     nxt = end
     while nxt < len(text) and text[nxt].isspace():
         nxt += 1
-    if nxt >= len(text):
+    # A paragraph break ends the sentence even before lowercase text.
+    # Record the terminator here, before the blank-line fallback runs.
+    if nxt >= len(text) or BLANK_LINE.search(text, end, nxt):
         return True
     ch = text[nxt]
     if ch in _OPENERS and nxt + 1 < len(text):
@@ -173,9 +185,11 @@ def find_sentences(text: str) -> tuple[SentenceSpan, ...]:
 
 def sentence_annotations(source: SourceText) -> tuple[Annotation, ...]:
     """Contract annotations (kind ``sentence``) for a source text."""
+    provenance = Provenance(origin="heuristic", producer="tokenizer_engine.sentences")
     return tuple(
         Annotation(
             kind="sentence",
             span=Span.of(source, span.start, span.end),
+            provenance=provenance,
         )
         for span in find_sentences(source.text))

@@ -15,10 +15,15 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .contract import Annotation, Provenance, SourceText, Span
+from .contract import Annotation, Provenance, SourceText, Span, fingerprint_config
 from .sentences import BLANK_LINE, find_sentences
 
 BOUNDARY_KINDS = frozenset(("paragraph", "sentence", "line"))
+
+
+def _check_strength(value: float) -> None:
+    if type(value) not in (int, float) or not 0 <= value <= 1:
+        raise ValueError("strength must be a number in [0, 1]")
 
 
 @dataclass(frozen=True)
@@ -30,10 +35,11 @@ class Boundary:
     strength: float  # heuristic_strength in [0, 1], not a probability
 
     def __post_init__(self) -> None:
+        if type(self.offset) is not int or self.offset < 0:
+            raise ValueError("offset must be a nonnegative integer")
         if self.kind not in BOUNDARY_KINDS:
             raise ValueError(f"unknown boundary kind {self.kind!r}")
-        if not 0.0 <= self.strength <= 1.0:
-            raise ValueError("strength must lie in [0, 1]")
+        _check_strength(self.strength)
 
 
 @dataclass(frozen=True)
@@ -71,6 +77,11 @@ def segment(text: str, *, min_chars: int = 280,
     Records shorter than ``min_chars`` are never split (default
     no-split for short records); pass ``min_chars=0`` to opt out.
     """
+    if type(text) is not str:
+        raise TypeError("text must be a plain string")
+    if type(min_chars) is not int or min_chars < 0:
+        raise ValueError("min_chars must be a nonnegative integer")
+    _check_strength(min_strength)
     if not text:
         return Segmentation(text, (), ())
     if len(text) < min_chars:
@@ -86,9 +97,11 @@ def segment(text: str, *, min_chars: int = 280,
 def segment_annotations(source: SourceText, *,
                         min_chars: int = 280,
                         min_strength: float = 0.75) -> tuple[Annotation, ...]:
-    provenance = Provenance(
-        origin="heuristic", producer="tokenizer_engine.segmentation")
     result = segment(source.text, min_chars=min_chars, min_strength=min_strength)
+    provenance = Provenance(
+        origin="heuristic", producer="tokenizer_engine.segmentation",
+        config_fingerprint=fingerprint_config(
+            {"min_chars": min_chars, "min_strength": float(min_strength)}))
     # Kind "segment" is unregistered in contract 0.1.0 (preserved and
     # flagged per D4); "sentence" allows no attributes and a segment
     # may contain several sentences, so reusing it would mislabel.
