@@ -1,7 +1,7 @@
 """Hierarchical context-preserving views (F6) over F5 segmentation.
 
 Document -> paragraph -> sentence tree where every node is an exact
-span of the source and children partition their parent. Context is
+span of the source and children cover all non-whitespace content. Context is
 preserved structurally: any node can recover its parent span and its
 siblings, so a consumer that uses a sentence or segment never loses
 where it came from. Which level to use, and whether chunking helps
@@ -10,13 +10,10 @@ claims no chunking benefit.
 """
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 
 from .contract import Annotation, Provenance, SourceText, Span
-from .sentences import find_sentences
-
-_BLANK_LINE = re.compile(r"\n[ \t]*\n")
+from .sentences import BLANK_LINE, find_sentences
 
 
 @dataclass(frozen=True)
@@ -37,7 +34,7 @@ class Node:
 
 def _paragraph_spans(text: str) -> list[tuple[int, int]]:
     spans, start = [], 0
-    for match in _BLANK_LINE.finditer(text):
+    for match in BLANK_LINE.finditer(text):
         spans.append((start, match.start()))
         start = match.end()
     spans.append((start, len(text)))
@@ -60,7 +57,7 @@ def document_tree(text: str) -> Node:
 def context_of(tree: Node, node: Node) -> Node | None:
     """Parent node of ``node`` in ``tree``, or None for the root."""
     for candidate in tree.walk():
-        if node in candidate.children:
+        if any(node is child for child in candidate.children):
             return candidate
     return None
 
@@ -71,7 +68,7 @@ def hierarchy_annotations(source: SourceText) -> tuple[Annotation, ...]:
         origin="heuristic", producer="tokenizer_engine.hierarchy")
     tree = document_tree(source.text)
     annotations = []
-    for depth, node in enumerate(tree.walk()):
+    for node in tree.walk():
         if node.kind == "document":
             continue
         annotations.append(Annotation(
