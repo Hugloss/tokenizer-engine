@@ -12,6 +12,24 @@ def surfaces(text):
 
 
 class IdentifierRecognitionTests(unittest.TestCase):
+    def test_dimension_with_unit_keeps_its_last_decimal(self):
+        self.assertEqual(surfaces("1,5×2,5mm,24V M12x1,5mm 1,5x2,5x3,5cm"), [
+            ("1,5×2,5mm", "dimension"), ("24V", "dimension"),
+            ("M12x1,5mm", "dimension"), ("1,5x2,5x3,5cm", "dimension")])
+
+    def test_dimension_comma_is_local_to_its_part(self):
+        text = "Å M12x1,5,24V 1,2×3,4,6205-2RS DIN-M12x1,5-skruv"
+        expected = ["M12x1,5", "24V", "1,2×3,4", "6205-2RS", "DIN-M12x1,5-skruv"]
+        segments = segment_preserving_identifiers(text)
+        self.assertEqual([s.surface for s in segments if s.is_identifier], expected)
+        self.assertEqual("".join(s.surface for s in segments), text)
+        source = SourceText(text)
+        annotations = identifier_annotations(source)
+        self.assertEqual([a.span.surface(source) for a in annotations], expected)
+        for a in annotations:
+            self.assertEqual(text.encode()[a.span.byte_start:a.span.byte_end],
+                             a.label.encode())
+
     def test_decimal_comma_dimensions_and_separate_codes(self):
         text = "M12x1,5 1,5mm 1,2×3,4 AB123,3M 42,75"
         self.assertEqual(surfaces(text), [
@@ -74,6 +92,7 @@ class IdentifierRecognitionTests(unittest.TestCase):
         source = SourceText("å 6205-2RS", language="sv")
         (annotation,) = identifier_annotations(source)
         self.assertEqual(annotation.kind, "identifier")
+        self.assertEqual(annotation.provenance.origin, "heuristic")
         self.assertEqual(annotation.label, "6205-2RS")
         self.assertEqual(annotation.attributes,
                          (("identifier.type", "part_number"),))
