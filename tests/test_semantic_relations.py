@@ -49,10 +49,20 @@ class SemanticRelationTests(unittest.TestCase):
         relations = fixture()
         self.assertEqual(relations.expansion_targets("bank"), ())
         self.assertEqual(
-            relations.expansion_targets("bank", context="finance"),
+            relations.expansion_targets("bank", context="finance", sense_id="bank.1"),
             ("kreditinstitut",))
         self.assertEqual(
-            relations.expansion_targets("bank", context="geography"), ())
+            relations.expansion_targets("bank", context="geography", sense_id="bank.1"), ())
+        self.assertEqual(relations.expansion_targets("bank", context="finance"), ())
+        self.assertEqual(relations.outgoing("bank", context="finance", sense_id="bank.2"), ())
+
+    def test_scoped_assertion_and_inverse(self):
+        edge = fixture().relations[-1]
+        assertion = edge.to_relation_assertion()
+        self.assertEqual((assertion.context, assertion.sense_id), ("finance", "bank.1"))
+        with self.assertRaises(ValueError):
+            edge.inverse()
+        self.assertEqual(edge.inverse(sense_id="credit.1").sense_id, "credit.1")
 
     def test_no_transitive_closure(self):
         relations = RelationSet((

@@ -312,7 +312,7 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
     for study_dir in sorted(exp_root.iterdir()):
         if study_dir.is_symlink():
             raise ValueError('symlinked experiment directory forbidden')
-        if not study_dir.is_dir():
+        if study_dir.name == "__pycache__" or not study_dir.is_dir():
             continue
         key = study_dir.relative_to(base).as_posix()
         if not STUDY.fullmatch(key):
