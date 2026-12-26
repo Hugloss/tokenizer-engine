@@ -40,12 +40,11 @@ import hashlib
 import json
 import math
 import re
-import sys
 from dataclasses import dataclass
 
 from .contract import (
     CONTRACT_VERSION, Annotation, Decision, Evidence, Hypothesis,
-    Provenance, RelationAssertion, Score, SourceText, Span, Transformation,
+    Provenance, RelationAssertion, Score, SourceText, Span, Transformation, _score_value,
 )
 
 __all__ = [
@@ -86,6 +85,15 @@ class ContractPayload:
     # Paths use the envelope structure, e.g. "decisions[0].safe" or "" for
     # the envelope itself. Values are (key, canonical JSON) pairs.
     extensions: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = ()
+
+    def __post_init__(self) -> None:
+        # Validation and serialization both traverse these collections.
+        # Consume any one-shot inputs exactly once, before either pass.
+        for name in ("decisions", "relations", "transformations"):
+            object.__setattr__(self, name, tuple(getattr(self, name)))
+        object.__setattr__(self, "extensions", tuple(
+            (path, tuple((key, raw) for key, raw in pairs))
+            for path, pairs in self.extensions))
 
     def extension_map(self) -> dict[str, tuple[tuple[str, str], ...]]:
         return dict(self.extensions)
@@ -208,6 +216,14 @@ def _apply_extensions(node, path: str, extensions: dict) -> None:
 
 def dumps(payload: ContractPayload) -> str:
     """Serialize to canonical JSON text (the hashed form)."""
+    _major(payload.contract_version)
+    producer = {
+        "name": payload.producer_name,
+        "version": payload.producer_version,
+        "config_fingerprint": payload.config_fingerprint,
+    }
+    _check_producer(producer)
+    _validate_json(producer, "producer")
     source = payload.source
     for decision in payload.decisions:
         decision.validate(source)
@@ -217,11 +233,7 @@ def dumps(payload: ContractPayload) -> str:
         step.validate(source)
     envelope = {
         "contract_version": payload.contract_version,
-        "producer": {
-            "name": payload.producer_name,
-            "version": payload.producer_version,
-            "config_fingerprint": payload.config_fingerprint,
-        },
+        "producer": producer,
         "source": {
             "text": source.text,
             "sha256": source.sha256,
@@ -316,10 +328,9 @@ class _Parser:
         obj = self._obj(value, path,
                         frozenset(("value", "kind", "calibration_ref")))
         raw = self._req(obj, "value", path)
-        if type(raw) not in (int, float) or abs(raw) > sys.float_info.max:
-            self._fail(f"{path}.value", "expected finite number")
+        number = self._build(f"{path}.value", _score_value, raw)
         return self._build(
-            path, Score, float(raw),
+            path, Score, number,
             self._str(self._req(obj, "kind", path), f"{path}.kind"),
             self._opt_str(obj.get("calibration_ref"),
                           f"{path}.calibration_ref"))
@@ -464,6 +475,8 @@ class _Parser:
 
 
 def _major(version: str, path: str = "contract_version") -> int:
+    if type(version) is not str:
+        raise ContractFormatError(f"{path}: missing or not a string")
     parts = version.split(".")
     if len(parts) != 3 or not all(re.fullmatch(r"0|[1-9][0-9]*", p) for p in parts):
         raise ContractFormatError(
@@ -472,6 +485,14 @@ def _major(version: str, path: str = "contract_version") -> int:
         return int(parts[0])
     except ValueError as exc:
         raise ContractFormatError(f"{path}: invalid major version") from exc
+
+
+def _check_producer(producer) -> None:
+    if not isinstance(producer, dict):
+        raise ContractFormatError("producer: expected object")
+    for key in ("name", "version", "config_fingerprint"):
+        if key in producer and type(producer[key]) is not str:
+            raise ContractFormatError(f"producer.{key}: expected string")
 
 
 def _unique_object(pairs):
@@ -518,19 +539,24 @@ def loads(text: str | bytes, *, accept_major: int | None = None,
         raise TypeError("payload must be str or bytes")
     try:
         envelope = json.loads(text, object_pairs_hook=_unique_object)
+        _validate_json(envelope, "$")
+    except RecursionError as exc:
+        raise ContractFormatError("$: JSON nesting too deep") from exc
+    except ContractFormatError:
+        raise
     except ValueError as exc:
         raise ContractFormatError(f"$: invalid JSON: {exc}") from exc
-    _validate_json(envelope, "$")
     if not isinstance(envelope, dict):
         raise ContractFormatError("$: expected object envelope")
 
     version = envelope.get("contract_version")
-    if type(version) is not str:
-        raise ContractFormatError("contract_version: missing or not a string")
+    if accept_major is not None and (type(accept_major) is not int or accept_major < 0):
+        raise ContractFormatError("accept_major: expected a nonnegative integer")
     accepted = _major(CONTRACT_VERSION) if accept_major is None else accept_major
-    if _major(version) != accepted:
+    major = _major(version)
+    if major != accepted:
         raise ContractFormatError(
-            f"contract_version: major {_major(version)} not accepted "
+            f"contract_version: major {major} not accepted "
             f"(consumer accepts major {accepted})")
 
     def fail(path, message):
@@ -563,13 +589,9 @@ def loads(text: str | bytes, *, accept_major: int | None = None,
                 frozenset(("text", "sha256", "language")))
 
     producer = envelope.get("producer")
-    if not isinstance(producer, dict):
-        fail("producer", "expected object")
+    _check_producer(producer)
     parser._obj(producer, "producer",
                 frozenset(("name", "version", "config_fingerprint")))
-    for key in ("name", "version", "config_fingerprint"):
-        if key in producer and type(producer[key]) is not str:
-            fail(f"producer.{key}", "expected string")
 
     def items(key):
         value = envelope.get(key)

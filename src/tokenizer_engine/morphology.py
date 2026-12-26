@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .contract import RelationAssertion
+from .contract import RelationAssertion, _check_name
 
 RELATION_KINDS = frozenset((
     "inflection", "derivation", "lemma_of", "compound_constituent",
@@ -43,9 +43,7 @@ class FormRef:
         for name in ("surface", "lemma", "pos"):
             if name == "pos" and self.pos is None:
                 continue
-            value = getattr(self, name)
-            if type(value) is not str or not value or value != value.strip():
-                raise ValueError(f"{name} must be a nonempty trimmed string")
+            _check_name(getattr(self, name), name)
 
 
 @dataclass(frozen=True)
@@ -66,10 +64,12 @@ class MorphRelation:
     def __post_init__(self) -> None:
         if type(self.meaning_equivalence) is not bool:
             raise ValueError("meaning_equivalence must be a boolean")
-        if self.kind not in RELATION_KINDS:
+        if type(self.kind) is not str or self.kind not in RELATION_KINDS:
             raise ValueError(
                 f"unknown morphology relation {self.kind!r}; stem sharing "
                 "is evidence, not a relation kind")
+        # Freeze both levels before checking or hashing the feature evidence.
+        object.__setattr__(self, "features", tuple((k, v) for k, v in self.features))
         keys = [key for key, _ in self.features]
         if keys != sorted(set(keys)):
             raise ValueError("feature keys must be unique and sorted")
@@ -77,8 +77,7 @@ class MorphRelation:
         if unknown:
             raise ValueError(f"unknown feature keys {sorted(unknown)}")
         for key, value in self.features:
-            if type(value) is not str or not value.strip():
-                raise ValueError(f"feature {key} must be a nonempty string")
+            _check_name(value, f"feature {key}")
         if self.kind in ("inflection", "lemma_of"):
             positions = {self.source.pos, self.target.pos, dict(self.features).get("pos")}
             if len(positions - {None}) > 1:
@@ -126,7 +125,10 @@ class MorphAnalysis:
     relations: tuple[MorphRelation, ...] = ()
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "relations", tuple(self.relations))
         for relation in self.relations:
+            if not isinstance(relation, MorphRelation):
+                raise TypeError("expected morphology relations")
             if relation.source.surface != self.surface:
                 raise ValueError("relation source must match analysis surface")
 

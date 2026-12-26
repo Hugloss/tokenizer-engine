@@ -14,6 +14,18 @@ LONG = ("Företaget tillverkar komponenter för fordonsindustrin. "
 
 
 class SegmentationTests(unittest.TestCase):
+    def test_short_records_validate_the_same_inputs_as_long_records(self):
+        for text in ("", "kort", LONG):
+            for options in ({"min_chars": False}, {"min_chars": -1},
+                            {"min_strength": float("nan")}, {"min_strength": 1.1}):
+                with self.subTest(length=len(text), options=options):
+                    with self.assertRaises(ValueError):
+                        segment(text, **options)
+                    with self.assertRaises(ValueError):
+                        segment_annotations(SourceText(text), **options)
+        with self.assertRaises(TypeError):
+            segment(b"kort")
+
     def test_whitespace_breaks_keep_strongest_evidence(self):
         for gap in ("\n \t\n", "\r\n\r\n"):
             text = "ett" + gap + "två"

@@ -1,12 +1,35 @@
 """G3 registry generator tests on fictional trees."""
 import os
+from pathlib import Path
 import tempfile
 import unittest
 
-from benchmark_registry import family_for, gaps, render, scan
+if __package__:
+    from .benchmark_registry import family_for, gaps, render, scan
+else:
+    from benchmark_registry import family_for, gaps, render, scan
 
 
 class RegistryTests(unittest.TestCase):
+    def test_scanner_rejects_external_documents_and_output_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "repo"
+            docs = root / "docs"
+            docs.mkdir(parents=True)
+            (root / "experiments").mkdir()
+            outside = Path(temp) / "outside.md"
+            outside.write_text("EXP900", encoding="utf-8")
+            for name in ("evidence.md", "BENCHMARK_REGISTRY.md"):
+                link = docs / name
+                link.symlink_to(outside)
+                with self.assertRaisesRegex(ValueError, "symlinked"):
+                    scan(str(root))
+                link.unlink()
+            docs.rmdir()
+            docs.symlink_to(temp, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlinked"):
+                scan(str(root))
+
     def test_non_exp_gaps_and_directory_collisions(self):
         self.assertEqual(gaps({"WORD002": set()}, "WORD"), ["WORD001"])
         text = render({"EXP008": {"reference.md"}},

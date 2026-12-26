@@ -19,6 +19,10 @@ def fixture():
 
 
 class SemanticRelationTests(unittest.TestCase):
+    def test_invalid_unicode_cannot_reach_contract_export(self):
+        with self.assertRaises(ValueError):
+            SemanticRelation("bil", "fordon", "broader", sense_id="bil\ud800")
+
     def test_related_is_not_synonym(self):
         relations = fixture()
         self.assertEqual(relations.expansion_targets("bil"),

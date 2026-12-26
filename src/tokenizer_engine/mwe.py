@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass
 from typing import Iterable
 
-from .contract import Annotation, Provenance, SourceText, Span
+from .contract import Annotation, Provenance, SourceText, Span, fingerprint_config
 
 
 @dataclass(frozen=True)
@@ -38,6 +38,9 @@ class MweIndex:
             (phrase, re.compile(r"(?<!\w)(?=(" + re.escape(phrase) + r")(?!\w))",
                                 re.IGNORECASE))
             for phrase in dict.fromkeys(cleaned))
+        # Preserve lexicon order, which breaks ties between matching entries.
+        self._fingerprint = fingerprint_config(
+            {str(i): phrase for i, (phrase, _) in enumerate(self._patterns)})
 
     def find(self, text: str) -> tuple[MweMatch, ...]:
         """All matches including overlaps (layer semantics)."""
@@ -64,7 +67,8 @@ def longest_non_overlapping(
 def mwe_annotations(source: SourceText,
                     index: MweIndex) -> tuple[Annotation, ...]:
     provenance = Provenance(
-        origin="caller_supplied", producer="tokenizer_engine.mwe")
+        origin="caller_supplied", producer="tokenizer_engine.mwe",
+        config_fingerprint=index._fingerprint)
     return tuple(
         Annotation(kind="mwe",
                    span=Span.of(source, match.start, match.end),

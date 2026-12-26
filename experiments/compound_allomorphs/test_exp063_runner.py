@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from harness import aggregate, bootstrap_ci, paired_diff
 from exp063_runner import (assert_no_leakage, build_lexicon, derivation_guard,
-                           feasibility, normalize, run, split_of)
+                           feasibility, normalize, run, split_of, threshold_census)
 
 
 def mock_rows(n=400):
@@ -43,7 +43,6 @@ class RunnerTest(unittest.TestCase):
         guard = derivation_guard(arms)
         self.assertEqual(guard["alerts"], ["A2"])
         self.assertGreater(guard["per_arm"]["A2"]["increase_over_A0_pp"], 5)
-
 
     def test_normalize_cohorts_and_boundaries(self):
         compound = normalize({"surface": "skolsbok", "segments": [
@@ -129,6 +128,14 @@ class RunnerTest(unittest.TestCase):
         receipt = run(mock_rows(10))
         self.assertEqual(receipt["status"], "underpowered_not_scored")
 
+    def test_override_cannot_score_an_empty_compound_cohort(self):
+        for rows in ([], [{"surface": "bokhus", "segments": [
+                {"form": "bokhus", "lexeme": "bokhus", "kind": "root"}]}]):
+            receipt = run(rows, allow_underpowered=True)
+            self.assertEqual(receipt["status"], "underpowered_not_scored")
+            self.assertFalse(receipt["underpowered_override"])
+            self.assertNotIn("arms", receipt)
+
     def test_amendment_a1_feasibility_framing(self):
         def rows(n):
             return [{"cohort": "compound", "stratum": "direct"}] * n
@@ -142,6 +149,35 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(large["framing"], "promotion_gating")
         self.assertLess(large["minimum_detectable_delta_pp"], 2.0)
         self.assertIsNone(feasibility([])["minimum_detectable_delta_pp"])
+        self.assertIsNone(feasibility(rows(130))["minimum_detectable_delta_pp"])
+        self.assertLessEqual(feasibility(rows(131))["minimum_detectable_delta_pp"], 6)
+
+    def test_threshold_census_partitions_only_a5_compound_failures(self):
+        primary = [dict(surface_hash=str(i), cohort="compound", exact=False,
+                        oracle=i == 1) for i in range(6)]
+        primary[4].update(exact=True, oracle=True)
+        primary[5]["cohort"] = "simplex"
+        diagnostic = [dict(row, exact=i in (0, 4), oracle=i in (0, 1, 2, 4))
+                      for i, row in enumerate(primary)]
+        self.assertEqual(threshold_census(primary, diagnostic), {
+            "recovered_top1": 1, "already_in_top8": 1,
+            "recovered_top8_only": 1, "outside_both_top8": 1})
+        with self.assertRaises(ValueError):
+            threshold_census(primary, diagnostic[::-1])
+
+    def test_mock_run_identifies_a_threshold_loss(self):
+        # Train-only weights of 3 give 2*log(4) - 2 - 0.8 < 0.
+        def segment(form, kind="root"):
+            return {"form": form, "lexeme": form, "kind": kind}
+        rows = [{"surface": word, "segments": [segment(word)]}
+                for word in ("dag", "bok")]
+        rows.append({"surface": "dagsbok", "segments": [
+            segment("dag"), segment("s", "binding"), segment("bok")]})
+        receipt = run(rows, allow_underpowered=True)
+        self.assertEqual(receipt["arms"]["A5"]["exact_boundary"], 0)
+        self.assertEqual(receipt["diagnostic_A5_nothreshold"]["exact_boundary"], 1)
+        self.assertEqual(receipt["A5_threshold_census"]["recovered_top1"], 1)
+        self.assertEqual(sum(receipt["A5_threshold_census"].values()), 1)
 
     def test_amendment_a3_derivation_guard_alert(self):
         arms = {arm: {"derivation_split": 0.10, "n_derivation": 100}
@@ -156,7 +192,7 @@ class RunnerTest(unittest.TestCase):
 
     def test_full_mock_run(self):
         receipt = run(mock_rows(2000), allow_underpowered=True)
-        self.assertEqual(receipt["format"], "EXP063-mock-v3")
+        self.assertEqual(receipt["format"], "EXP063-mock-v4")
         self.assertEqual(receipt["status"], "scored")
         self.assertIn("A5", receipt["arms"])
         self.assertIn("diagnostic_A5_nothreshold", receipt)
