@@ -18,6 +18,24 @@ def fixture():
 
 
 class ExpansionTests(unittest.TestCase):
+    def test_abstention_names_the_unmatched_scope(self):
+        edge = SemanticRelation("bank", "strand", "synonym",
+                                context="geography", sense_id="river")
+        relations = RelationSet((edge,))
+        self.assertEqual(expand(relations, "bank", sense_id="river").reason,
+                         "eligible_only_in_other_context")
+        for sense in (None, "money"):
+            result = expand(relations, "bank", context="geography", sense_id=sense)
+            self.assertEqual(result.status, "abstained")
+            self.assertEqual(result.reason, "eligible_only_in_other_sense")
+
+    def test_relations_are_stable_across_lookup_and_expansion(self):
+        edge = SemanticRelation("bil", "automobil", "synonym")
+        relations = RelationSet(iter([edge]))
+        for _ in range(2):
+            self.assertEqual(relations.outgoing("bil"), (edge,))
+            self.assertEqual(expand(relations, "bil").expanded, ("bil", "automobil"))
+
     def test_sense_scope_and_unconditional_baseline(self):
         relations = RelationSet((
             SemanticRelation("bank", "bank", "synonym"),

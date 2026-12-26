@@ -34,7 +34,11 @@ def expand(relations: RelationSet, term: str, *,
     if additions:
         return Expansion(term, (term, *additions), "expanded",
                          "eligible_synonym_or_abbreviation")
-    if any(r.expansion_eligible and r.target != term for r in outgoing):
+    candidates = [r for r in outgoing if r.expansion_eligible and r.target != term]
+    if candidates:
+        if any(r.context is None or r.context == context for r in candidates):
+            return Expansion(term, (term,), "abstained",
+                             "eligible_only_in_other_sense")
         return Expansion(term, (term,), "abstained",
                          "eligible_only_in_other_context")
     if targets:
