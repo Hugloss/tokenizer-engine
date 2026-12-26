@@ -212,6 +212,18 @@ class CompoundTokenizer:
                     or frequency <= 0):
                 raise ValueError("frequency weights must be positive finite numbers")
         self._whole_weights = {word: float(freq) for word, freq in frequencies.items()}
+        # Output-affecting configuration, retained so contract provenance
+        # can fingerprint it; the flags are otherwise baked into the trie.
+        self._config = {
+            "allow_s": allow_s, "allow_e": allow_e,
+            "allow_drop_e_s": allow_drop_e_s, "allow_a": allow_a,
+            "allow_drop_final_vowel": allow_drop_final_vowel,
+            "allow_replace_final_a": allow_replace_final_a,
+            "allow_degemination": allow_degemination,
+            "allow_head_inflection": allow_head_inflection,
+            "min_lexeme_length": min_lexeme_length,
+        }
+        self._lexicon_fingerprint: str | None = None
         for word, frequency in sorted(frequencies.items()):
             freq = float(frequency)
             self._insert(_Entry(word, word, freq))
@@ -472,3 +484,37 @@ class CompoundTokenizer:
             competing_compound=compound if clash else None,
             abstained=clash,
             reason="whole_word_vs_compound" if clash else "none")
+
+    def decide_contract(self, word: str, *, top_k: int = 3,
+                        language: str | None = None):
+        """``decide()`` adapted into the representation contract (A6).
+
+        Returns ``(SourceText, Decision)`` from
+        ``tokenizer_engine.contract``. Additive: ``decide()`` semantics,
+        ranking and scores are unchanged; the score is labelled
+        ``log_weight``, never a probability. Provenance carries a config
+        fingerprint covering flags, penalties and the caller lexicon, so
+        payloads from different configurations are distinguishable.
+        """
+        from .contract import (
+            Provenance, decision_from_compound, fingerprint_config)
+
+        decision = self.decide(word, top_k=top_k)
+        if self._lexicon_fingerprint is None:
+            self._lexicon_fingerprint = fingerprint_config(self._whole_weights)
+        # Scoring policy is mutable and the requested beam affects output.
+        config = {**self._config, "lexicon_sha256": self._lexicon_fingerprint,
+                  "top_k": top_k}
+        for name in ("allow_unknown_span", "unknown_span_penalty",
+                     "unknown_span_per_char", "unknown_min_length",
+                     "structural_abstention", "max_parts", "max_word_length",
+                     "split_penalty", "linker_penalty", "edit_penalty",
+                     "whole_bonus", "unknown_score"):
+            config[name] = getattr(self, name)
+        provenance = Provenance(
+            origin="derived", source_id="caller_lexicon",
+            producer=f"{type(self).__module__}.{type(self).__qualname__}",
+            config_fingerprint=fingerprint_config(config))
+        return decision_from_compound(
+            decision, language=language,
+            provenance=provenance)
