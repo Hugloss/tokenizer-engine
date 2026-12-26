@@ -5,7 +5,9 @@
 probabilities) over F3 sentence spans, and a reversible partition of
 the exact source. Short records (<280 chars by default) are never
 split; callers opt out explicitly. Joining segments reproduces the
-input exactly.
+input exactly. Both entry points check the nonnegative integer
+`min_chars` and the `min_strength` range of 0 through 1 even on empty
+and short records. Segment annotations fingerprint both settings.
 
 Boundaries, not chunking policy: whether segments help a downstream
 task is F6/G-series ablation territory, and split/no-split accuracy
