@@ -1,6 +1,6 @@
 """Benchmark registry generator (G3).
 
-Scans experiment/docs text for study IDs (EXP/SEM/WORD/CHUNK/TOK +
+Scans experiment/docs text for study IDs (EXP/SEM/WORD/CHUNK/TOK/WSD +
 three digits), maps each ID to a benchmark family and owner slice,
 and reports gaps and possible collisions. IDs are never renumbered or
 overwritten: a gap stays a gap, a collision is flagged for the owner,
@@ -13,9 +13,13 @@ from __future__ import annotations
 
 import os
 import re
+import sys
+from pathlib import Path
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if __name__ == "__main__":
+    sys.path.insert(0, ROOT)
 ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK|WSD)-?(\d{3})\b")
 
 # Family by ID range; owner slice from the expanded plan.
@@ -27,7 +31,7 @@ FAMILIES = (
     ("WORD", 1, 10, "WORD", "D/E"),
     ("CHUNK", 1, 999, "CHUNK (Linear pending import)", "F5/F6"),
     ("TOK", 1, 999, "DATA catalogue (data-index)", "B (admission)"),
-    ("WSD", 1, 999, "WORD SENSE (SweWiC)", "D5-D9"),
+    ("WSD", 1, 999, "WORD SENSE", "D5-D9"),
 )
 RESERVED = {"EXP067": "unknown-span arm, deferred by EXP063 amendment A4"}
 FIXTURE_ONLY = {"EXP999": "fictional receipt-format test fixture"}
@@ -54,10 +58,7 @@ def scan(root: str = ROOT) -> dict[str, set[str]]:
                             "test_benchmark_registry.py"):
                     continue  # the registry must not register itself
                 path = os.path.join(dirpath, name)
-                try:
-                    text = open(path, encoding="utf-8", errors="ignore").read()
-                except OSError:
-                    continue
+                text = Path(path).read_text(encoding="utf-8")
                 for prefix, digits in ID_RE.findall(text):
                     found[f"{prefix}{digits}"].add(
                         os.path.relpath(path, root))
@@ -65,7 +66,7 @@ def scan(root: str = ROOT) -> dict[str, set[str]]:
 
 
 def gaps(found: dict[str, set[str]], prefix: str = "EXP") -> list[str]:
-    numbers = sorted(int(i[3:]) for i in found if i.startswith(prefix)
+    numbers = sorted(int(i[len(prefix):]) for i in found if i.startswith(prefix)
                      and i not in FIXTURE_ONLY)
     if not numbers:
         return []
@@ -74,7 +75,8 @@ def gaps(found: dict[str, set[str]], prefix: str = "EXP") -> list[str]:
             if n not in present]
 
 
-def render(found: dict[str, set[str]]) -> str:
+def render(found: dict[str, set[str]], *,
+           collisions: dict[str, tuple[str, ...]] | None = None) -> str:
     lines = [
         "# Benchmark registry (G3)",
         "",
@@ -92,6 +94,12 @@ def render(found: dict[str, set[str]]) -> str:
         notes = RESERVED.get(study_id) or FIXTURE_ONLY.get(study_id) or ""
         lines.append(f"| {study_id} | {family} | {owner} | "
                      f"{len(found[study_id])} | {notes} |")
+    if collisions is not None:
+        lines += ["", "## Historical ID collisions", "",
+                  "The research ledger distinguishes these studies by directory.", ""]
+        for label, directories in sorted(collisions.items()):
+            if label in found:
+                lines.append(f"- {label} — " + ", ".join(directories))
     missing = gaps(found)
     lines += ["", "## Gaps (never assigned or removed; do not reuse)", "",
               ", ".join(missing) if missing else "none", ""]
@@ -110,10 +118,13 @@ def render(found: dict[str, set[str]]) -> str:
 
 
 def main() -> None:
+    from tools.research_ledger import scan_experiments, study_id_collisions
+
     found = scan()
+    collisions = study_id_collisions(scan_experiments(Path(ROOT)))
     out = os.path.join(ROOT, "docs", "BENCHMARK_REGISTRY.md")
     with open(out, "w", encoding="utf-8") as handle:
-        handle.write(render(found))
+        handle.write(render(found, collisions=collisions))
     print(f"{len(found)} study IDs, gaps: {', '.join(gaps(found)) or 'none'}")
 
 

@@ -11,12 +11,15 @@ the D5 gate record; D6–D8 build on it, D9 evaluates independently.
 - `sense_fusion` / `sense_lexicon`: typed relation graph and
   abstaining fusion over caller-supplied lexicon data. No admitted
   Swedish sense lexicon is bundled or ingested (B5/B6 open).
-- SweWiC 2.0 studies WSD001–WSD021 (see benchmark registry).
+- WSD001–WSD021 cover both authored controls and SweWiC 2.0 studies.
+  Two independent studies share WSD006. The benchmark registry lists
+  their distinct directories.
 
 ## What the real-data evidence actually shows
 
 - The only real-Swedish sense result is **binary same/different usage**
-  on SweWiC 2.0: best 569/999 (56.96%) train-IDF character-context
+  on the exact-pair-clean SweWiC 2.0 test cohort. The best full-coverage
+  result in the cited comparison was 569/999 (56.96%) train-IDF character-context
   cosine (WSD014), vs 542/999 word-IDF. Same-sense recall is weak
   (109/500); follow-ups (guarded recall WSD015, vote portfolio WSD018)
   were negative or mixed and are preserved as such.
