@@ -109,6 +109,13 @@ class Runner67Test(unittest.TestCase):
                 lambda r: r["paired_vs_B0"]["B1"]["all_compounds"].update(
                     gain=-1),
                 lambda r: r.update(promotion_eligible=True),
+                lambda r: r["arms"].clear(),
+                lambda r: r["predictions"].pop("B2"),
+                lambda r: r["paired_vs_B0"].clear(),
+                lambda r: r["predictions"]["B1"][0].update(unknown_constituent=1),
+                lambda r: r["predictions"]["B2"].reverse(),
+                lambda r: r["test_cohorts"].clear(),
+                lambda r: r["selection"]["B1"].update(unknown_span_penalty=9),
                 lambda r: r.pop("selection")):
             corrupted = json.loads(json.dumps(receipt))
             mutate(corrupted)

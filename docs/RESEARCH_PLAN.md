@@ -25,10 +25,9 @@ The claim is earned only when **all** of the following hold:
 5. **No defaults changed** without a passing promotion gate and
    a separate default-change decision.
 
-Current state: (1) partially met on the *used* cohort only
-(supervised logistic F1 0.8321 recombination / 0.5936
-root-disjoint); (2) blocked; (3) not done; (4) not done;
-(5) held (0 of 89 studies promoted).
+The historical scores remain unverified. The causal encoder passed
+its future-mask test. The teacher comparison, fresh confirmation and
+downstream evaluation remain open. No model is promoted.
 
 ## Workstreams
 
@@ -46,23 +45,19 @@ Span-length and suffix-shape rules tested on fixtures
 (≥50% derivation-partial reduction at ≤2pp target cost).
 Gate line closed; unknown spans stay opt-in, default off.
 
-### W3 — Fresh held-out confirmation (frozen, gated on permission)
+### W3 — Fresh confirmation, blocked
 
-- Protocol (`PROTOCOL_008_FRESH_HELDOUT.md`) and permission-
-  gated runner built 2026-12-27; the runner refuses to run
-  without a `--permission-record`. The CoDeRooMor approval is
-  limited to EXP063 evaluation, so a separate use permission
-  and receipt check from the owner / `data-acquisition` is
-  still required before any gold row is read.
-- **DoD**: written permission record + one run on the fresh
-  cohort (new salt, untouched by variant selection).
+Follow the [EXP068 amendment](../experiments/real_swedish/AMENDMENT_068.md).
+Require separate authorization, matching receipts, and independently reviewed
+exposure history before a single paired comparison. A new salt cannot erase
+earlier exposure.
 
-### W4 — Teacher comparison H1 (BLOCKED: admission)
+### W4 — Teacher comparison H1, blocked
 
-- Sparv SALDO (TOK-D014) and SALDO morphology (TOK-D002) are
-  stage-2 `resolve-selection` in `data-index`.
-- **DoD**: admitted, pinned teacher + frozen implementation
-  commit, then one strict root-disjoint comparison.
+The [Sparv implementation](../experiments/real_swedish/AMENDMENT_008_TEACHER.md)
+has passed fixture checks. Require separate EXP008 admission, a frozen cohort
+meeting both 50-example minima and an external lexicon coverage audit before
+running the matched comparison.
 
 ### W5 — Downstream evidence (BLOCKED: depends on W1/W3/W4)
 

@@ -75,8 +75,11 @@ def fit_v2(train_rows, lexicon=None, C=1.0):
         labels.extend(y.tolist())
     vectorizer = DictVectorizer()
     x = vectorizer.fit_transform(features)
-    clf = LogisticRegression(max_iter=1000, alpha=1.0 / C,
-                             class_weight="balanced", random_state=0)
+    # The research extra also supports releases predating alpha.
+    regularization = ({"alpha": 1.0 / C} if "alpha" in LogisticRegression().get_params()
+                      else {"C": C})
+    clf = LogisticRegression(max_iter=1000, class_weight="balanced",
+                             random_state=0, **regularization)
     clf.fit(x, np.array(labels, dtype=np.int64))
     return vectorizer, clf
 

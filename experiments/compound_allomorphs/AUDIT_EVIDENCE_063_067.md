@@ -1,15 +1,14 @@
 # EXP063 / EXP067 receipt audit evidence
 
-Independent re-verification 2026-12-27 against the private
-receipts (the integration that published the aggregate results
-did not replay the real-data runs). Auditors recompute every
-aggregate from per-row predictions; no publisher rows are
-reproduced here.
+The branch records the following historical checks on private receipts
+on 2026-12-27. The current review used synthetic tests only. Recomputing
+stored metrics checks internal consistency. It cannot independently
+establish source permission, validation provenance or held-out status.
 
-| Receipt | SHA-256 | Auditor | Result |
-| --- | --- | --- | --- |
-| EXP063 test receipt | `15d0710ed57179c4c670181a176a89f42e2b5f27efb789b0d4fe1bb3db1cd289` | `audit_exp063.py` | PASS — all 7 arms + diagnostic recompute exactly; paired bootstrap CIs, error census partition, derivation guard, 100% round trips |
-| EXP067 test receipt | `e5346c55f3c95c24f6f412abcafcdb99a47cd43704650e7e8e0c82829e24b499` | `audit_exp067.py` (new) | PASS — all 5 arms recompute exactly; paired CIs, recorded validation selection, 100% round trips |
+| Receipt | Auditor | Previously reported result |
+| --- | --- | --- |
+| EXP063 test | `audit_exp063.py` | Seven arms and the diagnostic recomputed, with paired intervals and round trips |
+| EXP067 test | `audit_exp067.py` | Five arms and paired intervals recomputed, with recorded selection and round trips |
 
 The auditors also reject corrupted copies (metric mutation,
 paired-CI mutation, promotion-flag flip, missing selection) in

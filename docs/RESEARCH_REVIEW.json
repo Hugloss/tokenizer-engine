@@ -373,11 +373,11 @@
       "takeaway": "In EXP021 real C++ SentencePiece callbacks, 75% fewer physical encode/decode calls did not produce meaningful routing wall-time speedups; opt-in route cache must remain default-off."
     },
     "experiments/real_swedish": {
-      "assessment": "negative_gold",
+      "assessment": "historical_unverified",
       "evidence": "experiments/real_swedish/RESULTS_008_BASELINES.md",
-      "limitation": "Non-teacher arms on admitted CoDeRooMor gold; the recorded approval is EXP063-scoped, so separate authorization is outstanding for further real-data work. Teacher comparison (H1) untested; fresh held-out confirmation frozen but gated. Root-disjoint exact-word accuracy is low for every arm.",
+      "limitation": "The original approval covers EXP063 only. The historical EXP008 reports lack verified separate authorization and receipts. Prior test exposure prevents confirmatory reuse.",
       "model_promoted": false,
-      "takeaway": "Supervised per-gap logistic classifier leads non-teacher arms (F1 0.8321 recombination / 0.5936 root-disjoint; shuffled control 0.20/0.15), neural segment_pool follows (0.74/0.47), dictionary DP collapses on unseen roots. Richer features (v2) hurt. No promotion."
+      "takeaway": "Historical reports describe non-teacher comparisons. The Sparv adapter passed fixture checks. Real teacher training and an independent confirmation remain gated."
     },
     "experiments/reliability_guard": {
       "assessment": "mixed_synthetic",

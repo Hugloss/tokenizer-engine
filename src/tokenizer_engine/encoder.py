@@ -58,7 +58,8 @@ class CausalResidualSequenceEncoder(nn.Module):
     Same embedding/residual-block shape as ResidualSequenceEncoder,
     but each Conv1d uses left padding only (kernel 3, padding
     (2, 0)), so no future input symbol can influence a position.
-    Weights are not load-compatible with the noncausal encoder.
+    Parameter shapes match the noncausal encoder, but applying the same
+    weights changes the receptive field and therefore the computation.
     """
 
     def __init__(self, vocabulary_size: int, width: int = 32, depth: int = 3,

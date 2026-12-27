@@ -95,7 +95,7 @@ ADMINISTRATIVE_SECONDARY = {
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
-    'provisional_synthetic', 'real_pairwise_provisional', 'negative_gold',
+    'provisional_synthetic', 'real_pairwise_provisional', 'negative_gold', 'historical_unverified',
 })
 
 
@@ -205,6 +205,15 @@ def derive_evidence_families(primary_protocol: str,
                 p_id = suffix
             if name == scoped.result:
                 r_id = suffix
+        if directory == 'experiments/real_swedish':
+            if name == 'PROTOCOL_008_FRESH_HELDOUT.md':
+                p_id = '068'
+            if name == 'RESULTS_008_BASELINES.md':
+                r_id = '008'
+            for arm in ('SUPERVISED', 'SUPERVISED_V2', 'NEURAL'):
+                if name == f'RESULTS_008_{arm}.md':
+                    components[(arm, '008')].append(primary_protocol)
+                    component_results[(arm, '008')].append(path)
         if p_id is not None:
             protocols[p_id].append(path)
         if r_id is not None:
@@ -365,22 +374,15 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                                 if p == f'{key}/RESULTS_063.md')
                 # derive_evidence_families rejects results without a protocol.
             elif key == 'experiments/real_swedish':
-                # EXP008 reports per-arm suffixed results
-                # (RESULTS_008_BASELINES.md, _SUPERVISED.md, _NEURAL.md,
-                # _SUPERVISED_V2.md); none is a standalone RESULTS_008.md.
-                # The protocol is the single frozen primary; the suffixed
-                # reports are its arm results.
+                # Only the baseline report is the historical landing page.
+                # Other arms and the later confirmation have their own evidence.
                 primary = f'{key}/PROTOCOL_008.md'
-                if (primary not in classic_protocols
-                        or set(classic_protocols) != {primary}
-                        or inverted_protocols or inverted_results):
+                if (classic_protocols != (primary,) or inverted_protocols
+                        or inverted_results or classic_results):
                     raise ValueError(f'{key}: expected single PROTOCOL_008')
                 suffix = '008'
                 protocols = (primary,)
-                results = tuple(sorted(
-                    p for p in top_level
-                    if re.fullmatch(r'RESULTS_008(_[A-Z0-9]+)?\.md',
-                                    Path(p).name)))
+                results = tuple(p for p in top_level if p == f'{key}/RESULTS_008_BASELINES.md')
             elif alias is not None:
                 expected_protocols = tuple(f'{key}/PROTOCOL_{x}.md' for x in alias)
                 expected_results = tuple(f'{key}/RESULTS_{x}.md' for x in alias)

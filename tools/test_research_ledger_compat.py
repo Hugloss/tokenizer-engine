@@ -160,5 +160,22 @@ class FamilyCompatibilityTests(unittest.TestCase):
         self.assertEqual(primary_identity("PROTOCOL_CHARREF001.md","protocol"),"CHARREF001")
 
 
+class SwedishLedgerTests(unittest.TestCase):
+    def test_suffixed_reports_and_confirmation_have_distinct_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = make_study(root, "real_swedish", "008")
+            (folder / "RESULTS_008.md").rename(folder / "RESULTS_008_BASELINES.md")
+            (folder / "RESULTS_008_SUPERVISED_V2.md").touch()
+            (folder / "PROTOCOL_008_FRESH_HELDOUT.md").touch()
+            study, = scan_experiments(root)
+            families = {f.identity: f for f in study.evidence_families}
+            self.assertEqual(study.result, families["EXP008"].result)
+            self.assertIn("original_receipt_not_committed", study.evidence_gaps)
+            self.assertTrue(families["EXP008:SUPERVISED_V2"].result.endswith("_V2.md"))
+            self.assertIsNone(families["EXP068"].result)
+            self.assertFalse(families["EXP068"].verification)
+
+
 if __name__=="__main__":
     unittest.main()
