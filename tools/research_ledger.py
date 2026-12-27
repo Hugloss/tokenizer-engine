@@ -77,6 +77,12 @@ SCOPED_PRIMARY = {
     'experiments/indexed_char_evidence': ScopedPrimary(
         'CHAREVID002', 'docs/CHAREVID002_INDEXED_COMPARISON_PROTOCOL.md',
         'docs/CHAREVID002_PRELIMINARY_RESULTS.md'),
+    'experiments/correction_guard': ScopedPrimary(
+        'E2', 'PROTOCOL_E2.md', 'RESULTS_E2.md'),
+    'experiments/downstream_thin_slice': ScopedPrimary(
+        'G2', 'PROTOCOL_G2.md', 'RESULTS_G2.md'),
+    'experiments/lexicon_expansion': ScopedPrimary(
+        'D2D3', 'PROTOCOL_D2D3.md', 'RESULTS_D2D3.md'),
 }
 # Some historical studies put unittest cases in the auditor itself.
 EMBEDDED_TESTS = {

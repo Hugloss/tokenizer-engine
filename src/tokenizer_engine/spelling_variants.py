@@ -200,6 +200,11 @@ class SpellingVariantIndex:
             seen.add(key.channel)
         return keys
 
+    @property
+    def max_token_chars(self) -> int:
+        """Maximum supported input length in Unicode code points."""
+        return self._max_token_chars
+
     def lookup(self, word: str, *, max_candidates: int = 16) -> SpellingLookup:
         """Return original spelling, ranked proposals, and explicit trust decision."""
         _token(word, self._max_token_chars)

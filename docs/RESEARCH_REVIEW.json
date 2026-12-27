@@ -204,12 +204,26 @@
       "model_promoted": false,
       "takeaway": "EXP054 exposes train-only typed IDF and reusable OOV spelling candidate evidence for document retrieval. Activity exact 14/24 vs ungated 22/24 vs contextual 21/24; parts exact 14/22 vs ungated 19/22 vs contextual 18/22. No exact-relative regression on this fixture, 4/4 exact homophones and 4/4 exact IDs retained; contextual gate did not improve abstention. Full per-case/document scores and negative tradeoffs retained."
     },
+    "experiments/correction_guard": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/correction_guard/RESULTS_E2.md",
+      "limitation": "Exact vocabulary controls cannot estimate false corrections in natural Swedish. Identifier protection covers the detected spans and address patterns.",
+      "model_promoted": false,
+      "takeaway": "A unique trusted form corrects authored case, normalization and alias variants. The guard abstains on ambiguous and heuristic candidates."
+    },
     "experiments/cross_layer_noisy_recovery": {
       "assessment": "tradeoff_synthetic",
       "evidence": "experiments/cross_layer_noisy_recovery/BASELINE_RESULTS.md",
       "limitation": "The candidate descriptions were written after inspecting the pilot. These controls do not establish independent recovery or complete the preregistered EXP055 comparison. Spelling and derived cues can share the same evidence.",
       "model_promoted": false,
       "takeaway": "On the authored holdout, trigrams recovered four of nine answerable cases versus two for word overlap. Word overlap abstained on all three unknowns. Trigrams attempted all three and made seven wrong covered predictions overall."
+    },
+    "experiments/downstream_thin_slice": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/downstream_thin_slice/RESULTS_G2.md",
+      "limitation": "The whole-word comparator necessarily abstains on every novel surface. The label follows the head by construction and the task does not measure real-world classification.",
+      "model_promoted": false,
+      "takeaway": "Contract spans supported head-category lookup on new combinations of seen stems."
     },
     "experiments/exact_beam_insertion": {
       "assessment": "tradeoff_synthetic",
@@ -294,6 +308,13 @@
       "limitation": "Two two-core Python 3.11 runs on wholly authored sparse, dense, Unicode, unknown-word and constructor workloads; no real Swedish segmentation, SentencePiece inference, causal LM loss or vLLM throughput. Candidate code was rejected after below-threshold gains and ~10% cold construction regression; opt-in inspector has no measured downstream gain.",
       "model_promoted": false,
       "takeaway": "Eager precomputation of log1p(frequency) preserved 2,192 exact public outputs but passed no preregistered 1.05x component threshold, so default DP was restored. Explicit consumers can still inspect lazily compiled score terms without new default work."
+    },
+    "experiments/lexicon_expansion": {
+      "assessment": "positive_component_synthetic",
+      "evidence": "experiments/lexicon_expansion/RESULTS_D2D3.md",
+      "limitation": "The lexicon and expected pairs are authored. The original negative-query denominator is two.",
+      "model_promoted": false,
+      "takeaway": "Selective direct expansion preserved fixture recall and reduced false expansion relative to unconditional traversal."
     },
     "experiments/marker_free_compounds": {
       "assessment": "negative_synthetic",
