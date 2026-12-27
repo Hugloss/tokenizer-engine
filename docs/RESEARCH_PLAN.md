@@ -46,14 +46,16 @@ Span-length and suffix-shape rules tested on fixtures
 (≥50% derivation-partial reduction at ≤2pp target cost).
 Gate line closed; unknown spans stay opt-in, default off.
 
-### W3 — Fresh held-out confirmation (BLOCKED: permission)
+### W3 — Fresh held-out confirmation (frozen, gated on permission)
 
-- The CoDeRooMor approval is limited to EXP063 evaluation.
-  Re-running or training on gold for confirmation needs a
-  separate use permission and receipt check from the owner /
-  `data-acquisition`.
-- **DoD**: written permission record + a new frozen protocol
-  using a cohort untouched by variant selection.
+- Protocol (`PROTOCOL_008_FRESH_HELDOUT.md`) and permission-
+  gated runner built 2026-12-27; the runner refuses to run
+  without a `--permission-record`. The CoDeRooMor approval is
+  limited to EXP063 evaluation, so a separate use permission
+  and receipt check from the owner / `data-acquisition` is
+  still required before any gold row is read.
+- **DoD**: written permission record + one run on the fresh
+  cohort (new salt, untouched by variant selection).
 
 ### W4 — Teacher comparison H1 (BLOCKED: admission)
 

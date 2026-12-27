@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..",
 sys.path.insert(0, os.path.dirname(__file__))
 
 from exp008_baselines import build_dp_lexicon, cohort_rows, evaluate  # noqa: E402
-from exp008_supervised import (THRESHOLDS, _validation_rows, fit,  # noqa: E402
-                               gap_features, predict, select_threshold)
+from exp008_supervised import (_validation_rows, gap_features, predict,  # noqa: E402
+                               select_threshold)
 from sklearn.feature_extraction import DictVectorizer  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 
@@ -75,8 +75,8 @@ def fit_v2(train_rows, lexicon=None, C=1.0):
         labels.extend(y.tolist())
     vectorizer = DictVectorizer()
     x = vectorizer.fit_transform(features)
-    clf = LogisticRegression(max_iter=1000, C=C, class_weight="balanced",
-                             random_state=0)
+    clf = LogisticRegression(max_iter=1000, alpha=1.0 / C,
+                             class_weight="balanced", random_state=0)
     clf.fit(x, np.array(labels, dtype=np.int64))
     return vectorizer, clf
 

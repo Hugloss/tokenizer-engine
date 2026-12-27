@@ -58,7 +58,7 @@ The routing model uses an additive gap score with a combinatorially corrected pr
 
 `tokenizer_engine.encoder.ResidualSequenceEncoder` exposes the research character/byte embedding + residual convolution backbone without importing classification labels or a task-specific head. Existing frozen experiment model classes are retained only for source-faithful historical replay; new models should compose reusable encoders from this repository.
 
-Both modules require the optional PyTorch dependency; they are not loaded by importing `tokenizer_engine` itself. These encoders are noncausal and are not pretrained tokenizers.
+Both modules require the optional PyTorch dependency; they are not loaded by importing `tokenizer_engine` itself. `ResidualSequenceEncoder` is noncausal; `CausalResidualSequenceEncoder` uses left-padded convolutions and is future-mask invariant (property-tested). Neither is a pretrained tokenizer.
 
 For externally supplied contiguous boundaries, use `pool_components` in
 `tokenizer_engine.components`. It returns each observed component mean.

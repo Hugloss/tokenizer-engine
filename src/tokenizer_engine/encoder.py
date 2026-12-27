@@ -1,13 +1,15 @@
-"""Reusable non-causal residual sequence features for downstream text tasks.
+"""Reusable residual sequence features for downstream text tasks.
 
 The original research classifiers use a byte/character embedding plus three
 residual Conv1d+GELU blocks. This standalone module exposes that *backbone*,
 without classification categories, task heads, labels or trained weights.
 
-These padded symmetric convolutions can access future input symbols. This is
-not a causal or generative language-model architecture. Research checkpoints
-using the original task-specific module paths are not load-compatible unless
-weights are explicitly mapped and independently verified.
+`ResidualSequenceEncoder` uses padded symmetric convolutions and can access
+future input symbols; it is not a causal or generative language-model
+architecture. `CausalResidualSequenceEncoder` uses left padding only and
+is future-mask invariant (see its property test). Research checkpoints
+using the original task-specific module paths are not load-compatible
+unless weights are explicitly mapped and independently verified.
 """
 
 import torch
