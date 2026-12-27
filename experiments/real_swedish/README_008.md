@@ -50,3 +50,5 @@ These were *isolated exact file snapshots*, not a complete checkout; therefore *
 5. Only consider a tokenizer promotion after a **reproducible, significant real-compound held-out improvement** over appropriate baselines without test-time oracle boundaries. Next-byte prediction requires a separate strictly causal experiment and is **out of scope here**.
 
 **Current research outcome:** sources and protocol identified; split/score machinery qualified on offline fictional controls; **model evidence = none, strict-root real-data feasibility = unknown, no promotion**.
+
+See the [prospective training-only teacher implementation](AMENDMENT_008_TEACHER.md) for the separate offline checks and remaining real-data gates.
