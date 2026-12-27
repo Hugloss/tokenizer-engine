@@ -121,11 +121,11 @@
       "takeaway": "All-component slots and positive pairs did not reliably resolve unseen opaque synthetic components."
     },
     "experiments/compound_allomorphs": {
-      "assessment": "source_preflight_only",
-      "evidence": "experiments/compound_allomorphs/PROTOCOL_063.md",
-      "limitation": "Gold evaluation remains blocked pending admission, a frozen schema mapping and independent approval. Synthetic controls cannot establish Swedish accuracy.",
+      "assessment": "negative_gold",
+      "evidence": "experiments/compound_allomorphs/RESULTS_063.md",
+      "limitation": "Reported aggregate, receipt unverified during integration (CoDeRooMor v.01, 930 compound / 507 simplex test rows). Gold root forms are stems, so exact-lexeme accuracy and A2/A3/A4 target strata are unobservable; A1 support is 4 rows. EXP067 and EXP008 lack confirmed separate authorization. EXP067 reported a guard failure: selected configuration exceeded the 5pp derivation-partial guard on test. No default changed; EXP008 hypotheses remain untested.",
       "model_promoted": false,
-      "takeaway": "EXP063 freezes the paired comparison of optional transitions against the default lattice and the simplex false-split guard. No gold result or default change is claimed."
+      "takeaway": "EXP063: cumulative allomorphs (A5) +0.75pp exact boundaries over A0 but bootstrap CI includes zero, so the promotion gate fails; A3 (+0.65pp, CI excludes zero) is a candidate only. EXP067: unknown-span defaults recover 17-19% of the unknown-constituent stratum but produce 23-24% derivation partials; the guarded selection recovers 2-5 of 118. The tested penalties did not satisfy all guards."
     },
     "experiments/compound_ambiguity": {
       "assessment": "tradeoff_synthetic",
@@ -377,7 +377,7 @@
       "evidence": "experiments/real_swedish/PROTOCOL_008.md",
       "limitation": "Original CoDeRooMor bytes, schema, rights and real-data model scores not qualified.",
       "model_promoted": false,
-      "takeaway": "Source-neutral reviewed-root split and scoring infrastructure was verified offline."
+      "takeaway": "Historical non-teacher aggregates remain unqualified. The teacher comparison is outstanding."
     },
     "experiments/reliability_guard": {
       "assessment": "mixed_synthetic",

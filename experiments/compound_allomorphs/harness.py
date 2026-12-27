@@ -60,6 +60,7 @@ def score_arm(tokenizer, rows):
         decision = tokenizer.decide(row["surface"])
         per_row.append({
             "cohort": row["cohort"], "stratum": row["stratum"],
+            "mechanisms": tuple(row.get("mechanisms", ())),
             "exact": exact, "oracle": oracle,
             "unknown": top.status != "recognized",
             "split": len(top.pieces) > 1 and top.status == "recognized",
@@ -100,6 +101,13 @@ def aggregate(per_row, elapsed=0.0):
     strata = {}
     for r in compounds:
         strata.setdefault(r["stratum"], []).append(r)
+    # Per-family target-stratum results (PROTOCOL_063). A compound row
+    # may exhibit several mechanisms, so mechanism groups overlap and
+    # do not partition the compound cohort.
+    mechanisms = {}
+    for r in compounds:
+        for name in r.get("mechanisms", ()):
+            mechanisms.setdefault(name, []).append(r)
     return {
         "n_compound": len(compounds), "n_simplex": len(simplex),
         "n_derivation": len(derivations),
@@ -119,6 +127,9 @@ def aggregate(per_row, elapsed=0.0):
         "strata": {name: {"n": len(rs), "exact": rate(rs, "exact"),
                           "oracle": rate(rs, "oracle")}
                    for name, rs in sorted(strata.items())},
+        "mechanisms": {name: {"n": len(rs), "exact": rate(rs, "exact"),
+                              "oracle": rate(rs, "oracle")}
+                       for name, rs in sorted(mechanisms.items())},
     }
 
 

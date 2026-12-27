@@ -52,11 +52,13 @@ class RegistryTests(unittest.TestCase):
             os.makedirs(os.path.join(root, "experiments"))
             os.makedirs(os.path.join(root, "docs"))
             with open(os.path.join(root, "docs", "X.md"), "w") as handle:
-                handle.write("EXP063 and EXP067 reserved\n")
+                handle.write("EXP063 and EXP067 completed\n")
             found = scan(root)
             self.assertEqual(set(found), {"EXP063", "EXP067"})
             text = render(found)
-            self.assertIn("deferred by EXP063 amendment A4", text)
+            # EXP067 is no longer reserved/deferred after its gold run.
+            self.assertNotIn("deferred by EXP063 amendment A4", text)
+            self.assertIn("| EXP067 | COMPOUND gold/stress series | C1-C3 |", text)
             self.assertIn("CHUNK008/015/016", text)
 
 

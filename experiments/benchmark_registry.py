@@ -4,7 +4,7 @@ Scans experiment/docs text for study IDs (EXP/SEM/WORD/CHUNK/TOK/WSD +
 three digits), maps each ID to a benchmark family and owner slice,
 and reports gaps and possible collisions. IDs are never renumbered or
 overwritten: a gap stays a gap, a collision is flagged for the owner,
-and reserved IDs (EXP067 unknown-span arm) stay reserved.
+and reserved IDs stay reserved.
 
 Run from repo root:  python3 experiments/benchmark_registry.py
 Writes docs/BENCHMARK_REGISTRY.md. Deterministic output.
@@ -26,14 +26,14 @@ ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK|WSD)-?(\d{3})\b")
 FAMILIES = (
     ("EXP", 1, 7, "ENCODING", "A (foundation)"),
     ("EXP", 8, 62, "COMPOUND/CODEC studies", "C (compounds)"),
-    ("EXP", 63, 67, "COMPOUND gold/stress series", "C1-C3, EXP067 deferred"),
+    ("EXP", 63, 67, "COMPOUND gold/stress series", "C1-C3"),
     ("SEM", 1, 5, "SEMANTICS", "D (semantics/sense)"),
     ("WORD", 1, 10, "WORD", "D/E"),
     ("CHUNK", 1, 999, "CHUNK (Linear pending import)", "F5/F6"),
     ("TOK", 1, 999, "DATA catalogue (data-index)", "B (admission)"),
     ("WSD", 1, 999, "WORD SENSE", "D5-D9"),
 )
-RESERVED = {"EXP067": "unknown-span arm, deferred by EXP063 amendment A4"}
+RESERVED = {}
 FIXTURE_ONLY = {"EXP999": "fictional receipt-format test fixture"}
 
 

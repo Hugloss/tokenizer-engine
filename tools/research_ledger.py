@@ -95,7 +95,7 @@ ADMINISTRATIVE_SECONDARY = {
 ASSESSMENTS = frozenset({
     'negative_synthetic', 'positive_component_synthetic', 'mixed_synthetic',
     'tradeoff_synthetic', 'mathematical_control', 'source_preflight_only',
-    'provisional_synthetic', 'real_pairwise_provisional',
+    'provisional_synthetic', 'real_pairwise_provisional', 'negative_gold',
 })
 
 
@@ -349,17 +349,20 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
         else:
             alias = ADMINISTRATIVE_SECONDARY.get(key)
             if key == 'experiments/compound_allomorphs':
-                # EXP064 is a separate synthetic study. Its results cannot
-                # establish completion of the frozen EXP063 gold protocol.
+                # EXP064 is a separate synthetic study and EXP067 the
+                # unknown-span gold arm; neither establishes completion
+                # of the frozen EXP063 gold protocol.
                 primary = f'{key}/PROTOCOL_063.md'
-                secondary = f'{key}/PROTOCOL_064.md'
+                secondaries = {f'{key}/PROTOCOL_064.md',
+                               f'{key}/PROTOCOL_067.md'}
                 if (primary not in classic_protocols or
-                        set(classic_protocols) - {primary, secondary} or
+                        set(classic_protocols) - {primary, *secondaries} or
                         inverted_protocols or inverted_results):
-                    raise ValueError(f'{key}: expected EXP063 and optional EXP064')
+                    raise ValueError(f'{key}: expected EXP063 and optional EXP064/EXP067')
                 suffix = '063'
                 protocols = (primary,)
-                results = tuple(p for p in classic_results if p == f'{key}/RESULTS_063.md')
+                results = tuple(p for p in classic_results
+                                if p == f'{key}/RESULTS_063.md')
                 # derive_evidence_families rejects results without a protocol.
             elif alias is not None:
                 expected_protocols = tuple(f'{key}/PROTOCOL_{x}.md' for x in alias)

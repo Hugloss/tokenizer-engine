@@ -102,6 +102,12 @@ class FamilyCompatibilityTests(unittest.TestCase):
         self.assertEqual((gold.identity, gold.receipts), ("EXP063", ()))
         self.assertEqual(synthetic.identity, "EXP064")
         self.assertIn("original_receipt_not_committed", synthetic.evidence_gaps)
+        (folder / "PROTOCOL_067.md").touch()
+        (folder / "RESULTS_067.md").touch()
+        record, = scan_experiments(self.root)
+        self.assertIsNone(record.result)
+        self.assertEqual(record.derived_status, "protocol_preflight_only")
+        self.assertIn("EXP067", {f.identity for f in record.evidence_families})
         (folder / "RESULTS_065.md").touch()
         with self.assertRaisesRegex(ValueError, "without matching frozen protocol"):
             scan_experiments(self.root)

@@ -25,6 +25,10 @@ from harness import (ARMS, FROZEN_PENALTIES, bootstrap_ci, make_tokenizer,
 SPLIT_SALT = "EXP063-surface-v1|"
 PRIMARY_ARMS = ["A0", "A1", "A2", "A3", "A4", "A5", "A6"]
 DISCORDANCE = 0.06
+# Mirrors tokenizer_engine.compounds._CONSONANTS; degemination only
+# applies when the next lexeme starts with a consonant that duplicates
+# the previous piece's final doubled consonant.
+_CONSONANTS = frozenset("bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ")
 
 
 def split_of(surface: str) -> str:
@@ -51,19 +55,30 @@ def normalize(row: dict) -> dict:
                 any(not isinstance(segment.get(k), str) or not segment[k]
                     for k in ("lexeme", "form"))):
             raise ValueError("invalid segment")
-    if "".join(s["form"] for s in segments) != surface:
+    joined = "".join(s["form"] for s in segments)
+    if row.get("case_insensitive_alignment"):
+        # Gold conversion only: CoDeRooMor segment forms are lowercase
+        # stems while the surface may carry an initial capital. Positions
+        # are unaffected by case; the surface is still scored as-is.
+        if joined.casefold() != surface.casefold():
+            raise Unalignable("segments do not reconstruct surface")
+    elif joined != surface:
         raise Unalignable("segments do not reconstruct surface")
     roots = [s for s in segments if s["kind"] == "root"]
     affixes = [s for s in segments if s["kind"] in ("prefix", "suffix")]
     bindings = [s["form"] for s in segments if s["kind"] == "binding"]
     if not roots:
         raise ValueError("expected at least one annotated root")
-    if len(roots) >= 2:
-        cohort = "compound"
-    elif affixes:
-        cohort = "derivation"
-    else:
-        cohort = "simplex"
+    # The gold converter supplies the mechanism cohort (WordForm); mock
+    # rows derive it from root/affix structure.
+    cohort = row.get("cohort")
+    if cohort not in ("compound", "simplex", "derivation"):
+        if len(roots) >= 2:
+            cohort = "compound"
+        elif affixes:
+            cohort = "derivation"
+        else:
+            cohort = "simplex"
     boundaries, pos, seen_root = [], 0, False
     for i, segment in enumerate(segments):
         if segment["kind"] == "root":
@@ -73,13 +88,57 @@ def normalize(row: dict) -> dict:
         elif segment["kind"] == "binding":
             if (not seen_root or i + 1 == len(segments) or
                     segments[i + 1]["kind"] != "root"):
-                raise ValueError("expected a binding between roots")
+                # Gold rows can bind after a prefix or before a suffix;
+                # inventory them as unalignable, never crash prepare().
+                raise Unalignable("binding not between roots")
         pos += len(segment["form"])
     stratum = ("binding_" + "+".join(bindings)) if bindings else "direct"
+    # Mechanism labels from the gold form/lexeme contrast (nonfinal roots
+    # only). These name the transition family a row exercises; they are
+    # derived from the annotation, never from a prediction. Guards mirror
+    # the transitions CompoundTokenizer actually implements (lexeme length
+    # >= 4 for vowel drops/replacement, a/e finals only, consonant
+    # degemination), so a label means the corresponding arm could in
+    # principle realise the form. A row may carry several labels; the
+    # binding label and the root-transition label are independent.
+    mechanisms = set()
+    for i, segment in enumerate(segments):
+        if segment["kind"] == "binding":
+            mechanisms.add({"a": "a_link", "s": "s_link", "e": "e_link"}.get(
+                segment["form"], "binding_" + segment["form"]))
+        if segment["kind"] != "root" or i + 1 == len(segments):
+            continue
+        form, lexeme = segment["form"], segment["lexeme"]
+        nxt = segments[i + 1]
+        if len(lexeme) >= 4 and lexeme.endswith("a") and form in (
+                lexeme[:-1] + "o", lexeme[:-1] + "u"):
+            mechanisms.add("replace_final_a")
+        elif len(lexeme) >= 4 and form == lexeme[:-1] \
+                and lexeme[-1] in "ae":
+            if nxt["kind"] == "binding" and nxt["form"] == "s" \
+                    and lexeme[-1] == "e":
+                mechanisms.add("drop_e_s")
+            else:
+                mechanisms.add("drop_final_vowel")
+        if nxt["kind"] == "root" and len(nxt["lexeme"]) >= 2 \
+                and nxt["form"] == nxt["lexeme"][1:] \
+                and len(form) >= 2 and form[-1] == form[-2] \
+                and nxt["lexeme"][0] == form[-1] \
+                and nxt["lexeme"][0] in _CONSONANTS \
+                and nxt["lexeme"][1] != nxt["lexeme"][0]:
+            mechanisms.add("degemination")
     return {"surface": surface, "boundaries": tuple(boundaries),
             "lexemes": tuple(s["lexeme"] for s in roots),
             "cohort": cohort, "stratum": stratum,
+            "mechanisms": tuple(sorted(mechanisms)),
             "split": split_of(surface)}
+
+
+def _lexicon_forms(row):
+    # CompoundTokenizer requires min_lexeme_length >= 2; single-character
+    # training forms cannot enter the lexicon.
+    return [form for form in (row["surface"], *row["lexemes"])
+            if len(form) >= 2]
 
 
 def build_lexicon(train_rows):
@@ -88,9 +147,7 @@ def build_lexicon(train_rows):
     for row in train_rows:
         if row["split"] != "train":
             raise ValueError("only training rows may contribute to the lexicon")
-        counts[row["surface"]] += 1
-        for lexeme in row["lexemes"]:
-            counts[lexeme] += 1
+        counts.update(_lexicon_forms(row))
     return {form: 1 + count for form, count in counts.items()}
 
 
@@ -102,7 +159,7 @@ def assert_no_leakage(rows, lexicon):
         if row["split"] != split_of(row["surface"]):
             raise AssertionError("incorrect surface partition")
         if row["split"] == "train":
-            expected.update((row["surface"], *row["lexemes"]))
+            expected.update(_lexicon_forms(row))
     if lexicon != {form: count + 1 for form, count in expected.items()}:
         raise AssertionError("lexicon differs from training evidence")
 
@@ -139,6 +196,13 @@ def feasibility(test_rows):
     cohorts = Counter(r["cohort"] for r in test_rows)
     strata = Counter(r["stratum"] for r in test_rows
                      if r["cohort"] == "compound")
+    # Per-family target support: a mechanism with fewer than 30 test
+    # rows is diagnostic-only for its family (PROTOCOL_063). Rows may
+    # carry several mechanisms, so counts overlap by design.
+    mech_counts = Counter()
+    for r in test_rows:
+        if r["cohort"] == "compound":
+            mech_counts.update(r.get("mechanisms", ()))
     compound_rows = cohorts["compound"]
     # Amendment A1 (AMENDMENT_063_2026-12-22): report the minimum
     # detectable delta at 80% power for the admitted cohort size, and
@@ -156,6 +220,9 @@ def feasibility(test_rows):
         "compound_strata": dict(strata),
         "floors_met": compound_rows >= 200 and cohorts["simplex"] >= 200,
         "strata_below_30": sorted(s for s, n in strata.items() if n < 30),
+        "mechanisms": dict(sorted(mech_counts.items())),
+        "mechanisms_below_30": sorted(
+            m for m, n in mech_counts.items() if n < 30),
         "compound_test_rows": compound_rows,
         "minimum_detectable_delta_pp": min_detectable_pp,
         "framing": ("promotion_gating" if compound_rows >= 550
@@ -214,6 +281,111 @@ def derivation_guard(arms):
             "per_arm": per_arm, "alerts": alerts}
 
 
+ROOT_SALT = "EXP063-root-v1|"
+
+
+def root_bucket(lexeme: str) -> str:
+    """Strict root-disjoint partition: same 65/80 fractions, root salt."""
+    digest = hashlib.sha256((ROOT_SALT + lexeme).encode()).digest()
+    bucket = 100 * int.from_bytes(digest, "big") // (1 << 256)
+    return "train" if bucket < 65 else "validation" if bucket < 80 else "test"
+
+
+def root_disjoint_rows(rows):
+    """Admit a compound only if all its roots land in one root bucket.
+
+    Returns (admitted, excluded_count). Simplex/derivation rows are
+    not part of the root-disjoint compound diagnostic.
+    """
+    admitted, excluded = [], 0
+    for row in rows:
+        if row["cohort"] != "compound":
+            continue
+        buckets = {root_bucket(lexeme) for lexeme in row["lexemes"]}
+        if len(buckets) == 1:
+            admitted.append({**row, "root_split": next(iter(buckets))})
+        else:
+            excluded += 1
+    return admitted, excluded
+
+
+def error_census(per_row, rows, lexicon):
+    """Classify A5 compound failures on observable evidence only.
+
+    unknown_constituent: a gold lexeme is absent from the training
+    lexicon. ranking: gold boundaries are in the top 8 but not top 1.
+    coverage: gold not in the top 8 with all lexemes known (gold not
+    in the lattice or unmodelled allomorph — indistinguishable from
+    the top-8 window alone).
+    """
+    counts = {"unknown_constituent": 0, "ranking": 0, "coverage": 0}
+    for outcome, row in zip(per_row, rows, strict=True):
+        if row["cohort"] != "compound" or outcome["exact"]:
+            continue
+        if any(lexeme not in lexicon for lexeme in row["lexemes"]):
+            counts["unknown_constituent"] += 1
+        elif outcome["oracle"]:
+            counts["ranking"] += 1
+        else:
+            counts["coverage"] += 1
+    return counts
+
+
+def _hash_rows(rows):
+    for row in rows:
+        row["surface_hash"] = hashlib.sha256(
+            (SPLIT_SALT + row["surface"]).encode()).hexdigest()
+
+
+def run_validation(rows):
+    """Validation-only runs. Never reads test rows for scoring.
+
+    All primary arms, the A2 diagnostic arm, a uniform-weight
+    sensitivity (all weights 1), and the A5 penalty grid
+    (edit_penalty x split_penalty) on the validation cohort only.
+    """
+    train, eligible, inventory = prepare(rows)
+    validation = [r for r in eligible if r["split"] == "validation"]
+    lexicon = build_lexicon(train)
+    assert_no_leakage(train + eligible, lexicon)
+    _hash_rows(validation)
+    arms, per_arm_rows = {}, {}
+    for arm in PRIMARY_ARMS:
+        per_arm_rows[arm], arms[arm] = score_arm(
+            make_tokenizer(lexicon, arm), validation)
+    diagnostic_rows, diagnostic = score_arm(
+        make_tokenizer(lexicon, "A5", {"unknown_score": -100.0}), validation)
+    uniform = {form: 1 for form in lexicon}
+    uniform_arms = {}
+    for arm in ("A0", "A5"):
+        _, uniform_arms[arm] = score_arm(make_tokenizer(uniform, arm),
+                                         validation)
+    grid = {}
+    for edit in (0.0, 0.25, 0.5, 1.0, 1.5):
+        for split in (1.0, 2.0, 3.0):
+            _, metrics = score_arm(
+                make_tokenizer(lexicon, "A5",
+                               {"edit_penalty": edit,
+                                "split_penalty": split}), validation)
+            grid[f"edit={edit},split={split}"] = {
+                "exact_boundary": metrics["exact_boundary"],
+                "simplex_false_split": metrics["simplex_false_split"],
+                "oracle_top8": metrics["oracle_top8"],
+            }
+    return {
+        "format": "EXP063-validation-v1", "promotion_eligible": False,
+        "status": "validation_only", "inventory": inventory,
+        "lexicon_size": len(lexicon),
+        "validation_cohorts": dict(Counter(
+            r["cohort"] for r in validation)),
+        "arms": arms, "diagnostic_A5_nothreshold": diagnostic,
+        "uniform_weight_sensitivity": uniform_arms,
+        "A5_penalty_grid": grid,
+        "predictions": {**per_arm_rows,
+                        "diagnostic_A5_nothreshold": diagnostic_rows},
+    }
+
+
 def run(rows, allow_underpowered=False):
     train, eligible, inventory = prepare(rows)
     test = [r for r in eligible if r["split"] == "test"]
@@ -249,6 +421,13 @@ def run(rows, allow_underpowered=False):
             "bootstrap_ci": bootstrap_ci(per_arm_rows["A0"],
                                          per_arm_rows[arm]),
         }
+    # Strict root-disjoint diagnostic (not a promotion gate): A0 vs A5
+    # on compounds whose roots all hash to the test bucket.
+    rd_rows, rd_excluded = root_disjoint_rows(test)
+    rd_test = [r for r in rd_rows if r["root_split"] == "test"]
+    rd_arms = {}
+    for arm in ("A0", "A5"):
+        _, rd_arms[arm] = score_arm(make_tokenizer(lexicon, arm), rd_test)
     return {
         **receipt, "status": "scored", "arms": arms,
         "configurations": {arm: {**FROZEN_PENALTIES, **ARMS[arm], "max_parts": 8}
@@ -260,6 +439,9 @@ def run(rows, allow_underpowered=False):
                               "cannot_promote": True},
         "derivation_guard": derivation_guard(arms),
         "paired_vs_A0": comparisons,
+        "error_census_A5": error_census(per_arm_rows["A5"], test, lexicon),
+        "root_disjoint": {"excluded_compounds": rd_excluded,
+                          "test_support": len(rd_test), "arms": rd_arms},
         "predictions": {**per_arm_rows, "diagnostic_A5_nothreshold": diagnostic_rows},
     }
 
@@ -270,13 +452,21 @@ def main(argv=None):
                         help="authored mock JSONL only")
     parser.add_argument("--out", required=True, help="receipt JSON path")
     parser.add_argument("--allow-underpowered", action="store_true")
+    parser.add_argument("--phase", choices=("test", "validation"),
+                        default="test",
+                        help="validation runs validation-only checks")
     args = parser.parse_args(argv)
     with open(args.input, encoding="utf-8") as handle:
         rows = [json.loads(line) for line in handle if line.strip()]
-    receipt = run(rows, allow_underpowered=args.allow_underpowered)
+    if args.phase == "validation":
+        receipt = run_validation(rows)
+    else:
+        receipt = run(rows, allow_underpowered=args.allow_underpowered)
     with open(args.out, "x", encoding="utf-8") as handle:
         json.dump(receipt, handle, indent=1, ensure_ascii=False)
-    print(receipt["status"], receipt["feasibility"]["test_cohorts"])
+    cohorts = (receipt["validation_cohorts"] if "validation_cohorts"
+               in receipt else receipt["feasibility"]["test_cohorts"])
+    print(receipt["status"], cohorts)
     return 0
 
 
