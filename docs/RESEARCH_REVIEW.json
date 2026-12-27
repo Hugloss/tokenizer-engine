@@ -373,11 +373,11 @@
       "takeaway": "In EXP021 real C++ SentencePiece callbacks, 75% fewer physical encode/decode calls did not produce meaningful routing wall-time speedups; opt-in route cache must remain default-off."
     },
     "experiments/real_swedish": {
-      "assessment": "source_preflight_only",
-      "evidence": "experiments/real_swedish/PROTOCOL_008.md",
-      "limitation": "Original CoDeRooMor bytes, schema, rights and real-data model scores not qualified.",
+      "assessment": "historical_unverified",
+      "evidence": "experiments/real_swedish/RESULTS_008_BASELINES.md",
+      "limitation": "The original approval covers EXP063 only. The historical EXP008 reports lack verified separate authorization and receipts. Prior test exposure prevents confirmatory reuse.",
       "model_promoted": false,
-      "takeaway": "Historical non-teacher aggregates remain unqualified. The teacher comparison is outstanding."
+      "takeaway": "Historical reports describe non-teacher comparisons. The Sparv adapter passed fixture checks. Real teacher training and an independent confirmation remain gated."
     },
     "experiments/reliability_guard": {
       "assessment": "mixed_synthetic",

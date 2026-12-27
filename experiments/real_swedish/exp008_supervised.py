@@ -55,8 +55,8 @@ def fit(rows, shuffled=False):
     features, labels = training_data(rows, shuffled)
     vectorizer = DictVectorizer()
     x = vectorizer.fit_transform(features)
-    clf = LogisticRegression(max_iter=1000, C=1, class_weight="balanced",
-                             random_state=0)
+    clf = LogisticRegression(max_iter=1000,
+                             class_weight="balanced", random_state=0)
     clf.fit(x, labels)
     return vectorizer, clf
 
