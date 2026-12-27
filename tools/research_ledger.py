@@ -364,6 +364,23 @@ def scan_experiments(repo: Path) -> tuple[StudyRecord, ...]:
                 results = tuple(p for p in classic_results
                                 if p == f'{key}/RESULTS_063.md')
                 # derive_evidence_families rejects results without a protocol.
+            elif key == 'experiments/real_swedish':
+                # EXP008 reports per-arm suffixed results
+                # (RESULTS_008_BASELINES.md, _SUPERVISED.md, _NEURAL.md,
+                # _SUPERVISED_V2.md); none is a standalone RESULTS_008.md.
+                # The protocol is the single frozen primary; the suffixed
+                # reports are its arm results.
+                primary = f'{key}/PROTOCOL_008.md'
+                if (primary not in classic_protocols
+                        or set(classic_protocols) != {primary}
+                        or inverted_protocols or inverted_results):
+                    raise ValueError(f'{key}: expected single PROTOCOL_008')
+                suffix = '008'
+                protocols = (primary,)
+                results = tuple(sorted(
+                    p for p in top_level
+                    if re.fullmatch(r'RESULTS_008(_[A-Z0-9]+)?\.md',
+                                    Path(p).name)))
             elif alias is not None:
                 expected_protocols = tuple(f'{key}/PROTOCOL_{x}.md' for x in alias)
                 expected_results = tuple(f'{key}/RESULTS_{x}.md' for x in alias)
