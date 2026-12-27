@@ -8,11 +8,20 @@ trained weights stay with downstream consumers.
 
 ## Install and use
 
+From the repository root, choose the environment you need. Each sync
+uses the committed `uv.lock` and updates the local `.venv`.
+
 ```bash
-python -m pip install .
-# For neural segmentation, install the optional extra:
-python -m pip install '.[neural]'
+uv sync --locked                    # Core codec only
+uv sync --locked --extra neural     # Core and PyTorch
+uv sync --locked --extra research   # Neural and experiment dependencies
 ```
+
+The uv project uses CPU PyTorch wheels on Linux x86-64. Keep the same
+extra on `uv run` commands so uv retains the selected dependencies.
+Run `uv build` to produce the wheel and source distribution in `dist/`.
+After changing dependencies, run `uv lock` and commit `uv.lock` together
+with `pyproject.toml`.
 
 ```python
 from tokenizer_engine import encode_utf8, decode_utf8
@@ -180,7 +189,9 @@ operations. They cannot establish better segmentation or downstream accuracy.
 ## Verify
 
 ```bash
-python -m unittest discover -s tests -v
+uv run --locked --extra research python -m unittest discover -s tests -v
+uv run --locked --extra research python -m unittest discover -s experiments/compound_allomorphs
+uv run --locked --extra research python -m unittest discover -s experiments/real_swedish
 ```
 
 The optional neural tests require PyTorch. The tests include independent exhaustive enumeration, gradient checks, padding invariance, and strict Unicode round trips. Model research and evaluation datasets are not included in this library package.
@@ -192,7 +203,7 @@ fixture, model, input-integrity and archive-handling tests on the working tree.
 It needs no account, download, fitted model or original receipt.
 
 ```bash
-python -B tools/verify_experiments.py --profile development --study component_semantics --run
+uv run --locked --extra research python -B tools/verify_experiments.py --profile development --study component_semantics --run
 ```
 
 Omit `--study component_semantics` to run the development profile across all
@@ -212,7 +223,7 @@ If the [original handoff](experiments/component_semantics/receipts/README.md)
 is available, point the history-only command at a single local archive.
 
 ```bash
-EXP005_ARCHIVE=/path/to/exp005.tar.xz python -B tools/verify_experiments.py --profile exp005-history --run
+EXP005_ARCHIVE=/path/to/exp005.tar.xz uv run --locked --extra research python -B tools/verify_experiments.py --profile exp005-history --run
 ```
 
 The audit checks the archive SHA-256, stages only the 32 indexed JSON files
@@ -225,15 +236,15 @@ qualification. Never regenerate receipts to fill historical gaps.
 ### Full research verification (default)
 
 Use a full Git checkout with the original history. Run from the repository root.
-The research suites have optional dependencies including NumPy, CPU PyTorch,
-scikit-learn, SentencePiece 0.2.1 and protobuf. The package import stays
-standard-library-only.
+The research extra provides the current development environment. Frozen
+replays may require different dependency versions and the original Git
+objects. Check each study’s recorded environment before qualification.
 
 ```bash
-python -B tools/research_ledger.py
-python -B tools/verify_experiments.py
-python -B -m unittest discover -s tools -v
-python -B tools/verify_experiments.py --run --timeout 600 --output /tmp/tokenizer-replay.json
+uv run --locked --extra research python -B tools/research_ledger.py
+uv run --locked --extra research python -B tools/verify_experiments.py
+uv run --locked --extra research python -B -m unittest discover -s tools -v
+uv run --locked --extra research python -B tools/verify_experiments.py --run --timeout 600 --output /tmp/tokenizer-replay.json
 ```
 
 The planner lists the source revision for each replay. It runs historical
@@ -252,7 +263,7 @@ path selects Skylake-X emulation for those two studies only. The runner never
 downloads the emulator or retries a failure with different settings.
 
 ```bash
-python -B tools/verify_experiments.py --run --timeout 600 --skx-emulator /path/to/sde64
+uv run --locked --extra research python -B tools/verify_experiments.py --run --timeout 600 --skx-emulator /path/to/sde64
 ```
 
 Use a new output file for every receipt. The full command exits nonzero for

@@ -14,10 +14,27 @@ dependencies = []
 # Opt-in only: neural.py, encoder.py, legacy_pooling.py and components.py.
 # The root package (utf8, compounds, ...) stays standard-library-only.
 neural = ["torch>=2.10"]
-# Full research verification: tools/verify_experiments.py default profile.
-# Not needed by the package itself or by `tests/` beyond torch.
-research = ["torch>=2.10", "numpy", "scikit-learn",
-            "sentencepiece==0.2.1", "protobuf", "morfessor"]
+# Offline experiment tests and optional segmentation baselines.
+research = [
+    "hugloss-tokenizer-engine[neural]",
+    "morfessor",
+    "numpy",
+    "protobuf",
+    "scikit-learn",
+    "sentencepiece==0.2.1",
+    "threadpoolctl",
+]
+
+# Use CPU wheels for the local Linux research workflow.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.setuptools.packages.find]
 where = ["src"]

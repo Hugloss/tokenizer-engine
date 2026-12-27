@@ -57,7 +57,7 @@ public repository. The package must work without the other repositories.
 
 ## Local verification
 
-Use `python -B tools/verify_experiments.py --profile development --study component_semantics --run`
+Use `uv run --locked --extra research python -B tools/verify_experiments.py --profile development --study component_semantics --run`
 for offline EXP005 iteration. Run it without requesting sign-in or original
 receipts. Report that result separately from historical qualification.
 The [verification instructions](README.md#historical-exp005-qualification)
@@ -65,8 +65,9 @@ describe how to check the original archive when available. Preserve the
 default full runner's nonzero exit on partial or failed verification.
 
 ```bash
-python -m pip install -e '.[neural]'
-python -m unittest discover -s tests -v
+uv sync --locked --extra research
+uv run --locked --extra research python -m unittest discover -s tests -v
+uv build
 ```
 
 Record whether an exact clean commit was tested, which optional dependencies were installed, and whether test suites had failures, skips or interruptions. The initial code extraction from classification-engine is recorded in [docs/EXTRACTION.md](docs/EXTRACTION.md). 
