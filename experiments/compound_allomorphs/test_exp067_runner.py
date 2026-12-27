@@ -1,5 +1,6 @@
 """EXP067 runner tests on authored mock rows only. No gold data."""
 import itertools
+import json
 import os
 import sys
 import unittest
@@ -7,6 +8,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
+from audit_exp067 import AuditError, audit
 from exp063_runner import build_lexicon, normalize, prepare
 from exp067_runner import (DEFAULT_SPAN, aggregate67, make_tokenizer67,
                            paired_ci67, run_test67, run_validation67,
@@ -97,6 +99,21 @@ class Runner67Test(unittest.TestCase):
                  "unknown_constituent": False, "exact": True}]
         ci = paired_ci67(base, rows, unknown_only=True)
         self.assertEqual((ci["gain"], ci["loss"], ci["n"]), (1, 0, 1))
+
+    def test_auditor_accepts_mock_receipt_and_rejects_corruption(self):
+        receipt = run_test67(mock_rows(200), {"B1": dict(DEFAULT_SPAN),
+                                              "B2": dict(DEFAULT_SPAN)})
+        audit(receipt)
+        for mutate in (
+                lambda r: r["arms"]["B1"].update(target_exact=-1.0),
+                lambda r: r["paired_vs_B0"]["B1"]["all_compounds"].update(
+                    gain=-1),
+                lambda r: r.update(promotion_eligible=True),
+                lambda r: r.pop("selection")):
+            corrupted = json.loads(json.dumps(receipt))
+            mutate(corrupted)
+            with self.assertRaises(AuditError):
+                audit(corrupted)
 
     def test_validation_then_test_on_mock(self):
         rows = mock_rows(200)
