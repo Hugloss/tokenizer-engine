@@ -4,8 +4,8 @@ This module collects the *reusable mathematical routines* of the original
 character pooling and hybrid experiments. No classification label inventories,
 heads, trained weights or synthetic fixture data are imported here.
 
-The extraction preserves original function bodies at classification-engine
-commit 91ce0666112effdcd54d5229d467a985af60d63e. The old fixed/dynamic hard router uses straight-through
+The public import is documented in docs/EXTRACTION.md.
+The old fixed/dynamic hard router uses straight-through
 softmax gradients; the soft router takes an exact expectation of first/last
 chunk means and does not marginalize the downstream classifier's likelihood.
 For new variable-count studies, prefer tokenizer_engine.neural.segment_pool.
