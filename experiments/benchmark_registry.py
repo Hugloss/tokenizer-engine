@@ -26,7 +26,7 @@ ID_RE = re.compile(r"\b(EXP|SEM|WORD|CHUNK|TOK|WSD)-?(\d{3})\b")
 FAMILIES = (
     ("EXP", 1, 7, "ENCODING", "A (foundation)"),
     ("EXP", 8, 62, "COMPOUND/CODEC studies", "C (compounds)"),
-    ("EXP", 63, 67, "COMPOUND gold/stress series", "C1-C3"),
+    ("EXP", 63, 68, "COMPOUND gold/stress series", "C1-C3"),
     ("SEM", 1, 5, "SEMANTICS", "D (semantics/sense)"),
     ("WORD", 1, 10, "WORD", "D/E"),
     ("CHUNK", 1, 999, "CHUNK (Linear pending import)", "F5/F6"),
