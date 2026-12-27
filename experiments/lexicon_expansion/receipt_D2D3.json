@@ -1,0 +1,42 @@
+{
+ "ingestion": {
+  "rows": 22,
+  "relations": 21,
+  "duplicates_removed": 1,
+  "by_kind": {
+   "antonym": 2,
+   "broader": 1,
+   "narrower": 4,
+   "related": 3,
+   "synonym": 11
+  }
+ },
+ "selective": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "negative_queries": 2,
+  "false_expansions": 0,
+  "false_expansion_rate": 0.0,
+  "negative_abstention_rate": 1.0
+ },
+ "unconditional": {
+  "precision": 0.4616666666666666,
+  "recall": 1.0,
+  "micro_precision": 0.38461538461538464,
+  "micro_recall": 1.0,
+  "negative_queries": 2,
+  "false_expansions": 1,
+  "false_expansion_rate": 0.5,
+  "negative_abstention_rate": 0.5
+ },
+ "pair_audit": {
+  "pairs": 8,
+  "asserted_pair_coverage": 0.75,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_expansions": 0,
+  "false_expansion_rate": 0.0
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "arm": "A5",
+  "train": 100,
+  "mixed": 138,
+  "root_overlap": 0,
+  "lexicon_root_overlap": 0,
+  "validation": {
+    "rows": 9,
+    "compounds": 9,
+    "failures": 9,
+    "outcomes": {
+      "exact": 0,
+      "absent_constituent": 9,
+      "missing_candidate": 0,
+      "ranking_error": 0,
+      "threshold_loss": 0
+    }
+  },
+  "test": {
+    "rows": 9,
+    "compounds": 9,
+    "failures": 9,
+    "outcomes": {
+      "exact": 0,
+      "absent_constituent": 9,
+      "missing_candidate": 0,
+      "ranking_error": 0,
+      "threshold_loss": 0
+    }
+  }
+}

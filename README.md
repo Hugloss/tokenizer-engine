@@ -192,6 +192,7 @@ operations. They cannot establish better segmentation or downstream accuracy.
 uv run --locked --extra research python -m unittest discover -s tests -v
 uv run --locked --extra research python -m unittest discover -s experiments/compound_allomorphs
 uv run --locked --extra research python -m unittest discover -s experiments/real_swedish
+uv run --locked --extra research python -m pytest -q experiments/correction_guard experiments/lexicon_expansion experiments/downstream_thin_slice experiments/compound_allomorphs/test_root_isolation.py
 ```
 
 The optional neural tests require PyTorch. The tests include independent exhaustive enumeration, gradient checks, padding invariance, and strict Unicode round trips. Model research and evaluation datasets are not included in this library package.

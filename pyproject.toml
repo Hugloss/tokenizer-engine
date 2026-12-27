@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"
 
 [project]
 name = "hugloss-tokenizer-engine"
@@ -36,6 +36,13 @@ name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.uv.build-backend]
+module-root = "src"
+module-name = "tokenizer_engine"
 

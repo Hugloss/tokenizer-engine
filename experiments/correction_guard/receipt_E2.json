@@ -1,0 +1,15 @@
+{
+ "correction_accuracy": 1.0,
+ "correction_n": 5,
+ "false_correction_rate": 0.0,
+ "false_correction_n": 26,
+ "heuristic_abstention_rate": 1.0,
+ "identifier_preservation": 1.0,
+ "identifier_n": 7,
+ "supplementary_n": 6,
+ "supplementary_changes": 0,
+ "unsafe_first_candidate_changes": 7,
+ "unsafe_first_candidate_n": 11,
+ "protected_texts_exact": true,
+ "followup_guard_pass": true
+}

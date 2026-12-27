@@ -1,0 +1,18 @@
+{
+ "whole_word": {
+  "accuracy_on_covered": null,
+  "coverage": 0.0,
+  "accuracy": 0.0,
+  "correct": 0,
+  "covered": 0,
+  "n": 10
+ },
+ "contract_spans": {
+  "accuracy_on_covered": 1.0,
+  "coverage": 1.0,
+  "accuracy": 1.0,
+  "correct": 10,
+  "covered": 10,
+  "n": 10
+ }
+}
