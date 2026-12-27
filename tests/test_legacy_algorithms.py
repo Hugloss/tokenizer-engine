@@ -5,7 +5,8 @@ import torch
 from torch.nn import functional as F
 from tokenizer_engine.legacy_pooling import candidate_means, pool, segment_weights
 from tokenizer_engine.neural import segment_pool
-from tokenizer_engine.encoder import ResidualSequenceEncoder
+from tokenizer_engine.encoder import (CausalResidualSequenceEncoder,
+                                      ResidualSequenceEncoder)
 
 
 class ExtractedAlgorithmsTests(unittest.TestCase):
@@ -70,6 +71,39 @@ class ExtractedAlgorithmsTests(unittest.TestCase):
         self.assertEqual(features.shape, (2,5,32))
         torch.testing.assert_close(encoder(ids)[0], features)
         torch.testing.assert_close(encoder(F.pad(ids,(0,3)))[0][:,:5], features)
+
+    def test_causal_encoder_future_mask_invariance(self):
+        torch.manual_seed(11)
+        encoder = CausalResidualSequenceEncoder(257)
+        base = torch.tensor([[2, 5, 6, 0, 0], [1, 255, 256, 7, 3]])
+        features, mask = encoder(base)
+        self.assertEqual(features.shape, (2, 5, 32))
+        self.assertEqual(features[0, 3:].abs().sum().item(), 0.0)
+        # Changing any future (valid) token must not change earlier
+        # positions; padding positions stay padding.
+        for cut in range(1, 5):
+            altered = base.clone()
+            replacement = torch.tensor([[11, 12, 13, 14, 15],
+                                        [21, 22, 23, 24, 25]])
+            altered[:, cut:] = torch.where(base[:, cut:] != 0,
+                                           replacement[:, cut:],
+                                           base[:, cut:])
+            torch.testing.assert_close(encoder(altered)[0][:, :cut],
+                                       features[:, :cut])
+        # The noncausal encoder must fail the same property.
+        noncausal = ResidualSequenceEncoder(257)
+        altered = base.clone()
+        altered[:, 1:] = 99
+        self.assertFalse(torch.allclose(noncausal(altered)[0][:, :1],
+                                        noncausal(base)[0][:, :1]))
+
+    def test_causal_encoder_invalid_admission(self):
+        for dims in ((1, 32, 3, 0), (257, 0, 3, 0), (257, 32, 0, 0)):
+            with self.assertRaises(ValueError):
+                CausalResidualSequenceEncoder(*dims)
+        enc = CausalResidualSequenceEncoder(257)
+        with self.assertRaises(ValueError):
+            enc(torch.tensor([[1, 0, 2]]))
 
     def test_invalid_encoder_admission(self):
         for dims in ((1,32,3,0),(257,0,3,0),(257,32,0,0),(257,32,3,257)):
