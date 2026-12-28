@@ -24,6 +24,8 @@ research = [
     "sentencepiece==0.2.1",
     "threadpoolctl",
 ]
+# Install separately from research. The external model bundle is managed by data-acquisition.
+teacher = ["sparv==5.3.1"]
 
 # Use CPU wheels for the local Linux research workflow.
 [tool.uv.sources]
