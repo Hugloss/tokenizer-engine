@@ -18,23 +18,15 @@ import shutil
 import subprocess
 import sys
 
+from study_paths import DEPENDENCIES
 from frozen_replay import REPLAY_COMMITS, replay_tree
 from research_ledger import EMBEDDED_TESTS, PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
 
-MODULE_COMMAND = (sys.executable, '-m', 'unittest', '-v')
+MODULE_COMMAND = (sys.executable, str(Path(__file__).with_name('study_unittest.py').resolve()))
 CHECKPOINT_STUDIES = frozenset(('automatic_context_roles', 'factorized_context_roles'))
 EXP005 = 'component_semantics'
 EXP005_AUDIT = f'experiments.{EXP005}.test_summarize'
 
-# Extra modules are consulted only when their experiment is explicitly selected.
-# Generic fixture/audit imports must NOT search all experiment directories.
-DEPENDENCIES = {
-    'compiled_byte_matching': ('finite_state_byte_dp', 'causal_byte_accounting'),
-    'finite_state_byte_dp': ('causal_byte_accounting',),
-    'root_connectivity': ('real_swedish',),
-    'marker_free_compounds': ('compound_lattice',),
-    'sentencepiece_compounds': ('compound_lattice',),
-}
 UNITS = re.compile(r'Ran\s+(\d+)\s+tests?\s+in\s+', re.IGNORECASE)
 SKIPS = re.compile(r'\bskipped\s*=\s*(\d+)\b')
 
@@ -59,6 +51,8 @@ class TestReceipt:
     stderr_tail: str
     replay_commit: str | None = None
     emulated_skx: bool = False
+    module_counts: tuple[tuple[str, int], ...] = ()
+    skip_reasons: tuple[str, ...] = ()
 
 
 
@@ -262,15 +256,54 @@ def _run(plan, affinity, hash_seed, timeout, prefix):
     except subprocess.TimeoutExpired as exc:
         return TestReceipt(plan.study,'TIMEOUT',0,0,None,affinity,
                            str(exc.stdout or '')[-4000:],str(exc.stderr or '')[-4000:])
-    output = completed.stdout + '\n' + completed.stderr
-    matches = UNITS.findall(output)
-    count = int(matches[-1]) if len(matches)==1 else 0
-    skips = [int(x) for x in SKIPS.findall(output)]
-    skip_count = skips[-1] if skips else 0
-    status = ('PASS' if completed.returncode==0 and count>0 and skip_count==0 else
-              'PARTIAL' if completed.returncode==0 and count>0 and skip_count>0 else 'FAIL')
-    return TestReceipt(plan.study,status,count,skip_count,completed.returncode,affinity,
-                       completed.stdout[-4000:],completed.stderr[-4000:])
+    modules = ()
+    reasons = ()
+    if plan.command[:len(MODULE_COMMAND)] == MODULE_COMMAND:
+        reports = [line.removeprefix('STUDY_RESULT ') for line in completed.stderr.splitlines()
+                   if line.startswith('STUDY_RESULT ')]
+        if len(reports) != 1:
+            return TestReceipt(plan.study, 'FAIL', 0, 0, completed.returncode, affinity,
+                               completed.stdout[-4000:], completed.stderr[-4000:])
+        report = json.loads(reports[0])
+        modules = tuple(report['modules'].items())
+        names = tuple(name for name, _ in modules)
+        if names != plan.command[len(MODULE_COMMAND):]:
+            raise ValueError('study module inventory mismatch')
+        count = report['ran']
+        skip_count = report['skips']
+        reasons = tuple(report['skip_reasons'])
+    else:
+        # A package fallback is a single explicit unittest discovery file.
+        matches = UNITS.findall(completed.stderr)
+        count = int(matches[0]) if len(matches) == 1 else 0
+        skip_count = sum(map(int, SKIPS.findall(completed.stderr)))
+    status = 'PASS'
+    if completed.returncode or not count or any(not n for _, n in modules):
+        status = 'FAIL'
+    elif skip_count:
+        status = 'PARTIAL'
+    elif modules and count != sum(n for _, n in modules):
+        status = 'FAIL'
+    return TestReceipt(plan.study, status, count, skip_count, completed.returncode, affinity,
+                       completed.stdout[-4000:], completed.stderr[-4000:],
+                       module_counts=modules, skip_reasons=reasons)
+
+
+def summarize(requested, plans, results, missing):
+    """Report gaps separately, including failures that occurred after some skips."""
+    completed = {r.study for r in results}
+    missing = list(missing) + [p.study for p in plans if p.study not in completed]
+    missing += [module for r in results for module, n in r.module_counts if not n]
+    return {
+        'requested': list(requested),
+        'planned': [p.study for p in plans],
+        'executed': [r.study for r in results if r.discovered_tests],
+        'passed': [r.study for r in results if r.status == 'PASS'],
+        'failed': [r.study for r in results if r.status not in ('PASS', 'PARTIAL')],
+        'missing': missing,
+        'skipped': {r.study: r.skips for r in results if r.skips},
+        'tests_run': sum(r.discovered_tests for r in results),
+    }
 
 
 def _execute_plans(plans, args):
@@ -315,7 +348,14 @@ def main(argv=None):
     parser.add_argument('--skx-emulator', type=Path,
                         help='local Intel SDE executable for exact EXP060/061 replay only')
     parser.add_argument('--output',type=Path,default=None)
+    parser.add_argument('--summary', type=Path, help='write a separate suite accounting JSON file')
     args=parser.parse_args(argv)
+    if args.summary and not args.run:
+        parser.error('--summary requires --run')
+    if args.summary and args.output and args.summary.resolve() == args.output.resolve():
+        parser.error('summary and output paths must differ')
+    if args.run and any(p.exists() for p in (args.output, args.summary) if p):
+        parser.error('refuse to overwrite existing test receipt')
     if args.jobs < 1 or (args.jobs > 1 and args.profile != 'development'):
         parser.error('jobs must be positive and parallelism is for development only')
     # Scan source metadata only once, then reuse the explicit immutable records.
@@ -326,12 +366,29 @@ def main(argv=None):
         if args.study and requested != [EXP005]:
             parser.error('exp005-history applies only to component_semantics')
         requested = [EXP005]
-    if any(n not in by_name for n in requested):
-        parser.error('unknown study requested')
-    plans = [_profile_plan(plan, args.profile) for name in requested
-             for plan in plans_from_record(args.repo, by_name[name])]
-    if not plans:
+    if not args.study and args.profile != 'exp005-history':
+        review = args.repo / 'docs' / 'RESEARCH_REVIEW.json'
+        if review.is_file() and not review.is_symlink():
+            from research_ledger import read_review
+            requested += sorted(Path(k).name for k in read_review(review)
+                                if Path(k).name not in by_name)
+    plans, missing = [], []
+    for name in requested:
+        if not re.fullmatch(r'[a-z][a-z0-9_]*', name):
+            parser.error('invalid study name')
+        record = by_name.get(name)
+        if not record or not record.tests:
+            missing.append(name)
+            continue
+        required = [f'{record.key}/{f}' for f in EMBEDDED_TESTS.get(name, ())]
+        if name in PACKAGE_TEST_FALLBACK:
+            required.append(PACKAGE_TEST_FALLBACK[name])
+        missing.extend(path for path in required if path not in record.tests)
+        plans.extend(_profile_plan(p, args.profile) for p in plans_from_record(args.repo, record))
+    if not plans and not missing:
         parser.error('no experiment tests selected')
+    if missing and not args.run:
+        parser.error('missing studies or suites: ' + ', '.join(missing))
     if args.profile == 'development' and EXP005 in requested:
         print('Development only. EXP005 historical qualification NOT RUN.')
     if not args.run:
@@ -345,8 +402,6 @@ def main(argv=None):
         return 0
     results = _execute_plans(plans, args)
     if args.output is not None:
-        if args.output.exists():
-            parser.error('refuse to overwrite existing test receipt')
         args.output.parent.mkdir(exist_ok=True,parents=True)
         with args.output.open('x',encoding='utf-8') as fp:
             json.dump([asdict(r) for r in results],fp,ensure_ascii=False,indent=2)
@@ -358,7 +413,20 @@ def main(argv=None):
         if result.study == f'{EXP005}@exp005-history' and result.status != 'PASS':
             print('EXP005 history unqualified. Check the original receipts and EXP005_ARCHIVE.',
                   file=sys.stderr)
-    return 0 if all(r.status=='PASS' for r in results) else 1
+    summary = summarize(requested, plans, results, missing)
+    summary['excluded_modules'] = ([EXP005_AUDIT] if args.profile == 'development'
+                                   and EXP005 in requested else [])
+    if args.summary:
+        args.summary.parent.mkdir(exist_ok=True, parents=True)
+        with args.summary.open('x', encoding='utf-8') as fp:
+            json.dump(dict(profile=args.profile, **summary), fp, indent=2)
+            fp.write('\n')
+    print(f'{len(requested)} studies, {len(plans)} plans, '
+          f'{len(summary["executed"])} executed, {summary["tests_run"]} tests run')
+    for key in ('missing', 'skipped', 'failed'):
+        print(f'{key}: {len(summary[key])}', ', '.join(summary[key]))
+    return 0 if (not summary['missing'] and len(summary['passed']) == len(plans)
+                 and not summary['skipped'] and not summary['failed']) else 1
 
 
 if __name__ == '__main__':

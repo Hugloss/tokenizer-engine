@@ -126,7 +126,9 @@ class DiscoveryTests(unittest.TestCase):
             (target / 'PROTOCOL_061.md').touch()
             (other / 'PROTOCOL_060.md').touch()
             (target / 'test_audit.py').write_text(
-                'import sys\nsys.path.insert(0, "experiments/automatic_context_roles")\n')
+                'import sys, unittest\nsys.path.insert(0, "experiments/automatic_context_roles")\n'
+                'class First(unittest.TestCase):\n'
+                '    def test_redirect(self): self.assertTrue(sys.path[0].endswith("automatic_context_roles"))\n')
             (other / 'test_experiment.py').write_text('raise AssertionError("wrong study")')
             (target / 'test_experiment.py').write_text(
                 'import unittest\nclass Local(unittest.TestCase):\n'
@@ -134,4 +136,4 @@ class DiscoveryTests(unittest.TestCase):
             record = next(r for r in scan_experiments(root) if r.study_id == 'EXP061')
             plan, = plans_from_record(root, record)
             outcome = execute_plan(plan)
-            self.assertEqual((outcome.status, outcome.discovered_tests), ('PASS', 1))
+            self.assertEqual((outcome.status, outcome.discovered_tests), ('PASS', 2))

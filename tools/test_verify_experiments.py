@@ -171,6 +171,41 @@ class RunnerTests(unittest.TestCase):
                          ['compiled_byte_matching','finite_state_byte_dp',
                           'causal_byte_accounting','src'])
 
+    def test_missing_skipped_and_failed_suites_do_not_hide_the_healthy_one(self):
+        def body(line):
+            return "import unittest\nclass C(unittest.TestCase):\n    def test_a(self): " + line + "\n"
+
+        create_suite(self.root, 'healthy', body=body("pass"))
+        create_suite(self.root, 'partial', body=body('self.skipTest("optional asset")'))
+        create_suite(self.root, 'broken', body=body('self.fail("broken")'))
+        empty = create_suite(self.root, 'empty', body=body("pass"))
+        (empty / "test_empty.py").write_text("import unittest\n")
+        absent = create_suite(self.root, 'absent', body=body("pass"))
+        (absent / "test_audit.py").unlink()
+        report = self.root / "summary.json"
+        receipts = self.root / "receipts.json"
+        args = ['--repo', str(self.root), '--run', '--summary', str(report),
+                '--output', str(receipts)]
+        for name in ('healthy', 'partial', 'broken', 'empty', 'absent', 'unknown'):
+            args.extend(('--study', name))
+        self.assertEqual(main(args), 1)
+        result = json.loads(report.read_text())
+        self.assertEqual(result["passed"], ["healthy"])
+        self.assertEqual(result["failed"], ["broken", "empty"])
+        self.assertEqual(result["skipped"], {"partial": 1})
+        self.assertEqual(result["missing"], ["absent", "unknown", "experiments.empty.test_empty"])
+        self.assertEqual(result["executed"], ["healthy", "partial", "broken", "empty"])
+        self.assertEqual(result["tests_run"], 4)
+        self.assertEqual(json.loads(receipts.read_text())[1]["skip_reasons"], ["optional asset"])
+
+    def test_absent_receipt_cannot_produce_a_green_run(self):
+        create_suite(self.root, 'alpha', body='import unittest\n')
+        report = self.root / 'summary.json'
+        with patch('verify_experiments._execute_plans', return_value=[]):
+            self.assertEqual(main(['--repo', str(self.root), '--run',
+                                   '--summary', str(report)]), 1)
+        self.assertEqual(json.loads(report.read_text())['missing'], ['alpha'])
+
     def test_public_package_fallback_runs_only_selected_test(self):
         path=self.root/'experiments'/'compound_snapshots'
         path.mkdir(parents=True)
