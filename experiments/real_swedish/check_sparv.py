@@ -11,8 +11,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory")
     parser.add_argument("--manifest-sha256", required=True)
+    parser.add_argument("--runtime-sha256", help="Separate verified Sparv runtime identity (required for v1)")
     args = parser.parse_args()
-    analyze = load_sparv(args.directory, manifest_sha256=args.manifest_sha256)
+    analyze = load_sparv(args.directory, manifest_sha256=args.manifest_sha256,
+                         runtime_sha256=args.runtime_sha256)
     examples = ("blåbärssoppa", "husbil", "solros", "månrobot", "trädgård", "qzxqzx")
     rows = [observe(SimpleNamespace(source_id=str(i), surface=s), analyze)
             for i, s in enumerate(examples)]

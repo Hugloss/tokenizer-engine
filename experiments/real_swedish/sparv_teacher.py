@@ -1,23 +1,14 @@
 """Offline EXP008 strict-root training adapter. No downloads or automatic fits."""
 
 from dataclasses import dataclass
-import hashlib
-from importlib.metadata import version
 import io
-import json
 import math
 from pathlib import Path
 import pickle
 import unicodedata
-from zipfile import ZipFile
 
+from sparv_guard import preflight
 from preflight import byte_offsets_for_gaps, certify, certify_training_teacher_ids
-
-
-def _check(raw, expected):
-    if hashlib.sha256(raw).hexdigest() != expected:
-        raise ValueError("teacher artifact digest mismatch")
-    return raw
 
 
 class _ModelReader(pickle.Unpickler):
@@ -40,36 +31,15 @@ class _ModelReader(pickle.Unpickler):
         return allowed[module, name]
 
 
-def load_sparv(directory, *, manifest_sha256):
-    """Pass an independently reviewed manifest digest, never one from an untrusted bundle."""
-    root = Path(directory)
-    meta = json.loads(_check((root / "provenance.json").read_bytes(), manifest_sha256))
-    names = {"sparv-5.3.1-py3-none-any.whl", "models-MIT.txt", "saldo.compound.pickle",
-             "nst_comp_pos.pickle", "stats.pickle"}
-    files = {f["name"]: f for f in meta["files"]}
-    if (meta["source_id"] != "TOK-D014" or set(files) != names
-            or len(files) != len(meta["files"]) or version("sparv") != "5.3.1"):
-        raise ValueError("unexpected teacher release")
-
-    def read(name):
-        item = files[name]
-        receipt = json.loads(_check((root / (name + ".receipt.json")).read_bytes(),
-                                    item["receipt_sha256"]))
-        raw = _check((root / name).read_bytes(), item["sha256"])
-        if (receipt["source_id"] != meta["source_id"] or receipt["original_filename"] != name
-                or receipt["sha256"] != item["sha256"] or receipt["source_url"] != item["url"]
-                or not len(raw) == receipt["bytes_verified"] == item["bytes"]):
-            raise ValueError("teacher receipt mismatch")
-        return raw
-
-    read("models-MIT.txt")
+def load_sparv(directory, *, manifest_sha256, runtime_sha256=None):
+    """Verify the entire bundle and runtime before deserializing any model."""
+    module, verified = preflight(directory, manifest_sha256, runtime_sha256)
     from sparv.modules.saldo import compound as engine
-    with ZipFile(io.BytesIO(read("sparv-5.3.1-py3-none-any.whl"))) as wheel:
-        if wheel.read("sparv/modules/saldo/compound.py") != Path(engine.__file__).read_bytes():
-            raise ValueError("installed compound implementation differs from wheel")
+    if Path(engine.__file__).resolve() != module:
+        raise ValueError("unexpected compound implementation")
 
     def model(name):
-        return _ModelReader(io.BytesIO(read(name))).load()
+        return _ModelReader(io.BytesIO(verified.pop(name))).load()
 
     # Supply the verified objects without reopening a path in Sparv's pickle loader.
     lex = object.__new__(engine.SaldoCompLexicon)
