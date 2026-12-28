@@ -120,6 +120,9 @@ def _wilson(correct: int, total: int, z: float = 1.959964) -> tuple[float, float
 def evaluate_sense_ids(cases, predict, *, inventory=None) -> SenseIdReport:
     """Score ``predict`` (occurrence, text, surface) -> SenseIdPrediction.
 
+    The callback receives only the sentence and sentence-local offsets
+    and index. Outcomes retain document-relative coordinates.
+
     Gold alignment is checked before any prediction is made: the
     number of gold IDs must equal the number of occurrences found
     in the text, so a misaligned cohort fails closed.
@@ -150,8 +153,18 @@ def evaluate_sense_ids(cases, predict, *, inventory=None) -> SenseIdReport:
         raise ValueError("empty cohort")
     outcomes: list[OccurrenceOutcome] = []
     for case_index, (case, occurrences) in enumerate(prepared):
-        for occurrence, gold in zip(occurrences, case.gold):
-            prediction = predict(occurrence, case.text, case.surface)
+        sentence_start = None
+        for occurrence, gold in zip(occurrences, case.gold, strict=True):
+            if occurrence.sentence_start != sentence_start:
+                sentence_start = occurrence.sentence_start
+                local_index = 0
+            sentence = occurrence.context(case.text)
+            local = replace(occurrence, index=local_index,
+                            start=occurrence.start - sentence_start,
+                            end=occurrence.end - sentence_start,
+                            sentence_start=0, sentence_end=len(sentence))
+            local_index += 1
+            prediction = predict(local, sentence, case.surface)
             if not isinstance(prediction, SenseIdPrediction):
                 raise TypeError("predict must return SenseIdPrediction")
             if (allowed is not None and prediction.sense_id is not None

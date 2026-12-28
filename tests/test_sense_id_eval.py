@@ -53,6 +53,26 @@ class SenseIdEvalTests(unittest.TestCase):
         self.assertEqual([o.gold for o in case3], ["bank", "bench"])
         self.assertTrue(all(o.abstained for o in case3))
 
+    def test_callback_cannot_see_other_sentences(self):
+        text = "Bänken står här. Flytta bänken och bänken."
+        case = SenseIdCase(text, "bänken", ("seat",) * 3)
+        seen = []
+
+        def predict(mention, sentence, surface):
+            seen.append((mention.index, sentence))
+            self.assertEqual(mention.context(sentence), sentence)
+            self.assertEqual(sentence[mention.start:mention.end], mention.surface)
+            self.assertEqual(mention.surface.casefold(), surface)
+            return SenseIdPrediction("seat", 0.8)
+
+        report = evaluate_sense_ids([case], predict, inventory={"bänken": ("seat",)})
+        self.assertEqual([idx for idx, _ in seen], [0, 0, 1])
+        self.assertNotIn("Flytta", seen[0][1])
+        self.assertNotIn("står", seen[1][1])
+        for i, out in enumerate(report.outcomes):
+            self.assertEqual(out.occurrence.index, i)
+            self.assertEqual(text[out.occurrence.start:out.occurrence.end], out.occurrence.surface)
+
     def test_curve_present_when_all_answered_rows_scored(self):
         report = evaluate_sense_ids(self.cases, context_predictor)
         self.assertIsNotNone(report.curve)
