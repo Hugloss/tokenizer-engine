@@ -1,10 +1,23 @@
 # Morphology relation schema (C6)
 
 Schema for C7 (lemmatization/inflection) and C8 (derivation), and for
-admitted relation data (B4). Implementation:
-`src/tokenizer_engine/morphology.py`; authored fixtures in
-`tests/test_morphology.py`. Schema only — no analysis, no accuracy
-claim; gold accuracy gates live in C7/C8.
+admitted relation data (B4). Schema: `src/tokenizer_engine/morphology.py`;
+authored fixtures in `tests/test_morphology.py`.
+
+Caller-lexicon analysis (C7/C8 mechanism controls, landed):
+`src/tokenizer_engine/morphology_analysis.py`
+(`MorphologyAnalyzer`), fixtures in
+`tests/test_morphology_analysis.py`. It emits `MorphAnalysis` /
+contract `lemma` annotations from a caller-supplied citation-form
+lexicon using bounded noun/verb/adjective inflection and
+derivation suffix inventories. A surface that is itself a lexicon
+lemma retains its identity and any explicit paradigm alternatives, blocking
+suffix guesses. Derivations
+never assert meaning equivalence; forms with no exact stem match
+abstain as `unknown`. No accuracy claim: definite `-en/-et` forms
+record definiteness only (number is suffix-ambiguous), stem-vowel
+changes (`bok`/`böcker`) abstain, and gold accuracy / held-out
+false-merge gates still live in the open C7/C8 issues.
 
 ## Relation kinds
 
