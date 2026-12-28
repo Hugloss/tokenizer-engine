@@ -1,6 +1,7 @@
 """Lexical collision abstention controls (API does not infer semantics)."""
 import unittest
 from tokenizer_engine.compounds import CompoundTokenizer, CompoundDecision
+from tokenizer_engine.contract_io import ContractPayload, dumps, loads
 
 
 class DecisionTests(unittest.TestCase):
@@ -25,6 +26,16 @@ class DecisionTests(unittest.TestCase):
         self.assertTrue(d.abstained)  # equally for intended simplex or compound
         self.assertEqual(d.safe.word,d.suggested.word)
         self.assertNotEqual(d.safe.boundaries,d.suggested.boundaries)
+
+    def test_contract_payload_round_trip_for_downstream_consumer(self):
+        # Upstream round trip only. A downstream consumer must test its own pin.
+        source, decision = self.t.decide_contract("snösväg")
+        payload = ContractPayload(source, (decision,))
+        restored = loads(dumps(payload))
+        self.assertEqual(restored, payload)
+        self.assertEqual(restored.decisions[0].suggested.annotations[0].label,
+                         "snö")
+        self.assertEqual(restored.source.sha256, source.sha256)
 
     def test_unseen_linked_word_can_still_be_segmented(self):
         d=self.t.decide("snösväg")

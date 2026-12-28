@@ -49,3 +49,15 @@
 - After publisher CSV is retrieved: verify file checksum, headers, encoding and annotation alignment; review rights, lock cohorts and numerical implementation *before fitting*. Use two cores; preserve failures, no hosted heavy Actions. A dataset infeasibility finding is itself a research result and should remain visible.
 
 **Outcome of this cycle: research-source discovery and experimental risk specification complete, but performance evaluation NOT STARTED. No tokenizer model is promoted.**
+
+
+## Integration note after the historical source review
+
+The historical non-teacher runs remain provisional. The proposed branch
+reported an exploratory 60-compound and 447-control root split. That raw
+count combines controls and omits the later exposure exclusions. It cannot
+qualify the strict evaluation. The [teacher adapter](AMENDMENT_008_TEACHER.md)
+has passed authored checks with verified external models. Before any real
+comparison, verify [permission scope](../../docs/PERMISSIONS_DISPOSITION.md),
+frozen eligible counts and teacher coverage separately. No historical
+approval is extended by this note.

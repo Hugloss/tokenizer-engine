@@ -78,3 +78,26 @@ that the isolated verifier replays at explicitly pinned revisions. All
 twelve of those historical replay plans passed in isolation. Running
 pytest on current files cannot substitute for that replay. Do not refresh
 receipt pins to make the working-tree checks pass.
+
+## Integration of the additional evaluation tools
+
+The counts above describe the #171 revision. The following additions
+from the older branch have separate scope. Keep the shared import
+isolation and complete collection checks instead of restricting pytest
+to package tests. Keep the integrated [Sparv guard](../experiments/real_swedish/SPARV_ENVIRONMENT.md)
+and its independent runtime identity checks.
+
+- **#157** adds an independent receipt consistency checker. See its
+  [historical summary and limits](../experiments/compound_allomorphs/AUDIT_INDEPENDENT_063.md).
+  The real-data study remains on hold.
+- **#158 and #159** add [caller-lexicon morphology](MORPHOLOGY_RELATIONS.md).
+  Both still need separately authorized held-out measurements.
+- **#162** adds an [occurrence-level sense-ID scorer](SENSE_ID_EVALUATION_PROTOCOL.md).
+  An untouched sense cohort and independent receipt audit are outstanding.
+  The segmentation split does not establish sense cohort eligibility.
+- **#112** adds a producer and preserves the [reported public diagnostic](EVALSHOT_PRODUCER_RUN_2026-12-28.md).
+  The model revision remains unattested. EvalShot owns scoring.
+- **#163** adds an upstream serialization smoke test only. Downstream
+  dependency and payload verification belong in the consumer repository.
+- **#166** records the [later scope summary and caveats](PERMISSIONS_DISPOSITION.md).
+  No training, retention or deletion status is inferred here.
