@@ -51,6 +51,8 @@ EVALSHOT_COMMIT = "db3e2c764439b36a8e6db4eeed54768c3ad81225"
 PROMPT_VERSION = "evalshot-producer-v1"
 MAX_INPUT_BYTES = 1_000_000
 MAX_LINE_BYTES = 16_384
+MAX_OUTPUT_TOKENS = 512
+REASONING_EFFORTS = ("low", "medium", "high")
 ARMS = ("original", "swapped")
 _LOOPBACK_HOSTS = frozenset(("localhost", "127.0.0.1", "::1"))
 # Hosted mode is opt-in per run: the operator supplies the exact
@@ -323,7 +325,13 @@ def _default_transport(endpoint: str, timeout: float, *,
         except (urllib.error.URLError, OSError, ValueError):
             raise ValueError("model request failed") from None
         try:
-            return payload["choices"][0]["message"]["content"]
+            choices = payload["choices"]
+            if not isinstance(choices, list) or len(choices) != 1:
+                raise ValueError("expected one completion")
+            choice = choices[0]
+            if not isinstance(choice, dict) or choice.get("finish_reason", "stop") != "stop":
+                raise ValueError("incomplete model response")
+            return choice["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
             raise ValueError("malformed local model response") from exc
     return transport
@@ -339,6 +347,7 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
                         hosted: bool = False,
                         api_key_file: str | Path | None = None,
                         hosted_base: str | None = None,
+                        reasoning_effort: str | None = None,
                         pin: SuitePin | None = None) -> dict:
     """Run one bounded local-model request per admitted row.
 
@@ -349,7 +358,8 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
     ``chat_template_kwargs.enable_thinking=False`` (vLLM thinking
     models); servers that ignore it still answer the fixed prompt.
     ``receipt_path`` additionally persists the receipt JSON,
-    create-once. Grading is EvalShot's job.
+    create-once. The effort option is a request, never proof of how a
+    backend spent its budget. Grading is EvalShot's job.
     """
     if pin is not None and (transport is None or pin.suite != suite or suite in SUITE_PINS):
         raise ValueError("custom pins require a separate fixture suite and injected transport")
@@ -373,15 +383,18 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
         raise ValueError("hosted mode requires api_key_file")
     validate_endpoint(endpoint, hosted=hosted, api_key=api_key,
                       hosted_base=hosted_base)
-    if type(model) is not str or not model or model != model.strip():
-        raise ValueError("model must be a nonempty name")
+    _bounded_text(model, "model")
     if type(timeout) not in (int, float) or not 0 < timeout <= 120:
         raise ValueError("timeout must be within (0, 120] seconds")
     if type(disable_thinking) is not bool:
         raise TypeError("disable_thinking must be a boolean")
-    if type(max_tokens) is not int or not 1 <= max_tokens <= 128:
-        raise ValueError("max_tokens must be within 1..128 (answers are "
-                         "single-token choices)")
+    if type(max_tokens) is not int or not 1 <= max_tokens <= MAX_OUTPUT_TOKENS:
+        raise ValueError(f"max_tokens must be within 1..{MAX_OUTPUT_TOKENS}")
+    if reasoning_effort is not None:
+        if type(reasoning_effort) is not str or reasoning_effort not in REASONING_EFFORTS:
+            raise ValueError("reasoning_effort must be low, medium or high")
+        if disable_thinking:
+            raise ValueError("reasoning_effort conflicts with disable_thinking")
     budget = resolved.rows if max_requests is None else max_requests
     if type(budget) is not int or budget < resolved.rows:
         raise ValueError("request budget below the full cohort size")
@@ -408,6 +421,8 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
             }
             if disable_thinking:
                 request["chat_template_kwargs"] = {"enable_thinking": False}
+            if reasoning_effort is not None:
+                request["reasoning_effort"] = reasoning_effort
             content = send(request)
             predictions.append({
                 "id": row["id"], "arm": row["arm"],
@@ -426,6 +441,7 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
             "endpoint": endpoint,
             "timeout_seconds": float(timeout),
             "disable_thinking": disable_thinking,
+            "reasoning_effort": reasoning_effort,
             "max_tokens": max_tokens,
             "hosted": hosted,
             "endpoint_host": urlparse(endpoint).hostname,
@@ -476,11 +492,13 @@ def main(argv=None) -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--max-requests", type=int, default=None)
-    parser.add_argument("--disable-thinking", action="store_true",
-                        help="send chat_template_kwargs.enable_thinking=False")
+    thinking = parser.add_mutually_exclusive_group()
+    thinking.add_argument("--disable-thinking", action="store_true",
+                          help="send chat_template_kwargs.enable_thinking=False")
+    thinking.add_argument("--reasoning-effort", choices=REASONING_EFFORTS,
+                          help="request a backend effort level (omitted by default)")
     parser.add_argument("--max-tokens", type=int, default=16,
-                        help="per-request output bound (answers are "
-                             "single-token choices)")
+                        help=f"per-request output limit (1..{MAX_OUTPUT_TOKENS}, default 16)")
     parser.add_argument("--hosted", action="store_true",
                         help="use the operator-supplied on-prem https "
                              "base (requires --hosted-base and "
@@ -508,7 +526,8 @@ def main(argv=None) -> int:
         max_tokens=args.max_tokens,
         hosted=args.hosted,
         api_key_file=args.api_key_file,
-        hosted_base=args.hosted_base)
+        hosted_base=args.hosted_base,
+        reasoning_effort=args.reasoning_effort)
     print(json.dumps({key: receipt[key] for key in (
         "suite", "requests", "prompt_version", "model_attested", "hosted")}, sort_keys=True))
     return 0

@@ -13,12 +13,9 @@ rationale was used, copied or scored here.
   manifests, fixed prompt `evalshot-producer-v1`, one request
   per row, `temperature: 0`, `max_tokens: 16`,
   `--disable-thinking`).
-- Model: `gemma4`, requested via an operator-supplied on-prem
-  hosted endpoint (`--hosted --hosted-base <base>`, API key via
-  file, header only; the host is not recorded in this repo).
-  **Model identity is requested, not attested**
-  (`model_attested: false` in both receipts). No loopback
-  server was running; loopback admission was not weakened.
+- The operator requested a model at an explicitly supplied endpoint.
+  The receipts do not attest the model revision. Operational identifiers
+  and connection details are omitted.
 - Predictions and receipts were written create-once to private
   local storage, never committed.
 

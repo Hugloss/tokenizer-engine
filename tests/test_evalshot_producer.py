@@ -5,6 +5,8 @@ No EvalShot source, gold or rationale is embedded; the pinned
 production manifests are verified by SHA-256 at run time, never
 copied into this repository. Fake transports only -- no model.
 """
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import hashlib
 import http.server
 import json
@@ -133,6 +135,8 @@ class ProduceTests(unittest.TestCase):
     def test_happy_path_writes_create_once_predictions(self):
         receipt = self.run_produce()
         self.assertEqual(receipt["requests"], 4)
+        self.assertTrue(all(c["max_tokens"] == 16 and "reasoning_effort" not in c
+                            for c in self.calls))
         self.assertFalse(receipt["model_attested"])
         lines = self.out.read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(lines), 4)
@@ -152,6 +156,54 @@ class ProduceTests(unittest.TestCase):
         self.assertTrue(all(call["max_tokens"] == 8 for call in self.calls))
         with self.assertRaisesRegex(ValueError, "max_tokens"):
             self.run_produce(max_tokens=0, transport=self.transport())
+
+    def test_effort_round_trip_and_token_headroom(self):
+        for level in ("low", "medium", "high", None):
+            with self.subTest(level=level):
+                self.calls.clear()
+                dest = Path(self.tmp.name) / str(level)
+                sidecar = dest.with_suffix(".json")
+                receipt = self.run_produce(
+                    output_path=dest, receipt_path=sidecar, max_tokens=512,
+                    reasoning_effort=level)
+                self.assertEqual(len(self.calls), 4)
+                for request in self.calls:
+                    self.assertEqual(request["max_tokens"], 512)
+                    self.assertEqual("reasoning_effort" in request, level is not None)
+                    self.assertEqual(request.get("reasoning_effort"), level)
+                self.assertEqual(receipt["reasoning_effort"], level)
+                self.assertEqual(json.loads(sidecar.read_bytes())["reasoning_effort"], level)
+
+    def test_invalid_budget_or_effort_precedes_transport(self):
+        for options in ({"max_tokens": 513}, {"max_tokens": True},
+                        {"reasoning_effort": "extreme"}, {"reasoning_effort": []},
+                        {"reasoning_effort": "low", "disable_thinking": True}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.run_produce(**options)
+        self.assertEqual(self.calls, [])
+        self.assertFalse(self.out.exists())
+
+    def test_cli_effort_and_private_metadata(self):
+        inp = self.out.with_suffix(".inputs")
+        inp.write_bytes(self.raw)
+        args = ["--suite", "ling001", "--model", "private-fixture",
+                "--inputs", str(inp), "--output", str(self.out),
+                "--endpoint", "http://127.0.0.1/v1/chat/completions",
+                "--reasoning-effort", "low", "--max-tokens", "512"]
+        stream = io.StringIO()
+        with patch("tokenizer_engine.evalshot_producer.produce_predictions") as produce:
+            produce.return_value = dict(suite="ling001", requests=48, prompt_version="fixture",
+                                        model_attested=False, hosted=False,
+                                        model_requested="private-fixture", output_path=str(self.out))
+            with redirect_stdout(stream):
+                self.assertEqual(main(args), 0)
+            self.assertEqual(produce.call_args.kwargs["reasoning_effort"], "low")
+            self.assertEqual(produce.call_args.kwargs["max_tokens"], 512)
+            self.assertNotIn("private-fixture", stream.getvalue())
+            self.assertNotIn(str(self.out), stream.getvalue())
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                main(args + ["--disable-thinking"])
+            produce.assert_called_once()
 
     def test_disable_thinking_and_receipt_sidecar(self):
         receipt_file = Path(self.tmp.name) / "receipt.json"
@@ -263,7 +315,7 @@ class HostedModeTests(unittest.TestCase):
                 return "a"
 
             receipt = produce_predictions(
-                raw, "synthetic", endpoint=self.HOSTED, model="gemma4",
+                raw, "synthetic", endpoint=self.HOSTED, model="test-model",
                 output_path=out, transport=send, hosted=True,
                 api_key_file=key_file, hosted_base=self.BASE,
                 pin=make_pin(raw))
@@ -283,6 +335,16 @@ class HostedModeTests(unittest.TestCase):
 
 class LoopbackTransportTests(unittest.TestCase):
     """Default urllib transport against a fake local HTTP server."""
+
+    def test_truncated_choice_is_not_a_completed_answer(self):
+        from tokenizer_engine.evalshot_producer import _default_transport
+        with patch("urllib.request.build_opener") as factory:
+            response = factory.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = b'{"choices":[{"finish_reason":"length","message":{"content":"a"}}]}'
+            send = _default_transport("http://127.0.0.1/v1/chat/completions", 1.0)
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                send({})
+            factory.return_value.open.assert_called_once()
 
     def test_default_transport_round_trip(self):
         requests = []
