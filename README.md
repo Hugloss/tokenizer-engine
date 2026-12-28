@@ -197,6 +197,56 @@ uv run --locked --extra research python -m pytest -q experiments/correction_guar
 
 The optional neural tests require PyTorch. The tests include independent exhaustive enumeration, gradient checks, padding invariance, and strict Unicode round trips. Model research and evaluation datasets are not included in this library package.
 
+### Pytest scope and isolated research checks
+
+For full discovery use the development group (pytest) **and** the research
+extra (CPU Torch on Linux x86-64, NumPy, scikit-learn, Morfessor, SentencePiece,
+protobuf and threadpoolctl). The teacher extra belongs in its own environment.
+A dev-only installation does not supply neural dependencies. Running uv
+without the research extra can remove them even after an earlier sync.
+
+From the repository root, use a fresh output directory for each run.
+
+```bash
+uv sync --locked --extra research
+uv run --locked --extra research python -B -m pytest --collect-only -q
+uv run --locked --extra research python -B -m pytest -q tests
+uv run --locked --extra research python -B -m pytest -q tools
+uv run --locked --extra research python -B -m pytest -q benchmarks experiments/test_*.py
+uv run --locked --extra research python -B -m pytest -q experiments/compiled_byte_matching
+uv run --locked --extra research python -B -m pytest -q tests tools experiments benchmarks
+```
+
+Default pytest discovery includes all four trees. It also collects the
+embedded unittest modules named in the research ledger. The collection
+regression checks unique node IDs and compares the files with the source
+inventory. Tests sharing a directory retain their own bare helper imports.
+Study-specific dependencies come from [one path map](tools/study_paths.py).
+Scoping limits import collisions in a shared interpreter. Use the independent
+runner for qualification and avoid treating combined pytest as a replay of
+historical sources.
+
+The runner below starts fresh processes for the directory-keyed studies,
+including package fallback suites and historical/current splits. It does
+not include standalone benchmark, top-level experiment or tooling tests.
+A study can generate multiple plans. Run this from a clean Git checkout.
+
+```bash
+report_dir=$(mktemp -d)
+uv run --locked --extra research python -B tools/verify_experiments.py --run \
+  --summary "$report_dir/summary.json" --output "$report_dir/receipts.json"
+```
+
+The summary lists requested studies, planned and executed suites, failures,
+missing inventories or receipts, skips and explicit profile exclusions.
+Per-plan receipts retain counts, module inventory for study-local suites,
+skip reasons and log tails. Executed means at least one test ran, including
+failed tests. Counts may include repeated focused package checks.
+Missing studies, empty test modules, failures, timeouts and skipped tests
+prevent a complete pass. Skip events can refer to an entire unittest class.
+See [issue 171 verification](docs/ISSUE_CLOSURE_REVIEW.md) for measured
+scopes, known historical failures and differences between the two runners.
+
 ### Offline development
 
 After local dependency setup, use this focused loop for EXP005. It runs the
