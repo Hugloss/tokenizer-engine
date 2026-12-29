@@ -18,6 +18,18 @@ else:
 PROTOCOL = "docs/MORPHOLOGY_EVALUATION_V1.md"
 
 
+def _check_keys(value):
+    # JSON serialization would silently turn numeric lexemes into strings.
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if type(key) is not str:
+                raise TypeError("configuration keys must be strings")
+            _check_keys(child)
+    elif isinstance(value, (tuple, list)):
+        for child in value:
+            _check_keys(child)
+
+
 def _encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True,
                       separators=(",", ":"), allow_nan=False).encode()
@@ -31,8 +43,10 @@ def authored_receipt(cases, distinct_pairs, *, analyzer, baseline, candidate,
     cases = tuple(cases)
     pairs = tuple(distinct_pairs)
     cohort = _encode(dict(cases=[asdict(c) for c in cases], distinct_pairs=pairs))
-    configs = {name: _encode(settings) for name, settings in (
-        ("analyzer", analyzer), ("baseline", baseline), ("candidate", candidate))}
+    configs = {}
+    for name, settings in (("analyzer", analyzer), ("baseline", baseline), ("candidate", candidate)):
+        _check_keys(settings)
+        configs[name] = _encode(settings)
     report = evaluate(cases, pairs,
                       analyzer=MorphologyAnalyzer(**json.loads(configs["analyzer"])),
                       baseline=CompoundTokenizer(**json.loads(configs["baseline"])),

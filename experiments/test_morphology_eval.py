@@ -81,6 +81,11 @@ class MorphologyEvaluationTests(unittest.TestCase):
         def run(rows=(self.house, self.derived), pairs=(("hus", "bilar"),), **overrides):
             return authored_receipt(rows, pairs, **(options | overrides))
 
+        for change in (dict(analyzer=dict(lexicon={12: "noun"})),
+                       dict(baseline=dict(frequencies={12: 100})),
+                       dict(candidate=dict(frequencies={12: 100}))):
+            with self.assertRaisesRegex(TypeError, "configuration keys"):
+                run(**change)
         failed = run()
         self.assertEqual(json.loads(json.dumps(failed)), run())
         self.assertNotIn("snabb", json.dumps(failed))

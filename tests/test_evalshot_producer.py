@@ -174,6 +174,23 @@ class ProduceTests(unittest.TestCase):
                 self.assertEqual(receipt["reasoning_effort"], level)
                 self.assertEqual(json.loads(sidecar.read_bytes())["reasoning_effort"], level)
 
+    def test_unserializable_request_budget_precedes_transport(self):
+        import sys
+        limit = sys.get_int_max_str_digits()
+        if limit:
+            with self.assertRaisesRegex(ValueError, "receipt metadata"):
+                self.run_produce(max_requests=10 ** limit, receipt_path=self.out.with_suffix(".json"))
+            self.assertEqual(self.calls, [])
+
+    def test_unencodable_receipt_fails_before_transport(self):
+        sidecar = self.out.with_suffix(".json")
+        for options in (dict(output_path=self.out.with_name("pred-\udcff"), receipt_path=sidecar),
+                        dict(receipt_path=self.out.with_name("receipt-\udcff"))):
+            with self.assertRaisesRegex(ValueError, "receipt metadata"):
+                self.run_produce(**options)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(list(self.out.parent.iterdir()), [])
+
     def test_invalid_budget_or_effort_precedes_transport(self):
         for options in ({"max_tokens": 513}, {"max_tokens": True},
                         {"reasoning_effort": "extreme"}, {"reasoning_effort": []},

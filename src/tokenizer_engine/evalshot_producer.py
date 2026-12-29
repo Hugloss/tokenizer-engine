@@ -407,6 +407,32 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
     output = Path(output_path)
     receipt_file = Path(receipt_path) if receipt_path is not None else None
     paths = [output] if receipt_file is None else [output, receipt_file]
+    receipt = {
+        "suite": resolved.suite,
+        "evalshot_commit": EVALSHOT_COMMIT,
+        "inputs_sha256": resolved.sha256,
+        "prompt_version": PROMPT_VERSION,
+        "model_requested": model,
+        "model_revision_requested": model_revision,
+        "model_revision_attested": None,
+        "model_attested": False,
+        "max_requests": budget,
+        "endpoint": endpoint,
+        "timeout_seconds": float(timeout),
+        "disable_thinking": disable_thinking,
+        "reasoning_effort": reasoning_effort,
+        "max_tokens": max_tokens,
+        "hosted": hosted,
+        "endpoint_host": urlparse(endpoint).hostname,
+        "output_path": str(output),
+    }
+    # Only the row count and output digest remain unknown before inference.
+    try:
+        json.dumps(receipt, ensure_ascii=False).encode("utf-8")
+        if receipt_file is not None:
+            str(receipt_file).encode("utf-8")
+    except ValueError:
+        raise ValueError("receipt metadata must be encodable as UTF-8 JSON") from None
     if len({p.resolve() for p in paths}) != len(paths):
         raise ValueError("prediction and receipt destinations must differ")
     if any(os.path.lexists(p) for p in paths):
@@ -437,27 +463,8 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
         rendered = "".join(
             json.dumps(prediction, ensure_ascii=False, sort_keys=True) + "\n"
             for prediction in predictions)
-        receipt = {
-            "suite": resolved.suite,
-            "evalshot_commit": EVALSHOT_COMMIT,
-            "inputs_sha256": resolved.sha256,
-            "prompt_version": PROMPT_VERSION,
-            "model_requested": model,
-            "model_revision_requested": model_revision,
-            "model_revision_attested": None,
-            "model_attested": False,
-            "max_requests": budget,
-            "endpoint": endpoint,
-            "timeout_seconds": float(timeout),
-            "disable_thinking": disable_thinking,
-            "reasoning_effort": reasoning_effort,
-            "max_tokens": max_tokens,
-            "hosted": hosted,
-            "endpoint_host": urlparse(endpoint).hostname,
-            "requests": len(predictions),
-            "output_path": str(output),
-            "output_sha256": hashlib.sha256(rendered.encode("utf-8")).hexdigest(),
-        }
+        receipt["requests"] = len(predictions)
+        receipt["output_sha256"] = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
         staged[0].write(rendered)
         if receipt_file is not None:
             staged[1].write(json.dumps(receipt, ensure_ascii=False, sort_keys=True) + "\n")
