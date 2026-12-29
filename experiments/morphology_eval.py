@@ -50,7 +50,10 @@ def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
         raise ValueError("empty or duplicate surface cohort")
     pairs = []
     seen = set()
-    for left, right in distinct_pairs:
+    for pair in distinct_pairs:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError("invalid pair")
+        left, right = pair
         if not all(type(t) is str and t.strip() for t in (left, right)):
             raise ValueError("invalid pair")
         key = frozenset((left, right))
@@ -83,6 +86,7 @@ def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
                     counts["base"] += 1
                     counts["exact"] += r.features == row.features
         report[kind] = dict(total=n, unknown=counts["unknown"], ambiguous=counts["ambiguous"],
+                            coverage=_rate(n - counts["unknown"] - counts["ambiguous"], n),
                             base_correct=counts["base"], exact_correct=counts["exact"],
                             base_accuracy=_rate(counts["base"], n),
                             exact_accuracy=_rate(counts["exact"], n))
@@ -113,5 +117,6 @@ def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
         total=n, introduced=splits["introduced"], removed=splits["removed"],
         delta=_rate(splits["introduced"] - splits["removed"], n),
         **{arm: dict(count=splits[arm], rate=_rate(splits[arm], n),
-                     partial=splits[arm + "_partial"]) for arm in ("baseline", "candidate")})
+                     partial=splits[arm + "_partial"],
+                     partial_rate=_rate(splits[arm + "_partial"], n)) for arm in ("baseline", "candidate")})
     return report

@@ -174,6 +174,23 @@ class ProduceTests(unittest.TestCase):
                 self.assertEqual(receipt["reasoning_effort"], level)
                 self.assertEqual(json.loads(sidecar.read_bytes())["reasoning_effort"], level)
 
+    def test_unserializable_request_budget_precedes_transport(self):
+        import sys
+        limit = sys.get_int_max_str_digits()
+        if limit:
+            with self.assertRaisesRegex(ValueError, "receipt metadata"):
+                self.run_produce(max_requests=10 ** limit, receipt_path=self.out.with_suffix(".json"))
+            self.assertEqual(self.calls, [])
+
+    def test_unencodable_receipt_fails_before_transport(self):
+        sidecar = self.out.with_suffix(".json")
+        for options in (dict(output_path=self.out.with_name("pred-\udcff"), receipt_path=sidecar),
+                        dict(receipt_path=self.out.with_name("receipt-\udcff"))):
+            with self.assertRaisesRegex(ValueError, "receipt metadata"):
+                self.run_produce(**options)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(list(self.out.parent.iterdir()), [])
+
     def test_invalid_budget_or_effort_precedes_transport(self):
         for options in ({"max_tokens": 513}, {"max_tokens": True},
                         {"reasoning_effort": "extreme"}, {"reasoning_effort": []},
@@ -183,12 +200,37 @@ class ProduceTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertFalse(self.out.exists())
 
+    def test_local_ling001_requires_explicit_budget_revision_and_private_record(self):
+        sidecar = self.out.with_suffix(".json")
+        options = dict(endpoint="http://127.0.0.1/v1/chat/completions",
+                       model="fixture", output_path=self.out, transport=self.transport(),
+                       model_revision="private-rev", receipt_path=sidecar, max_requests=4)
+        pin = SuitePin("ling001", self.pin.sha256, self.pin.case_ids, self.pin.rows)
+        with patch("tokenizer_engine.evalshot_producer.SUITE_PINS", {"ling001": pin}):
+            for change in (dict(model_revision=None), dict(model_revision=" "),
+                           dict(max_requests=None), dict(max_requests=3), dict(receipt_path=None)):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    produce_predictions(self.raw, "ling001", **(options | change))
+                self.assertEqual(self.calls, [])
+                self.assertFalse(sidecar.exists())
+                self.assertFalse(self.out.exists())
+            produce_predictions(self.raw, "ling001", **options)
+        record = json.loads(sidecar.read_text())
+        self.assertEqual(record["max_requests"], 4)
+        self.assertEqual(record["model_revision_requested"], "private-rev")
+        self.assertIsNone(record["model_revision_attested"])
+        self.assertFalse(record["model_attested"])
+        self.assertNotIn("private-rev", self.out.read_text())
+        self.assertNotIn("private-rev", json.dumps(self.calls))
+
     def test_cli_effort_and_private_metadata(self):
         inp = self.out.with_suffix(".inputs")
         inp.write_bytes(self.raw)
         args = ["--suite", "ling001", "--model", "private-fixture",
                 "--inputs", str(inp), "--output", str(self.out),
                 "--endpoint", "http://127.0.0.1/v1/chat/completions",
+                "--model-revision", "private-rev", "--max-requests", "48",
+                "--receipt", str(self.out.with_suffix(".json")),
                 "--reasoning-effort", "low", "--max-tokens", "512"]
         stream = io.StringIO()
         with patch("tokenizer_engine.evalshot_producer.produce_predictions") as produce:
@@ -199,6 +241,8 @@ class ProduceTests(unittest.TestCase):
                 self.assertEqual(main(args), 0)
             self.assertEqual(produce.call_args.kwargs["reasoning_effort"], "low")
             self.assertEqual(produce.call_args.kwargs["max_tokens"], 512)
+            self.assertEqual(produce.call_args.kwargs["model_revision"], "private-rev")
+            self.assertNotIn("private-rev", stream.getvalue())
             self.assertNotIn("private-fixture", stream.getvalue())
             self.assertNotIn(str(self.out), stream.getvalue())
             with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
@@ -345,6 +389,9 @@ class LoopbackTransportTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 send({})
             factory.return_value.open.assert_called_once()
+            response.read.return_value = b'{"choices":[{"message":{"content":"a"}}]}'
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                send({})
 
     def test_default_transport_round_trip(self):
         requests = []
@@ -353,7 +400,7 @@ class LoopbackTransportTests(unittest.TestCase):
             def do_POST(self):
                 length = int(self.headers["Content-Length"])
                 requests.append(json.loads(self.rfile.read(length)))
-                body = json.dumps({"choices": [{"message": {
+                body = json.dumps({"choices": [{"finish_reason": "stop", "message": {
                     "content": "b"}}]}).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
