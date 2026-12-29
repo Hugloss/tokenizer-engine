@@ -219,6 +219,24 @@ class RunnerTests(unittest.TestCase):
         result=execute_plan(plan,affinity=self._two_cpus())
         self.assertEqual((result.status,result.discovered_tests),('PASS',1))
 
+    def test_checkpoint_runtime_is_explicit_and_study_local(self):
+        import sys
+        python = self.root / 'isolated-python'
+        python.symlink_to(sys.executable)
+        for study in ('automatic_context_roles', 'factorized_context_roles', 'alpha'):
+            expected = sys.executable if study == 'alpha' else str(python)
+            create_suite(self.root, study, body=(
+                'import sys, unittest\nclass C(unittest.TestCase):\n'
+                f' def test_runtime(self): self.assertEqual(sys.executable, {expected!r})\n'))
+            plan = plan_test(self.root, study)
+            result = execute_plan(plan, checkpoint_python=python, affinity=self._two_cpus())
+            self.assertEqual(result.status, 'PASS', result.stderr_tail)
+            self.assertEqual(result.module_counts, ((f'experiments.{study}.test_audit', 1),))
+        python.unlink()
+        with self.assertRaisesRegex(ValueError, 'checkpoint interpreter'):
+            execute_plan(plan_test(self.root, 'automatic_context_roles'),
+                         checkpoint_python=python, affinity=self._two_cpus())
+
     def test_syntax_error_fails_not_qualified(self):
         create_suite(self.root,'alpha',body='import unittest\nclass C(\n')
         result=execute_plan(plan_test(self.root,'alpha'),affinity=self._two_cpus())

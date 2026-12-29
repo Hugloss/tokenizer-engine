@@ -18,9 +18,14 @@ import shutil
 import subprocess
 import sys
 
-from study_paths import DEPENDENCIES
-from frozen_replay import REPLAY_COMMITS, replay_tree
-from research_ledger import EMBEDDED_TESTS, PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
+if __package__:
+    from .study_paths import DEPENDENCIES
+    from .frozen_replay import REPLAY_COMMITS, historical_modules, replay_tree
+    from .research_ledger import EMBEDDED_TESTS, PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
+else:
+    from study_paths import DEPENDENCIES
+    from frozen_replay import REPLAY_COMMITS, historical_modules, replay_tree
+    from research_ledger import EMBEDDED_TESTS, PACKAGE_TEST_FALLBACK, StudyRecord, scan_experiments
 
 MODULE_COMMAND = (sys.executable, str(Path(__file__).with_name('study_unittest.py').resolve()))
 CHECKPOINT_STUDIES = frozenset(('automatic_context_roles', 'factorized_context_roles'))
@@ -115,11 +120,7 @@ def _split_replay(plan: TestPlan) -> tuple[TestPlan, ...]:
     if plan.study not in REPLAY_COMMITS:
         return (plan,)
     modules = plan.command[len(MODULE_COMMAND):]
-    audit = f'experiments.{plan.study}.test_audit'
-    frozen = {audit}
-    if plan.study == 'source_only_lexical':
-        # The grid itself is pinned in the EXP022 source inventory.
-        frozen.add('experiments.source_only_lexical.test_lexical_source_grid')
+    frozen = historical_modules(plan.study)
     if not frozen.issubset(modules):
         # Planning can inspect incomplete trees. Replay will reject missing files.
         return (plan,)
@@ -206,7 +207,8 @@ def _profile_plan(plan: TestPlan, profile: str) -> TestPlan:
 
 def execute_plan(plan: TestPlan, *, hash_seed: str = '0', timeout: int = 120,
                  affinity: tuple[int, ...] | None = None,
-                 skx_emulator: Path | None = None) -> TestReceipt:
+                 skx_emulator: Path | None = None,
+                 checkpoint_python: Path | None = None) -> TestReceipt:
     """Refuse to call zero tests or skipped tests a complete pass."""
     if type(timeout) is not int or not 1 <= timeout <= 3600:
         raise ValueError('invalid per-suite timeout')
@@ -234,8 +236,18 @@ def execute_plan(plan: TestPlan, *, hash_seed: str = '0', timeout: int = 120,
             return TestReceipt(plan.study, 'FAIL', 0, 0, None, affinity, '',
                                f'Cannot verify pinned source: {exc}', revision)
     prefix = _emulator_prefix(plan.study, skx_emulator)
+    plan = _checkpoint_runtime(plan, checkpoint_python)
     result = _run(plan, affinity, hash_seed, timeout, prefix)
     return replace(result, emulated_skx=bool(prefix))
+
+
+def _checkpoint_runtime(plan, python):
+    if python is None or plan.study not in CHECKPOINT_STUDIES:
+        return plan
+    # Preserve the virtual environment path, including its interpreter symlink.
+    if not python.is_file() or not os.access(python, os.X_OK):
+        raise ValueError('checkpoint interpreter must be an executable file')
+    return replace(plan, command=(str(python.absolute()), *plan.command[1:]))
 
 
 def _emulator_prefix(study, executable):
@@ -258,7 +270,7 @@ def _run(plan, affinity, hash_seed, timeout, prefix):
                            str(exc.stdout or '')[-4000:],str(exc.stderr or '')[-4000:])
     modules = ()
     reasons = ()
-    if plan.command[:len(MODULE_COMMAND)] == MODULE_COMMAND:
+    if plan.command[1:len(MODULE_COMMAND)] == MODULE_COMMAND[1:]:
         reports = [line.removeprefix('STUDY_RESULT ') for line in completed.stderr.splitlines()
                    if line.startswith('STUDY_RESULT ')]
         if len(reports) != 1:
@@ -308,7 +320,7 @@ def summarize(requested, plans, results, missing):
 
 def _execute_plans(plans, args):
     options = dict(hash_seed=args.hash_seed, timeout=args.timeout,
-                   skx_emulator=args.skx_emulator)
+                   skx_emulator=args.skx_emulator, checkpoint_python=args.checkpoint_python)
     if args.jobs == 1:
         return [execute_plan(plan, **options) for plan in plans]
 
@@ -345,6 +357,8 @@ def main(argv=None):
     parser.add_argument('--jobs', type=int, default=1,
                         help='parallel development plans, each with a separate CPU pair')
     parser.add_argument('--hash-seed',default='0')
+    parser.add_argument('--checkpoint-python', type=Path,
+                        help='isolated Python for EXP060/061 only (preserves the research environment)')
     parser.add_argument('--skx-emulator', type=Path,
                         help='local Intel SDE executable for exact EXP060/061 replay only')
     parser.add_argument('--output',type=Path,default=None)
@@ -397,7 +411,8 @@ def main(argv=None):
             paths = os.pathsep.join(p.pythonpath)
             if p.study in REPLAY_COMMITS:
                 paths = paths.replace(p.root, '<temporary checkout>')
-            command = _emulator_prefix(p.study, args.skx_emulator) + p.command
+            runtime = _checkpoint_runtime(p, args.checkpoint_python)
+            command = _emulator_prefix(p.study, args.skx_emulator) + runtime.command
             print(f"DRY RUN {p.study} [{source}]: PYTHONPATH={shlex.quote(paths)} {shlex.join(command)}")
         return 0
     results = _execute_plans(plans, args)
