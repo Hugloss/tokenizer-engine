@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from frozen_replay import REPLAY_COMMITS
+from frozen_replay import REPLAY_COMMITS, historical_modules
 from research_ledger import scan_experiments
 from verify_experiments import execute_plan, plans_from_record
 
@@ -77,6 +77,26 @@ class ReplayTests(unittest.TestCase):
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_historical_and_live_modules_never_share_source_context(self):
+        repo = Path(__file__).resolve().parents[1]
+        records = {Path(r.key).name: r for r in scan_experiments(repo)}
+        for name in ('adaptive_pair_fusion', 'contextual_variant_retrieval',
+                     'siamese_lexical_embeddings', 'six_view_neural_fusion',
+                     'swedish_ascii_variants', 'swedish_initial_sound',
+                     'variant_source_agreement', 'exact_prefix_keys', 'source_only_lexical'):
+            with self.subTest(study=name):
+                frozen, *others = plans_from_record(repo, records[name])
+                expected = {f'experiments.{name}.test_audit'}
+                if name == 'exact_prefix_keys':
+                    expected.add(f'experiments.{name}.test_audit_replay')
+                if name == 'source_only_lexical':
+                    expected.add(f'experiments.{name}.test_lexical_source_grid')
+                    self.assertIn('experiments.source_only_lexical.test_current_grid',
+                                  others[0].command)
+                self.assertEqual(historical_modules(name), expected)
+                self.assertEqual(set(frozen.command[2:]), expected)
+                self.assertFalse(any(expected.intersection(p.command) for p in others))
+
     def test_real_inventory_has_disjoint_complete_test_plans(self):
         repo = Path(__file__).resolve().parents[1]
         records = {Path(r.key).name: r for r in scan_experiments(repo)}
