@@ -222,9 +222,11 @@ embedded unittest modules named in the research ledger. The collection
 regression checks unique node IDs and compares the files with the source
 inventory. Tests sharing a directory retain their own bare helper imports.
 Study-specific dependencies come from [one path map](tools/study_paths.py).
-Scoping limits import collisions in a shared interpreter. Use the independent
-runner for qualification and avoid treating combined pytest as a replay of
-historical sources.
+Scoping limits import collisions in a shared interpreter. For source-pinned
+unittest modules, pytest runs each selected method in a child process on
+the checked historical tree. It preserves the method's node ID and fails
+if the child skips the method, runs a different count or reports an error.
+Use the independent runner for qualification and receipt accounting.
 
 The runner below starts fresh processes for the directory-keyed studies,
 including package fallback suites and historical/current splits. It does
@@ -313,9 +315,30 @@ an explicit [Intel SDE](https://www.intel.com/content/www/us/en/download/684897/
 path selects Skylake-X emulation for those two studies only. The runner never
 downloads the emulator or retries a failure with different settings.
 
+Use `--checkpoint-python` to select an isolated interpreter for these two
+studies without replacing NumPy for other studies. Supply an existing
+Intel SDE installation through `SDE64` when native dispatch differs.
+Keep the environment outside the checkout. For example, with Python
+3.12.16 installed locally, run the following from a clean Git checkout.
+
 ```bash
-uv run --locked --extra research python -B tools/verify_experiments.py --run --timeout 600 --skx-emulator /path/to/sde64
+checkpoint_env=$(mktemp -d)
+uv venv --python 3.12.16 "$checkpoint_env/venv"
+checkpoint_python="$checkpoint_env/venv/bin/python"
+uv pip install --python "$checkpoint_python" numpy==2.3.5
+uv run --locked --extra research python -B tools/verify_experiments.py \
+  --profile development --run --timeout 600 \
+  --checkpoint-python "$checkpoint_python" --skx-emulator "$SDE64"
+uv run --locked --extra research python -B -m pytest -q \
+  --checkpoint-python="$checkpoint_python" --skx-emulator="$SDE64" \
+  tests tools experiments benchmarks
 ```
+
+The development run still excludes the EXP005 archive audit. The pytest
+command collects it and reports skips if the archive is absent. Use the
+full runner without `--profile development` for historical qualification.
+Run with affinity restricted to two permitted cores for studies that
+require it and set numerical thread counts to two.
 
 Use a new output file for every receipt. The full command exits nonzero for
 any partial suite, including when the [external EXP005 receipts](experiments/component_semantics/receipts/README.md)

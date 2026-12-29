@@ -29,7 +29,8 @@ class PytestScopeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ("pyproject.toml", "conftest.py", "tools/study_paths.py",
-                         "tools/research_ledger.py"):
+                         "tools/research_ledger.py", "tools/pytest_replay.py",
+                         "tools/verify_experiments.py", "tools/frozen_replay.py"):
                 (root / name).parent.mkdir(exist_ok=True)
                 shutil.copyfile(ROOT / name, root / name)
             for parent in ("experiments/alpha", "experiments/beta", "benchmarks/gamma"):
@@ -43,6 +44,27 @@ class PytestScopeTests(unittest.TestCase):
                     f"    assert fixture is inside and inside.identity == late.identity == {parent!r}\n")
             output = self.invoke(root, "experiments", "benchmarks")
             self.assertIn("3 passed", output)
+
+    def test_replay_selection_runs_exact_method_and_propagates_failures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("pyproject.toml", "conftest.py", "tools/study_paths.py",
+                         "tools/research_ledger.py", "tools/pytest_replay.py",
+                         "tools/verify_experiments.py", "tools/frozen_replay.py",
+                         "tools/study_unittest.py"):
+                (root / name).parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(ROOT / name, root / name)
+            folder = root / "experiments/automatic_context_roles"
+            folder.mkdir(parents=True)
+            test = folder / "test_audit.py"
+            test.write_text(
+                "import unittest, os\nclass Check(unittest.TestCase):\n"
+                " def test_one(self): self.assertEqual(len(os.sched_getaffinity(0)), 2)\n"
+                " def test_two(self): self.fail('selected failure')\n")
+            args = (f"--checkpoint-python={sys.executable}",)
+            self.assertIn("1 passed", self.invoke(root, *args, f"{test}::Check::test_one"))
+            with self.assertRaisesRegex(AssertionError, "selected failure"):
+                self.invoke(root, *args, f"{test}::Check::test_two")
 
     def test_dependency_paths_in_separate_pytest_processes(self):
         for name in ("compiled_byte_matching", "finite_state_byte_dp", "root_connectivity"):

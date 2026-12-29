@@ -8,6 +8,8 @@ import pytest
 
 from tools.study_paths import DEPENDENCIES
 
+pytest_plugins = ("tools.pytest_replay",)
+
 ROOT = Path(__file__).resolve().parent
 _CACHE = pytest.StashKey[dict]()
 _SCOPES = {"benchmarks", "experiments", "tools"}
