@@ -49,6 +49,15 @@ class SenseReceiptTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(receipt, trusted_digest=receipt_sha256(receipt))
 
+    def test_duplicate_span_rejected_before_first_prediction(self):
+        cases = [SenseIdCase("Min stol.", surface, ("chair",))
+                 for surface in ("stol", "Stol")]
+        with self.assertRaisesRegex(ValueError, "repeated occurrence"):
+            authored_receipt(cases, {c.surface: ["chair"] for c in cases},
+                             lambda *_: self.fail("predictor called before admission"),
+                             configuration={}, commit="abcdef0",
+                             created_utc="2026-12-29T00:00:00Z")
+
     def test_tampering(self):
         receipt = fixture()
         with self.assertRaises(ValueError):

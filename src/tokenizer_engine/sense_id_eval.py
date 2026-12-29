@@ -117,7 +117,8 @@ def _wilson(correct: int, total: int, z: float = 1.959964) -> tuple[float, float
     return max(0.0, centre - half), min(1.0, centre + half)
 
 
-def evaluate_sense_ids(cases, predict, *, inventory=None) -> SenseIdReport:
+def evaluate_sense_ids(cases, predict, *, inventory=None,
+                       require_unique_occurrences=False) -> SenseIdReport:
     """Score ``predict`` (occurrence, text, surface) -> SenseIdPrediction.
 
     The callback receives only the sentence and sentence-local offsets
@@ -125,7 +126,8 @@ def evaluate_sense_ids(cases, predict, *, inventory=None) -> SenseIdReport:
 
     Gold alignment is checked before any prediction is made: the
     number of gold IDs must equal the number of occurrences found
-    in the text, so a misaligned cohort fails closed.
+    in the text, so a misaligned cohort fails closed. Receipt producers
+    can also reject repeated document spans before exposing any sentence.
     """
     if not callable(predict):
         raise TypeError("predict must be callable")
@@ -137,6 +139,7 @@ def evaluate_sense_ids(cases, predict, *, inventory=None) -> SenseIdReport:
             if isinstance(values, (str, bytes)):
                 raise ValueError("expected sense ID collection")
             allowed[surface] = frozenset(_check_name(v, "inventory ID") for v in values)
+    seen = set()
     prepared: list[tuple[SenseIdCase, tuple[Occurrence, ...]]] = []
     for case in cases:
         if not isinstance(case, SenseIdCase):
@@ -148,6 +151,12 @@ def evaluate_sense_ids(cases, predict, *, inventory=None) -> SenseIdReport:
             raise ValueError(
                 f"gold has {len(case.gold)} sense IDs but "
                 f"{len(occurrences)} occurrences of {case.surface!r}")
+        if require_unique_occurrences:
+            for occurrence in occurrences:
+                key = (case.text, occurrence.start, occurrence.end)
+                if key in seen:
+                    raise ValueError("repeated occurrence")
+                seen.add(key)
         prepared.append((case, occurrences))
     if not prepared:
         raise ValueError("empty cohort")

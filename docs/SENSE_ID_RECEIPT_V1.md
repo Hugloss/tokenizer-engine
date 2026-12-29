@@ -31,3 +31,8 @@ before a confirmatory run. Do not select thresholds on test occurrences.
 Held-out publication still requires approval, a verified source, an untouched
 inventory disjoint from prior documents, surfaces and senses, a frozen cohort
 and an independently checked receipt. No real-data run is authorized here.
+
+Receipt generation rejects repeated document spans across the entire cohort
+before the first prediction, even when target spellings differ in case.
+The exploratory scorer keeps repeated observations by default. Pass
+`require_unique_occurrences=True` to apply the same check there.

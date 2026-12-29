@@ -321,6 +321,28 @@ Use a new output file for every receipt. The full command exits nonzero for
 any partial suite, including when the [external EXP005 receipts](experiments/component_semantics/receipts/README.md)
 are absent. A replay does not grant data rights or establish a speedup.
 
+## Local EvalShot LING001 inference
+
+Use only the original model-input export at the EvalShot revision pinned
+in [the producer](src/tokenizer_engine/evalshot_producer.py). With an
+explicitly selected loopback model, set the model ID and exact requested
+revision and choose a request budget covering both orders of all 24 cases.
+
+```bash
+uv run --locked python -m tokenizer_engine.evalshot_producer \
+  --suite ling001 --inputs ling001_inputs.jsonl \
+  --endpoint http://127.0.0.1:8000/v1/chat/completions \
+  --model "$MODEL_ID" --model-revision "$MODEL_REVISION" \
+  --max-requests 48 --max-tokens 16 \
+  --output predictions.jsonl --receipt private-receipt.json
+```
+
+The revision records operator intent. It does not configure or attest
+the server. Keep the receipt private. Only the complete predictions go
+to EvalShot's `python -m benchmarks.linguistic_meaning score` with the
+subject repository and commit. Hosted diagnostics remain separate.
+The built-in transport requires an explicit `stop` finish reason.
+
 ## Project ownership and provenance
 
 The [extraction manifest](docs/EXTRACTION.md) records the original import.

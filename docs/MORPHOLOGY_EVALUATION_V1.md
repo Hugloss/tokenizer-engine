@@ -25,3 +25,22 @@ and require no fitting or seeds.
 - Keep results disaggregated by arm. Preserve failed, ambiguous and negative
   results. Report support and uncertainty before drawing a real-data conclusion.
   A historical unknown-span score does not qualify a new morphology analyzer.
+
+## Authored receipt and split guard
+
+Use `experiments.morphology_receipt.authored_receipt` with ordered cases
+and distinct pairs. Supply JSON-compatible constructor arguments for
+`analyzer` (lexicon and optional paradigms), `baseline` and `candidate`
+(frequencies and flags), plus the code commit and UTC timestamp. Preserve
+these inputs privately for replay. The shared receipt hashes the cohort,
+each constructor configuration and this protocol. The commit and compute
+budget are caller declarations. The receipt cannot qualify held-out data.
+
+Choose `max_split_increase` before evaluation, as a fraction from zero to
+one. Compare (introduced minus removed splits) divided by all derivations
+against that inclusive limit. Exceeding it records a negative result. With
+no derivations the guard is unavailable and the result is inconclusive.
+A pass applies only to the overall split rate. Inspect partial rates,
+morphology coverage, exact accuracy and false merges separately. Run
+`uv run --locked --extra research python -m unittest experiments.test_morphology_eval`
+for a reproducible authored regression and an unchanged baseline control.

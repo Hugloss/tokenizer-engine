@@ -329,7 +329,7 @@ def _default_transport(endpoint: str, timeout: float, *,
             if not isinstance(choices, list) or len(choices) != 1:
                 raise ValueError("expected one completion")
             choice = choices[0]
-            if not isinstance(choice, dict) or choice.get("finish_reason", "stop") != "stop":
+            if not isinstance(choice, dict) or choice.get("finish_reason") != "stop":
                 raise ValueError("incomplete model response")
             return choice["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
@@ -339,6 +339,7 @@ def _default_transport(endpoint: str, timeout: float, *,
 
 def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
                         output_path: str | Path,
+                        model_revision: str | None = None,
                         transport=None, timeout: float = 30.0,
                         max_requests: int | None = None,
                         disable_thinking: bool = False,
@@ -384,6 +385,11 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
     validate_endpoint(endpoint, hosted=hosted, api_key=api_key,
                       hosted_base=hosted_base)
     _bounded_text(model, "model")
+    if model_revision is not None:
+        _bounded_text(model_revision, "model revision")
+    if suite == "ling001" and not hosted:
+        if model_revision is None or max_requests is None or receipt_path is None:
+            raise ValueError("local LING001 requires model revision, request budget and receipt")
     if type(timeout) not in (int, float) or not 0 < timeout <= 120:
         raise ValueError("timeout must be within (0, 120] seconds")
     if type(disable_thinking) is not bool:
@@ -437,7 +443,10 @@ def produce_predictions(raw: bytes, suite: str, *, endpoint: str, model: str,
             "inputs_sha256": resolved.sha256,
             "prompt_version": PROMPT_VERSION,
             "model_requested": model,
+            "model_revision_requested": model_revision,
+            "model_revision_attested": None,
             "model_attested": False,
+            "max_requests": budget,
             "endpoint": endpoint,
             "timeout_seconds": float(timeout),
             "disable_thinking": disable_thinking,
@@ -476,7 +485,8 @@ def main(argv=None) -> int:
         python -m tokenizer_engine.evalshot_producer --suite ling001 \
             --inputs ling001_inputs.jsonl \
             --endpoint http://127.0.0.1:8000/v1/chat/completions \
-            --model <local-model-id> --output predictions.jsonl
+            --model MODEL --model-revision REVISION --max-requests 48 \
+            --receipt private-receipt.json --output predictions.jsonl
 
     The manifest must be the unmodified EvalShot ``inputs`` export at
     the pinned commit; anything else is rejected before any request.
@@ -489,6 +499,9 @@ def main(argv=None) -> int:
     parser.add_argument("--inputs", required=True, type=Path)
     parser.add_argument("--endpoint", required=True)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--model-revision",
+                        help="requested server revision for private records only, "
+                             "required with --receipt and --max-requests for local LING001")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--max-requests", type=int, default=None)
@@ -512,6 +525,9 @@ def main(argv=None) -> int:
     parser.add_argument("--receipt", type=Path, default=None,
                         help="also persist the receipt JSON, create-once")
     args = parser.parse_args(argv)
+    if args.suite == "ling001" and not args.hosted and (
+            not args.model_revision or args.max_requests is None or args.receipt is None):
+        parser.error("local LING001 requires --model-revision, --max-requests and --receipt")
     try:
         with args.inputs.open("rb") as stream:
             raw = stream.read(MAX_INPUT_BYTES + 1)
@@ -519,6 +535,7 @@ def main(argv=None) -> int:
         parser.error("cannot read inputs manifest")
     receipt = produce_predictions(
         raw, args.suite, endpoint=args.endpoint, model=args.model,
+        model_revision=args.model_revision,
         output_path=args.output, timeout=args.timeout,
         max_requests=args.max_requests,
         disable_thinking=args.disable_thinking,

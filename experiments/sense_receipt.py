@@ -31,7 +31,8 @@ def authored_receipt(cases, inventory, predict, *, configuration, commit, create
     cohort = _digest([[c.text, c.surface, c.gold] for c in cases])
     labels = sorted({sense for values in allowed.values() for sense in values})
     codes = {label: n for n, label in enumerate(labels)}
-    report = evaluate_sense_ids(cases, predict, inventory=allowed)
+    report = evaluate_sense_ids(cases, predict, inventory=allowed,
+                                require_unique_occurrences=True)
     rows, pairs = [], []
     for out in report.outcomes:
         case, m = cases[out.case_index], out.occurrence
@@ -44,8 +45,6 @@ def authored_receipt(cases, inventory, predict, *, configuration, commit, create
         rows.append(dict(case=out.case_index, index=m.index, surface=_digest(case.surface),
                          span=_digest([case.text, m.start, m.end]), gold=codes[out.gold],
                          prediction=codes.get(pred.sense_id), score=pred.score))
-    if len({r["span"] for r in rows}) != len(rows):
-        raise ValueError("repeated occurrence")
     metrics = dict(total=report.total, answered=report.answered, accuracy=report.accuracy,
                    interval=list(report.accuracy_interval), coverage=report.coverage,
                    covered_accuracy=report.covered_accuracy,
