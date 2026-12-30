@@ -255,3 +255,45 @@ independent prior-exposure inventory, adjudicate gold and distinct-lexeme
 controls, freeze a confirmatory configuration, and score previously
 reserved eligible families only after independent review. Issues #158 and
 #159 remain open, not blocked on SAOL acquisition or user scope approval.
+
+
+### Task-specific queries — development comparison, same frozen cohort
+
+The original combined query remains unchanged. Explicit inflection query
+retains exact-lemma and attested-paradigm priority, omitting derivation-only
+hypotheses; explicit derivation query decouples a candidate derivational
+relation from lexical identity. It reuses the same rules and never asserts
+meaning equivalence. Neither mode was selected or fitted against reserved
+families. The new authored tests use existing previously exposed examples.
+
+[Second aggregate diagnostic](../experiments/morphology_development/receipt_20261230_task_queries.json),
+producer `3b60407ab6e72a01659d35fe6803b804f02c0588`, SHA-256
+`a888bc0ee550115b6f847ffe894702f91207dcb2436e1134acac91112d313057`.
+Reverified all source and receipt pins, original private freeze, proposal,
+citation projection and family partition. On two CPU cores the combined
+query replay matched **every prior metric and metadata field** exactly.
+Only the opt-in task query and corresponding derivation veto input changed.
+
+| Development measurement | Combined | Task-specific |
+| --- | ---: | ---: |
+| C7 base correct / 56,882 | 15,875 (27.91%) | 15,900 (27.95%) |
+| C7 exact correct / 56,882 | 6,465 (11.37%) | 6,490 (11.41%) |
+| C7 unknown / ambiguous | 39,751 / 573 | 39,767 / 548 |
+| C8 exact correct / 5,466 | 264 (4.83%) | 1,452 (26.56%) |
+| C8 unknown / ambiguous | 822 / 0 | 3,933 / 0 |
+| Paired baseline / veto splits | 226 / 113 | 226 / 113 |
+
+C8 adds 1,188 exact correct cases (+21.73 percentage points, 5.5x correct
+count); explicit derivation query correctly treats lexical identity alone
+as not a derivation prediction, so abstentions rise. C7 gains 25 exact
+correct cases; modest and not a qualification. No additional veto splits
+are prevented in this setup. Both veto comparisons lack reviewed genuine
+compound controls; neither establishes safe production suppression. No
+reviewed C7 distinct pairs; no holdout, training, or production promotion.
+56/56 focused regression tests passed (22 experiment, 26 morphology,
+8 compound). Combined score replay 13.148 s, task-specific score 17.973 s.
+The next qualification still requires complete independent exposure and
+gold/pair adjudication, including genuinely non-derivational control
+surfaces for precision and split preservation. Preserve the reserved arm
+until that review, and do not claim independent accuracy from these
+development metrics.
