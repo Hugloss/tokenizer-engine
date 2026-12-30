@@ -1,0 +1,101 @@
+{
+  "evidence_class": "lexin-citation-distinct-pair-score-v1",
+  "freeze_sha256": "206aa943d900dfd5af27466671ed3925f13d407ddac8ca80448918d4d1774658",
+  "gates": {
+    "edit_one_support": true,
+    "pair_support": true,
+    "resolved_coverage": true,
+    "zero_false_merges_with_resolved_support": false
+  },
+  "preinference_comment_id": 8232438702,
+  "previous_compound_validation_rescored": false,
+  "prior_primary_heldout_rescored": false,
+  "promotion_authorized": false,
+  "results": {
+    "bounded": {
+      "all": {
+        "conditional_error": 0.0017064846416382253,
+        "coverage": 0.7163814180929096,
+        "error_rate": 0.0012224938875305623,
+        "false_merges": 1,
+        "resolved": 586,
+        "total": 818
+      },
+      "at_least_one_citation_unknown": {
+        "conditional_error": 0.009615384615384616,
+        "coverage": 0.30952380952380953,
+        "error_rate": 0.002976190476190476,
+        "false_merges": 1,
+        "resolved": 104,
+        "total": 336
+      },
+      "both_citation_known": {
+        "conditional_error": 0.0,
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "false_merges": 0,
+        "resolved": 482,
+        "total": 482
+      },
+      "edit_one": {
+        "conditional_error": 0.013888888888888888,
+        "coverage": 0.47368421052631576,
+        "error_rate": 0.006578947368421052,
+        "false_merges": 1,
+        "resolved": 72,
+        "total": 152
+      },
+      "shared_prefix": {
+        "conditional_error": 0.0,
+        "coverage": 0.7717717717717718,
+        "error_rate": 0.0,
+        "false_merges": 0,
+        "resolved": 514,
+        "total": 666
+      }
+    },
+    "productive": {
+      "all": {
+        "conditional_error": 0.0015552099533437014,
+        "coverage": 0.7860635696821516,
+        "error_rate": 0.0012224938875305623,
+        "false_merges": 1,
+        "resolved": 643,
+        "total": 818
+      },
+      "at_least_one_citation_unknown": {
+        "conditional_error": 0.006211180124223602,
+        "coverage": 0.4791666666666667,
+        "error_rate": 0.002976190476190476,
+        "false_merges": 1,
+        "resolved": 161,
+        "total": 336
+      },
+      "both_citation_known": {
+        "conditional_error": 0.0,
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "false_merges": 0,
+        "resolved": 482,
+        "total": 482
+      },
+      "edit_one": {
+        "conditional_error": 0.012345679012345678,
+        "coverage": 0.5328947368421053,
+        "error_rate": 0.006578947368421052,
+        "false_merges": 1,
+        "resolved": 81,
+        "total": 152
+      },
+      "shared_prefix": {
+        "conditional_error": 0.0,
+        "coverage": 0.8438438438438438,
+        "error_rate": 0.0,
+        "false_merges": 0,
+        "resolved": 562,
+        "total": 666
+      }
+    }
+  },
+  "source_rows_published": false
+}

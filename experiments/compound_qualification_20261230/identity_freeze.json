@@ -1,0 +1,45 @@
+{
+  "catalog_sha256": "7629c411b11dde4da927c13ac12cc05e5ee01db3798a159d56e97dffc1e7b487",
+  "counts": {
+    "ambiguous_spelling": 4,
+    "articles": 24431,
+    "ineligible_variant_or_surface": 3103,
+    "missing_identity": 4524,
+    "unique_citations": 16796
+  },
+  "cpu_cores": 2,
+  "editorial_score_sha256": "1f2cd1645ccdf187b6a47a66134bc7058b385662d67a39452a30b6de0cf96c73",
+  "evidence_class": "lexin-citation-distinct-pair-freeze-v1",
+  "exposure_words_after_all_prior_source_labels": 53822,
+  "index_commit": "9c936a2c2a6d8504a57c4f07d704e04c57de5b46",
+  "intake_sha256": "be298292ce286eab658f010c1354869d6a69704ea0f94c997f6f6480e7a2e5ea",
+  "native_receipt_sha256": "0972e30caf7f212949c7fd3c634de5475bad25f4463b1c6a037bb50ce723ea1a",
+  "no_inference_before_freeze": true,
+  "pairs": {
+    "candidate_pairs": 6711,
+    "dispositions": {
+      "exposed": 9867,
+      "primary_graph": 2583
+    },
+    "eligible": 4346,
+    "exposure_sha256": "9fecfec87119a1772fb69b972c5bdd1300495795d08359770177261a00c2e5b9",
+    "pairs": 818,
+    "pairs_sha256": "e53e7ee29143f32d8dba2fd8ac988adae630e7ff990343dfbe7f06f88f37bace",
+    "source_distinct_identity_not_semantic_equivalence": true,
+    "strata": {
+      "edit_one": 152,
+      "shared_prefix": 666
+    }
+  },
+  "previous_exposure_words": 41835,
+  "primary_partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+  "producer_commit": "5c42d82e3e73efa25cee3ecbf782c75ce5f3af76",
+  "selection": "same grammatical category, distinct article/lemma/variant IDs, no marked variants or ambiguous citation spellings, one pair per editorial identity, true edit-one first then same prefix and length delta <=2; no inference lexicon consulted for selection",
+  "thresholds": {
+    "edit_one": 5,
+    "false_merges": 0,
+    "minimum_resolved_coverage": 0.7,
+    "pairs": 30
+  },
+  "training_performed": false
+}
