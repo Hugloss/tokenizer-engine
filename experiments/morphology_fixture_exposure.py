@@ -78,7 +78,9 @@ def fixture_exposure(*, files, pins, commit, prior_words):
                 for value in _strings(json.loads(text)):
                     vocabulary.update(_words(value))
             elif name.endswith(".jsonl"):
-                for line in text.splitlines():
+                for line in text.split("\n"):
+                    # JSONL uses LF; a literal Unicode line separator may be
+                    # inside a quoted string and is not a record boundary.
                     if line.strip():
                         for value in _strings(json.loads(line)):
                             vocabulary.update(_words(value))
