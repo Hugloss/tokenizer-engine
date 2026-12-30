@@ -430,3 +430,57 @@ is EXP063-only, not authorization for this new reuse. No held-out
 primary predictions, training, or production promotion. The committed
 receipts and source-independent control mechanics do not close #158 or
 #159 on their own.
+
+### Frozen historical-exposure replay and publisher-reference holdout (2026-12-30)
+
+The operator separately authorized exposure-only recovery of the exact
+CoDeRooMor v.01 and SweWiC 2.0 originals (data-index #516). Neither
+dataset supplies new gold, lexicon features, training material or
+publisher records to Git. Reuse the historical WSD005 archive parser
+and native acquisition receipts. Replay all lexical fields from both
+CoDeRooMor views; all train/dev/test context and focus words and lexical
+sense IDs from SweWiC; union with the prior exact authored-source screen.
+Remove whole observed graph families without moving any word between
+development and reserved arms. No raw publisher vocabularies persist.
+
+Before inference, the source-only review in
+`experiments/morphology_heldout.py` reconciles each reserved case with
+literal source base/feature or base/suffix labels and the original
+source graph. Nonalphabetic or non-NFC lexical units are excluded,
+counted, and not silently normalized. Retain the source's supported
+feature dimensions and nonliteral affix labels; do not filter according
+to implemented productive rules or candidate accuracy. Source references
+are the frozen UniMorph Swedish and MorphyNet Swedish labels, not
+independent re-annotation by Swedish linguists. Both share Wiktionary
+ancestry; this test measures agreement with source annotations on
+families disjoint from recorded prior development/exposure, not
+absolute novel roots or two independent source votes.
+
+Distinct-lexeme pairs are made from independently labelled source
+inflection forms, not invented negatives or predicted stems. Require
+same source POS, different source lemmas and different observed family
+components, and either a single edit or a common three-character
+prefix with length difference at most two. Prefer edit-one cases;
+commit to deterministic hash ordering and at most one pair per
+family. Report selected support and conditional false-merge error
+rates by stratum and overall, with abstentions visible. This is
+source-defined lexical-identity ground truth, not a semantic synonym
+or sense judgment.
+
+Precommit bounded and productive task queries on the same gold
+reference, fixed SAOL citation/POS-only receipt, same uniform relative
+compound weights and fixed compound defaults. The unique
+derivation-query veto is paired with the baseline for each profile;
+maximum allowed net split increase is zero. Score once without rule
+selection or additional fitting; report both profiles, aggregate
+source-level metrics, and retain negative results. No promotion or
+change to production defaults. Any fresh compound controls must be
+frozen independently; the earlier study controls are not fresh
+holdout data after their digest was scored. The exposure replay,
+reference label review and freeze must be recorded before predictions.
+
+Full historical independence across unavailable deleted files cannot
+be established. The scope is the prior exact authored-tree inventory
+and exact historical publisher releases we can now reconstruct;
+review the experiment ledgers for additional sources and distinguish
+publisher-reference accuracy from individually expert-adjudicated gold.
