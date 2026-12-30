@@ -297,3 +297,48 @@ gold/pair adjudication, including genuinely non-derivational control
 surfaces for precision and split preservation. Preserve the reserved arm
 until that review, and do not claim independent accuracy from these
 development metrics.
+
+
+### Productive rule profile — development comparison, same frozen cohort
+
+The explicit `rule_profile="productive"` adds reversible productive
+inflection transformations (plural definiteness, genitive composition,
+finite verb and positive/superlative adjective endings), plus derivation
+suffix families constrained by exact base and known target citation POS.
+The bounded default is unchanged. No dictionary forms/answers were stored
+in the rules, no frequencies or paradigms were inferred from gold, and
+ambiguous bases/features remain ambiguous. In particular -en/-n cannot
+generally resolve number without declension/gender evidence; vowel-final
+noun -n retains both definite and indefinite-plural readings. The
+evaluation still measures only the projected number/definiteness, tense,
+degree and suffix dimensions, not full tags. See the [Swedish grammar
+reference](https://www.lysator.liu.se/language/Languages/Swedish/Grammar.html)
+for language-level morphology, not source gold.
+
+[Third aggregate diagnostic](../experiments/morphology_development/receipt_20261230_productive.json)
+at producer `0b13c79c2adffc35c7247628e9690db97ca96a45`,
+SHA-256 `575e9d81d5a7a21244b9122e90851eb175df18d1860fd1ee38b1a86e36a34cd6`.
+All original source/receipt/proposal/partition/citation pins reverified;
+bounded task-query replay matched every prior metric/metadata field exactly.
+
+| Development measurement | Bounded task query | Productive task query |
+| --- | ---: | ---: |
+| C7 base correct / 56,882 | 15,900 (27.95%) | 35,483 (62.38%) |
+| C7 exact correct / 56,882 | 6,490 (11.41%) | 24,621 (43.28%) |
+| C7 unknown / ambiguous | 39,767 / 548 | 15,977 / 4,457 |
+| C8 base correct / 5,466 | 1,452 (26.56%) | 2,726 (49.87%) |
+| C8 exact correct / 5,466 | 1,452 (26.56%) | 2,675 (48.94%) |
+| C8 unknown / ambiguous | 3,933 / 0 | 2,484 / 111 |
+| Paired baseline / veto splits | 226 / 113 | 226 / 113 |
+
+C7 exact adds 18,131 cases; C8 exact adds 1,223. Ambiguity increased
+substantially: that is an explicit negative trade-off rather than a
+reason to pick unsupported bases by frequency. No additional veto
+benefit was observed; known true-compound controls remain required.
+The source development scores do not establish precision on negative
+examples. 63/63 focused local tests passed (22 experiment, 26 morphology,
+8 compound and 7 new productive controls); two CPU cores, 12.495 s
+baseline replay and 12.700 s candidate scoring. No hosted checks or
+full suite. No independent false-merge score, heldout scoring, training
+or production promotion. These results guide the next profile review,
+not issue closure.

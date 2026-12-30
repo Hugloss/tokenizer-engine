@@ -62,7 +62,7 @@ class TaskQuery:
         raise ValueError("explicit morphology query required")
 
 
-def development_report(*, partition, proposal, citation, task_queries=False):
+def development_report(*, partition, proposal, citation, task_queries=False, rule_profile="bounded"):
     if (type(citation) is not CitationLexicon or type(partition) is not Partition
             or type(proposal) is not SourceCaseProposal):
         raise ValueError("verified citation-only projection and source proposals required")
@@ -73,7 +73,7 @@ def development_report(*, partition, proposal, citation, task_queries=False):
         raise ValueError("development partition differs from frozen protocol")
     if type(task_queries) is not bool:
         raise ValueError("explicit boolean query mode required")
-    analyzer = MorphologyAnalyzer(citation.entries)
+    analyzer = MorphologyAnalyzer(citation.entries, rule_profile=rule_profile)
     baseline = CompoundTokenizer({word: UNIFORM_RELATIVE_WEIGHT for word in citation.entries
                                   if 2 <= len(word) <= 128})
     c7_analyzer = TaskQuery(analyzer, "inflection") if task_queries else analyzer
@@ -106,4 +106,6 @@ def development_report(*, partition, proposal, citation, task_queries=False):
         report["protocol"]["task_queries"] = True
         report["protocol"]["compound_configuration"] = (
             "defaults; unique explicit derivation-query veto on candidate only")
+    if rule_profile != "bounded":
+        report["protocol"]["rule_profile"] = rule_profile
     return report
