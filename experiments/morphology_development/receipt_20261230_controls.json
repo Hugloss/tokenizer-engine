@@ -1,0 +1,239 @@
+{
+  "citation": {
+    "counts": {
+      "alias_groups": 24,
+      "alias_rows": 56,
+      "invalid_form_rows": 2432,
+      "physical_rows": 126900,
+      "pos_conflict_groups": 2291,
+      "pos_conflict_rows": 5747,
+      "selected_groups": 115573,
+      "selected_rows": 116442,
+      "unsupported_pos_groups": 2054,
+      "unsupported_pos_rows": 2223
+    },
+    "evidence_class": "citation-lexicon-projection-v1",
+    "gold_admitted": false,
+    "original_sha256": "6e98b62f4b49d2f7c5635a100aa1d0c33c3d38daa29ec43246f949ce5b99cb07",
+    "pos_same_form_duplicates_not_distinct_lexemes": true,
+    "receipt_sha256": "3ff38c05f1eb59f35dab4006a06af237b343c8ba188ecb3232bddf3da2ab5565",
+    "selected_pos": {
+      "adjective": 16333,
+      "noun": 91675,
+      "verb": 7565
+    },
+    "training_authorized": false
+  },
+  "configuration": {
+    "baseline": "default compound",
+    "candidate": "unique derivation-query veto",
+    "compound_uniform_relative_weight": 10.0,
+    "reserved_primary_scoring": false,
+    "rule_profile": "productive",
+    "task_queries": true
+  },
+  "cpu_affinity_count": 2,
+  "evidence_class": "external-study-controls-diagnostic-v1",
+  "historical_independence_verified": false,
+  "precheck_comment_id": 8230599028,
+  "primary_heldout_scored": false,
+  "private_freeze_sha256": "e3c4a80a74818ce20e2755581b18ab1497b283b17389be2229b04cfc798a557a",
+  "producer_commit": "54c71975df028869c44a7d9902f03ec8245f5d46",
+  "promotion_authorized": false,
+  "results": {
+    "external_prime": {
+      "cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+      "compound": {
+        "baseline_exact_boundary": 0,
+        "baseline_split_rate": 0.0,
+        "baseline_splits": 0,
+        "candidate_exact_boundary": 0,
+        "candidate_split_rate": 0.0,
+        "candidate_splits": 0,
+        "gained_exact_boundary": 0,
+        "introduced_splits": 0,
+        "lost_exact_boundary": 0,
+        "removed_splits": 0,
+        "total": 8
+      },
+      "distinct_lexeme_pairs": {
+        "conditional_error": 0.0,
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "false_merges": 0,
+        "resolved": 8,
+        "total": 8
+      },
+      "orthographic": {
+        "ambiguous_derivation": 0,
+        "baseline_split_rate": 0.0,
+        "baseline_splits": 0,
+        "candidate_split_rate": 0.0,
+        "candidate_splits": 0,
+        "introduced_splits": 0,
+        "removed_splits": 0,
+        "total": 6,
+        "unique_derivation": 0,
+        "unknown_derivation": 6
+      },
+      "pseudo": {
+        "ambiguous_derivation": 0,
+        "baseline_split_rate": 0.0,
+        "baseline_splits": 0,
+        "candidate_split_rate": 0.0,
+        "candidate_splits": 0,
+        "introduced_splits": 0,
+        "removed_splits": 0,
+        "total": 2,
+        "unique_derivation": 0,
+        "unknown_derivation": 2
+      }
+    },
+    "strict_component_disjoint": {
+      "cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+      "compound": {
+        "baseline_exact_boundary": 0,
+        "baseline_split_rate": null,
+        "baseline_splits": 0,
+        "candidate_exact_boundary": 0,
+        "candidate_split_rate": null,
+        "candidate_splits": 0,
+        "gained_exact_boundary": 0,
+        "introduced_splits": 0,
+        "lost_exact_boundary": 0,
+        "removed_splits": 0,
+        "total": 0
+      },
+      "distinct_lexeme_pairs": {
+        "conditional_error": 0.0,
+        "coverage": 1.0,
+        "error_rate": 0.0,
+        "false_merges": 0,
+        "resolved": 2,
+        "total": 2
+      },
+      "orthographic": {
+        "ambiguous_derivation": 0,
+        "baseline_split_rate": 0.0,
+        "baseline_splits": 0,
+        "candidate_split_rate": 0.0,
+        "candidate_splits": 0,
+        "introduced_splits": 0,
+        "removed_splits": 0,
+        "total": 2,
+        "unique_derivation": 0,
+        "unknown_derivation": 2
+      },
+      "pseudo": {
+        "ambiguous_derivation": 0,
+        "baseline_split_rate": null,
+        "baseline_splits": 0,
+        "candidate_split_rate": null,
+        "candidate_splits": 0,
+        "introduced_splits": 0,
+        "removed_splits": 0,
+        "total": 0,
+        "unique_derivation": 0,
+        "unknown_derivation": 0
+      }
+    }
+  },
+  "source_controls": {
+    "active_cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+    "cohort_role": "external_prime",
+    "cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+    "dispositions": {
+      "compound": {
+        "known_exposure": 47,
+        "primary_prime_overlap": 1,
+        "reserved_family_overlap": 8,
+        "selected_constituent_overlap": 8
+      },
+      "orthographic": {
+        "alignment_invalid": 2,
+        "known_exposure": 18,
+        "primary_prime_overlap": 4,
+        "reserved_family_overlap": 2,
+        "selected_constituent_overlap": 4,
+        "selected_strict": 2
+      },
+      "pseudo": {
+        "alignment_invalid": 1,
+        "known_exposure": 21,
+        "primary_prime_overlap": 3,
+        "publisher_struck": 1,
+        "reserved_family_overlap": 4,
+        "selected_constituent_overlap": 2
+      }
+    },
+    "evidence_class": "frozen-external-source-control-v1",
+    "exposure_inventory_complete": false,
+    "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+    "historical_independence_verified": false,
+    "original_pdf_bytes_verified": false,
+    "participant_records_used": false,
+    "partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "publisher_struck_rows": 1,
+    "rendered_sha256": "b048e7d2afd11df45bd884e96dcb3bbc94b65c7fbd84e29d7835c77e0ab3963e",
+    "scoring_performed": false,
+    "selected": 16,
+    "source_counts": {
+      "compound": 64,
+      "orthographic": 32,
+      "pseudo": 32
+    },
+    "source_independent_annotations": true,
+    "strict_cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+    "strict_selected": 2
+  },
+  "source_index_commit": "e8b9d2e0f628cacb2ee42da209663408cfe3ba88",
+  "strict_controls": {
+    "active_cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+    "cohort_role": "strict_component_disjoint",
+    "cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+    "dispositions": {
+      "compound": {
+        "known_exposure": 47,
+        "primary_prime_overlap": 1,
+        "reserved_family_overlap": 8,
+        "selected_constituent_overlap": 8
+      },
+      "orthographic": {
+        "alignment_invalid": 2,
+        "known_exposure": 18,
+        "primary_prime_overlap": 4,
+        "reserved_family_overlap": 2,
+        "selected_constituent_overlap": 4,
+        "selected_strict": 2
+      },
+      "pseudo": {
+        "alignment_invalid": 1,
+        "known_exposure": 21,
+        "primary_prime_overlap": 3,
+        "publisher_struck": 1,
+        "reserved_family_overlap": 4,
+        "selected_constituent_overlap": 2
+      }
+    },
+    "evidence_class": "frozen-external-source-control-v1",
+    "exposure_inventory_complete": false,
+    "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+    "historical_independence_verified": false,
+    "original_pdf_bytes_verified": false,
+    "participant_records_used": false,
+    "partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "publisher_struck_rows": 1,
+    "rendered_sha256": "b048e7d2afd11df45bd884e96dcb3bbc94b65c7fbd84e29d7835c77e0ab3963e",
+    "scoring_performed": false,
+    "selected": 16,
+    "source_counts": {
+      "compound": 64,
+      "orthographic": 32,
+      "pseudo": 32
+    },
+    "source_independent_annotations": true,
+    "strict_cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+    "strict_selected": 2
+  },
+  "training_performed": false
+}

@@ -342,3 +342,91 @@ baseline replay and 12.700 s candidate scoring. No hosted checks or
 full suite. No independent false-merge score, heldout scoring, training
 or production promotion. These results guide the next profile review,
 not issue closure.
+
+### Expanded exposure audit and external source controls (2026-12-30)
+
+The [freeze receipt](../experiments/morphology_development/receipt_20261230_controls_freeze.json)
+and [scored receipt](../experiments/morphology_development/receipt_20261230_controls.json)
+bind the pre-inference selection to producer
+`54c71975df028869c44a7d9902f03ec8245f5d46`.
+The private freeze SHA-256 is
+`e3c4a80a74818ce20e2755581b18ab1497b283b17389be2229b04cfc798a557a`;
+the freeze was also recorded on PR #187 before inference (comment
+8230599028). The scored aggregate SHA-256 is
+`60671367b2940dd8090521a00afaeaef276752a669bc0c7dece39bb2e47466fd`.
+
+The exposure scan covers every Python file under src, tests and
+experiments (693) and Markdown file under docs and experiments (443) at
+`24ba4075d43da6b54c224aa91c5de628e2eb6239`, plus ten new or changed
+Python/Markdown paths at `515af250e4820a2bb66aa25140a09d8e112a5306`
+relative to that base and two replacement Python paths at the producer.
+Every Git blob SHA and byte length was checked; no AST parse failures.
+The scan conservatively includes alphabetic substrings of source text
+and decoded string literals. All exposed family members are excluded;
+no held-out word becomes development. It is not a history audit of
+deleted files, generated datasets, or private previous experiment
+inputs. Reproduce the inventory using the exact trees and selections
+above and `authored_exposure`; supply each private receipt and exact
+original source through `prepare_development`, then
+`narrow_proposed_partition`. The two protected source proposals remain
+unreviewed and unscored:
+
+| Proposal | Development remaining | Reserved remaining |
+| --- | ---: | ---: |
+| C7 inflection | 48,345 | 11,914 |
+| C8 derivation | 4,203 | 989 |
+
+14,119 development words and 3,909 reserved words were newly excluded;
+8,027 development, 1,016 excluded, and 1,978 reserved families remain.
+These are proposals, not admitted gold.
+
+**Source-independent controls.** Sandström & Rosenberg (2026),
+[DOI 10.1007/s11525-026-09462-9](https://doi.org/10.1007/s11525-026-09462-9),
+Table 7, data-index TOK-D074 (Hugloss/data-index#514), supplies author
+condition labels for 64 compound, 32 pseudo-compound and 32 orthographic
+related-prime/target pairs. The pinned publisher-rendered lines 741–928
+(not original PDF bytes) include one struck row, which is excluded.
+No participant data obtained. Use `published_stimuli` and
+`freeze_external_controls` with the original partition (not narrowed)
+and the expanded exposure words; filter invalid alignment, known
+exposure, primary prime overlap and excluded/reserved constituents.
+The strict subset has no constituent in the primary graph. The original
+source rows and per-row predictions are not in Git. These annotations
+are external to the analyzer, but historical independence is not
+verified. Cohort selection was frozen before prediction.
+
+Configuration: SAOL 14 citation form/POS only, productive profile,
+explicit task queries, compound relative weights 10.0 for supported
+citation words 2–128 characters; default compound baseline versus
+unique derivation-query veto. Use `project_citation_lexicon`,
+`MorphologyAnalyzer`, `TaskQuery`, `CompoundTokenizer`, `DerivationVeto`
+and `evaluate_external_controls` from the exact producer. Both
+cohort commitments and the private source/receipt digests were
+reproduced before inference. Two CPU cores.
+
+| External-prime cohort | N | Baseline split | Candidate split |
+| --- | ---: | ---: | ---: |
+| Genuine compounds | 8 | 0 | 0 |
+| Pseudo-compounds | 2 | 0 | 0 |
+| Orthographic controls | 6 | 0 | 0 |
+
+All 8 distinct-lexeme pairs resolved (zero false merges); the strict
+subset consists of 2 orthographic pairs, both resolved (zero false
+merges). No strict genuine compounds or pseudo-compounds survived.
+Both baseline and candidate recognized 0/8 exact true-compound
+boundaries; no introduced/lost boundaries, but **not a preservation
+success**. Derivation analysis abstained on all 8 negative controls.
+Small coverage and zero true-compound recognition are negative evidence;
+do not infer production safety, precision, or generalization. All
+empty strict denominators are null rates.
+
+Remaining closure conditions: independent historical exposure review
+(including previously used CoDeRooMor and SweWiC where authorized and
+recoverable); independently reviewed positive inflection/derivation
+labels and sufficiently supported distinct-lexeme and true-compound
+controls; freeze final gold independently of development and score
+without changing rules after seeing results. CoDeRooMor's prior approval
+is EXP063-only, not authorization for this new reuse. No held-out
+primary predictions, training, or production promotion. The committed
+receipts and source-independent control mechanics do not close #158 or
+#159 on their own.

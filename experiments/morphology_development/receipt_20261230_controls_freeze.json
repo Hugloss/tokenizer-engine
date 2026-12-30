@@ -1,0 +1,238 @@
+{
+  "base_audit": {
+    "ast_parse_failure_paths": [],
+    "commit": "24ba4075d43da6b54c224aa91c5de628e2eb6239",
+    "complete_historical_exposure": false,
+    "counts": {
+      "bytes": 5652924,
+      "md": 443,
+      "py": 693
+    },
+    "evidence_class": "exact-current-authored-source-exposure-v1",
+    "exposure_sha256": "f870de8245ae0bb6a9d855de99efb32f414e8a4f79b0c7192ded6bd39ef8fd2c",
+    "exposure_words": 10998,
+    "inventory_sha256": "7787c497c90a8ff7cf5b7efcbc3085792f1ced512b463d6a82dbb9e112725b74",
+    "publisher_dataset_rows_used": false,
+    "source_execution_performed": false
+  },
+  "candidate_counts": {
+    "derivation": {
+      "development": 4203,
+      "heldout": 989
+    },
+    "inflection": {
+      "development": 48345,
+      "heldout": 11914
+    }
+  },
+  "configuration": {
+    "baseline": "default compound",
+    "candidate": "unique derivation-query veto",
+    "compound_uniform_relative_weight": 10.0,
+    "reserved_primary_scoring": false,
+    "rule_profile": "productive",
+    "task_queries": true
+  },
+  "controls": {
+    "active_cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+    "cohort_role": "external_prime",
+    "cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+    "dispositions": {
+      "compound": {
+        "known_exposure": 47,
+        "primary_prime_overlap": 1,
+        "reserved_family_overlap": 8,
+        "selected_constituent_overlap": 8
+      },
+      "orthographic": {
+        "alignment_invalid": 2,
+        "known_exposure": 18,
+        "primary_prime_overlap": 4,
+        "reserved_family_overlap": 2,
+        "selected_constituent_overlap": 4,
+        "selected_strict": 2
+      },
+      "pseudo": {
+        "alignment_invalid": 1,
+        "known_exposure": 21,
+        "primary_prime_overlap": 3,
+        "publisher_struck": 1,
+        "reserved_family_overlap": 4,
+        "selected_constituent_overlap": 2
+      }
+    },
+    "evidence_class": "frozen-external-source-control-v1",
+    "exposure_inventory_complete": false,
+    "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+    "historical_independence_verified": false,
+    "original_pdf_bytes_verified": false,
+    "participant_records_used": false,
+    "partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "publisher_struck_rows": 1,
+    "rendered_sha256": "b048e7d2afd11df45bd884e96dcb3bbc94b65c7fbd84e29d7835c77e0ab3963e",
+    "scoring_performed": false,
+    "selected": 16,
+    "source_counts": {
+      "compound": 64,
+      "orthographic": 32,
+      "pseudo": 32
+    },
+    "source_independent_annotations": true,
+    "strict_cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+    "strict_selected": 2
+  },
+  "final_audit": {
+    "ast_parse_failure_paths": [],
+    "commit": "54c71975df028869c44a7d9902f03ec8245f5d46",
+    "complete_historical_exposure": false,
+    "counts": {
+      "bytes": 16633,
+      "py": 2
+    },
+    "evidence_class": "exact-current-authored-source-exposure-v1",
+    "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+    "exposure_words": 11059,
+    "inventory_sha256": "179cb4f3e13a69c62dee30714c6a9be33237768e4be1a882b9cc799aaf8ebf83",
+    "publisher_dataset_rows_used": false,
+    "source_execution_performed": false
+  },
+  "narrowed_partition": {
+    "both_primary_sources_have_heldout_rows": true,
+    "evidence_class": "proposed-family-partition",
+    "exposure_matched_words": 1466,
+    "exposure_normalized_words": 11059,
+    "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+    "exposure_unmatched_words": 9593,
+    "families": {
+      "development": 8027,
+      "excluded": 1016,
+      "heldout": 1978
+    },
+    "heldout_percent": 20,
+    "holdout_verified": false,
+    "partition_sha256": "68bd5e57c416a63a05afdec0c34a055230621bf90cd04d27ef1e209722da058c",
+    "rows": {
+      "derivation": {
+        "development": {
+          "physical_rows": 5331,
+          "unique_rows": 5331
+        },
+        "excluded": {
+          "physical_rows": 2647,
+          "unique_rows": 2647
+        },
+        "heldout": {
+          "physical_rows": 1266,
+          "unique_rows": 1266
+        }
+      },
+      "inflection": {
+        "development": {
+          "physical_rows": 84620,
+          "unique_rows": 84008
+        },
+        "excluded": {
+          "physical_rows": 26076,
+          "unique_rows": 25568
+        },
+        "heldout": {
+          "physical_rows": 21001,
+          "unique_rows": 20762
+        }
+      }
+    },
+    "scoring_performed": false,
+    "seed": 20261230,
+    "source_pins": {
+      "derivations": "630bf9cca44096ab0d331c6a50d577cb575ce804852cebd150ec65aaad4edfb7",
+      "inflections": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
+      "supplemental": null
+    },
+    "words": {
+      "development": 70134,
+      "excluded": 19059,
+      "heldout": 17252
+    }
+  },
+  "private_freeze_sha256": "e3c4a80a74818ce20e2755581b18ab1497b283b17389be2229b04cfc798a557a",
+  "private_frozen_prior_sha256": "c0f1d6847b753d3c8826d06043a9bc8336cab3ebf7d55d9acbe491cbeb68c408",
+  "producer_commit": "54c71975df028869c44a7d9902f03ec8245f5d46",
+  "source_index_commit": "e8b9d2e0f628cacb2ee42da209663408cfe3ba88",
+  "strict_controls": {
+    "active_cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+    "cohort_role": "strict_component_disjoint",
+    "cohort_sha256": "de5175ba67eae6a1a93d8a1b087dc1513481d934ac2ff40fe509b6572a9912cd",
+    "dispositions": {
+      "compound": {
+        "known_exposure": 47,
+        "primary_prime_overlap": 1,
+        "reserved_family_overlap": 8,
+        "selected_constituent_overlap": 8
+      },
+      "orthographic": {
+        "alignment_invalid": 2,
+        "known_exposure": 18,
+        "primary_prime_overlap": 4,
+        "reserved_family_overlap": 2,
+        "selected_constituent_overlap": 4,
+        "selected_strict": 2
+      },
+      "pseudo": {
+        "alignment_invalid": 1,
+        "known_exposure": 21,
+        "primary_prime_overlap": 3,
+        "publisher_struck": 1,
+        "reserved_family_overlap": 4,
+        "selected_constituent_overlap": 2
+      }
+    },
+    "evidence_class": "frozen-external-source-control-v1",
+    "exposure_inventory_complete": false,
+    "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+    "historical_independence_verified": false,
+    "original_pdf_bytes_verified": false,
+    "participant_records_used": false,
+    "partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "publisher_struck_rows": 1,
+    "rendered_sha256": "b048e7d2afd11df45bd884e96dcb3bbc94b65c7fbd84e29d7835c77e0ab3963e",
+    "scoring_performed": false,
+    "selected": 16,
+    "source_counts": {
+      "compound": 64,
+      "orthographic": 32,
+      "pseudo": 32
+    },
+    "source_independent_annotations": true,
+    "strict_cohort_sha256": "496ea203c6366d9291303fe6392e63dea7dd2d982ac76418a1ebb78c893d2768",
+    "strict_selected": 2
+  },
+  "supplement_audit": {
+    "ast_parse_failure_paths": [],
+    "commit": "515af250e4820a2bb66aa25140a09d8e112a5306",
+    "complete_historical_exposure": false,
+    "counts": {
+      "bytes": 81206,
+      "md": 1,
+      "py": 9
+    },
+    "evidence_class": "exact-current-authored-source-exposure-v1",
+    "exposure_sha256": "38e2dffba3c67779894f53dfe15c729f32c91f10428ad96fdd7d1d61ebb4e38d",
+    "exposure_words": 11057,
+    "inventory_sha256": "9cc7e44300603c2512faef4dfd79dc95628ac79e7f8713f319de4f993104987e",
+    "publisher_dataset_rows_used": false,
+    "source_execution_performed": false
+  },
+  "transition": {
+    "heldout_verified": false,
+    "narrowed_partition_sha256": "68bd5e57c416a63a05afdec0c34a055230621bf90cd04d27ef1e209722da058c",
+    "original_partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "scoring_performed": false,
+    "word_transitions": {
+      "development->development": 70134,
+      "development->excluded": 14119,
+      "excluded->excluded": 1031,
+      "heldout->excluded": 3909,
+      "heldout->heldout": 17252
+    }
+  }
+}

@@ -35,19 +35,19 @@ def _lexeme(result):
     return None
 
 
-def _split(model, word):
+def _top(model, word):
     top = model.analyze(word, top_k=1)[0]
     if top.word != word or not top.verify_round_trip():
         raise ValueError("compound round trip failed")
+    return top
+
+
+def _split(model, word):
+    top = _top(model, word)
     return len(top.pieces) > 1 and top.status in ("recognized", "partial"), top.status
 
 
-def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
-    """The caller supplies reviewed distinct-lexeme controls and frozen analyzers."""
-    cases = tuple(cases)
-    surfaces = {c.surface for c in cases}
-    if not cases or len(surfaces) != len(cases):
-        raise ValueError("empty or duplicate surface cohort")
+def _distinct_pairs(distinct_pairs):
     pairs = []
     seen = set()
     for pair in distinct_pairs:
@@ -61,13 +61,48 @@ def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
             raise ValueError("duplicate or reflexive control")
         seen.add(key)
         pairs.append((left, right))
-        surfaces.update(key)
+    return pairs
+
+
+def _score_pairs(pairs, outputs):
+    resolved = errors = 0
+    for a, b in pairs:
+        left, right = _lexeme(outputs[a]), _lexeme(outputs[b])
+        if left is not None and right is not None:
+            resolved += 1
+            errors += left == right
+    return dict(total=len(pairs), resolved=resolved, false_merges=errors,
+                coverage=_rate(resolved, len(pairs)),
+                error_rate=_rate(errors, len(pairs)),
+                conditional_error=_rate(errors, resolved))
+
+
+def _analyze_surfaces(surfaces, analyzer):
     outputs = {}
     for word in sorted(surfaces):
         result = analyzer.analyze(word)
         if not isinstance(result, MorphAnalysis) or result.surface != word:
             raise ValueError("misaligned morphology result")
         outputs[word] = result
+    return outputs
+
+
+def evaluate_distinct_pairs(distinct_pairs, *, analyzer):
+    """Score independently supplied lexical-identity controls without gold cases."""
+    pairs = _distinct_pairs(distinct_pairs)
+    outputs = _analyze_surfaces({word for pair in pairs for word in pair}, analyzer)
+    return _score_pairs(pairs, outputs)
+
+
+def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
+    """The caller supplies reviewed distinct-lexeme controls and frozen analyzers."""
+    cases = tuple(cases)
+    surfaces = {c.surface for c in cases}
+    if not cases or len(surfaces) != len(cases):
+        raise ValueError("empty or duplicate surface cohort")
+    pairs = _distinct_pairs(distinct_pairs)
+    surfaces.update(word for pair in pairs for word in pair)
+    outputs = _analyze_surfaces(surfaces, analyzer)
 
     report = {}
     for kind in ("inflection", "derivation"):
@@ -90,16 +125,7 @@ def evaluate(cases, distinct_pairs, *, analyzer, baseline, candidate):
                             base_correct=counts["base"], exact_correct=counts["exact"],
                             base_accuracy=_rate(counts["base"], n),
                             exact_accuracy=_rate(counts["exact"], n))
-    resolved = errors = 0
-    for a, b in pairs:
-        left, right = _lexeme(outputs[a]), _lexeme(outputs[b])
-        if left is not None and right is not None:
-            resolved += 1
-            errors += left == right
-    report["distinct_pairs"] = dict(total=len(pairs), resolved=resolved, false_merges=errors,
-                                    coverage=_rate(resolved, len(pairs)),
-                                    error_rate=_rate(errors, len(pairs)),
-                                    conditional_error=_rate(errors, resolved))
+    report["distinct_pairs"] = _score_pairs(pairs, outputs)
     splits = Counter()
     for row in cases:
         if row.kind != "derivation":
