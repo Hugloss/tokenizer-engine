@@ -192,3 +192,66 @@ C7/C8 evaluation. Keep #158 and #159 open until that evidence exists.
 Focused test command:
 `PYTHONPATH=src taskset -c 0,1 python -B -m unittest experiments.test_morphology_source_cases experiments.test_morphology_source_preflight experiments.test_morphology_partition -v`.
 13/13 passed in the exact-blob focused checkout (not a full tokenizer test suite).
+
+
+## SAOL citation-only development diagnostic (2026-12-30)
+
+The user explicitly approved SAOL 14 for the local private noncommercial
+citation-form/POS lexicon and aggregate metrics only. The publisher declares
+CC BY 4.0; this is recorded provenance, not an independent rights opinion.
+At [data-index #512](https://github.com/Hugloss/data-index/pull/512),
+the exact SAOL original was pinned. [data-acquisition #613](https://github.com/Hugloss/data-acquisition/pull/613)
+reverified it through the native adapter against the complete signed index
+commit `afc602e2f92b803fbeab0aa6c3db13238ea1a5a9` (361 tracked paths).
+The original was 39,839,017 bytes; its native private receipt SHA-256 is
+`3ff38c05f1eb59f35dab4006a06af237b343c8ba188ecb3232bddf3da2ab5565`.
+No source bytes or complete private receipts were committed.
+
+[Aggregate diagnostic](../experiments/morphology_development/receipt_20261230.json)
+at producer `02fa268e5ccbf792a61651212625723c7f48e686`:
+SHA-256 `2e1dfef28ff1c5e09eadbe34935bc94ae37fcbe4f3313553f21fa20a7cce60de`.
+115,573 citation entries retained from 126,900 rows. Only the two approved
+fields enter the projection; no explicit inflection paradigms or real
+frequency weights. Freeze before scoring: seed 20261230, 20% reserved
+families, uniform relative evidence weight 10, baseline default compound
+settings and unique-derivation abstention veto. Partial prior exposure
+inventory: all alphabetic AST string constants from the six exact authored
+test files pinned in the aggregate diagnostic (176 distinct exact strings,
+62 normalized matches, 38 excluded observed families). This deliberately
+overincludes incidental labels; it is incomplete for historical research.
+8,784 development families and 2,199 reserved families. **No reserved
+family was scored**, and no distinct-lexeme pairs were independently
+adjudicated. No use of the supplemental derivation data.
+
+| Development diagnostic | Result |
+| --- | ---: |
+| C7 base accuracy | 15,875 / 56,882 (27.91%) |
+| C7 exact projected feature accuracy | 6,465 / 56,882 (11.37%) |
+| C7 unknown / ambiguous | 39,751 / 573 |
+| C7 known base / known surface | 45,536 / 216 |
+| C8 base and exact accuracy | 264 / 5,466 (4.83%) |
+| C8 unknown / ambiguous | 822 / 0 |
+| C8 known base / known surface | 4,483 / 4,365 |
+| C8 baseline top split / veto top split | 226 / 113 (4.13% / 2.07%) |
+| Paired introduced / removed splits | 0 / 113 |
+| C7 independently reviewed false merges | unavailable (zero reviewed pairs) |
+
+19.668 seconds scoring on two CPU cores. 53 focused offline tests passed,
+including acquisition-independent authored eval/receipt checks and compound
+checks. An initial command error and an incomplete focused checkout (missing
+an unchanged receipt dependency) were corrected before all final tests passed;
+no full tokenizer suite or hosted CI was run.
+
+**Negative, nonconfirmatory result:** current C7 suffix mechanisms are weak;
+known bases alone do not ensure correct features or recovery. C8 exact-lemma
+priority preserves lexical identity but prevents a derivation prediction for
+known derived citation forms (4,365 development targets known). Investigate
+a task-specific derivation query independent of lexeme identity, while
+preserving C7 false-merge protection. The veto suppresses half of observed
+top splits by construction; without reviewed genuine compound controls one
+cannot conclude they were incorrect splits or approve the veto. No rule
+tuning or production promotion occurred. For qualification, finish the
+independent prior-exposure inventory, adjudicate gold and distinct-lexeme
+controls, freeze a confirmatory configuration, and score previously
+reserved eligible families only after independent review. Issues #158 and
+#159 remain open, not blocked on SAOL acquisition or user scope approval.
