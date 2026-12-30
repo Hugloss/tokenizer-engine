@@ -93,3 +93,40 @@ Remaining qualification order for #158 and #159:
    report C7 accuracy and false merges plus C8 derivation accuracy and
    paired split guard, and retain aggregate and unsuccessful results.
    Close only when the corresponding independent qualification exists.
+
+## Source-case proposal v1 (freeze before model inference)
+
+`experiments.morphology_source_cases.propose_source_cases` projects the
+source schemas into task labels without a lexicon or predictions. It returns
+a private proposal and an aggregate report. This protocol is deliberately
+not a general grammar or gold adjudicator.
+
+- C7: from UniMorph noun labels project number and definiteness (both
+  nominative and genitive; case is not scored); finite indicative and
+  subjunctive verb labels project tense (voice, mood and number are not
+  scored); adjective labels project degree (positive, comparative,
+  superlative, not agreement). Unsupported/nonfinite bundles remain
+  counted; do not score them as if they were finite tense.
+- C8: use MorphyNet source-to-target suffix edges in reverse analysis
+  direction (derived form → base), retaining the raw suffix label. Prefix
+  rows are outside the declared suffix task and are counted. Do not select
+  only suffixes or POS that the current analyzer supports. Nonliteral
+  suffix labels are retained, not repaired to match the model.
+- Group original rows by NFC/casefolded target surface only to detect
+  aliases; do not rewrite exact forms. Citation identities, unsupported
+  or conflicting readings and different exact spellings/POS are counted
+  as exclusions. Equivalent projected feature bundles collapse only when
+  exact surface/base/POS and projected features agree. A supported reading
+  mixed with an excluded reading is not silently selected.
+- Return separate task/arm case tuples via `proposal.proposed_cases` with
+  the primary-only `Partition`. Same-spelling overlap between tasks is
+  reported, not shuffled into a duplicate combined cohort. A foreign
+  source pin, inconsistent family arm or missing member is rejected.
+  The independent reviewer must still freeze the real exposure inventory,
+  citation lexicon, ambiguity/feature decisions, distinct-lexeme pairs,
+  model/compound settings and gold before scoring. No labels or member
+  maps in Git; only privacy-reviewed aggregate counts.
+
+This is a fixed-dimensional source projection, not full morphological
+tag accuracy. The proposed cases do not grant rights, establish a
+held-out cohort or determine labels by predictions.
