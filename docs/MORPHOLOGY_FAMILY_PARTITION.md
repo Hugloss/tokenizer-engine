@@ -484,3 +484,15 @@ be established. The scope is the prior exact authored-tree inventory
 and exact historical publisher releases we can now reconstruct;
 review the experiment ledgers for additional sources and distinguish
 publisher-reference accuracy from individually expert-adjudicated gold.
+
+**Additional pre-inference exposure review.** The previous authored scan
+covered Python/Markdown under selected paths, not all tracked fixtures.
+The updated protocol adds exact remaining Git blobs at the original base
+(including benchmarks, JSON/JSONL, historical compressed receipts and tool
+source), plus latest changed files at the producer revision. Decode
+bounded gzip/XZ/base64 and escaped JSON/Python strings without executing
+them. Scan all tracked text words, not only fixture labels. This closes
+the known current-tree inventory gap without claiming deleted history.
+The resulting exclusion set can only remove members of the original
+arms, never reassign or replenish reserved cases. Record exact input
+tree and aggregate commitments before scoring.
