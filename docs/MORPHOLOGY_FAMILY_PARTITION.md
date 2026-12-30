@@ -496,3 +496,90 @@ the known current-tree inventory gap without claiming deleted history.
 The resulting exclusion set can only remove members of the original
 arms, never reassign or replenish reserved cases. Record exact input
 tree and aggregate commitments before scoring.
+
+**Frozen receipts and result.** The final producer was
+`aa29850339e2e2e0a5c25729af0ca936dc9ea636`, with data-index approval
+merge `b212e7860cb8ea8db4f4627832ac972a3e1b5f43`. Exact prior source
+bytes matched their pins; all 1,435 blobs of the earlier base and
+19 changed producer paths were audited (1,450 current tracked paths
+verified byte-for-byte; 27 compressed fixtures decoded). The exposure
+union contains 41,760 normalized tokens. The final partition has 1,095
+reserved families, 5,839 C7 and 295 C8 proposals; 317 and 2 nonlexical
+or non-NFC units excluded respectively. No family moved between arms.
+The prior author-labelled study has zero fresh controls after exclusions.
+
+- [Pre-inference freeze](../experiments/morphology_development/receipt_20261230_reference_freeze.json):
+  SHA-256 `993936dee7ee9dabfa9d054a48145029310b7e32a4ed5944b0c276f7d9161dea`,
+  cohort SHA-256 `ed8c72aff32ff99c01ada466d01e6f2fb2803f100ba69f5878e55c66546a43ed`.
+  Posted in PR #188 comment 8231392433 before scoring.
+- [Scored reference receipt](../experiments/morphology_development/receipt_20261230_reference_score.json):
+  SHA-256 `ed119e2fff57b359b2baa80bc58461c69798df9c090f070fe5453bdba5a7211f`.
+  Exact source, exposure, partition, label, pair and SAOL projection freeze
+  independently reconstructed in a second process before running the
+  fixed comparison. No test cases were used to select the profile.
+
+| Held-out publisher-reference measurement | Bounded | Productive |
+| --- | ---: | ---: |
+| C7 exact / 5,522 | 534 (9.67%) | 2,183 (39.53%) |
+| C7 base / 5,522 | 1,545 (27.98%) | 3,325 (60.21%) |
+| C7 unknown / ambiguous | 3,924 / 22 | 1,774 / 371 |
+| C8 exact / 293 | 73 (24.91%) | 135 (46.08%) |
+| C8 base / 293 | 73 (24.91%) | 140 (47.78%) |
+| C8 unknown / ambiguous | 217 / 0 | 137 / 7 |
+| Distinct-lexeme pairs resolved / 157 | 12 | 58 |
+| False lexical merges / resolved | 0 / 12 | 0 / 58 |
+| One-edit pairs resolved / 9 | 1 | 3 |
+| Shared-prefix pairs resolved / 148 | 11 | 55 |
+| C8 paired baseline / candidate splits | 15 / 9 | 15 / 9 |
+| Introduced / removed splits | 0 / 6 | 0 / 6 |
+
+The productive profile has 37% resolved-pair coverage, not 100%;
+unresolved pairs are not correct rejections. Lower unknown counts come
+with increased ambiguity. The paired split guard passed both profiles
+(net -2.05 percentage points on actual source-labelled derivations).
+This completes the source-reference accuracy and paired guard
+measurement specified in #158/#159; there is still no fresh positive
+compound-boundary preservation result or evidence for production
+promotion. Both profiles remain unmodified; no training was performed.
+The available publisher labels are independent of these predictors
+but not individually expert-reannotated; their shared Wiktionary
+ancestry and unobservable deleted historical data limit the scope.
+
+**Verification and retention.** 45 focused tests passed on two cores.
+A reconstruction-only full test attempt with missing fixture files
+reported 14 errors, then six after restoring data files. After restoring
+all exact tracked producer files, the non-PyTorch main suite ran
+880/880 tests successfully. Three optional PyTorch test modules were
+excluded because PyTorch is not installed; no hosted workflow or full
+neural-suite pass is claimed. The exact changed-file bytes and all other
+tracked producer files were compared to Git blob SHA-1 and length.
+[Deletion receipt](../experiments/morphology_development/receipt_20261230_exposure_deletion.json)
+SHA-256 `00a052d3d904faccc521f11ab0681bd371376b6bc4a94e2351ffde2cfd7ce9f1`
+records deletion of the two replayed CoDeRooMor originals and the one
+SweWiC ZIP after the freeze was reproduced. No derived vocabulary
+was written; native receipts remain private. All aggregates remain in Git.
+
+The [post-run replay adapter](../experiments/morphology_heldout_campaign_20261230.py)
+parameterizes the original orchestration (private root supplied as
+`MORPHOLOGY_PRIVATE_DIR`, exact input receipts/manifests required).
+It imports without executing any experiment, reconstructs the freeze
+by default, and refuses scoring if a score receipt already exists.
+It is stored after the run for audit convenience and is not the
+original producer commit. Any authorized audit replay requires exact
+source bytes and matching original receipts; no need to rerun to
+recover these results.
+
+**Issue settlement boundary.** The original #158 completion criterion
+is reporting gold/reference accuracy and false-merge error on actual
+held-out pairs, and #159 is reporting derivation reference accuracy
+and the real-data paired split guard. Both measurement criteria now
+have a receipt independent of model predictions and recorded
+development families. The earlier closure checklist also included
+the stronger genuine-compound preservation and production qualification
+gate; that gate is not met. It is explicitly tracked by
+[#189](https://github.com/Hugloss/tokenizer-engine/issues/189), including
+limited pair coverage, missing fresh positive compound controls,
+increased ambiguity, and the need for fresh label review before
+promotion. Closing the evaluation tasks does not certify production
+performance or fully adjudicated linguist gold. Do not silently relax
+the production gate or reuse the already-scored holdout for tuning.

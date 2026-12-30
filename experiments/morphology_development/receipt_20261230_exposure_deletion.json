@@ -1,0 +1,26 @@
+{
+  "evidence_class": "exposure-original-deletion-v1",
+  "freeze_reproduced_before_scoring": true,
+  "native_receipts_retained_privately": true,
+  "originals": [
+    {
+      "bytes_deleted": 2050288,
+      "filename": "CodeRoomor_v01_lemgramView.csv",
+      "original_deleted": true,
+      "source_sha256": "c9844591a0f447bf172624504f5f7513513381685c0cdc94f890c7a56e93ed44"
+    },
+    {
+      "bytes_deleted": 876843,
+      "filename": "CodeRoomor_v01_morphemeView.csv",
+      "original_deleted": true,
+      "source_sha256": "ebd06e4b0b5b88e491a53aaf981802495d1a136fd709bd790c0f784f5f4962f6"
+    },
+    {
+      "bytes_deleted": 601758,
+      "filename": "swewic.zip",
+      "original_deleted": true,
+      "source_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1"
+    }
+  ],
+  "publisher_lexical_projection_written": false
+}
