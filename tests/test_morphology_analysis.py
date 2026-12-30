@@ -298,3 +298,31 @@ class AuthoredAccuracyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TaskQueryTests(unittest.TestCase):
+    def test_derivation_query_never_overrides_distinct_lexeme_identity(self):
+        morph = MorphologyAnalyzer({"läsa": "verb", "läsare": "noun"})
+        for result in (morph.analyze("läsare"), morph.analyze_inflection("läsare")):
+            self.assertEqual(result.relations[0].kind, "lemma_of")
+            self.assertEqual(result.relations[0].target.lemma, "läsare")
+        derivation = morph.analyze_derivation("läsare")
+        self.assertEqual(len(derivation.relations), 1)
+        relation = derivation.relations[0]
+        self.assertEqual((relation.kind, relation.source.lemma, relation.target.lemma),
+                         ("derivation", "läsare", "läsa"))
+        self.assertFalse(relation.meaning_equivalence)
+
+    def test_task_queries_do_not_guess_missing_base_or_resolve_competing_bases(self):
+        morph = MorphologyAnalyzer({"läs": "verb", "läsa": "verb", "lag": "noun", "laga": "verb"})
+        self.assertTrue(morph.analyze_inflection("läsbar").unknown)
+        self.assertTrue(morph.analyze_derivation("läsbar").ambiguous)
+        self.assertTrue(morph.analyze_inflection("lagar").ambiguous)
+        self.assertTrue(morph.analyze_derivation("lagar").unknown)
+        self.assertEqual(morph.analyze("läsbar"), morph.analyze_derivation("läsbar"))
+
+    def test_explicit_paradigm_remains_authoritative_for_inflection(self):
+        morph = MorphologyAnalyzer({"bok": "noun"}, paradigms={
+            "bok": {"böcker": (("number", "plural"),)}})
+        self.assertEqual(morph.analyze_inflection("böcker"), morph.analyze("böcker"))
+        self.assertTrue(morph.analyze_derivation("böcker").unknown)
