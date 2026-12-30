@@ -18,7 +18,7 @@ UNIFORM_RELATIVE_WEIGHT = 10.0
 class DerivationVeto:
     """Experimental abstention only: no production change or gold-directed veto."""
     baseline: CompoundTokenizer
-    analyzer: MorphologyAnalyzer
+    analyzer: "MorphologyAnalyzer | TaskQuery"
 
     def analyze(self, word, *, top_k=1):
         if top_k != 1:
@@ -49,7 +49,20 @@ def prepare_development(*, inflections, derivations, exposure_words):
     return partition, proposal
 
 
-def development_report(*, partition, proposal, citation):
+@dataclass(frozen=True)
+class TaskQuery:
+    analyzer: MorphologyAnalyzer
+    kind: str
+
+    def analyze(self, word):
+        if self.kind == "inflection":
+            return self.analyzer.analyze_inflection(word)
+        if self.kind == "derivation":
+            return self.analyzer.analyze_derivation(word)
+        raise ValueError("explicit morphology query required")
+
+
+def development_report(*, partition, proposal, citation, task_queries=False):
     if (type(citation) is not CitationLexicon or type(partition) is not Partition
             or type(proposal) is not SourceCaseProposal):
         raise ValueError("verified citation-only projection and source proposals required")
@@ -58,17 +71,21 @@ def development_report(*, partition, proposal, citation):
             or frozen["source_pins"]["supplemental"] is not None
             or frozen["exposure_normalized_words"] == 0):
         raise ValueError("development partition differs from frozen protocol")
+    if type(task_queries) is not bool:
+        raise ValueError("explicit boolean query mode required")
     analyzer = MorphologyAnalyzer(citation.entries)
     baseline = CompoundTokenizer({word: UNIFORM_RELATIVE_WEIGHT for word in citation.entries
                                   if 2 <= len(word) <= 128})
-    candidate = DerivationVeto(baseline, analyzer)
+    c7_analyzer = TaskQuery(analyzer, "inflection") if task_queries else analyzer
+    c8_analyzer = TaskQuery(analyzer, "derivation") if task_queries else analyzer
+    candidate = DerivationVeto(baseline, c8_analyzer)
     inf = proposal.proposed_cases(partition, arm="development", kind="inflection")
     der = proposal.proposed_cases(partition, arm="development", kind="derivation")
     # Separate calls avoid shared cross-task surfaces. Independent reviewed
     # distinct-lexeme pairs are still missing: never invent a zero-error rate.
-    scores_c7 = evaluate(inf, (), analyzer=analyzer, baseline=baseline, candidate=candidate)
-    scores_c8 = evaluate(der, (), analyzer=analyzer, baseline=baseline, candidate=candidate)
-    return {
+    scores_c7 = evaluate(inf, (), analyzer=c7_analyzer, baseline=baseline, candidate=candidate)
+    scores_c8 = evaluate(der, (), analyzer=c8_analyzer, baseline=baseline, candidate=candidate)
+    report = {
         "evidence_class": "source-development-diagnostic-v1",
         "heldout_scored": False, "holdout_verified": False, "exposure_inventory_complete": False,
         "distinct_pairs_reviewed": False, "training_performed": False, "promotion_authorized": False,
@@ -85,3 +102,8 @@ def development_report(*, partition, proposal, citation):
         "known_surface": {"c7": sum(c.surface in citation.entries for c in inf),
                           "c8": sum(c.surface in citation.entries for c in der)}
     }
+    if task_queries:
+        report["protocol"]["task_queries"] = True
+        report["protocol"]["compound_configuration"] = (
+            "defaults; unique explicit derivation-query veto on candidate only")
+    return report
