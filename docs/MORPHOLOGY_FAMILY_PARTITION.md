@@ -130,3 +130,62 @@ not a general grammar or gold adjudicator.
 This is a fixed-dimensional source projection, not full morphological
 tag accuracy. The proposed cases do not grant rights, establish a
 held-out cohort or determine labels by predictions.
+
+### Verified checkpoint (2026-12-30)
+
+The earlier native checkout blocker is superseded. The complete exact index
+Git snapshot at `8841187ce3c8c1f8829bdb30592b764c6c7acacd` was restored
+from GitHub Git objects: 358 tracked paths, 357 unique byte-verified blobs,
+63 tree objects, and the original signed commit object. Two Windows-1252
+text blobs were losslessly restored from connector transcoding and matched
+their original Git object IDs and byte lengths. The checkout has shallow
+history but its complete tracked tree is present; Git fsck, clean worktree
+and the native `read_index_snapshot` full tracked-file byte audit passed.
+This does not claim independent local GPG key verification.
+
+The merged data-acquisition adapter was invoked for both selected primary
+originals using that verified checkout, exact catalog/register/selection
+pins and the narrow previously recorded scope. Both existing originals
+reverified and both native receipts were saved outside Git. Their SHA-256:
+
+| Source | Native selection receipt digest |
+| --- | --- |
+| TOK-D096 | `2bafa282f1f793c75340c430f0a11798278be43574ad2ea018ad139d1c5b6ca1` |
+| TOK-D097 | `d47238af7c97e1329616dfdb524300ef6fe94a2112e52b4efd4ad328908b1b3c` |
+
+Both report downloaded=false, rights_independently_authenticated=false
+and training_authorized=false. The acquisition machinery and its
+catalog-selection check are complete; the byte receipt itself remains
+caller-pinned evidence, not rights attestation or gold.
+
+Primary-source-only projection (two cores, no scoring):
+
+| C7 normalized surface disposition | Surfaces | Physical source rows |
+| --- | ---: | ---: |
+| citation_identity | 11,547 | 18,590 |
+| mixed_exclusions | 637 | 1,611 |
+| proposed | 71,801 | 86,370 |
+| unresolved_readings | 5,760 | 15,993 |
+| unsupported_bundle | 8,668 | 9,133 |
+| Total | 98,413 | 131,697 |
+
+| C8 normalized surface disposition | Surfaces | Physical source rows |
+| --- | ---: | ---: |
+| identity_edge | 1 | 1 |
+| prefix_out_of_scope | 1,837 | 1,842 |
+| proposed | 6,906 | 6,906 |
+| unresolved_readings | 246 | 495 |
+| Total | 8,990 | 9,244 |
+
+The projection collapses 14,079 equivalent distinct inflection rows
+only on the declared dimensions. There are 146 proposed surfaces shared across
+tasks; score the two cohorts separately. Private proposal commitment:
+`59084c4ec6748d6a78dd8620f223c70ee4d0b06908a12200ba382fc660a08ec6`. No exposure inventory or family partition was
+fabricated, no test answers passed to an analyzer, and no scores produced.
+Remaining gates are independent exposure, citation-lexicon and gold/control
+review plus frozen analyzer and compound configurations, then measured
+C7/C8 evaluation. Keep #158 and #159 open until that evidence exists.
+
+Focused test command:
+`PYTHONPATH=src taskset -c 0,1 python -B -m unittest experiments.test_morphology_source_cases experiments.test_morphology_source_preflight experiments.test_morphology_partition -v`.
+13/13 passed in the exact-blob focused checkout (not a full tokenizer test suite).
