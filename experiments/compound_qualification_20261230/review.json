@@ -1,0 +1,17 @@
+{
+  "development_arms_checked": 9,
+  "evidence_class": "aggregate-only-compound-receipt-audit-v1",
+  "no_inference_performed": true,
+  "pass": true,
+  "promotion_authorized": false,
+  "receipt_sha256": {
+    "compoundpiece_development": "a7d9380c8955982732459d6bf30076cb28a6206f8068ec2a6fff703450d32292",
+    "compoundpiece_freeze": "480ab06ffca3e9c524b046e01bb3d8768c99cc168318821e6f578c6d1a16e99d",
+    "editorial_freeze": "79224b2a3a11070a26405f6e7f5a6795ad1f48176fce5d4343b88aca291c23b3",
+    "editorial_score": "1f2cd1645ccdf187b6a47a66134bc7058b385662d67a39452a30b6de0cf96c73",
+    "guarded_development": "a789bf3288f12004313e97371732926e88b4d566b644db619dd7f3001cf96bf5"
+  },
+  "review_limitation": "Arithmetic and receipt linkage, not independent linguistic reannotation.",
+  "score_arms_checked": 6,
+  "selected": "guarded_conservative"
+}

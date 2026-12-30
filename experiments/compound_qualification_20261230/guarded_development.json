@@ -1,0 +1,276 @@
+{
+  "editorial_scored": false,
+  "eligible": [
+    "baseline",
+    "guarded_conservative",
+    "guarded_cautious",
+    "guarded_cautious_strict"
+  ],
+  "evidence_class": "compound-editorial-guarded-development-v1",
+  "freeze_sha256": "79224b2a3a11070a26405f6e7f5a6795ad1f48176fce5d4343b88aca291c23b3",
+  "predevelopment_comment_id": 8232199326,
+  "prior_heldout_scored": false,
+  "reports": {
+    "baseline": {
+      "c8": {
+        "ambiguous": 27,
+        "base_accuracy": 0.5012048192771085,
+        "base_correct": 624,
+        "coverage": 0.5196787148594377,
+        "exact_accuracy": 0.478714859437751,
+        "exact_correct": 596,
+        "total": 1245,
+        "unknown": 571
+      },
+      "compound": {
+        "baseline_negative_exact": 548,
+        "baseline_negative_recognized_split": 19,
+        "baseline_negative_unknown": 174,
+        "baseline_positive_exact": 124,
+        "baseline_positive_recognized_split": 181,
+        "baseline_positive_unknown": 158,
+        "candidate_negative_exact": 553,
+        "candidate_negative_recognized_split": 14,
+        "candidate_negative_unknown": 179,
+        "candidate_positive_exact": 124,
+        "candidate_positive_recognized_split": 181,
+        "candidate_positive_unknown": 158,
+        "negative": 567,
+        "negative_derivation_ambiguous": 1,
+        "negative_derivation_unique": 83,
+        "negative_gained": 5,
+        "negative_lost": 0,
+        "positive": 1108,
+        "positive_gained": 0,
+        "positive_lost": 0
+      },
+      "derivation_splits": {
+        "baseline": {
+          "count": 70,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.05622489959839357
+        },
+        "candidate": {
+          "count": 36,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.02891566265060241
+        },
+        "delta": -0.027309236947791166,
+        "introduced": 0,
+        "removed": 34,
+        "total": 1245
+      }
+    },
+    "guarded_allomorphs": {
+      "c8": {
+        "ambiguous": 27,
+        "base_accuracy": 0.5012048192771085,
+        "base_correct": 624,
+        "coverage": 0.5196787148594377,
+        "exact_accuracy": 0.478714859437751,
+        "exact_correct": 596,
+        "total": 1245,
+        "unknown": 571
+      },
+      "compound": {
+        "baseline_negative_exact": 548,
+        "baseline_negative_recognized_split": 19,
+        "baseline_negative_unknown": 174,
+        "baseline_positive_exact": 124,
+        "baseline_positive_recognized_split": 181,
+        "baseline_positive_unknown": 158,
+        "candidate_negative_exact": 528,
+        "candidate_negative_recognized_split": 39,
+        "candidate_negative_unknown": 181,
+        "candidate_positive_exact": 423,
+        "candidate_positive_recognized_split": 549,
+        "candidate_positive_unknown": 181,
+        "negative": 567,
+        "negative_derivation_ambiguous": 1,
+        "negative_derivation_unique": 83,
+        "negative_gained": 8,
+        "negative_lost": 28,
+        "positive": 1108,
+        "positive_gained": 335,
+        "positive_lost": 36
+      },
+      "derivation_splits": {
+        "baseline": {
+          "count": 70,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.05622489959839357
+        },
+        "candidate": {
+          "count": 41,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.03293172690763052
+        },
+        "delta": -0.023293172690763052,
+        "introduced": 34,
+        "removed": 63,
+        "total": 1245
+      }
+    },
+    "guarded_cautious": {
+      "c8": {
+        "ambiguous": 27,
+        "base_accuracy": 0.5012048192771085,
+        "base_correct": 624,
+        "coverage": 0.5196787148594377,
+        "exact_accuracy": 0.478714859437751,
+        "exact_correct": 596,
+        "total": 1245,
+        "unknown": 571
+      },
+      "compound": {
+        "baseline_negative_exact": 548,
+        "baseline_negative_recognized_split": 19,
+        "baseline_negative_unknown": 174,
+        "baseline_positive_exact": 124,
+        "baseline_positive_recognized_split": 181,
+        "baseline_positive_unknown": 158,
+        "candidate_negative_exact": 556,
+        "candidate_negative_recognized_split": 11,
+        "candidate_negative_unknown": 190,
+        "candidate_positive_exact": 330,
+        "candidate_positive_recognized_split": 393,
+        "candidate_positive_unknown": 204,
+        "negative": 567,
+        "negative_derivation_ambiguous": 1,
+        "negative_derivation_unique": 83,
+        "negative_gained": 11,
+        "negative_lost": 3,
+        "positive": 1108,
+        "positive_gained": 251,
+        "positive_lost": 45
+      },
+      "derivation_splits": {
+        "baseline": {
+          "count": 70,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.05622489959839357
+        },
+        "candidate": {
+          "count": 16,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.01285140562248996
+        },
+        "delta": -0.043373493975903614,
+        "introduced": 12,
+        "removed": 66,
+        "total": 1245
+      }
+    },
+    "guarded_cautious_strict": {
+      "c8": {
+        "ambiguous": 27,
+        "base_accuracy": 0.5012048192771085,
+        "base_correct": 624,
+        "coverage": 0.5196787148594377,
+        "exact_accuracy": 0.478714859437751,
+        "exact_correct": 596,
+        "total": 1245,
+        "unknown": 571
+      },
+      "compound": {
+        "baseline_negative_exact": 548,
+        "baseline_negative_recognized_split": 19,
+        "baseline_negative_unknown": 174,
+        "baseline_positive_exact": 124,
+        "baseline_positive_recognized_split": 181,
+        "baseline_positive_unknown": 158,
+        "candidate_negative_exact": 556,
+        "candidate_negative_recognized_split": 11,
+        "candidate_negative_unknown": 190,
+        "candidate_positive_exact": 326,
+        "candidate_positive_recognized_split": 389,
+        "candidate_positive_unknown": 204,
+        "negative": 567,
+        "negative_derivation_ambiguous": 1,
+        "negative_derivation_unique": 83,
+        "negative_gained": 11,
+        "negative_lost": 3,
+        "positive": 1108,
+        "positive_gained": 247,
+        "positive_lost": 45
+      },
+      "derivation_splits": {
+        "baseline": {
+          "count": 70,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.05622489959839357
+        },
+        "candidate": {
+          "count": 16,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.01285140562248996
+        },
+        "delta": -0.043373493975903614,
+        "introduced": 12,
+        "removed": 66,
+        "total": 1245
+      }
+    },
+    "guarded_conservative": {
+      "c8": {
+        "ambiguous": 27,
+        "base_accuracy": 0.5012048192771085,
+        "base_correct": 624,
+        "coverage": 0.5196787148594377,
+        "exact_accuracy": 0.478714859437751,
+        "exact_correct": 596,
+        "total": 1245,
+        "unknown": 571
+      },
+      "compound": {
+        "baseline_negative_exact": 548,
+        "baseline_negative_recognized_split": 19,
+        "baseline_negative_unknown": 174,
+        "baseline_positive_exact": 124,
+        "baseline_positive_recognized_split": 181,
+        "baseline_positive_unknown": 158,
+        "candidate_negative_exact": 538,
+        "candidate_negative_recognized_split": 29,
+        "candidate_negative_unknown": 183,
+        "candidate_positive_exact": 381,
+        "candidate_positive_recognized_split": 456,
+        "candidate_positive_unknown": 209,
+        "negative": 567,
+        "negative_derivation_ambiguous": 1,
+        "negative_derivation_unique": 83,
+        "negative_gained": 9,
+        "negative_lost": 19,
+        "positive": 1108,
+        "positive_gained": 282,
+        "positive_lost": 25
+      },
+      "derivation_splits": {
+        "baseline": {
+          "count": 70,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.05622489959839357
+        },
+        "candidate": {
+          "count": 33,
+          "partial": 0,
+          "partial_rate": 0.0,
+          "rate": 0.02650602409638554
+        },
+        "delta": -0.02971887550200803,
+        "introduced": 26,
+        "removed": 63,
+        "total": 1245
+      }
+    }
+  },
+  "selected": "guarded_conservative"
+}

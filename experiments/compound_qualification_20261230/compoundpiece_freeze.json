@@ -1,0 +1,167 @@
+{
+  "canonical_catalog_sha256": "1328a2c6b3a4536b552b5b01dc482965102e7396d1d99df6892660bfcd844b74",
+  "citation": {
+    "counts": {
+      "alias_groups": 24,
+      "alias_rows": 56,
+      "invalid_form_rows": 2432,
+      "physical_rows": 126900,
+      "pos_conflict_groups": 2291,
+      "pos_conflict_rows": 5747,
+      "selected_groups": 115573,
+      "selected_rows": 116442,
+      "unsupported_pos_groups": 2054,
+      "unsupported_pos_rows": 2223
+    },
+    "evidence_class": "citation-lexicon-projection-v1",
+    "gold_admitted": false,
+    "original_sha256": "6e98b62f4b49d2f7c5635a100aa1d0c33c3d38daa29ec43246f949ce5b99cb07",
+    "pos_same_form_duplicates_not_distinct_lexemes": true,
+    "receipt_sha256": "3ff38c05f1eb59f35dab4006a06af237b343c8ba188ecb3232bddf3da2ab5565",
+    "selected_pos": {
+      "adjective": 16333,
+      "noun": 91675,
+      "verb": 7565
+    },
+    "training_authorized": false
+  },
+  "cohorts": {
+    "development": {
+      "negative": 567,
+      "positive": 1108,
+      "sha256": "77ef4aa7d36e6f2e4a77a8c7e660f913884579ef28b845f5bc380eafd1eff801"
+    },
+    "dispositions": {
+      "development": {
+        "kept_negative": 567,
+        "kept_positive": 1108,
+        "primary_graph_target_negative": 692,
+        "primary_graph_target_positive": 2375,
+        "prior_exposed_target_negative": 2857,
+        "prior_exposed_target_positive": 1891,
+        "reserved_or_excluded_component_positive": 1695,
+        "validation_lexical_overlap_negative": 48,
+        "validation_lexical_overlap_positive": 1813
+      },
+      "validation": {
+        "kept_negative": 11,
+        "kept_positive": 228,
+        "primary_graph_target_negative": 51,
+        "primary_graph_target_positive": 169,
+        "prior_exposed_target_negative": 242,
+        "prior_exposed_target_positive": 148,
+        "publisher_train_target_overlap_negative": 25,
+        "reserved_or_excluded_component_positive": 126
+      }
+    },
+    "exposure_sha256": "895a2bc07e49546292a4ae437b5f22e006ef35b8544a0ebb02022d200009447b",
+    "primary_partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "strict": {
+      "negative": 11,
+      "positive": 1,
+      "sha256": "7e2959ea9df5a053db7cb69650365a3898e268aa2fbbc7495ad2537749416ae3"
+    },
+    "strict_is_subset_not_independent_vote": true,
+    "validation": {
+      "negative": 11,
+      "positive": 228,
+      "sha256": "9d260ac5834572a5da29023bdda9d26ee07846e065ae3d94180eb02146a0228c"
+    }
+  },
+  "configurations": {
+    "allomorphs": {
+      "allow_a": true,
+      "allow_degemination": true,
+      "allow_drop_final_vowel": true,
+      "allow_replace_final_a": true,
+      "max_parts": 3,
+      "min_lexeme_length": 3,
+      "split_penalty": 1.0,
+      "whole_bonus": 0.5
+    },
+    "allomorphs_head": {
+      "allow_a": true,
+      "allow_degemination": true,
+      "allow_drop_final_vowel": true,
+      "allow_head_inflection": true,
+      "allow_replace_final_a": true,
+      "max_parts": 3,
+      "min_lexeme_length": 3,
+      "split_penalty": 1.0,
+      "whole_bonus": 0.5
+    },
+    "baseline": {},
+    "cautious_edits": {
+      "allow_degemination": true,
+      "allow_drop_final_vowel": true,
+      "allow_replace_final_a": true,
+      "edit_penalty": 1.0,
+      "max_parts": 3,
+      "min_lexeme_length": 4,
+      "split_penalty": 1.0,
+      "whole_bonus": 0.5
+    },
+    "conservative": {
+      "max_parts": 3,
+      "min_lexeme_length": 3,
+      "split_penalty": 1.0,
+      "whole_bonus": 0.5
+    }
+  },
+  "cpu_cores": 2,
+  "evidence_class": "compoundpiece-qualification-freeze-v1",
+  "gate": {
+    "independent_human_reference_and_fresh_distinct_lexeme_pairs_required_for_promotion": true,
+    "max_false_split_increase": 0.05,
+    "min_exact_gain": 0.05,
+    "min_negative": 50,
+    "min_positive": 100,
+    "min_strict_positive": 20
+  },
+  "index_commit": "e15985e8db88f211d4efd6d751a495a720754d2b",
+  "intake_plan_sha256": "35f1164d95c444afc049eeeafbc80a26d312e1e0266054eb77a5679267facca1",
+  "merged_diff_exposure": {
+    "commit": "2cb115506f06ede57785f97c526d0b9e68857102",
+    "complete_historical_exposure": false,
+    "counts": {
+      "compressed_files": 0,
+      "decoded_utf8_bytes": 65335,
+      "files": 5,
+      "stored_bytes": 65335
+    },
+    "evidence_class": "exact-repository-fixture-exposure-v1",
+    "exposure_sha256": "a725f71a98f13d68d7b820ae7cdc461e721712e8d5a2ca85082783fd568cab4f",
+    "exposure_words": 41779,
+    "inventory_sha256": "9fb0d90729893beec754b21b0af9aadc93c3231d162787d61aed8f90e4a9540f",
+    "source_execution_performed": false
+  },
+  "original_receipts_sha256": {
+    "CodeRoomor_v01_lemgramView.csv": "a35c19b64c1e1b0435f4b378ce27ed0448ee5bc3f500896736292ce279fcd999",
+    "CodeRoomor_v01_morphemeView.csv": "8310f2daf6deb37de9b73ade5b22eba61ad5bc3f44a7a202e78e7b6b3d9045eb",
+    "swewic.zip": "f870ee2cf3e8928ce861787ace45cf236c7ebe5a50996c51c3f7e13699a33f0b",
+    "train.csv": "9798f3af079e5714d694165e264ef502b8eadfc9393011da78f31c9748e1ca42",
+    "valid.csv": "7e12e6dce3c7ee9cfa2d79bafea5b1672db5be20a42e702273c65e89f43ba63f"
+  },
+  "prior_exposure": {
+    "exposure_sha256": "7cb1f49295a180687375a28c628267049d3c9f39c7f47e59b5b464be06f16e0f",
+    "exposure_words": 41760
+  },
+  "prior_heldout_scored": false,
+  "producer_commit": "547e2d64c12f151ac850729ad103c0787ca6b512",
+  "selection": "development paired exact gain then fewer false splits; reject false-split increase >5pp or derivation split regression; if no candidate eligible retain baseline-veto comparator and no promotion",
+  "source_counts": {
+    "train": {
+      "accepted_unique": 13046,
+      "conflicting_targets": 4,
+      "ineligible_surface": 1,
+      "negative": 4172,
+      "positive": 8883
+    },
+    "valid": {
+      "accepted_unique": 1000,
+      "negative": 329,
+      "positive": 671
+    }
+  },
+  "training_performed": false
+}

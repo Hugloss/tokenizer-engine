@@ -1,0 +1,16 @@
+{
+  "evidence_class": "lexin-identity-aggregate-review-v1",
+  "freeze_sha256": "206aa943d900dfd5af27466671ed3925f13d407ddac8ca80448918d4d1774658",
+  "gates": {
+    "edit_one_support": true,
+    "pair_support": true,
+    "resolved_coverage": true,
+    "zero_false_merges_with_resolved_support": false
+  },
+  "no_inference_performed": true,
+  "pass": true,
+  "prior_score_sha256": "1f2cd1645ccdf187b6a47a66134bc7058b385662d67a39452a30b6de0cf96c73",
+  "promotion_authorized": false,
+  "review_limitation": "Source entry identity, not expert semantic-equivalence or complete-history review.",
+  "score_sha256": "b55b9d40c0c56d4be27dbcec1685de752d2c9486fbdcb81c2fbe5a3132bce3f5"
+}

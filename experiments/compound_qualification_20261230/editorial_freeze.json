@@ -1,0 +1,118 @@
+{
+  "candidate_arms": {
+    "guarded_allomorphs": [
+      "allomorphs",
+      3,
+      true
+    ],
+    "guarded_cautious": [
+      "cautious_edits",
+      3,
+      true
+    ],
+    "guarded_cautious_strict": [
+      "cautious_edits",
+      2,
+      true
+    ],
+    "guarded_conservative": [
+      "conservative",
+      3,
+      true
+    ]
+  },
+  "cohorts": {
+    "distinct_pairs": {
+      "count": 0,
+      "linked_entry_support": 27,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "strata": {}
+    },
+    "emea": {
+      "dispositions": {
+        "cross_source_overlap_positive": 11,
+        "kept_negative": 136,
+        "kept_positive": 28,
+        "primary_graph_target_negative": 11,
+        "primary_graph_target_positive": 6,
+        "prior_or_compoundpiece_target_exposure_negative": 102,
+        "prior_or_compoundpiece_target_exposure_positive": 22,
+        "reserved_or_excluded_component_positive": 93
+      },
+      "strict": {
+        "negative": 136,
+        "positive": 12,
+        "sha256": "7c2578daaf3df5632deb55215255c3594629e18deb4df0100ee5ee4cd3636657"
+      },
+      "surface_novel": {
+        "negative": 136,
+        "positive": 28,
+        "sha256": "b55f25db07584762b744d97a0d3d7cad0ad12458e53d0c2a879d1abdc9fedf51"
+      }
+    },
+    "lexin": {
+      "dispositions": {
+        "cross_source_overlap_positive": 11,
+        "kept_positive": 343,
+        "primary_graph_target_positive": 175,
+        "prior_or_compoundpiece_target_exposure_positive": 2545,
+        "reserved_or_excluded_component_positive": 5314
+      },
+      "strict": {
+        "negative": 0,
+        "positive": 26,
+        "sha256": "c5e7096f313d97dea8901c871010cc33616117fbba17fb27492b439e0bb1a709"
+      },
+      "surface_novel": {
+        "negative": 0,
+        "positive": 343,
+        "sha256": "d86db6dc073fd936a3a34d80b3830f955c085f53fcf49a4e875996cd47011278"
+      }
+    }
+  },
+  "cp_freeze_sha256": "480ab06ffca3e9c524b046e01bb3d8768c99cc168318821e6f578c6d1a16e99d",
+  "cpu_cores": 2,
+  "development_selection": "largest exact positive count among compoundpiece development configurations with no increase vs baseline-veto in C8 development split count and at most 5pp additional labelled negative splits; ties favor fewer splits then baseline; no editorial predictions or labels used for parameter selection",
+  "editorial_native_receipt_sha256": {
+    "candidates.sv.txt": "338454d401b086f5e2b2242aa0a620c46f1ccbdd6881d7e0b8ead1be6bef1b72",
+    "swe_swe.xml": "f8a6cee4a202f59015ed0830e7c092e158d81882357f31d8673a13e3f6d20d20"
+  },
+  "evidence_class": "compound-editorial-qualification-freeze-v1",
+  "exposure_sha256": "2b0260f1b07aa8ee534adc87c3727b82b64ae9932843bc65e88a932d594201b3",
+  "first_development_sha256": "a7d9380c8955982732459d6bf30076cb28a6206f8068ec2a6fff703450d32292",
+  "index_catalog_sha256": "c0387cd20ea65df3b43cb2ba7fd095be6516ac2ceced54b9783b84acd9607108",
+  "index_commit": "7a8baa7f2c2f6884a4fabffd11a8869753e85ed1",
+  "intake_plan_sha256": "c71ad3b603f2882f6c5829a6abf785bc1fc249b6cf662dc57cda55faa8868c6d",
+  "narrowed_primary_partition_sha256": "42ec01ba43ec81399a5fc8d804bc5a8c9aa7ee75bdea576dafa72757f5f6064f",
+  "no_prior_heldout_predictions": true,
+  "no_validation_predictions": true,
+  "producer_commit": "c82aa3d014004bbeb0c21b3294238638d7de41c0",
+  "source_counts": {
+    "emea": {
+      "conflicting_targets": 1,
+      "negative_rows": 403,
+      "nonexact_negative": 152,
+      "nonreversible_or_nonlexical": 1,
+      "positive_rows": 162,
+      "unique": 409
+    },
+    "lexin": {
+      "conflicting_targets": 1,
+      "editorial_examples": 9285,
+      "not_exact_two_part_alpha": 206,
+      "unique": 8388,
+      "unique_linked_identity": 1135
+    }
+  },
+  "thresholds": {
+    "distinct_pairs": 30,
+    "edit_one_pairs": 5,
+    "exact_gain": 0.05,
+    "false_merges": 0,
+    "minimum_pair_resolved_coverage": 0.7,
+    "negative": 50,
+    "negative_delta_max": 0.05,
+    "positive": 100,
+    "strict_positive": 20
+  }
+}

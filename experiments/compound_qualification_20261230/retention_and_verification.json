@@ -1,0 +1,61 @@
+{
+  "available_test_suite": {
+    "cpu_cores": 2,
+    "failed": 0,
+    "passed": 889,
+    "unavailable_torch_modules": [
+      "test_components",
+      "test_legacy_algorithms",
+      "test_neural"
+    ]
+  },
+  "evaluation_originals_retained_private_for_receipt_audit": [
+    {
+      "access_mode": "0600",
+      "bytes": 11376987,
+      "sha256": "fa5be2e20d04cbf8b352af0653e02a04ae9a1fd21845ea15934b23c5a97ac102"
+    },
+    {
+      "access_mode": "0600",
+      "bytes": 1537503,
+      "sha256": "53aa66f7627ad3a6b33777c3648c7577b6c7f7fefb6eb1ce4d881a97c73e99a6"
+    },
+    {
+      "access_mode": "0600",
+      "bytes": 29837237,
+      "sha256": "ae37714610cd17db96f9a0f4f37ba232c1108e9ed89c10631286ffb73c9de03d"
+    },
+    {
+      "access_mode": "0600",
+      "bytes": 14432,
+      "sha256": "c1225bfbe4061dc0a07bdce4c652f9d2fc3c0aace229fa52c233e9f16bfdfbb1"
+    }
+  ],
+  "evidence_class": "compound-qualification-private-retention-and-local-verification-v1",
+  "historical_exposure_originals_removed": [
+    {
+      "bytes": 2050288,
+      "native_receipt_sha256": "a35c19b64c1e1b0435f4b378ce27ed0448ee5bc3f500896736292ce279fcd999",
+      "original_sha256": "c9844591a0f447bf172624504f5f7513513381685c0cdc94f890c7a56e93ed44"
+    },
+    {
+      "bytes": 876843,
+      "native_receipt_sha256": "8310f2daf6deb37de9b73ade5b22eba61ad5bc3f44a7a202e78e7b6b3d9045eb",
+      "original_sha256": "ebd06e4b0b5b88e491a53aaf981802495d1a136fd709bd790c0f784f5f4962f6"
+    },
+    {
+      "bytes": 601758,
+      "native_receipt_sha256": "f870ee2cf3e8928ce861787ace45cf236c7ebe5a50996c51c3f7e13699a33f0b",
+      "original_sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1"
+    }
+  ],
+  "historical_originals_removed_count": 3,
+  "hosted_runs_requested": false,
+  "no_inference_replay": true,
+  "source_only_reconstructed": [
+    "compoundpiece",
+    "editorial",
+    "lexin_identity"
+  ],
+  "source_rows_in_git": false
+}
