@@ -92,3 +92,12 @@ class CitationTests(unittest.TestCase):
                 partition, arm="development", kind=kind)))
         self.assertGreater(result["c7"]["total"], 0)
         self.assertGreater(result["c8"]["total"], 0)
+        candidate = development_report(partition=partition, proposal=proposal, citation=citation,
+                                       task_queries=True)
+        self.assertEqual(candidate["partition"], result["partition"])
+        self.assertTrue(candidate["protocol"]["task_queries"])
+        self.assertFalse(candidate["heldout_scored"])
+        self.assertEqual(candidate["c7"]["total"], result["c7"]["total"])
+        self.assertEqual(candidate["c8"]["total"], result["c8"]["total"])
+        self.assertEqual(candidate["distinct_pairs"], result["distinct_pairs"])
+        self.assertEqual(candidate["derivation_splits"]["introduced"], 0)
