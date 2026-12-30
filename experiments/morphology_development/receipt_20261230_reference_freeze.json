@@ -1,0 +1,392 @@
+{
+  "citation": {
+    "counts": {
+      "alias_groups": 24,
+      "alias_rows": 56,
+      "invalid_form_rows": 2432,
+      "physical_rows": 126900,
+      "pos_conflict_groups": 2291,
+      "pos_conflict_rows": 5747,
+      "selected_groups": 115573,
+      "selected_rows": 116442,
+      "unsupported_pos_groups": 2054,
+      "unsupported_pos_rows": 2223
+    },
+    "evidence_class": "citation-lexicon-projection-v1",
+    "gold_admitted": false,
+    "original_sha256": "6e98b62f4b49d2f7c5635a100aa1d0c33c3d38daa29ec43246f949ce5b99cb07",
+    "pos_same_form_duplicates_not_distinct_lexemes": true,
+    "receipt_sha256": "3ff38c05f1eb59f35dab4006a06af237b343c8ba188ecb3232bddf3da2ab5565",
+    "selected_pos": {
+      "adjective": 16333,
+      "noun": 91675,
+      "verb": 7565
+    },
+    "training_authorized": false
+  },
+  "cpu_affinity_count": 2,
+  "evidence_class": "morphology-reference-holdout-campaign-freeze-v1",
+  "fixture_exposure": {
+    "commit": "24ba4075d43da6b54c224aa91c5de628e2eb6239",
+    "complete_historical_exposure": false,
+    "counts": {
+      "compressed_files": 27,
+      "decoded_utf8_bytes": 22212293,
+      "files": 299,
+      "stored_bytes": 7918233
+    },
+    "evidence_class": "exact-repository-fixture-exposure-v1",
+    "exposure_sha256": "416e97316a2c0300061873032a486cb950b71b45562df8a4138db7d22cc370ec",
+    "exposure_words": 41592,
+    "inventory_sha256": "af46c22d15034f4687241d4088d2f88eb6523207414928dca3dd2015a28ef7a2",
+    "source_execution_performed": false
+  },
+  "historical_exposure": {
+    "coderoomor": {
+      "CodeRoomor_v01_lemgramView.csv": {
+        "bytes": 2050288,
+        "fields": [
+          "Lemgram",
+          "Sense",
+          "Analysis",
+          "Segmentation",
+          "Pattern",
+          "RealRoot"
+        ],
+        "lexical_tokens": 16535,
+        "receipt_sha256": "d35dcb990c01231d9e2d6e465c7124713df2ae919d4cfba84ba228af2c7eaa09",
+        "rows": 16230,
+        "sha256": "c9844591a0f447bf172624504f5f7513513381685c0cdc94f890c7a56e93ed44"
+      },
+      "CodeRoomor_v01_morphemeView.csv": {
+        "bytes": 876843,
+        "fields": [
+          "Morpheme",
+          "Examples"
+        ],
+        "lexical_tokens": 15732,
+        "receipt_sha256": "0aaeff9f35afbda76b406fac44e487f833c2e8566d85ab9e51a70c702585e45f",
+        "rows": 4986,
+        "sha256": "ebd06e4b0b5b88e491a53aaf981802495d1a136fd709bd790c0f784f5f4962f6"
+      }
+    },
+    "coderoomor_union_words": 16535,
+    "complete_historical_exposure": false,
+    "evidence_class": "historical-lexical-exposure-replay-v1",
+    "exposure_sha256": "7cc2360b908beb8e4b56b8e75918e3c048fbdda3887a9f5a04e91584ebd0f4fb",
+    "exposure_words": 38005,
+    "new_coderoomor_words": 15175,
+    "new_source_gold_used": false,
+    "new_swewic_words": 11771,
+    "prior_inventory_words": 11059,
+    "source_rows_published": false,
+    "swewic": {
+      "bytes": 601758,
+      "receipt_sha256": "e3f219bec21a4932f73b172fd76094877f03ef4e07589ec641461b6d8b53116d",
+      "sha256": "5fe7ec9bf38f643a52a8074b705febaf28eb303efed4554105b2a9fab0d487c1",
+      "splits": {
+        "dev": {
+          "lexical_tokens": 5250,
+          "rows": 500,
+          "sha256": "42c7bf8deee24c2aa806fc40d5054a8d47d6fc9b5a73a8331d8f1ac7e356b9e7"
+        },
+        "test": {
+          "lexical_tokens": 8477,
+          "rows": 1000,
+          "sha256": "48bad7e8309b62b78597514e31fa18c58b43834d0a709585fcf5d726299fd6e1"
+        },
+        "train": {
+          "lexical_tokens": 9071,
+          "rows": 4486,
+          "sha256": "d1fc3bcf3444d57132a11d12c065d23eb890c4cae1f3bdc241f533dbc3063ea7"
+        }
+      },
+      "union_words": 16766
+    },
+    "training_performed": false
+  },
+  "index_commit": "b212e7860cb8ea8db4f4627832ac972a3e1b5f43",
+  "no_primary_predictions_before_freeze": true,
+  "partition": {
+    "both_primary_sources_have_heldout_rows": true,
+    "evidence_class": "proposed-family-partition",
+    "exposure_matched_words": 14378,
+    "exposure_normalized_words": 41760,
+    "exposure_sha256": "7cb1f49295a180687375a28c628267049d3c9f39c7f47e59b5b464be06f16e0f",
+    "exposure_unmatched_words": 27382,
+    "families": {
+      "development": 4446,
+      "excluded": 5480,
+      "heldout": 1095
+    },
+    "heldout_percent": 20,
+    "holdout_verified": false,
+    "partition_sha256": "42ec01ba43ec81399a5fc8d804bc5a8c9aa7ee75bdea576dafa72757f5f6064f",
+    "rows": {
+      "derivation": {
+        "development": {
+          "physical_rows": 1423,
+          "unique_rows": 1423
+        },
+        "excluded": {
+          "physical_rows": 7492,
+          "unique_rows": 7492
+        },
+        "heldout": {
+          "physical_rows": 329,
+          "unique_rows": 329
+        }
+      },
+      "inflection": {
+        "development": {
+          "physical_rows": 35891,
+          "unique_rows": 35739
+        },
+        "excluded": {
+          "physical_rows": 86980,
+          "unique_rows": 85823
+        },
+        "heldout": {
+          "physical_rows": 8826,
+          "unique_rows": 8776
+        }
+      }
+    },
+    "scoring_performed": false,
+    "seed": 20261230,
+    "source_pins": {
+      "derivations": "630bf9cca44096ab0d331c6a50d577cb575ce804852cebd150ec65aaad4edfb7",
+      "inflections": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
+      "supplemental": null
+    },
+    "words": {
+      "development": 31977,
+      "excluded": 66587,
+      "heldout": 7881
+    }
+  },
+  "previous_authored_audit": {
+    "base_audit": {
+      "ast_parse_failure_paths": [],
+      "commit": "24ba4075d43da6b54c224aa91c5de628e2eb6239",
+      "complete_historical_exposure": false,
+      "counts": {
+        "bytes": 5652924,
+        "md": 443,
+        "py": 693
+      },
+      "evidence_class": "exact-current-authored-source-exposure-v1",
+      "exposure_sha256": "f870de8245ae0bb6a9d855de99efb32f414e8a4f79b0c7192ded6bd39ef8fd2c",
+      "exposure_words": 10998,
+      "inventory_sha256": "7787c497c90a8ff7cf5b7efcbc3085792f1ced512b463d6a82dbb9e112725b74",
+      "publisher_dataset_rows_used": false,
+      "source_execution_performed": false
+    },
+    "final_audit": {
+      "ast_parse_failure_paths": [],
+      "commit": "54c71975df028869c44a7d9902f03ec8245f5d46",
+      "complete_historical_exposure": false,
+      "counts": {
+        "bytes": 16633,
+        "py": 2
+      },
+      "evidence_class": "exact-current-authored-source-exposure-v1",
+      "exposure_sha256": "8e90867bd0614425ef6b2253fcdf772a954ad2f75353a6901282aca283e0d761",
+      "exposure_words": 11059,
+      "inventory_sha256": "179cb4f3e13a69c62dee30714c6a9be33237768e4be1a882b9cc799aaf8ebf83",
+      "publisher_dataset_rows_used": false,
+      "source_execution_performed": false
+    },
+    "supplement_audit": {
+      "ast_parse_failure_paths": [],
+      "commit": "515af250e4820a2bb66aa25140a09d8e112a5306",
+      "complete_historical_exposure": false,
+      "counts": {
+        "bytes": 81206,
+        "md": 1,
+        "py": 9
+      },
+      "evidence_class": "exact-current-authored-source-exposure-v1",
+      "exposure_sha256": "38e2dffba3c67779894f53dfe15c729f32c91f10428ad96fdd7d1d61ebb4e38d",
+      "exposure_words": 11057,
+      "inventory_sha256": "9cc7e44300603c2512faef4dfd79dc95628ac79e7f8713f319de4f993104987e",
+      "publisher_dataset_rows_used": false,
+      "source_execution_performed": false
+    }
+  },
+  "previous_partition_sha256": "68bd5e57c416a63a05afdec0c34a055230621bf90cd04d27ef1e209722da058c",
+  "previous_private_freeze_sha256": "e3c4a80a74818ce20e2755581b18ab1497b283b17389be2229b04cfc798a557a",
+  "primary_receipt_sha256": {
+    "TOK-D096": "2bafa282f1f793c75340c430f0a11798278be43574ad2ea018ad139d1c5b6ca1",
+    "TOK-D097": "d47238af7c97e1329616dfdb524300ef6fe94a2112e52b4efd4ad328908b1b3c"
+  },
+  "prior_study_exposure": {
+    "exposure_sha256": "7cb1f49295a180687375a28c628267049d3c9f39c7f47e59b5b464be06f16e0f",
+    "exposure_words": 41760
+  },
+  "producer_commit": "aa29850339e2e2e0a5c25729af0ca936dc9ea636",
+  "producer_exposure": {
+    "commit": "aa29850339e2e2e0a5c25729af0ca936dc9ea636",
+    "complete_historical_exposure": false,
+    "counts": {
+      "compressed_files": 0,
+      "decoded_utf8_bytes": 145561,
+      "files": 19,
+      "stored_bytes": 145561
+    },
+    "evidence_class": "exact-repository-fixture-exposure-v1",
+    "exposure_sha256": "9dfd8a65c47287ca1e536fb0f3bfd620740a20006e9a5c462ba2c52ff88d48de",
+    "exposure_words": 41625,
+    "inventory_sha256": "b7eff0496554ef0e5a4ab9734e0543a5bbb2432cff86cc443564cb636532c8ef",
+    "source_execution_performed": false
+  },
+  "reference_cohort": {
+    "absolute_historical_independence": false,
+    "cohort_sha256": "ed8c72aff32ff99c01ada466d01e6f2fb2803f100ba69f5878e55c66546a43ed",
+    "counts": {
+      "derivation": {
+        "dispositions": {
+          "admitted_source_reference": 293,
+          "invalid_lexical_unit": 2
+        },
+        "label_strata": {
+          "literal_suffix": 292,
+          "nonliteral_suffix": 1
+        },
+        "proposed": 295
+      },
+      "inflection": {
+        "dispositions": {
+          "admitted_source_reference": 5522,
+          "invalid_lexical_unit": 317
+        },
+        "label_strata": {
+          "ADJ": 267,
+          "N": 4864,
+          "V": 391
+        },
+        "proposed": 5839
+      }
+    },
+    "distinct_pairs": {
+      "candidate_pairs": 7369,
+      "families": 314,
+      "selected_pairs": 157,
+      "strata": {
+        "edit_one": 9,
+        "shared_prefix": 148
+      }
+    },
+    "evidence_class": "publisher-reference-heldout-freeze-v1",
+    "expert_reannotation": false,
+    "label_review": "literal source identity and feature alignment; conflict-free source projections",
+    "partition_sha256": "42ec01ba43ec81399a5fc8d804bc5a8c9aa7ee75bdea576dafa72757f5f6064f",
+    "proposal_sha256": "59084c4ec6748d6a78dd8620f223c70ee4d0b06908a12200ba382fc660a08ec6",
+    "protocol": {
+      "candidate": "unique derivation-query veto",
+      "compound_uniform_relative_weight": 10.0,
+      "max_split_increase": 0.0,
+      "profiles": [
+        "bounded",
+        "productive"
+      ],
+      "task_queries": true,
+      "training_performed": false
+    },
+    "scoring_performed": false,
+    "source_pins": {
+      "derivations": "630bf9cca44096ab0d331c6a50d577cb575ce804852cebd150ec65aaad4edfb7",
+      "inflections": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
+      "supplemental": null
+    }
+  },
+  "strict_study_controls_after_replay": {
+    "active_cohort_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "cohort_role": "strict_component_disjoint",
+    "cohort_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "dispositions": {
+      "compound": {
+        "known_exposure": 64
+      },
+      "orthographic": {
+        "alignment_invalid": 2,
+        "known_exposure": 30
+      },
+      "pseudo": {
+        "alignment_invalid": 1,
+        "known_exposure": 30,
+        "publisher_struck": 1
+      }
+    },
+    "evidence_class": "frozen-external-source-control-v1",
+    "exposure_inventory_complete": false,
+    "exposure_sha256": "7cb1f49295a180687375a28c628267049d3c9f39c7f47e59b5b464be06f16e0f",
+    "historical_independence_verified": false,
+    "original_pdf_bytes_verified": false,
+    "participant_records_used": false,
+    "partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "publisher_struck_rows": 1,
+    "rendered_sha256": "b048e7d2afd11df45bd884e96dcb3bbc94b65c7fbd84e29d7835c77e0ab3963e",
+    "scoring_performed": false,
+    "selected": 0,
+    "source_counts": {
+      "compound": 64,
+      "orthographic": 32,
+      "pseudo": 32
+    },
+    "source_independent_annotations": true,
+    "strict_cohort_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "strict_selected": 0
+  },
+  "study_controls_after_replay": {
+    "active_cohort_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "cohort_role": "external_prime",
+    "cohort_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "dispositions": {
+      "compound": {
+        "known_exposure": 64
+      },
+      "orthographic": {
+        "alignment_invalid": 2,
+        "known_exposure": 30
+      },
+      "pseudo": {
+        "alignment_invalid": 1,
+        "known_exposure": 30,
+        "publisher_struck": 1
+      }
+    },
+    "evidence_class": "frozen-external-source-control-v1",
+    "exposure_inventory_complete": false,
+    "exposure_sha256": "7cb1f49295a180687375a28c628267049d3c9f39c7f47e59b5b464be06f16e0f",
+    "historical_independence_verified": false,
+    "original_pdf_bytes_verified": false,
+    "participant_records_used": false,
+    "partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "publisher_struck_rows": 1,
+    "rendered_sha256": "b048e7d2afd11df45bd884e96dcb3bbc94b65c7fbd84e29d7835c77e0ab3963e",
+    "scoring_performed": false,
+    "selected": 0,
+    "source_counts": {
+      "compound": 64,
+      "orthographic": 32,
+      "pseudo": 32
+    },
+    "source_independent_annotations": true,
+    "strict_cohort_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "strict_selected": 0
+  },
+  "transitions": {
+    "heldout_verified": false,
+    "narrowed_partition_sha256": "42ec01ba43ec81399a5fc8d804bc5a8c9aa7ee75bdea576dafa72757f5f6064f",
+    "original_partition_sha256": "c40229db62fe7c141ca320bf5dd2746d8d9f2db82b1591aacf824c58fa486092",
+    "scoring_performed": false,
+    "word_transitions": {
+      "development->development": 31977,
+      "development->excluded": 52276,
+      "excluded->excluded": 1031,
+      "heldout->excluded": 13280,
+      "heldout->heldout": 7881
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "cpu_affinity_count": 2,
+  "evidence_class": "morphology-reference-holdout-campaign-score-v1",
+  "freeze_sha256": "993936dee7ee9dabfa9d054a48145029310b7e32a4ed5944b0c276f7d9161dea",
+  "index_commit": "b212e7860cb8ea8db4f4627832ac972a3e1b5f43",
+  "preinference_comment_id": 8231392433,
+  "producer_commit": "aa29850339e2e2e0a5c25729af0ca936dc9ea636",
+  "results": {
+    "citation": {
+      "counts": {
+        "alias_groups": 24,
+        "alias_rows": 56,
+        "invalid_form_rows": 2432,
+        "physical_rows": 126900,
+        "pos_conflict_groups": 2291,
+        "pos_conflict_rows": 5747,
+        "selected_groups": 115573,
+        "selected_rows": 116442,
+        "unsupported_pos_groups": 2054,
+        "unsupported_pos_rows": 2223
+      },
+      "evidence_class": "citation-lexicon-projection-v1",
+      "gold_admitted": false,
+      "original_sha256": "6e98b62f4b49d2f7c5635a100aa1d0c33c3d38daa29ec43246f949ce5b99cb07",
+      "pos_same_form_duplicates_not_distinct_lexemes": true,
+      "receipt_sha256": "3ff38c05f1eb59f35dab4006a06af237b343c8ba188ecb3232bddf3da2ab5565",
+      "selected_pos": {
+        "adjective": 16333,
+        "noun": 91675,
+        "verb": 7565
+      },
+      "training_authorized": false
+    },
+    "evidence_class": "publisher-reference-heldout-score-v1",
+    "freeze": {
+      "absolute_historical_independence": false,
+      "cohort_sha256": "ed8c72aff32ff99c01ada466d01e6f2fb2803f100ba69f5878e55c66546a43ed",
+      "counts": {
+        "derivation": {
+          "dispositions": {
+            "admitted_source_reference": 293,
+            "invalid_lexical_unit": 2
+          },
+          "label_strata": {
+            "literal_suffix": 292,
+            "nonliteral_suffix": 1
+          },
+          "proposed": 295
+        },
+        "inflection": {
+          "dispositions": {
+            "admitted_source_reference": 5522,
+            "invalid_lexical_unit": 317
+          },
+          "label_strata": {
+            "ADJ": 267,
+            "N": 4864,
+            "V": 391
+          },
+          "proposed": 5839
+        }
+      },
+      "distinct_pairs": {
+        "candidate_pairs": 7369,
+        "families": 314,
+        "selected_pairs": 157,
+        "strata": {
+          "edit_one": 9,
+          "shared_prefix": 148
+        }
+      },
+      "evidence_class": "publisher-reference-heldout-freeze-v1",
+      "expert_reannotation": false,
+      "label_review": "literal source identity and feature alignment; conflict-free source projections",
+      "partition_sha256": "42ec01ba43ec81399a5fc8d804bc5a8c9aa7ee75bdea576dafa72757f5f6064f",
+      "proposal_sha256": "59084c4ec6748d6a78dd8620f223c70ee4d0b06908a12200ba382fc660a08ec6",
+      "protocol": {
+        "candidate": "unique derivation-query veto",
+        "compound_uniform_relative_weight": 10.0,
+        "max_split_increase": 0.0,
+        "profiles": [
+          "bounded",
+          "productive"
+        ],
+        "task_queries": true,
+        "training_performed": false
+      },
+      "scoring_performed": false,
+      "source_pins": {
+        "derivations": "630bf9cca44096ab0d331c6a50d577cb575ce804852cebd150ec65aaad4edfb7",
+        "inflections": "a1ef4efe25c561a1ccce761e37cbc257d3ab278a11dbcd1de9ae9ce8f118d3af",
+        "supplemental": null
+      }
+    },
+    "heldout_scored": true,
+    "known_base": {
+      "c7": 3957,
+      "c8": 241
+    },
+    "known_surface": {
+      "c7": 9,
+      "c8": 203
+    },
+    "promotion_authorized": false,
+    "results": {
+      "bounded": {
+        "c7": {
+          "ambiguous": 22,
+          "base_accuracy": 0.27978993118435347,
+          "base_correct": 1545,
+          "coverage": 0.28540383918869977,
+          "exact_accuracy": 0.09670409272002897,
+          "exact_correct": 534,
+          "total": 5522,
+          "unknown": 3924
+        },
+        "c8": {
+          "ambiguous": 0,
+          "base_accuracy": 0.24914675767918087,
+          "base_correct": 73,
+          "coverage": 0.2593856655290102,
+          "exact_accuracy": 0.24914675767918087,
+          "exact_correct": 73,
+          "total": 293,
+          "unknown": 217
+        },
+        "derivation_splits": {
+          "baseline": {
+            "count": 15,
+            "partial": 0,
+            "partial_rate": 0.0,
+            "rate": 0.051194539249146756
+          },
+          "candidate": {
+            "count": 9,
+            "partial": 0,
+            "partial_rate": 0.0,
+            "rate": 0.030716723549488054
+          },
+          "delta": -0.020477815699658702,
+          "introduced": 0,
+          "removed": 6,
+          "total": 293
+        },
+        "distinct_pair_strata": {
+          "edit_one": {
+            "conditional_error": 0.0,
+            "coverage": 0.1111111111111111,
+            "error_rate": 0.0,
+            "false_merges": 0,
+            "resolved": 1,
+            "total": 9
+          },
+          "shared_prefix": {
+            "conditional_error": 0.0,
+            "coverage": 0.07432432432432433,
+            "error_rate": 0.0,
+            "false_merges": 0,
+            "resolved": 11,
+            "total": 148
+          }
+        },
+        "distinct_pairs": {
+          "conditional_error": 0.0,
+          "coverage": 0.07643312101910828,
+          "error_rate": 0.0,
+          "false_merges": 0,
+          "resolved": 12,
+          "total": 157
+        },
+        "split_guard_passed": true
+      },
+      "productive": {
+        "c7": {
+          "ambiguous": 371,
+          "base_accuracy": 0.6021369069177834,
+          "base_correct": 3325,
+          "coverage": 0.6115537848605578,
+          "exact_accuracy": 0.39532777978993117,
+          "exact_correct": 2183,
+          "total": 5522,
+          "unknown": 1774
+        },
+        "c8": {
+          "ambiguous": 7,
+          "base_accuracy": 0.4778156996587031,
+          "base_correct": 140,
+          "coverage": 0.5085324232081911,
+          "exact_accuracy": 0.46075085324232085,
+          "exact_correct": 135,
+          "total": 293,
+          "unknown": 137
+        },
+        "derivation_splits": {
+          "baseline": {
+            "count": 15,
+            "partial": 0,
+            "partial_rate": 0.0,
+            "rate": 0.051194539249146756
+          },
+          "candidate": {
+            "count": 9,
+            "partial": 0,
+            "partial_rate": 0.0,
+            "rate": 0.030716723549488054
+          },
+          "delta": -0.020477815699658702,
+          "introduced": 0,
+          "removed": 6,
+          "total": 293
+        },
+        "distinct_pair_strata": {
+          "edit_one": {
+            "conditional_error": 0.0,
+            "coverage": 0.3333333333333333,
+            "error_rate": 0.0,
+            "false_merges": 0,
+            "resolved": 3,
+            "total": 9
+          },
+          "shared_prefix": {
+            "conditional_error": 0.0,
+            "coverage": 0.3716216216216216,
+            "error_rate": 0.0,
+            "false_merges": 0,
+            "resolved": 55,
+            "total": 148
+          }
+        },
+        "distinct_pairs": {
+          "conditional_error": 0.0,
+          "coverage": 0.36942675159235666,
+          "error_rate": 0.0,
+          "false_merges": 0,
+          "resolved": 58,
+          "total": 157
+        },
+        "split_guard_passed": true
+      }
+    },
+    "training_performed": false
+  }
+}
