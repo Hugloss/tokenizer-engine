@@ -49,7 +49,7 @@ def _summary(rows):
             "fields": len(rows[0])}
 
 
-def _family_summary(edges):
+def _family_components(edges):
     # Connected components over observed form/base and derivation edges;
     # neither true root identity nor overlap against earlier cohorts is proved.
     parent = {}
@@ -72,8 +72,28 @@ def _family_summary(edges):
             a, b = b, a
         parent[b] = a
         sizes[a] += sizes.pop(b)
-    return {"nodes": len(parent), "components": len(sizes),
-            "largest_components": sorted(sizes.values(), reverse=True)[:10]}
+    groups = defaultdict(list)
+    for node in parent:
+        groups[find(node)].append(node)
+    return tuple(sorted(tuple(sorted(nodes)) for nodes in groups.values()))
+
+
+def _family_summary(edges):
+    components = _family_components(edges)
+    sizes = [len(nodes) for nodes in components]
+    return {"nodes": sum(sizes), "components": len(sizes),
+            "largest_components": sorted(sizes, reverse=True)[:10]}
+
+
+def _source_rows(inflections, derivations, supplemental):
+    sources = (inflections, derivations) + (() if supplemental is None else (supplemental,))
+    if any(type(source) is not Original for source in sources):
+        raise ValueError("pinned source inputs required")
+    inf = inflections.rows(3)
+    der = derivations.rows(6)
+    if any(row[5] not in ("prefix", "suffix") for row in der):
+        raise ValueError("unsupported derivation relation kind")
+    return inf, der, None if supplemental is None else supplemental.rows(4)
 
 
 def source_preflight(*, inflections: Original, derivations: Original,
@@ -85,13 +105,7 @@ def source_preflight(*, inflections: Original, derivations: Original,
     four-column UniMorph derivation view is a separate unselected reference.
     These exact layouts describe the reviewed editions, not a generic TSV API.
     """
-    sources = (inflections, derivations) + (() if supplemental is None else (supplemental,))
-    if any(type(source) is not Original for source in sources):
-        raise ValueError("pinned source inputs required")
-    inf = inflections.rows(3)
-    der = derivations.rows(6)
-    if any(row[5] not in ("prefix", "suffix") for row in der):
-        raise ValueError("unsupported derivation relation kind")
+    inf, der, sup = _source_rows(inflections, derivations, supplemental)
     # Keep duplicate and ambiguous denominators explicit. Do not select only
     # easy examples or choose a gold reading using a model.
     by_form = defaultdict(set)
@@ -117,8 +131,7 @@ def source_preflight(*, inflections: Original, derivations: Original,
                        "affix_types": dict(sorted(Counter(row[5] for row in der).items()))},
     }
     edges = inf_edges | der_edges
-    if supplemental is not None:
-        sup = supplemental.rows(4)
+    if sup is not None:
         supplemental_edges = _edges(sup)
         report["supplemental"] = _summary(sup)
         report["derivation_overlap"] = {
