@@ -190,6 +190,35 @@ class MorphologyAnalyzer:
     def analyze(self, form: str) -> MorphAnalysis:
         """All candidate relations for ``form``; empty means unknown."""
         _check_name(form, "form")
+        relations = self._citation_and_attested(form)
+        if not relations:
+            relations.extend(self._inflections(form))
+            relations.extend(self._derivations(form))
+        return self._result(form, relations)
+
+    def analyze_inflection(self, form: str) -> MorphAnalysis:
+        """Explicit C7 query; preserve citation identity and attested paradigms.
+
+        A derivational relation is not evidence that an inflected form
+        belongs to a lexeme. This opt-in query does not change analyze().
+        """
+        _check_name(form, "form")
+        relations = self._citation_and_attested(form)
+        if not relations:
+            relations.extend(self._inflections(form))
+        return self._result(form, relations)
+
+    def analyze_derivation(self, form: str) -> MorphAnalysis:
+        """Explicit C8 query; citation identity does not disprove derivation.
+
+        The derived lexeme remains its own lemma. No relation is asserted
+        to be meaning-equivalent, and competing bases remain ambiguous.
+        This returns bounded rule candidates, not verified lexical truth.
+        """
+        _check_name(form, "form")
+        return self._result(form, self._derivations(form))
+
+    def _citation_and_attested(self, form):
         relations: list[MorphRelation] = []
         if form in self._lexicon:
             identity = FormRef(form, form, self._lexicon[form])
@@ -198,9 +227,10 @@ class MorphologyAnalyzer:
             relations.append(MorphRelation(
                 FormRef(form, lemma, pos), FormRef(lemma, lemma, pos),
                 "inflection", features=features, meaning_equivalence=True))
-        if not relations:
-            relations.extend(self._inflections(form))
-            relations.extend(self._derivations(form))
+        return relations
+
+    @staticmethod
+    def _result(form, relations):
         # Deterministic order independent of dict/set iteration.
         relations.sort(key=lambda r: (r.kind, r.target.lemma,
                                       r.features, r.target.pos or ""))
