@@ -49,6 +49,7 @@ from dataclasses import dataclass
 
 from .contract import Annotation, Provenance, SourceText, Span, _check_name
 from .morphology import FormRef, MorphAnalysis, MorphRelation
+from .productive_morphology import inflection_candidates, derivation_candidates
 
 # Bounded parts of speech the suffix inventories distinguish.
 POS = frozenset(("noun", "verb", "adjective", "adverb"))
@@ -138,7 +139,10 @@ class MorphologyAnalyzer:
     the analyzer holds no weights and no shipped vocabulary.
     """
 
-    def __init__(self, lexicon, paradigms=None):
+    def __init__(self, lexicon, paradigms=None, *, rule_profile="bounded"):
+        if type(rule_profile) is not str or rule_profile not in ("bounded", "productive"):
+            raise ValueError("unknown morphology rule profile")
+        self.rule_profile = rule_profile
         entries: dict[str, str] = {}
         if hasattr(lexicon, "items"):
             items = ((lemma, pos) for lemma, pos in lexicon.items())
@@ -243,6 +247,10 @@ class MorphologyAnalyzer:
         return MorphAnalysis(form, tuple(unique))
 
     def _inflections(self, form: str) -> list[MorphRelation]:
+        if self.rule_profile == "productive":
+            return [MorphRelation(FormRef(form, lemma, pos), FormRef(lemma, lemma, pos),
+                                  "inflection", features=features, meaning_equivalence=True)
+                    for lemma, pos, features in inflection_candidates(form, self._lexicon)]
         relations: list[MorphRelation] = []
         for pos, inventory in (("noun", _NOUN_INFLECTIONS),
                                ("verb", _VERB_INFLECTIONS),
@@ -275,6 +283,11 @@ class MorphologyAnalyzer:
         return relations
 
     def _derivations(self, form: str) -> list[MorphRelation]:
+        if self.rule_profile == "productive":
+            return [MorphRelation(FormRef(form, form), FormRef(base, base, pos),
+                                  "derivation", features=features)
+                    for base, pos, features in derivation_candidates(
+                        form, self._lexicon, _DERIVATIONS)]
         relations: list[MorphRelation] = []
         for suffix, allowed_pos, additions in sorted(
                 _DERIVATIONS, key=lambda item: -len(item[0])):
