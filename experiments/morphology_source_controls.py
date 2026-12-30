@@ -24,6 +24,7 @@ class _Stimulus:
     condition: str
     prime: str = field(repr=False)
     target: str = field(repr=False)
+    publisher_struck: bool = False
 
 
 @dataclass(frozen=True)
@@ -74,8 +75,11 @@ def published_stimuli(raw, *, expected_sha256):
                 cells = re.findall(r"<td>(.*?)</td>", text)
                 if len(cells) != 3:
                     raise ValueError("invalid rendered HTML stimulus row")
-                prime, unrelated, target = map(_cell, cells)
-                rows.append(_Stimulus(condition, prime, target))
+                struck = any("<s>" in cell for cell in cells)
+                if struck and not all(re.fullmatch(r"<s>[^<>]+</s>", cell) for cell in cells):
+                    raise ValueError("inconsistent strikeout in stimulus row")
+                prime, unrelated, target = map(_cell, [re.sub(r"</?s>", "", cell) for cell in cells])
+                rows.append(_Stimulus(condition, prime, target, struck))
             elif condition and text.startswith("|") and "Related prime" not in text and not re.fullmatch(r"[|\-: ]+", text):
                 cells = text.strip("|").split("|")
                 if len(cells) != 3:
@@ -91,6 +95,7 @@ def published_stimuli(raw, *, expected_sha256):
     return SourceControls(tuple(rows), json.dumps({
         "evidence_class": "publisher-rendered-stimulus-proposal-v1",
         "rendered_sha256": expected_sha256, "source_counts": _EXPECTED,
+        "publisher_struck_rows": sum(row.publisher_struck for row in rows),
         "original_pdf_bytes_verified": False, "participant_records_used": False,
         "scoring_performed": False,
     }, sort_keys=True))
@@ -115,7 +120,9 @@ def freeze_external_controls(source, partition, *, exposure_words):
     pm = partition.report()
     for row in source._rows:
         word, target = row.prime, _norm(row.target)
-        if (not word.isalpha() or not row.target.isalpha()
+        if row.publisher_struck:
+            reason = "publisher_struck"
+        elif (not word.isalpha() or not row.target.isalpha()
                 or _norm(word) != word or not word.startswith(target) or len(word) == len(target)):
             reason = "alignment_invalid"
         else:

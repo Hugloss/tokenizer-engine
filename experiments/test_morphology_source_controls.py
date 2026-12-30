@@ -37,6 +37,19 @@ class ControlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             published_stimuli(broken, expected_sha256=sha256(broken).hexdigest())
 
+    def test_publisher_strikeout_cannot_be_scored(self):
+        raw = corpus().replace(b"| fiktaa | loma | FIKT |",
+            b"<tr><td><s>fiktaa</s></td><td><s>loma</s></td><td><s>FIKT</s></td></tr>")
+        source = published_stimuli(raw, expected_sha256=sha256(raw).hexdigest())
+        self.assertEqual(source.report()["publisher_struck_rows"], 1)
+        part = Partition(MappingProxyType({}), json.dumps({"partition_sha256": "a"*64}))
+        cohort, strict = freeze_external_controls(source, part, exposure_words=("unseen",))
+        self.assertEqual(cohort.report()["selected"], 127)
+        self.assertEqual(strict.report()["dispositions"]["pseudo"]["publisher_struck"], 1)
+        broken = raw.replace(b"<s>loma</s>", b"loma")
+        with self.assertRaises(ValueError):
+            published_stimuli(broken, expected_sha256=sha256(broken).hexdigest())
+
     def test_exclude_reserved_primary_and_exposed_before_inference(self):
         raw = corpus()
         source = published_stimuli(raw, expected_sha256=sha256(raw).hexdigest())
