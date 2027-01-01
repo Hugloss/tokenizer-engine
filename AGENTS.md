@@ -78,3 +78,15 @@ uv build
 ```
 
 Record whether an exact clean commit was tested, which optional dependencies were installed, and whether test suites had failures, skips or interruptions. The initial code extraction from classification-engine is recorded in [docs/EXTRACTION.md](docs/EXTRACTION.md). 
+
+### Private lexical replay
+
+Only in a separately provisioned approved job, use
+`experiments.private_replay.lexical_bytes(directory, pin, receipts=receipt_dir,
+filename=receipt_name, receipt_sha256=digest, authorized=True,
+permission_evidence=reference, use_scope=scope)` for each buffered SweFN input.
+Pass the returned triples keyed by original filename to the existing preflight.
+For SALDO use `with lexical_stream(... ) as triple` and call
+`verify_morph_original(*triple)` inside the block. Commit aggregates only
+after successful exit. Require independent input and receipt pins and the
+owner's open_receipted_original interface. Keep public installs independent.
