@@ -31,3 +31,7 @@ are committed here. Aggregate query dispositions alone are not a gold
 accuracy score. Focused tests use exclusively invented XML.
 
 Follow-up consumer: classification-engine #1529.
+
+The optional FormRepresentation `inherent` property may occur more
+than once. It is not read as identity evidence; ignore it explicitly while
+retaining uniqueness checks for citation, lemgram, POS and WordForm msd.

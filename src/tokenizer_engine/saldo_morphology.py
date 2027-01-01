@@ -42,12 +42,19 @@ def _key(value):
     return value if value.isalpha() and len(value) <= MAX_FORM_LENGTH else None
 
 
-def _feats(node):
+def _feats(node, *, ignore_inherent=False):
     if node is None:
         raise ValueError("SALDO lexical representation missing")
     result = {}
     for feat in node.findall("feat"):
         att, val = feat.get("att"), feat.get("val")
+        # SALDO FormRepresentation may repeat the optional inherent
+        # attribute (e.g. multiple grammatical properties). It does not
+        # participate in citation/POS/lemgram identity or WordForm msd.
+        if ignore_inherent and att == "inherent":
+            if val is None:
+                raise ValueError("SALDO optional inherent value missing")
+            continue
         if not att or val is None or att in result:
             raise ValueError("SALDO lexical features must be unique nonempty values")
         result[att] = val
@@ -109,7 +116,7 @@ def project_saldo_c7(stream, targets: frozenset[str], *, expected_entries=128036
         entries += 1
         if entries > expected_entries:
             raise ValueError("SALDO entry count exceeds reviewed release")
-        lemma_feat = _feats(entry.find("Lemma/FormRepresentation"))
+        lemma_feat = _feats(entry.find("Lemma/FormRepresentation"), ignore_inherent=True)
         if not {"lemgram", "writtenForm", "partOfSpeech"} <= lemma_feat.keys():
             raise ValueError("SALDO lemma fields absent")
         identity = lemma_feat["lemgram"]
@@ -130,7 +137,7 @@ def project_saldo_c7(stream, targets: frozenset[str], *, expected_entries=128036
     for _, entry in ET.iterparse(stream, events=("end",)):
         if entry.tag != "LexicalEntry":
             continue
-        lemma_feat = _feats(entry.find("Lemma/FormRepresentation"))
+        lemma_feat = _feats(entry.find("Lemma/FormRepresentation"), ignore_inherent=True)
         identity = lemma_feat["lemgram"]
         if identity not in lemgrams or identity in second_ids:
             raise ValueError("SALDO identity differs between passes")
