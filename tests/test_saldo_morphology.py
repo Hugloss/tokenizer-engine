@@ -48,6 +48,16 @@ class SaldoProjectionTests(unittest.TestCase):
         self.assertEqual(x.accepted_surfaces,{'såg','vara'})
         self.assertEqual(x.excluded_surfaces,{'sågar','sågade','sågdel'})
 
+    def test_repeated_optional_inherent_is_not_identity_ambiguity(self):
+        e=entry('a','såg','nn',[])
+        e=e.replace('</FormRepresentation>',
+            '<feat att="inherent" val="a"/><feat att="inherent" val="b"/></FormRepresentation>')
+        x=project([e],['såg'])
+        self.assertEqual(x.accepted_surfaces,{'såg'})
+        bad=e.replace('</FormRepresentation>','<feat att="partOfSpeech" val="vb"/></FormRepresentation>')
+        with self.assertRaisesRegex(ValueError,'unique'):
+            project([bad],['såg'])
+
     def test_base_ambiguity_is_independent_of_other_queries(self):
         rows=[entry('a','sken','nn',[('skenet','sg def nom')]),
               entry('b','skina','vb',[('sken','pret ind aktiv')]),
