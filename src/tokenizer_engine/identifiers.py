@@ -90,10 +90,22 @@ def _classify(surface: str) -> str | None:
     return "alphanumeric_code"
 
 
-def find_identifiers(text: str) -> tuple[IdentifierSpan, ...]:
-    """All identifier spans in text, in order, never overlapping."""
+def find_identifiers(text: str, *, numeric_identifier_field: bool = False) -> tuple[IdentifierSpan, ...]:
+    """All identifier spans in text, in order, never overlapping.
+
+    Opt in only when the caller has independently established that the
+    entire field is an identifier (for example a structured part number).
+    A bounded ASCII digit-only field is protected as a single part-number
+    span, including leading zeroes. This is caller-supplied field context,
+    not inferred numeric identity in prose. Mixed/other fields retain the
+    original heuristic behavior.
+    """
     if type(text) is not str:
         raise TypeError("text must be a plain string")
+    if type(numeric_identifier_field) is not bool:
+        raise TypeError("numeric_identifier_field must be a plain bool")
+    if numeric_identifier_field and 0 < len(text) <= 128 and text.isascii() and text.isdigit():
+        return (IdentifierSpan(0, len(text), text, "part_number"),)
     found = []
     for match in _CANDIDATE.finditer(text):
         surface = match.group()
@@ -103,7 +115,7 @@ def find_identifiers(text: str) -> tuple[IdentifierSpan, ...]:
     return tuple(found)
 
 
-def segment_preserving_identifiers(text: str) -> tuple[TextSegment, ...]:
+def segment_preserving_identifiers(text: str, *, numeric_identifier_field: bool = False) -> tuple[TextSegment, ...]:
     """Partition text exactly; identifier spans stay whole.
 
     Concatenating segment surfaces reproduces the input byte for byte
@@ -112,7 +124,7 @@ def segment_preserving_identifiers(text: str) -> tuple[TextSegment, ...]:
     """
     segments = []
     cursor = 0
-    for span in find_identifiers(text):
+    for span in find_identifiers(text, numeric_identifier_field=numeric_identifier_field):
         if span.start > cursor:
             segments.append(TextSegment(cursor, span.start,
                                         text[cursor:span.start]))
@@ -124,9 +136,14 @@ def segment_preserving_identifiers(text: str) -> tuple[TextSegment, ...]:
     return tuple(segments)
 
 
-def identifier_annotations(source: SourceText) -> tuple[Annotation, ...]:
-    """Contract annotations (kind ``identifier``) for a source text."""
-    provenance = Provenance(origin="heuristic", producer="tokenizer_engine.identifiers")
+def identifier_annotations(source: SourceText, *, numeric_identifier_field: bool = False) -> tuple[Annotation, ...]:
+    """Contract annotations; explicit numeric field context is caller-supplied."""
+    spans = find_identifiers(source.text, numeric_identifier_field=numeric_identifier_field)
+    numeric_context = (numeric_identifier_field and len(spans) == 1
+                       and spans[0].surface == source.text
+                       and source.text.isascii() and source.text.isdigit())
+    provenance = Provenance(origin="caller_supplied" if numeric_context else "heuristic",
+                            producer="tokenizer_engine.identifiers")
     return tuple(
         Annotation(
             kind="identifier",
@@ -135,4 +152,4 @@ def identifier_annotations(source: SourceText) -> tuple[Annotation, ...]:
             attributes=(("identifier.type", span.identifier_type),),
             provenance=provenance,
         )
-        for span in find_identifiers(source.text))
+        for span in spans)
