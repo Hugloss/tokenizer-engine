@@ -38,6 +38,13 @@ If evidence is missing, keep the real-data step blocked and use authored
 fixtures. Keep private pins, identifiers, paths and source text outside this
 public repository. The package must work without the other repositories.
 
+Before adding corpus inputs, check which files the change would track.
+Route source selection to `data-index` and reusable file handling to
+`data-acquisition`. In a separately reviewed private workflow, use its
+public selection, verified-original and bounded archive readers. Keep
+originals, corpus caches and private receipts outside Git. Test tokenizer
+behavior here with authored examples and retain permitted aggregate evidence.
+
 ## Implementation contracts
 
 - The default root `import tokenizer_engine` must stay standard-library-only. Neural methods use an explicit PyTorch opt-in module/extra; no model downloads or training on import.
